@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-29  review 20261129-192416: deep, tickets 68, 74, 76 to 80, 82, 84 to 87, no scope creep, one pending decision (a pick made mid-game still lapses after a week on Safari), one hard breach (two spec files over 8 s), seven follow-ups deferred on 68, 75, 78 and 84, no Changelog line corrected. Next: file the follow-ups.
 - 2026-11-29  copy pass 20261129-192416: 0 fixed, 0 flagged, the add-bot control, the Start game reasons and 12 Changelog lines read, every view string the spec's own and pinned by specs. Next: deep review.
 - 2026-11-25  deploy deploy-20261125-1633: 68, 74, 76, 77, 78, 79, 80, 82, 84, 85, 86, 87 deployed. Next: new requests.
 - 2026-11-24  design-entry 48, 73: design-system v10, six boards (the remove control on bot pills and the host's roster, the long-name pills, the one-person state), four Design proposes and three Design questions on the tickets, no conflict. Next: triage 48, 73.
