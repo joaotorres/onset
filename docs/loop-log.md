@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  triage 96: ready, high, Model fable, no spec change, bot_timer raised in the change's transaction and jobs enqueued after commit, five Decided lines. Next: triage 97.
 - 2026-11-30  request 97: filed from 73's deferral, SPEC Fit pill range matched to the build. Next: triage.
 - 2026-11-30  request 96: filed from 69's deferral, bot timer raised inside the change's transaction. Next: triage.
 - 2026-11-30  quick review 20261130-055323: 10 tickets, no hard breach, 2 follow-ups deferred (69 bot timer race, 73 SPEC Fit range), Changelog of 73 and 93 corrected, 1 pending decision carried. Next: file the follow-ups.
