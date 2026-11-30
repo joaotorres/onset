@@ -66,12 +66,165 @@ RSpec.describe "Bot timers" do
     end
 
     it "draws nothing when the change rolls back" do
-      game.add_bot!("hard")
+      bot = game.add_bot!("hard")
       Game.transaction do
         game.start!
         raise ActiveRecord::Rollback
       end
       expect(bot_jobs).to be_empty
+      expect(bot.reload.bot_timer).to eq(0)
+    end
+  end
+
+  # Ticket 96: the raise is part of the change's transaction, the enqueue follows its commit.
+  describe "the raise commits with the change" do
+    let!(:bot) { game.add_bot!("medium") }
+
+    # Runs the block where the room's after-commit work starts: after the commit, before the enqueue.
+    def during_broadcast(&block)
+      allow_any_instance_of(Game).to receive(:broadcast_game_state) { block.call }
+    end
+
+    def claims_and_board = [Claim.count, game.reload.claim_player_id, game.board]
+
+    describe "before the room's broadcasts run" do
+      before do
+        playing_on_known_board
+        ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+      end
+
+      def expect_raised_at_commit
+        before_count = bot.reload.bot_timer
+        seen = []
+        during_broadcast { seen << [bot.reload.bot_timer, bot_jobs.size] }
+        yield
+        expect(seen).to eq([[before_count + 1, 0]])
+        expect(bot_jobs.size).to eq(1)
+        expect(bot_jobs.first["arguments"].last).to eq(before_count + 1)
+      end
+
+      it "a correct claim" do
+        claim = game.try_claim!(alice)
+        expect_raised_at_commit { claim.submit!(set_on_board) }
+      end
+
+      it "a wrong claim" do
+        claim = game.try_claim!(alice)
+        expect_raised_at_commit { claim.submit!(non_set_on_board) }
+      end
+
+      it "a claim expiring" do
+        claim = game.try_claim!(alice)
+        expect_raised_at_commit { ExpireClaimJob.perform_now(claim) }
+      end
+
+      it "a bot's own claim submitted by BotSubmitJob" do
+        claim = game.try_claim!(bot)
+        claim.update!(card_ids: set_on_board)
+        expect_raised_at_commit { BotSubmitJob.perform_now(claim) }
+      end
+
+      it "No Set dealing cards" do
+        game.call_no_set!(alice)
+        expect_raised_at_commit { ExpireNoSetJob.perform_now(game) }
+      end
+
+      it "Play again from the big screen" do
+        game.update!(status: :ended)
+        ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+        expect_raised_at_commit { game.restart! }
+      end
+
+      it "Play again by the ready vote" do
+        game.update!(status: :ended)
+        ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+        expect_raised_at_commit { game.vote_play_again!(alice) }
+      end
+    end
+
+    it "is raised before the broadcasts when the host starts the room" do
+      seen = []
+      during_broadcast { seen << bot.reload.bot_timer }
+      game.start!
+      expect(seen).to eq([1])
+    end
+
+    it "is raised before the broadcasts when the ready vote starts the room, with one job" do
+      seen = []
+      during_broadcast { seen << bot.reload.bot_timer }
+      game.vote_start!(alice)
+      expect(game.reload).to be_playing
+      expect(seen).to eq([1])
+      expect(bot_jobs.map { |j| j["arguments"].last }).to eq([1])
+    end
+
+    describe "an old BotMoveJob run between the commit and the enqueue does nothing" do
+      it "after a correct claim" do
+        playing_on_known_board
+        old_number = bot.reload.bot_timer
+        claim = game.try_claim!(alice)
+        after_change = nil
+        during_broadcast do
+          after_change ||= claims_and_board
+          BotMoveJob.perform_now(bot, old_number)
+        end
+
+        claim.submit!(set_on_board)
+
+        expect(after_change[1]).to be_nil
+        expect(claims_and_board).to eq(after_change)
+      end
+
+      it "after the room starts" do
+        ran = false
+        during_broadcast do
+          ran = true
+          BotMoveJob.perform_now(bot, 0)
+        end
+
+        game.start!
+
+        expect(ran).to be(true)
+        expect(game.reload).to be_playing
+        expect(Claim.count).to eq(0)
+        expect(game.claim_player_id).to be_nil
+      end
+
+      it "after the room restarts" do
+        playing_on_known_board
+        old_number = bot.reload.bot_timer
+        game.update!(status: :ended)
+        during_broadcast { BotMoveJob.perform_now(bot, old_number) }
+
+        game.restart!
+
+        expect(Claim.count).to eq(0)
+        expect(game.reload.claim_player_id).to be_nil
+      end
+    end
+
+    it "enqueues one job per bot, on the latest number, for a correct Submit" do
+      other = game.add_bot!("hard")
+      playing_on_known_board
+      claim = game.try_claim!(alice)
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+
+      claim.submit!(set_on_board)
+
+      expect(bot_jobs.map { |j| j["arguments"].last }).to eq([bot, other].map { |b| b.reload.bot_timer })
+    end
+
+    it "enqueues one job per bot, on the latest number, when one transaction changes the game twice" do
+      playing_on_known_board
+      game.try_claim!(alice)
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+
+      game.with_lock do
+        game.update!(board: (3..14).to_a)
+        game.release_claim!
+      end
+
+      expect(bot_jobs.map { |j| j["arguments"].last }).to eq([bot.reload.bot_timer])
     end
   end
 

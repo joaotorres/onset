@@ -1,13 +1,13 @@
 # 96: A bot never calls SET! sooner than its level's delay after a board change
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: AI opponent
 Model: fable
 Effort:
-Changelog:
+Changelog: A bot no longer calls SET! on a board that has just been dealt, restarted or freed sooner than its level's delay.
 
 ## Request
 
@@ -66,3 +66,11 @@ Decided: the raise happens only while the room is playing after the change, as t
 Decided: a process that dies between the commit and the enqueue leaves the bots raised with no job, idle until the next draw trigger, because that is the same outcome as a crash after commit today and the next board change recovers it. Instead of: enqueuing inside the transaction, which a rollback of the game change would not undo in the separate queue database.
 
 Decided: Model: fable, because this is a race over the game lock and transaction boundaries that every bot move depends on, where a wrong answer passes review easily. Instead of: the mode's default build model.
+
+Decided: each bot's new number is read back inside the change's transaction, under the game lock, and kept for the enqueue, because a read after commit could pick up a number a later change already raised and enqueued, leaving two live jobs for one draw. Instead of: reading `bot_timer` again after commit.
+
+Decided: a transaction that changes the game twice raises `bot_timer` once per change and enqueues one job per bot on the last number, because the criteria ask for one job on the latest number and only its being latest matters to `BotMoveJob`. Instead of: tracking whether the transaction already raised, to raise once.
+
+Decided: `Player#draw_bot_timer!` is replaced by `Game#raise_bot_timers` (one `update_all` over the room's bots) and `Player#enqueue_bot_move(number)`, because the raise belongs to the game's change and the delay to the bot's level. Instead of: keeping a per-bot raise called in a loop.
+
+Decided: the order-dependent failure the Verification run hit in `spec/system/keyboard_focus/big_screen_spec.rb` (it read a 403 an earlier example left in the browser's log) was fixed in a commit of its own with no trailer, because it is a test fix outside this ticket and no path it covers changes the game. Instead of: folding it into this ticket's commit, or rerunning until green.

@@ -26,10 +26,12 @@ class Game < ApplicationRecord
   before_validation :generate_code, on: :create
   after_update_commit :broadcast_game_state
   # Bot timers (SPEC, AI opponent > How a bot plays): the room starts or restarts, the board changes
-  # or a claim resolves. Drawn once the change commits, so a rolled-back change draws nothing.
-  after_update :note_bot_timers_due, if: :bot_timers_due_change?
-  after_update_commit :draw_bot_timers
-  after_rollback { @bot_timers_due = false }
+  # or a claim resolves. Each bot's number rises inside the change's transaction, so an earlier
+  # BotMoveJob is stale from the commit on and a rollback undoes the raise; the new jobs are
+  # enqueued once it commits, after the broadcasts.
+  after_update :raise_bot_timers, if: :bot_timers_due_change?
+  after_update_commit :enqueue_bot_moves
+  after_rollback { @bot_moves_due = nil }
 
   # Acts only from waiting, under the lock (§6 Key invariants); nil when ignored.
   def start!
@@ -334,15 +336,22 @@ class Game < ApplicationRecord
       (saved_change_to_claim_player_id? && claim_player_id.nil?)
   end
 
-  def note_bot_timers_due = @bot_timers_due = true
+  # Written without callbacks (SPEC §4 `bot_timer`): a draw shows nothing. Keeps each bot's new
+  # number, read back in the same transaction, for the jobs enqueued after commit. A later
+  # change in the transaction replaces them, so one job per bot carries the latest.
+  def raise_bot_timers
+    return @bot_moves_due = nil unless playing?
 
-  def draw_bot_timers
-    return unless @bot_timers_due
+    bots = players.where.not(bot_level: nil)
+    bots.update_all("bot_timer = bot_timer + 1")
+    @bot_moves_due = bots.to_a.map { |bot| [bot, bot.bot_timer] }
+  end
 
-    @bot_timers_due = false
-    return unless playing?
+  def enqueue_bot_moves
+    due, @bot_moves_due = @bot_moves_due, nil
+    return unless due && playing?
 
-    players.where.not(bot_level: nil).find_each(&:draw_bot_timer!)
+    due.each { |bot, number| bot.enqueue_bot_move(number) }
   end
 
   # A call that lost on the running claim alone. Returns nil, like every refused call.

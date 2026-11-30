@@ -44,13 +44,9 @@ class Player < ApplicationRecord
   # show nothing new (SPEC §7).
   def seen! = update_column(:last_seen_at, Time.current)
 
-  # A new timer replaces the bot's earlier one: the draw count rises, so the earlier job no longer
-  # matches (SPEC §4 `bot_timer`). Written without callbacks, as seen!: a draw shows nothing.
-  def draw_bot_timer!
-    number = transaction do
-      self.class.where(id: id).update_all("bot_timer = bot_timer + 1")
-      self.class.where(id: id).pick(:bot_timer)
-    end
+  # The job half of a bot's draw: the game raised bot_timer to this number inside the change's
+  # transaction (Game#raise_bot_timers), so the earlier job no longer matches (SPEC §4 `bot_timer`).
+  def enqueue_bot_move(number)
     BotMoveJob.set(wait: bot_random.rand(BOT_DELAYS.fetch(bot_level)).seconds).perform_later(self, number)
   end
 
