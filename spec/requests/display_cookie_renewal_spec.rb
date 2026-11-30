@@ -112,4 +112,47 @@ RSpec.describe "Display cookie renewal" do
     expect(renewed("theme")).to be_nil
     expect(renewed("card_colors")).to be_nil
   end
+
+  it "renews on none of the static unsupported-browser page" do
+    cookies[:theme] = "light"
+    cookies[:card_colors] = "colorblind"
+    get root_path, headers: {"User-Agent" => "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko"}
+    expect(response).to have_http_status(:not_acceptable)
+    expect(renewed("theme")).to be_nil
+    expect(renewed("card_colors")).to be_nil
+  end
+
+  # SPEC §5, Rate limits: the landing and the join page come back with a 429.
+  context "over a rate limit" do
+    include_context "rate limits"
+
+    before do
+      cookies[:theme] = "light"
+      cookies[:card_colors] = "colorblind"
+    end
+
+    it "renews on the landing shown back over the room-creation limit" do
+      11.times { post games_path }
+      expect(response).to have_http_status(:too_many_requests)
+      expect(response.body).to include("Too many new games. Try again in a minute.")
+      expect_renewed("theme", "light")
+      expect_renewed("card_colors", "colorblind")
+    end
+
+    it "renews on the join page shown back over the joining limit" do
+      21.times { |i| join!("P#{i}") }
+      expect(response).to have_http_status(:too_many_requests)
+      expect(response.body).to include("Too many join attempts. Try again in a minute.")
+      expect_renewed("theme", "light")
+      expect_renewed("card_colors", "colorblind")
+    end
+
+    it "renews on none of a bodiless in-game 429" do
+      join!
+      31.times { post ready_game_path(game.code) }
+      expect(response).to have_http_status(:too_many_requests)
+      expect(renewed("theme")).to be_nil
+      expect(renewed("card_colors")).to be_nil
+    end
+  end
 end

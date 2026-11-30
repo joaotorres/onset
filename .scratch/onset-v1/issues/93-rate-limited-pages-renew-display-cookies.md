@@ -1,13 +1,13 @@
 # 93: Rate-limited landing and join pages renew the display cookies
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: Your light theme and colorblind cards stay remembered even when the "Too many new games" or "Too many join attempts" page shows.
 
 ## Request
 
@@ -62,3 +62,5 @@ Decided: the search for other pages a before_action renders finds only the two r
 Decided: no blocker on 90 or 94, because 90 edits the host check and free colors in the same controllers but not their rate limits, and 94 edits spec helpers in other files; whichever builds second keeps the other's edit. Instead of: blocking on 90.
 
 Decided: Priority low, Feature Themes (ticket 78's), Model and Security left empty, because only a burst over the room-creation or join limit meets these pages and the next page load renews anyway, the fix is one concern with request specs, and the cookies are display preferences with no identity (§17 Privacy). Instead of: normal, Model: fable or Security: yes.
+
+Decided: the application layout calls `RenewsDisplayCookies#renew_display_cookies` (a helper_method the concern still owns) instead of an after_action, because "a page the layout renders" is then the trigger itself: it runs whichever callback rendered the page, and never for a 204, redirect, head answer or the static 406 (rendered `layout: false`, which an around_action with a text/html check would have renewed). Instead of: a prepended around_action that would need a separate test for the layout.

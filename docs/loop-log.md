@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  build 93: done, the layout renews the display cookies so the two 429 pages renew too, one Decided line. Next: auto.
 - 2026-11-30  build 89: done, Player#broadcast_controller_status skips bots and both Game loops call it. Next: auto.
 - 2026-11-30  build 83: done, seven height variants renamed h-under-N by their actual thresholds and declared tallest first, one Decided line. Next: auto.
 - 2026-11-30  build 94: done, one home each for the Chrome reset, html_data, away_and_back, on, host_room and the rate-limits join and expect_silent, create_player where color is not the point, 1 minute locks in system specs, four Decided lines and one Deferred (split play_fit_spec). Next: auto.
