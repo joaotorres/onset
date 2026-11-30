@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  request 88: filed from 68's deferral, add-bot buttons keep the keyboard focus, behavioural, conflicts with 48 and 70 for triage. Next: triage.
 - 2026-11-29  review 20261129-192416: deep, tickets 68, 74, 76 to 80, 82, 84 to 87, no scope creep, one pending decision (a pick made mid-game still lapses after a week on Safari), one hard breach (two spec files over 8 s), seven follow-ups deferred on 68, 75, 78 and 84, no Changelog line corrected. Next: file the follow-ups.
 - 2026-11-29  copy pass 20261129-192416: 0 fixed, 0 flagged, the add-bot control, the Start game reasons and 12 Changelog lines read, every view string the spec's own and pinned by specs. Next: deep review.
 - 2026-11-25  deploy deploy-20261125-1633: 68, 74, 76, 77, 78, 79, 80, 82, 84, 85, 86, 87 deployed. Next: new requests.
