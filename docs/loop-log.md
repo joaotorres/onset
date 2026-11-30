@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  copy pass 20261130-081833: 12 Changelog lines and the view lines the range touched, 0 fixed, 0 flagged. Next: deep review.
 - 2026-11-30  quick review 20261130-075422: 96 and 97 as asked, no breach, 96's Changelog corrected, nothing deferred, one pending decision carried forward. Next: deploy when you like.
 - 2026-11-30  build 96: done, bot_timer raised inside the change's transaction and BotMoveJobs enqueued after commit, four Decided lines; an order-dependent keyboard focus spec fixed in its own commit. Next: the next ready ticket.
 - 2026-11-30  triage 97: done in triage, records only, SPEC Fit's 44px pill runs to 1009px and DESIGN v10's up-to-6 pill steps match the build, six Decided lines. Next: the next ready ticket.
