@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  request 90: filed from 68's deferral, one home for the free preset colors and the host check, behavioural. Next: triage.
 - 2026-11-30  request 89: filed from 68's deferral, no player screen rendered or broadcast for a bot, behavioural. Next: triage.
 - 2026-11-30  request 88: filed from 68's deferral, add-bot buttons keep the keyboard focus, behavioural, conflicts with 48 and 70 for triage. Next: triage.
 - 2026-11-29  review 20261129-192416: deep, tickets 68, 74, 76 to 80, 82, 84 to 87, no scope creep, one pending decision (a pick made mid-game still lapses after a week on Safari), one hard breach (two spec files over 8 s), seven follow-ups deferred on 68, 75, 78 and 84, no Changelog line corrected. Next: file the follow-ups.
