@@ -62,6 +62,8 @@ RSpec.describe "Keyboard focus on the big screen", type: :system do
     game = host_big_screen
     7.times { |i| create_player(game, name: "P#{i}") }
     expect(page).to have_css("#board li", count: 7)
+    # The browser's log outlives an example: drop what an earlier one left (a refused request's 403).
+    page.driver.browser.logs.get(:browser)
 
     focus("#room_tile button[aria-label='Add Hard bot']")
     press_enter
