@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  build 69: done, `players.bot_timer` migration, timers drawn after commit on start, restart, board change and claim resolved, `BotMoveJob` and `BotSubmitJob`, the bot mark in every play and game over place, three Decided lines. Next: build.
 - 2026-11-30  build 71: done, a `shorter:` height variant under 800px tall shrinks the big screen rail (44px rows, 4px gaps) so 8 rows clear the settings button at 1280×720 and 1366×768. Next: build.
 - 2026-11-30  triage 94: ready, no spec change, one home each for the spec helpers named plus `host_room` across request specs and 1 minute locks in every system spec render, ten Decided lines. Next: build.
 - 2026-11-30  triage 93: ready, no spec change, the renewal runs for a page any halting callback renders (only the two 429 pages today), guard examples for an in-game 429 and the 406, five Decided lines. Next: build.

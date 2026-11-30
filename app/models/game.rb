@@ -25,6 +25,11 @@ class Game < ApplicationRecord
 
   before_validation :generate_code, on: :create
   after_update_commit :broadcast_game_state
+  # Bot timers (SPEC, AI opponent > How a bot plays): the room starts or restarts, the board changes
+  # or a claim resolves. Drawn once the change commits, so a rolled-back change draws nothing.
+  after_update :note_bot_timers_due, if: :bot_timers_due_change?
+  after_update_commit :draw_bot_timers
+  after_rollback { @bot_timers_due = false }
 
   # Acts only from waiting, under the lock (§6 Key invariants); nil when ignored.
   def start!
@@ -333,6 +338,22 @@ class Game < ApplicationRecord
   end
 
   private
+
+  def bot_timers_due_change?
+    saved_change_to_status? || saved_change_to_board? ||
+      (saved_change_to_claim_player_id? && claim_player_id.nil?)
+  end
+
+  def note_bot_timers_due = @bot_timers_due = true
+
+  def draw_bot_timers
+    return unless @bot_timers_due
+
+    @bot_timers_due = false
+    return unless playing?
+
+    players.where.not(bot_level: nil).find_each(&:draw_bot_timer!)
+  end
 
   # A call that lost on the running claim alone. Returns nil, like every refused call.
   def log_near_tie(player, arrived_at)

@@ -5,7 +5,10 @@
     <% locked = !claiming && player.locked? %>
     <li class="flex items-center gap-4 rounded-2xl px-5 py-3 short:px-4 short:py-2 shorter:py-1.5 <%= "bg-yellow-400 text-gray-950" if claiming %> <%= "text-muted light:text-gray-500" if locked %>">
       <span class="size-5 shrink-0 rounded-full ring-2 ring-black/20 <%= "opacity-50" if locked %>" style="background-color: <%= player.color %>;"></span>
-      <span class="min-w-0 flex-1 truncate text-3xl shorter:text-2xl font-semibold"><%= player.name %></span>
+      <span class="flex min-w-0 flex-1 items-center gap-3">
+        <span class="min-w-0 truncate text-3xl shorter:text-2xl font-semibold"><%= player.name %></span>
+        <% if player.bot? %><%= render "players/bot_mark", size: "size-[26px]", color: ("text-gray-950" if claiming) %><% end %>
+      </span>
       <% if locked %>
         <span class="rounded-full bg-red-500/15 px-3 py-1 shorter:py-0.5 text-lg shorter:text-base font-semibold text-red-400 light:bg-red-100 light:text-red-700">Locked</span>
       <% end %>

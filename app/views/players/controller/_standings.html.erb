@@ -8,6 +8,7 @@
       <span data-row-rank class="w-[18px] shrink-0 font-display text-[15px] font-bold text-gray-400 light:text-gray-600 lg:w-[22px] lg:text-lg"><%= rank %></span>
       <span class="size-2.5 shrink-0 rounded-full lg:size-3" style="background-color: <%= p.color %>;"></span>
       <span data-name class="min-w-0 truncate font-medium lg:text-lg"><%= p.name %></span>
+      <% if p.bot? %><%= render "players/bot_mark", size: "size-3.5 lg:size-4" %><% end %>
       <% if own %><span class="shrink-0 text-[13px] text-gray-400 lg:text-sm light:text-gray-600">you</span><% end %>
       <span data-row-score class="ml-auto shrink-0 font-display text-[17px] font-bold tabular-nums landscape:max-lg:text-lg lg:text-[22px]"><%= p.score %></span>
     </li>

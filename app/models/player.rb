@@ -7,6 +7,12 @@ class Player < ApplicationRecord
   # Nil for a person. A bot is a player Onset plays itself (SPEC, AI opponent).
   enum :bot_level, {easy: 0, medium: 1, hard: 2}, prefix: :bot
 
+  # Seconds a bot waits before calling SET!, drawn uniformly in its level's range (SPEC, AI opponent > How a bot plays).
+  BOT_DELAYS = {"easy" => 30.0..50.0, "medium" => 15.0..30.0, "hard" => 6.0..15.0}.freeze
+
+  # The bots' random source: their delays and the Set they pick. Specs swap it for a fixed one.
+  cattr_accessor :bot_random, default: Random
+
   validates :name, presence: true, length: {maximum: 20}
   validates :color, presence: true, format: {with: COLOR_FORMAT}, uniqueness: {scope: :game_id, message: "has already been taken in this game"}
   # On create only: a room live before this rule may hold a non-preset row.
@@ -37,6 +43,16 @@ class Player < ApplicationRecord
   # Bookkeeping only: skips callbacks because a heartbeat broadcast would
   # show nothing new (SPEC §7).
   def seen! = update_column(:last_seen_at, Time.current)
+
+  # A new timer replaces the bot's earlier one: the draw count rises, so the earlier job no longer
+  # matches (SPEC §4 `bot_timer`). Written without callbacks, as seen!: a draw shows nothing.
+  def draw_bot_timer!
+    number = transaction do
+      self.class.where(id: id).update_all("bot_timer = bot_timer + 1")
+      self.class.where(id: id).pick(:bot_timer)
+    end
+    BotMoveJob.set(wait: bot_random.rand(BOT_DELAYS.fetch(bot_level)).seconds).perform_later(self, number)
+  end
 
   def host? = game.host_player_id == id
 

@@ -8,6 +8,6 @@
     <% end %>
   </div>
   <span class="size-2.5 shrink-0 rounded-full" style="background-color: <%= claim.player.color %>;"></span>
-  <p class="min-w-0 flex-1 truncate font-bold landscape:max-lg:text-[15px] lg:text-xl"><%= claim.player.name %> found a Set</p>
+  <p class="min-w-0 flex-1 truncate font-bold landscape:max-lg:text-[15px] lg:text-xl"><%= claim.player.name %><% if claim.player.bot? %> <%= render "players/bot_mark", inline: true, size: "size-3.5" %><% end %> found a Set</p>
   <p class="font-display text-[28px] font-extrabold text-green-400 light:text-green-700 landscape:max-lg:text-[26px] lg:text-[34px]">+1</p>
 </div>

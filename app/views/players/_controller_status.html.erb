@@ -70,7 +70,7 @@
         <p class="text-xs uppercase tracking-[0.3em] text-gray-400 landscape:max-lg:mt-1 lg:text-sm light:text-gray-600">Game over</p>
         <p data-rank class="font-display text-[64px] font-extrabold leading-none landscape:max-lg:text-6xl lg:text-[120px] lg:leading-[0.95]"><%= rank.ordinalize %></p>
         <p class="text-[15px] text-gray-400 landscape:max-lg:text-sm lg:text-lg light:text-gray-600">of <%= game.players.size %> players · <%= pluralize(player.score, "point") %></p>
-        <p data-winner-line class="text-[17px] font-semibold lg:text-[22px]"><span class="text-yellow-400 light:text-yellow-700">★</span> <% if winner %><%= winner == player ? "You win" : "#{winner.name} wins" %> with <%= winner.score %><% else %>Tied for first at <%= game.standings.first&.score %><% end %></p>
+        <p data-winner-line class="text-[17px] font-semibold lg:text-[22px]"><span class="text-yellow-400 light:text-yellow-700">★</span> <% if winner %><% if winner == player %>You win<% else %><%= winner.name %><% if winner.bot? %> <%= render "players/bot_mark", inline: true, size: "size-4" %><% end %> wins<% end %> with <%= winner.score %><% else %>Tied for first at <%= game.standings.first&.score %><% end %></p>
       </div>
 
       <%= render "players/controller/standings", game: game, player: player, class: "landscape:max-lg:col-start-2 landscape:max-lg:row-span-2 landscape:max-lg:row-start-1 lg:col-start-2 lg:row-span-4 lg:row-start-1" %>

@@ -1,13 +1,13 @@
 # 69: Bots play: each claims a Set after its level's delay
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 68
 Priority: normal
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Bots now play: each calls SET! on a Set after its level's delay, and the bot mark shows beside its name during play and at game over.
 
 ## Request
 
@@ -68,3 +68,9 @@ Tests first:
 Decided: split from 47 as its second child, blocked by 68, because a bot must exist in a room before it can play, and the bot mark's play places ship with the play that shows them. Instead of: one ticket with 68.
 
 Decided: additive migration, `players.bot_timer` (integer, default 0, not null), the draw count SPEC §4 now lists, because a scheduled Solid Queue job is never cancelled, so each job must tell whether it is still its bot's latest draw, and a counter compared inside the lock does that without comparing timestamps. Instead of: comparing the job's scheduled time with a stored datetime, or no column and a fingerprint of the board.
+
+Decided: a `BotMoveJob` that meets a running claim still goes through `try_claim!`, so the lost race is logged as a person's (§6 Lost races are logged) and changes nothing, because the ticket asks for the log and the job doing nothing, and both hold that way. Instead of: checking for a claim before the lock call and logging nothing.
+
+Decided: the seam is `Player.bot_random` (any object answering `rand`, `Random` by default), used for the delay and the Set choice, because one swap fixes both draws in specs. Instead of: stubbing `Kernel#rand` or `Array#sample`.
+
+Decided: in the ended headline the mark is sized `0.75em` (72px at the 96px headline, as DESIGN draws) so it shrinks with the headline's height steps, and on the podium it steps down with the names at the `compact` height (26px and 22px). Instead of: a fixed 72px and 30px/26px mark at every height.

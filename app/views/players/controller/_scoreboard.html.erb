@@ -19,7 +19,8 @@
     <li class="relative flex h-[30px] w-[calc((100%-18px)/4)] min-w-0 shrink-0 items-center gap-[5px] rounded-lg border px-[7px] landscape:max-lg:h-7 landscape:max-lg:w-full landscape:max-lg:gap-1.5 landscape:max-lg:px-2 lg:h-7 lg:w-full lg:gap-2 lg:px-2.5 <%= look %>">
       <span data-entry-content class="flex min-w-0 flex-1 items-center gap-[5px] landscape:max-lg:gap-1.5 lg:gap-2">
         <span class="size-2 shrink-0 rounded-full lg:size-2.5 <%= fade %>" style="background-color: <%= p.color %>;"></span>
-        <span data-name class="min-w-0 flex-1 truncate text-xs font-medium landscape:max-lg:text-[13px] lg:text-sm <%= dim %>"><%= p.name %></span>
+        <span data-name class="min-w-0 truncate text-xs font-medium landscape:max-lg:text-[13px] lg:text-sm <%= dim %>"><%= p.name %></span>
+        <% if p.bot? %><%= render "players/bot_mark", size: "size-[11px] [stroke-width:2.4] landscape:max-lg:size-[13px] landscape:max-lg:[stroke-width:2] lg:size-4 lg:[stroke-width:2]", color: ("text-gray-950" if claiming) %><% end %>
       </span>
       <% if locked %>
         <span data-locked-tag class="shrink-0 rounded-md bg-red-600 px-[5px] py-px text-[9px] font-bold uppercase leading-tight tracking-wide text-white portrait:max-lg:absolute portrait:max-lg:-top-2 portrait:max-lg:right-1 landscape:max-lg:static landscape:max-lg:rounded-[5px] landscape:max-lg:px-1 lg:rounded-[5px] lg:px-1.5 lg:text-[10px]">Locked</span>

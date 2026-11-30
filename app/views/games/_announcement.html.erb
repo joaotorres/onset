@@ -15,7 +15,7 @@
         </div>
       <% end %>
       <% if flash_claim.correct? %>
-        <p class="font-display text-6xl font-bold"><span class="text-green-400 light:text-green-700"><%= flash_claim.player.name %></span> found a Set</p>
+        <p class="font-display text-6xl font-bold"><span class="text-green-400 light:text-green-700"><%= flash_claim.player.name %></span><% if flash_claim.player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-green-400 light:text-green-700" %><% end %> found a Set</p>
         <p class="ml-auto font-display text-7xl font-extrabold text-green-400 light:text-green-700">+1</p>
       <% else %>
         <div class="min-w-0">
@@ -37,7 +37,7 @@
     <div class="h-full flex items-center gap-6 rounded-3xl bg-yellow-400/10 px-8 ring-2 ring-inset ring-yellow-400 light:bg-yellow-50 light:ring-yellow-500">
       <%= render "games/ring", started_at: game.claim_started_at, duration: Game::CLAIM_TIMEOUT,
             stroke: "stroke-yellow-400 light:stroke-yellow-600", digits: "text-yellow-400 light:text-yellow-800" %>
-      <p class="font-display text-6xl font-bold"><span class="text-yellow-400 light:text-yellow-800"><%= game.claiming_player.name %></span> is calling SET!</p>
+      <p class="font-display text-6xl font-bold"><span class="text-yellow-400 light:text-yellow-800"><%= game.claiming_player.name %></span><% if game.claiming_player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-yellow-400 light:text-yellow-800" %><% end %> is calling SET!</p>
     </div>
 
   <% elsif game.playing? && game.no_set_active? %>

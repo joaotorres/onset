@@ -19,6 +19,7 @@
       <p class="flex min-w-0 items-center gap-2.5 landscape:max-lg:gap-[7px]">
         <span class="size-3 shrink-0 rounded-full landscape:max-lg:size-2.5" style="background-color: <%= game.claiming_player.color %>;"></span>
         <span class="min-w-0 truncate text-lg font-bold landscape:max-lg:text-[17px]"><%= game.claiming_player.name %></span>
+        <% if game.claiming_player.bot? %><%= render "players/bot_mark", size: "size-4 -ml-1 landscape:max-lg:ml-0" %><% end %>
       </p>
       <p class="shrink-0 text-gray-300 landscape:max-lg:text-[13px] light:text-gray-700">is calling SET!</p>
     </div>
