@@ -40,9 +40,21 @@ _Avoid_: Color symbol, pattern (shading already means solid, striped, outline)
 One game, identified by its six-character room code, from waiting through play to the end.
 _Avoid_: Lobby, session, match
 
+**Host**:
+The browser that created a room, marked by its `host_game` cookie. Not a player: it gets the big screen's Start game and Play again and adds and removes bots, and every host action checks the cookie. The player who joins from that browser is recorded only so their player screen shows the add-bot control; it grants them nothing else.
+_Avoid_: Owner, admin, host player
+
 **Bot**:
 A player Onset plays itself, added (and removed) by the host while the room is waiting, at Easy, Medium or Hard. It only claims Sets, after a delay its level sets, and never votes.
 _Avoid_: AI, computer, CPU
+
+**Add-bot control**:
+The host's three buttons, Easy, Medium and Hard, each adding one bot at that level to a waiting room, on the big screen and on the host's own player screen. Disabled, with "Room full", once every color is taken.
+_Avoid_: Bot picker, level picker
+
+**Bot mark**:
+The small bot glyph after a bot's name wherever a player's name shows. A screen reader reads it as "bot", so a bot reads apart from a person who named themselves "Easy bot".
+_Avoid_: Bot icon, bot badge
 
 **Board**:
 The face-up cards in play, 12 to 18 of them.
@@ -71,7 +83,7 @@ A player's answer to a No Set call that there is a Set to find ("There's a Set")
 _Avoid_: Veto, reject, objection
 
 **Ready vote**:
-The vote every player casts to start a room, or to play again once it has ended.
+The vote each person casts to start a room (I'm ready), or to play again once it has ended (Play again). A bot casts none: it counts as voted to start from the moment it joins, so the room starts once every person has voted, and Play again waits on the active players only, which a bot never is.
 
 **Standings**:
 Every player in a room ranked by score, ties sharing a rank.
