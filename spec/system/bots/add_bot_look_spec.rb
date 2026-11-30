@@ -73,7 +73,8 @@ RSpec.describe "The add-bot tile and the bot mark on the big screen", type: :sys
     expect(style_of(easy, "background-color")).to eq(color("gray-200"))
     expect(style_of(easy, "border-top-color")).to eq(color("gray-200"))
     expect(style_of(easy, "color")).to eq(color("gray-600"))
-    expect(style_of(mark, "width")).to eq("22px")
+    # 8 players under 820px tall: the small pill's 18px mark (DESIGN v10, Waiting pills; ticket 73).
+    expect(style_of(mark, "width")).to eq("18px")
     # No size moves between states.
     expect(rect(tile)["height"]).to eq(height)
     expect(rect("#{tile} button")["width"]).to eq(width)

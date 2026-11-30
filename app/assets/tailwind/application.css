@@ -8,11 +8,16 @@
 
 /* The big screen's waiting and ended play area (SPEC §8 Big screen, Fit): four
    steps down from the 1080px design, each smaller than the last, so the hero,
-   pills and podium sit inside the board from 1280x720 up. */
+   pills and podium sit inside the board from 1280x720 up, at every height
+   between. Each step starts where the one above would leave 8 pills of long
+   names too little room, keeping the named windows' sizes: 1280x1024 snug,
+   1440x900 tight, 1280x800 and 1366x768 compact, 1280x720 cramped. */
 @custom-variant snug (@media (max-height: 1079px));
-@custom-variant tight (@media (max-height: 919px));
-@custom-variant compact (@media (max-height: 819px));
-@custom-variant cramped (@media (max-height: 739px));
+@custom-variant tight (@media (max-height: 1009px));
+@custom-variant compact (@media (max-height: 899px));
+@custom-variant cramped (@media (max-height: 767px));
+/* With 7 or 8 players, the small pill under 820px tall (DESIGN v10, Waiting pills). */
+@custom-variant low (@media (max-height: 819px));
 
 /* Themes (SPEC §10): dark is every class as written; `light:` gives an element
    its light value next to it. Keyed on <html> only, never on markup rendered per

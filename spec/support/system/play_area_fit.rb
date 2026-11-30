@@ -31,13 +31,87 @@ end
 
 FIT_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024]].freeze
 
+# Twenty characters each, the most a name may have (SPEC §4 `Player`).
+LONG_NAMES = ["Bartholomew Nakamura", "Alexandria Pemberton", "Konstantin Rasmussen", "Maximilian Fairweath",
+  "Evangeline Montagues", "Jacqueline Delacroix", "Christopher Ashworth", "Gwendolyn Whitehorse"].freeze
+
+# Every height step the waiting and ended boards use (app/assets/tailwind/application.css), 1px either side,
+# plus 720 to 1080 in steps of 10 (SPEC §8 Big screen, Fit: every height between the named windows).
+SWEEP_HEIGHTS = (720..1080).step(10).to_a.union([768, 800, 820, 900, 1010, 1080].flat_map { |h| [h - 1, h] }).sort.freeze
+
 # Shared by big_screen_fit/waiting*_spec.rb: 8 players, 4 start votes in.
+# A spec sets player_names for another room, and bot_count to make its last players bots.
 RSpec.shared_context "waiting fit" do
   include_context "play area fit"
 
+  let(:player_names) { Array.new(8) { |i| "Player #{i + 1}" } }
+  let(:bot_count) { 0 }
+
   before do
-    add_players(8)
-    game.update!(start_voters: game.players.first(4).map(&:id))
+    players = player_names.each_with_index.map do |name, i|
+      bot = i >= player_names.size - bot_count
+      create_player(game, name: name, last_seen_at: Time.current, bot_level: (bot ? :easy : nil))
+    end
+    game.update!(start_voters: players.first(4).map(&:id))
+  end
+
+  # Every pill's box and the parts that must show in full, at the current window.
+  def pills
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll("#board li")].map(li => {
+        const box = e => { const r = e.getBoundingClientRect(); return {top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height} }
+        const name = li.querySelector("[data-pill-name]")
+        const ul = li.parentElement
+        const gap = parseFloat(getComputedStyle(ul).columnGap)
+        return {
+          box: box(li),
+          row: ul.getBoundingClientRect().width, gap: gap,
+          name: name.textContent, font: getComputedStyle(name).fontSize,
+          scroll: name.scrollWidth, client: name.clientWidth, overflow: getComputedStyle(name).textOverflow,
+          parts: [...li.querySelectorAll("[data-pill-part], [data-bot-mark]")].map(box)
+        }
+      })
+    JS
+  end
+
+  # SPEC §8 Big screen, Fit: the cap, half the row under 1080px tall and a third from 1080px.
+  def expect_pills_capped
+    height = page.evaluate_script("window.innerHeight")
+    pills.each do |pill|
+      cap = (height < 1080) ? (pill["row"] - pill["gap"]).fdiv(2) : (pill["row"] - 2 * pill["gap"]).fdiv(3)
+      expect(pill["box"]["width"]).to be <= cap + 0.5, "#{pill["name"]} #{pill["box"]["width"]}px wider than its #{cap}px cap at #{height}px tall"
+    end
+  end
+
+  # Everything the waiting play area holds, checked in one script so a sweep stays fast.
+  def waiting_misfits
+    page.evaluate_script(<<~JS)
+      (() => {
+        const box = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
+        const board = document.querySelector("#board").getBoundingClientRect()
+        const band = document.querySelector("#announcement").getBoundingClientRect()
+        const out = []
+        if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
+        for (const s of ["[data-qr-tile]", "[data-join-here]", "[data-hero-text] > p", "#board li", "#start_button"]) {
+          const list = box(s)
+          if (!list.length) out.push(`no ${s}`)
+          list.forEach(r => {
+            if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
+          })
+        }
+        const qr = document.querySelector("[data-qr-tile] svg").getBoundingClientRect()
+        if (qr.width < 160) out.push(`QR ${qr.width}px`)
+        const link = document.querySelector("[data-join-here]")
+        const line = parseFloat(getComputedStyle(link).lineHeight)
+        if (link.getBoundingClientRect().height > line + 0.5) out.push("link wraps")
+        return out
+      })()
+    JS
+  end
+
+  def expect_waiting_fits_at(width, height)
+    resize(width, height)
+    expect(waiting_misfits).to eq([]), "at #{width}x#{height}"
   end
 
   def expect_waiting_fits
@@ -79,5 +153,25 @@ RSpec.shared_context "ended fit" do
     expect(headline[2]).not_to eq("ellipsis")
     expect(headline[3]).to include("Alexandria Pemberton")
     expect_settings_in_corner
+  end
+
+  # "Game over", the headline, the podium and Play again inside #board, in one script for the sweep.
+  def ended_misfits
+    page.evaluate_script(<<~JS)
+      (() => {
+        const board = document.querySelector("#board").getBoundingClientRect()
+        const band = document.querySelector("#announcement").getBoundingClientRect()
+        const out = []
+        if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
+        for (const s of ["#board > p", "#board h2", "#board .w-56", "#board form"]) {
+          const list = [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
+          if (!list.length) out.push(`no ${s}`)
+          list.forEach(r => {
+            if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
+          })
+        }
+        return out
+      })()
+    JS
   end
 end

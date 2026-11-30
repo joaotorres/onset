@@ -1,13 +1,13 @@
 # 73: Big screen waiting pills with long names fit laptops 800px tall and shorter
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: On the big screen, a full room of long names now fits on laptop screens of any height, with smaller player pills on short screens and a name too long for its pill ending in "…".
 
 ## Request
 
@@ -112,3 +112,11 @@ Decided: DESIGN Open questions mark the three ticket 73 questions answered by tr
 Decided: no blocker, because the rail tickets (71, 83) touch other markup and 83 renames whatever height variants this adds; ticket 48 builds its remove control into the small pill DESIGN sizes. Instead of: Blocked by 48.
 
 Decided: Priority normal, Feature Page layout (72's, the parent), Model empty and no Security line, because it is CSS layout on one screen with no shared logic and no auth, and 8 long names on a short laptop is real but not common. Instead of: high, as 72 was.
+
+Decided: the hero's height steps move to tight under 1010px, compact under 900px and cramped under 768px (snug stays under 1080px), with a new `low` step under 820px for the 7-or-8 small pill, and the 44px pill for 7 or 8 players runs from 820px to 1009px (the tight step), because each step then starts where the one above leaves the pills too little room, with slack at every boundary, and every named window keeps its step (1280×1024 snug, 1440×900 tight, 1280×800 and 1366×768 compact, 1280×720 cramped). Instead of: the orientation's 761/887/999px edges, which leave zero slack at 820px and 1000px.
+
+Decided: rooms of up to 6 take a 6px row gap under 800px tall, so 3 rows of long names fit at 1366×768 (156px in 160px), keeping 1280×800's 12px gaps. Instead of: 8px rows under 820px, which moves 1280×800.
+
+Decided: the ended podium sits 40px under the headline instead of 48px on a play area under 64rem wide at 1080px tall and up (a container query on `#board`), because at 1280×1080 the winner's long name wraps to two 96px lines and ran 2px out; 1920×1080 is unchanged. Instead of: smaller margins at 1920×1080 too.
+
+Decided: the bots spec's 22px bot mark at 1280×800 with 8 players now expects the small pill's 18px (DESIGN v10, Components > Bot mark), because the spec moved under it; no big_screen_fit, layout or theme expectation changed. Instead of: keeping 22px for that room.
