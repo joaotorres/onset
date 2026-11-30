@@ -6,8 +6,6 @@ require "rails_helper"
 RSpec.describe "A pick from another tab on a Turbo visit", type: :system do
   include_context "card colors"
 
-  def html_data(name) = page.evaluate_script("document.documentElement.dataset.#{name} ?? null")
-
   def to_how_to_play
     mark_window
     click_link "New to Set? How to play →"

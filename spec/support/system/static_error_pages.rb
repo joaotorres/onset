@@ -68,8 +68,6 @@ module StaticErrorPages
   end
 
   def color_scheme = style(":root", "color-scheme")
-
-  def data_theme = page.evaluate_script("document.documentElement.getAttribute('data-theme')")
 end
 
 RSpec.shared_context "static error pages" do

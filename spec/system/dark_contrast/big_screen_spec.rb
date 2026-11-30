@@ -17,7 +17,7 @@ RSpec.describe "Dark muted text on the big screen", type: :system do
   it "draws the empty band text, a locked entry and the No Set count muted in dark" do
     dark_device!
     game.start!
-    players.last.update!(locked_until: 10.seconds.from_now)
+    players.last.update!(locked_until: 1.minute.from_now)
     visit_big_screen
     expect(style_of(find("#announcement p", text: "Spot a Set?"), "color")).to eq(muted)
     expect(style_of(find("#scoreboard li", text: "Player 2"), "color")).to eq(muted)
@@ -59,7 +59,7 @@ RSpec.describe "Dark muted text on the big screen", type: :system do
 
   it "keeps gray-500 in light, with the same markup for both themes" do
     game.start!
-    players.last.update!(locked_until: 10.seconds.from_now)
+    players.last.update!(locked_until: 1.minute.from_now)
     dark_device!
     visit_big_screen
     dark_html = band_and_scoreboard_html

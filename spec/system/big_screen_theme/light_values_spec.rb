@@ -30,7 +30,7 @@ RSpec.describe "Big screen light values", type: :system do
   it "takes the light values during play" do
     game.start!
     game.try_claim!(players.first)
-    players.last.update!(locked_until: 10.seconds.from_now)
+    players.last.update!(locked_until: 1.minute.from_now)
     visit_big_screen
     expect(style("#room_tile > div", "background-color")).to eq(color("white"))
     expect(shadow("#room_tile > div")).to include(ring("gray-200", 1))

@@ -7,10 +7,7 @@ RSpec.describe "Ids on the controls inside every hook root", type: :request do
   let(:hooks) { %w[board scoreboard announcement start_button room_tile controller_status] }
   let(:focusable) { "a[href], button, input:not([type=hidden]), select, textarea" }
 
-  let!(:game) do
-    post games_path
-    Game.last
-  end
+  let!(:game) { host_room }
   let!(:me) do
     post game_players_path(game.code), params: {player: {name: "Ada", color: Player::PRESET_COLORS.first}}
     game.players.find_by!(name: "Ada")

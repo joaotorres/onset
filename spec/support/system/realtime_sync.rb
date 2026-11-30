@@ -15,8 +15,6 @@ RSpec.shared_context "realtime sync" do
     end
   end
 
-  def on(session, &) = Capybara.using_session(session, &)
-
   before do
     visit root_path
     click_button "Start a game"

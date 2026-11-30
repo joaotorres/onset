@@ -13,7 +13,7 @@ RSpec.describe "Static error pages and the theme cookie", type: :system do
         visit path
         expect_parts(StaticErrorPages::DARK_PARTS)
         expect(color_scheme).to eq("dark")
-        expect(data_theme).to eq("dark")
+        expect(html_data("theme")).to eq("dark")
       end
 
       it "is light with theme=light on a dark device" do
@@ -23,7 +23,7 @@ RSpec.describe "Static error pages and the theme cookie", type: :system do
         visit path
         expect_parts(StaticErrorPages::LIGHT_PARTS)
         expect(color_scheme).to eq("light")
-        expect(data_theme).to eq("light")
+        expect(html_data("theme")).to eq("light")
       end
 
       it "follows the device with theme=bogus, and sets no data-theme" do
@@ -32,7 +32,7 @@ RSpec.describe "Static error pages and the theme cookie", type: :system do
         theme_cookie!("bogus")
         visit path
         expect_parts(StaticErrorPages::LIGHT_PARTS)
-        expect(data_theme).to be_nil
+        expect(html_data("theme")).to be_nil
         expect(theme_cookie[:value]).to eq("bogus")
       end
     end

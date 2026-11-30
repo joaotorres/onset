@@ -6,12 +6,6 @@ RSpec.describe "Bots" do
 
   def html = Nokogiri::HTML(response.body)
 
-  # The browser that created the room holds its host_game cookie.
-  def host_room
-    post games_path
-    Game.last
-  end
-
   describe "POST /games/:code/bots" do
     context "as the host" do
       let!(:game) { host_room }
@@ -41,8 +35,8 @@ RSpec.describe "Bots" do
       end
 
       it "ignores the add while playing or ended, still 204" do
-        game.players.create!(name: "Alice", color: presets[0])
-        game.players.create!(name: "Bob", color: presets[1])
+        create_player(game, name: "Alice")
+        create_player(game, name: "Bob")
         game.start!
         post game_bots_path(game.code), params: {level: "easy"}
         expect(response).to have_http_status(:no_content)
@@ -110,7 +104,7 @@ RSpec.describe "Bots" do
     it "never votes or claims as a bot" do
       post ready_game_path(game.code)
       expect(response).to have_http_status(:forbidden)
-      game.players.create!(name: "Alice", color: presets.last)
+      create_player(game, name: "Alice")
       game.start!
       post game_claims_path(game.code)
       expect(response).to have_http_status(:not_found)
@@ -130,7 +124,7 @@ RSpec.describe "Bots" do
 
     it "starts from POST /start with one person and one bot" do
       game.add_bot!("easy")
-      game.players.create!(name: "Alice", color: presets.last)
+      create_player(game, name: "Alice")
       post start_game_path(game.code)
       expect(game.reload).to be_playing
     end
@@ -179,13 +173,13 @@ RSpec.describe "Bots" do
     end
 
     it "stamps the tile's root with the room's players' version, so a join updates it" do
-      game.players.create!(name: "Alice", color: presets.first)
+      create_player(game, name: "Alice")
       doc = big_screen
       expect(doc.at_css("#room_tile")["data-version"]).to eq(doc.at_css("#board")["data-version"])
     end
 
     it "hides the tile once play starts" do
-      game.players.create!(name: "Alice", color: presets[0])
+      create_player(game, name: "Alice")
       game.add_bot!("easy")
       game.start!
       doc = big_screen
@@ -194,7 +188,7 @@ RSpec.describe "Bots" do
     end
 
     it "puts the bot mark after a bot's name on its pill, before the ✓" do
-      game.players.create!(name: "Alice", color: presets[0])
+      create_player(game, name: "Alice")
       game.add_bot!("easy")
       pills = big_screen.css("#board li")
       bot = pills.find { |li| li.text.include?("Easy bot") }
@@ -210,7 +204,7 @@ RSpec.describe "Bots" do
     end
 
     it "counts the bots as ready beside Start game" do
-      game.players.create!(name: "Alice", color: presets[0])
+      create_player(game, name: "Alice")
       game.add_bot!("easy")
       start = big_screen.at_css("#start_button")
       expect(start.text.squish).to include("1 of 2 ready")
@@ -264,7 +258,7 @@ RSpec.describe "Bots" do
 
     it "counts people only in the voted line" do
       game.add_bot!("easy")
-      game.players.create!(name: "Bob", color: presets[1])
+      create_player(game, name: "Bob")
       post ready_game_path(game.code)
       expect(game.reload).to be_waiting
       expect(status.text).to include("Ready ✓ · waiting for 1 more")

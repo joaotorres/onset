@@ -6,8 +6,7 @@ RSpec.describe "Games" do
 
     context "as the host" do
       before do
-        post games_path  # sets host cookie
-        @game = Game.last
+        @game = host_room
         create_player(@game, name: "Alice", session_token: SecureRandom.hex)
         create_player(@game, name: "Bob", session_token: SecureRandom.hex)
       end

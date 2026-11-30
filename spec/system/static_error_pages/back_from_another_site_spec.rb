@@ -8,13 +8,6 @@ RSpec.describe "Static error pages shown again by Back", type: :system do
   # The two theme-color metas as the files ship them, for Match device.
   let(:match_device) { [["#F9FAFB", "(prefers-color-scheme: light)"], ["#030712", nil]] }
 
-  def away_and_back
-    mark_window
-    visit "data:text/html,<p>away</p>"
-    page.go_back
-    expect_same_window
-  end
-
   StaticErrorPages::PAGES.each_key do |path|
     describe path do
       before { emulate_color_scheme("dark") }
@@ -23,7 +16,7 @@ RSpec.describe "Static error pages shown again by Back", type: :system do
         visit path
         light!
         away_and_back
-        expect(data_theme).to eq("light")
+        expect(html_data("theme")).to eq("light")
         expect_parts(StaticErrorPages::LIGHT_PARTS)
         expect(color_scheme).to eq("light")
         expect(theme_color_metas).to eq([["#F9FAFB", nil]])
@@ -35,7 +28,7 @@ RSpec.describe "Static error pages shown again by Back", type: :system do
         visit path
         delete_cookie("theme")
         away_and_back
-        expect(data_theme).to be_nil
+        expect(html_data("theme")).to be_nil
         expect_parts(StaticErrorPages::DARK_PARTS)
         expect(color_scheme).to eq("dark")
         expect(theme_color_metas).to eq(match_device)
@@ -54,7 +47,7 @@ RSpec.describe "Static error pages shown again by Back", type: :system do
     it "takes theme=dark" do
       theme_cookie!("dark")
       away_and_back
-      expect(data_theme).to eq("dark")
+      expect(html_data("theme")).to eq("dark")
       expect_parts(StaticErrorPages::DARK_PARTS)
       expect(theme_color_metas).to eq([["#030712", nil]])
     end
@@ -62,7 +55,7 @@ RSpec.describe "Static error pages shown again by Back", type: :system do
     it "follows the device with theme=blue" do
       theme_cookie!("blue")
       away_and_back
-      expect(data_theme).to be_nil
+      expect(html_data("theme")).to be_nil
       expect_parts(StaticErrorPages::DARK_PARTS)
       expect(theme_color_metas).to eq(match_device)
     end

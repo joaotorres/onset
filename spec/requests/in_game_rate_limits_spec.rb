@@ -11,10 +11,11 @@ RSpec.describe "In-game rate limits" do
   let(:alice) { join("Alice", "#E74C3C") }
   let(:bob) { join("Bob", "#2ECC71") }
 
-  # A browser of its own, so each player has its own cookies; every one shares the IP.
-  def join(name, color)
+  # Joins the room in a browser of its own, so each player has its own
+  # cookies; every one shares the IP. Returns the session.
+  def join(name, color, room = game)
     session = open_session
-    session.post game_players_path(game.code), params: {player: {name: name, color: color}}
+    session.post game_players_path(room.code), params: {player: {name: name, color: color}}
     session
   end
 
@@ -174,13 +175,9 @@ RSpec.describe "In-game rate limits" do
     let(:code) { Game.last.code }
 
     before do
-      host.post games_path
-      join_to(code, "Alice", "#E74C3C")
-      join_to(code, "Bob", "#2ECC71")
-    end
-
-    def join_to(code, name, color)
-      open_session.post game_players_path(code), params: {player: {name: name, color: color}}
+      room = host_room(host)
+      join("Alice", "#E74C3C", room)
+      join("Bob", "#2ECC71", room)
     end
 
     it "counts both as one, 30 a minute, and a refused one leaves the status alone" do
@@ -225,8 +222,7 @@ RSpec.describe "In-game rate limits" do
 
     it "counts the host's Start game before the room lookup" do
       host = open_session
-      host.post games_path
-      code = Game.last.code
+      code = host_room(host).code
       preload("games", "host", code, 29)
       host.post start_game_path("NOROOM")
       expect(host.response).to have_http_status(:not_found)
@@ -248,10 +244,12 @@ RSpec.describe "In-game rate limits" do
 
     before { play! }
 
-    def expect_silent(session)
-      player_id = game.players.find_by!(name: "Alice").id
+    # The block's refused requests broadcast nothing to the room or to the
+    # watched player's own stream.
+    def expect_silent(session, room: game, watching: "Alice")
+      player_id = room.players.find_by!(name: watching).id
       player_streams = nil
-      game_streams = capture_turbo_stream_broadcasts("game:#{game.code}") do
+      game_streams = capture_turbo_stream_broadcasts("game:#{room.code}") do
         player_streams = capture_turbo_stream_broadcasts("player:#{player_id}") { yield }
       end
       expect(session.response).to have_http_status(:too_many_requests)
@@ -282,28 +280,14 @@ RSpec.describe "In-game rate limits" do
 
     it "for the host's Start game and Play again" do
       host = open_session
-      host.post games_path
-      hosted = Game.last
-      join_to_game(hosted, "Cy", "#9B59B6")
-      join_to_game(hosted, "Di", "#F1C40F")
+      hosted = host_room(host)
+      join("Cy", "#9B59B6", hosted)
+      join("Di", "#F1C40F", hosted)
       preload("games", "host", hosted.code, 30)
-      player_id = hosted.players.find_by!(name: "Cy").id
-      player_streams = nil
-      game_streams = capture_turbo_stream_broadcasts("game:#{hosted.code}") do
-        player_streams = capture_turbo_stream_broadcasts("player:#{player_id}") do
-          host.post start_game_path(hosted.code)
-          host.post restart_game_path(hosted.code)
-        end
+      expect_silent(host, room: hosted, watching: "Cy") do
+        host.post start_game_path(hosted.code)
+        host.post restart_game_path(hosted.code)
       end
-      expect(host.response).to have_http_status(:too_many_requests)
-      expect(game_streams).to be_empty
-      expect(player_streams).to be_empty
-    end
-
-    def join_to_game(g, name, color)
-      session = open_session
-      session.post game_players_path(g.code), params: {player: {name: name, color: color}}
-      session
     end
   end
 
@@ -350,8 +334,9 @@ RSpec.describe "In-game rate limits" do
     let(:code) { Game.last.code }
 
     before do
-      host.post games_path
-      2.times { |i| open_session.post game_players_path(code), params: {player: {name: "P#{i}", color: ["#E74C3C", "#2ECC71"][i]}} }
+      room = host_room(host)
+      join("P0", "#E74C3C", room)
+      join("P1", "#2ECC71", room)
     end
 
     it "refuses at the IP's limit, answers a second IP 403 and the host as today" do

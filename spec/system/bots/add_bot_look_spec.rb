@@ -12,7 +12,7 @@ RSpec.describe "The add-bot tile and the bot mark on the big screen", type: :sys
   def mark = find("#board li svg[aria-label=bot]", match: :first)
 
   def fill_room(people)
-    people.times { |i| game.players.create!(name: "Player #{i + 1}", color: presets[i]) }
+    people.times { create_player(game) }
     (game.players.count...8).each { game.add_bot!("easy") }
   end
 

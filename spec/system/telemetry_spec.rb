@@ -7,8 +7,6 @@ require "rails_helper"
 RSpec.describe "Telemetry", type: :system do
   before { driven_by :selenium, using: :headless_chrome }
 
-  def on(session, &) = Capybara.using_session(session, &)
-
   def record_events
     page.driver.browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source: <<~JS)
       window.tracked = []

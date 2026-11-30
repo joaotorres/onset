@@ -4,8 +4,6 @@ require "rails_helper"
 RSpec.describe "Adding a bot from the big screen", type: :system do
   include_context "settings menu"
 
-  def on(session, &) = Capybara.using_session(session, &)
-
   def add_button(level) = find("#room_tile button[aria-label='Add #{level} bot']")
 
   it "adds a bot on a tap, shows its pill and mark without a reload, and goes once play starts" do
@@ -58,7 +56,7 @@ RSpec.describe "Adding a bot from the big screen", type: :system do
     visit game_path(game.code)
     expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
     add_button("Medium").click
-    game.players.create!(name: "Alice", color: Player::PRESET_COLORS.first)
+    create_player(game, name: "Alice")
     expect(page).to have_css("#board li", text: "Alice")
     expect(page).not_to have_css("#board li", text: "Medium bot")
     expect(game.players.count).to eq(1)

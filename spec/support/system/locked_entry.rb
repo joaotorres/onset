@@ -50,8 +50,9 @@ RSpec.shared_context "locked entry" do
   def entry(name) = find("[data-scoreboard] li", text: name)
 
   def lock_both!
-    me.update!(locked_until: 5.seconds.from_now)
-    locked_other.update!(locked_until: 5.seconds.from_now)
+    # Longer than the example takes, so the last size still renders locked.
+    me.update!(locked_until: 1.minute.from_now)
+    locked_other.update!(locked_until: 1.minute.from_now)
   end
 
   # Every size: the locked name and score of both entries read at 4.5:1 or

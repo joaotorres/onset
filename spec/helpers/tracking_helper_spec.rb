@@ -26,8 +26,8 @@ RSpec.describe TrackingHelper do
   it "makes the first person the reporter, never a bot first in join order" do
     room = Game.create!
     bot = room.add_bot!("easy")
-    carol = room.players.create!(name: "Carol", color: "#2ECC71")
-    dave = room.players.create!(name: "Dave", color: "#F1C40F")
+    carol = create_player(room, name: "Carol")
+    dave = create_player(room, name: "Dave")
     expect(room.standings.first).to eq(bot)
     expect(helper.game_events_tag(room, carol)).to include('data-game-events-reporter-value="true"')
     expect(helper.game_events_tag(room, dave)).to include('data-game-events-reporter-value="false"')

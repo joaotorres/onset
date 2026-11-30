@@ -15,7 +15,7 @@ module PlayerScreenStates
       game.join_no_set!(me)
     },
     "No Set countdown, locked out" => proc {
-      me.update!(locked_until: 5.seconds.from_now)
+      me.update!(locked_until: 1.minute.from_now)
       game.call_no_set!(other)
     },
     "No Set blocked" => proc {
@@ -115,14 +115,14 @@ RSpec.shared_context "player screen" do
     claim = game.try_claim!(player)
     claim.update!(result: result, resolved_at: Time.current, card_ids: (result == :wrong) ? game.board.first(3) : [])
     game.release_claim!
-    player.update!(locked_until: 5.seconds.from_now)
+    player.update!(locked_until: 1.minute.from_now)
   end
 end
 
 RSpec.shared_context "player screen with 8 players and 18 cards" do |width, height|
   before do
     start_with(PlayerScreenStates::EIGHT_NAMES, cards: 18)
-    game.players.where.not(id: [me.id, other.id]).first.update!(locked_until: 5.seconds.from_now)
+    game.players.where.not(id: [me.id, other.id]).first.update!(locked_until: 1.minute.from_now)
     resize(width, height)
   end
 end

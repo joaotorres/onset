@@ -1,13 +1,13 @@
 # 94: Finish the one-home rule for spec helpers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: each shared spec helper now has one home, and locked-player specs no longer fail on a slow run.
 
 ## Request
 
@@ -83,3 +83,13 @@ Decided: the rate-limits spec keeps its one join helper in the file, because it 
 Decided: every system spec lock set for a render runs 1 minute, the big screen's 10 second locks and the player screen's 5 second ones included, because each can lapse on a slow run as `locked_entry.rb`'s did, and 1 minute still shows a two digit countdown like a real 15 second lock. Instead of: `Game::CLAIM_TIMEOUT` (15 s, a thinner margin) or 1 hour as `rail_fit.rb` uses (a four digit countdown on the player screen).
 
 Decided: Priority normal, because a flaky locked entry example can fail any later build's Verification run. Instead of: low for a behind-the-scenes change.
+
+Decided: `spec/requests/focusable_ids_spec.rb` (ticket 88, landed after triage) uses `host_room` too, because its room is made only for the host cookie and the fix covers the whole flaw. Instead of: leaving a fifth `post games_path` setup.
+
+Decided: the settings menu spec wraps the shared `away_and_back` as `leave_and_come_back`, passing its link wait as the block, because a shared context's method is replaced, not overridden, by a same-named `def` in the group, so `super` cannot reach it. Instead of: repeating the block at all six call sites.
+
+Decided: `expect_silent(session, room: game, watching: "Alice")` takes the room and watched player as keywords, because the call reads as what it watches. Instead of: positional arguments.
+
+Decided: leave `spec/system/bots/play_fit_spec.rb` (8.3 s and 8.5 s, from ticket 69) unsplit here, because it was over 8 s before this build, this build did not slow it, and its one example loop has no describe groups to split by. Instead of: a new shared context and a second file in this refactor.
+
+Deferred: Behind the scenes: split `spec/system/bots/play_fit_spec.rb`, over 8 s since ticket 69, into files under 8 s each (its three sizes are one example loop, so a shared context for the setup and a file per size or two).

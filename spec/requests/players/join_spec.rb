@@ -56,8 +56,7 @@ RSpec.describe "Players" do
       def big_screen_link = Nokogiri::HTML(response.body).at_css("a:contains('Use this screen as the big screen instead')")
 
       it "shows to the browser that created the room, linking to its big screen in the same tab" do
-        post games_path
-        code = Game.last.code
+        code = host_room.code
         get join_game_players_path(code)
         expect(big_screen_link["href"]).to eq(game_path(code))
         expect(big_screen_link["target"]).to be_nil
@@ -69,7 +68,7 @@ RSpec.describe "Players" do
       end
 
       it "is absent with another room's host cookie" do
-        post games_path
+        host_room
         get join_game_players_path(game.code)
         expect(big_screen_link).to be_nil
       end

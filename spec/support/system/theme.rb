@@ -94,4 +94,20 @@ RSpec.shared_context "theme" do
   def mark_window = page.execute_script("window.__sameWindow = true")
 
   def expect_same_window = expect(page.evaluate_script("window.__sameWindow")).to be(true)
+
+  # A data- attribute of <html> by its dataset name ("theme", "cardColors"),
+  # nil when unset.
+  def html_data(name) = page.evaluate_script("document.documentElement.dataset.#{name} ?? null")
+
+  # Leaves for another site and comes back, proving the page was restored
+  # from the back-forward cache by a window marker that survives. The block,
+  # when given, waits for the page it came back to.
+  def away_and_back
+    mark_window
+    visit "data:text/html,<p>away</p>"
+    expect(page).to have_text("away")
+    page.go_back
+    yield if block_given?
+    expect_same_window
+  end
 end

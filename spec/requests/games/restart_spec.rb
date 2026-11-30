@@ -4,8 +4,7 @@ RSpec.describe "Games" do
   describe "POST /games/:code/restart" do
     context "as the host" do
       before do
-        post games_path
-        @game = Game.last
+        @game = host_room
         @game.update!(status: :ended, board: [], deck: [], discard: [])
       end
 

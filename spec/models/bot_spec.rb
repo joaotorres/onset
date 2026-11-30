@@ -5,12 +5,10 @@ RSpec.describe "Bots" do
   let(:game) { Game.create! }
   let(:presets) { Player::PRESET_COLORS }
 
-  def person(name, color, **attrs) = game.players.create!(name: name, color: color, last_seen_at: Time.current, **attrs)
-
   describe "Player" do
     it "is a bot when it has a level, a person otherwise" do
       expect(game.add_bot!("easy")).to be_bot
-      expect(person("Alice", presets.last)).not_to be_bot
+      expect(create_player(game, name: "Alice", last_seen_at: Time.current)).not_to be_bot
     end
 
     it "is never active as a bot, even when seen a moment ago" do
@@ -28,8 +26,8 @@ RSpec.describe "Bots" do
 
   describe "Game#add_bot!" do
     it "adds a bot named after its level on the first free preset color" do
-      person("Alice", presets[0])
-      person("Bob", presets[2])
+      create_player(game, name: "Alice", color: presets[0], last_seen_at: Time.current)
+      create_player(game, name: "Bob", color: presets[2], last_seen_at: Time.current)
       bot = game.add_bot!("easy")
       expect(bot).to have_attributes(name: "Easy bot", bot_level: "easy", color: presets[1], score: 0)
     end
@@ -40,7 +38,7 @@ RSpec.describe "Bots" do
     end
 
     it "skips a name a person holds, whatever its case" do
-      person("easy bot", presets[0])
+      create_player(game, name: "easy bot", last_seen_at: Time.current)
       expect(game.add_bot!("easy").name).to eq("Easy bot 2")
     end
 
@@ -57,14 +55,14 @@ RSpec.describe "Bots" do
     end
 
     it "adds nothing once every color is taken" do
-      presets.each_with_index { |color, i| person("Player #{i}", color) }
+      presets.each_with_index { |color, i| create_player(game, name: "Player #{i}", color: color, last_seen_at: Time.current) }
       expect(game.add_bot!("easy")).to be_nil
       expect(game.players.count).to eq(8)
     end
 
     it "adds nothing once the room is playing or ended" do
-      person("Alice", presets[0])
-      person("Bob", presets[1])
+      create_player(game, name: "Alice", last_seen_at: Time.current)
+      create_player(game, name: "Bob", last_seen_at: Time.current)
       game.start!
       expect(game.add_bot!("easy")).to be_nil
       game.update!(status: :ended)
@@ -87,7 +85,7 @@ RSpec.describe "Bots" do
   describe "the ready vote" do
     it "counts a bot as ready from the moment it joins" do
       bot = game.add_bot!("easy")
-      alice = person("Alice", presets[1])
+      alice = create_player(game, name: "Alice", last_seen_at: Time.current)
       expect(game.ready?(bot)).to be(true)
       expect(game.ready?(alice)).to be(false)
       expect(game.ready_count).to eq(1)
@@ -95,13 +93,13 @@ RSpec.describe "Bots" do
 
     it "starts a room of one person and one bot once the person votes" do
       game.add_bot!("easy")
-      game.vote_start!(person("Alice", presets[1]))
+      game.vote_start!(create_player(game, name: "Alice", last_seen_at: Time.current))
       expect(game.reload).to be_playing
     end
 
     it "waits for every person in a room of two people and a bot" do
-      alice = person("Alice", presets[0])
-      bob = person("Bob", presets[1])
+      alice = create_player(game, name: "Alice", last_seen_at: Time.current)
+      bob = create_player(game, name: "Bob", last_seen_at: Time.current)
       game.add_bot!("medium")
 
       game.vote_start!(alice)
@@ -117,19 +115,19 @@ RSpec.describe "Bots" do
       expect(game).not_to be_startable
       game.add_bot!("hard")
       expect(game.reload).not_to be_startable
-      person("Alice", presets[2])
+      create_player(game, name: "Alice", last_seen_at: Time.current)
       expect(game.reload).to be_startable
     end
   end
 
   describe "votes in play" do
-    let!(:alice) { person("Alice", presets[0]) }
+    let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
     let!(:bot) { game.add_bot!("easy") }
 
     before { game.start! }
 
     it "resolves a No Set call when the other person agrees, the bot never holding it up" do
-      bob = person("Bob", presets[2])
+      bob = create_player(game, name: "Bob", last_seen_at: Time.current)
       game.call_no_set!(alice)
       expect(game.reload).to be_no_set_active
       game.join_no_set!(bob)

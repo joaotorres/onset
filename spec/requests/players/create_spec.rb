@@ -21,8 +21,7 @@ RSpec.describe "Players" do
     end
 
     it "does not make the creator the host player" do
-      post games_path
-      created = Game.last
+      created = host_room
       post game_players_path(created.code), params: valid_params
       expect(created.players.count).to eq(1)
       expect(created.reload.host_player_id).to be_nil
