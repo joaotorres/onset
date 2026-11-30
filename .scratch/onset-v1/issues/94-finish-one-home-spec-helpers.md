@@ -92,4 +92,4 @@ Decided: `expect_silent(session, room: game, watching: "Alice")` takes the room 
 
 Decided: leave `spec/system/bots/play_fit_spec.rb` (8.3 s and 8.5 s, from ticket 69) unsplit here, because it was over 8 s before this build, this build did not slow it, and its one example loop has no describe groups to split by. Instead of: a new shared context and a second file in this refactor.
 
-Deferred: Behind the scenes: split `spec/system/bots/play_fit_spec.rb`, over 8 s since ticket 69, into files under 8 s each (its three sizes are one example loop, so a shared context for the setup and a file per size or two).
+Deferred: Behind the scenes: split `spec/system/bots/play_fit_spec.rb`, over 8 s since ticket 69, into files under 8 s each (its three sizes are one example loop, so a shared context for the setup and a file per size or two). Filed as 95.
