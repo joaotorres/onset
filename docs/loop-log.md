@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  triage 94: ready, no spec change, one home each for the spec helpers named plus `host_room` across request specs and 1 minute locks in every system spec render, ten Decided lines. Next: build.
 - 2026-11-30  triage 93: ready, no spec change, the renewal runs for a page any halting callback renders (only the two 429 pages today), guard examples for an in-game 429 and the 406, five Decided lines. Next: build.
 - 2026-11-30  triage 92: wontfix as already met, two fresh full `bin/test-all` runs named neither realtime sync file (claim 3.6 then 8.8 s, game over 5.0 then 8.3 s), two Decided lines. Next: next ticket.
 - 2026-11-30  triage 91: done in triage, records only, GLOSSARY gains Host, Add-bot control and Bot mark and a Ready vote a bot casts none of, DESIGN drops the locked-entry "you" clause, seven Decided lines. Next: next ticket.
