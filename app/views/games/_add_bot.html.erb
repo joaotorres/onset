@@ -4,7 +4,7 @@
 <% full = game.full? %>
 <% button = "flex h-14 w-full items-center justify-center gap-1.5 rounded-[14px] border text-[22px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
 <% look = full ? "cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600" : "cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900" %>
-<section role="group" aria-label="Add a bot" data-controller="add-bot" class="rounded-3xl bg-gray-900 p-5 short:p-4 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
+<section role="group" aria-label="Add a bot" data-controller="add-bot" class="rounded-3xl bg-gray-900 p-5 h-under-1000:p-4 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
   <div class="flex items-baseline justify-between gap-3">
     <p class="text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Add a bot</p>
     <% if full %><p id="add_bot_full" class="text-lg text-gray-400 light:text-gray-600">Room full</p><% end %>

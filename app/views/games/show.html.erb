@@ -9,10 +9,10 @@
     <%= render "announcement", game: @game, flash_claim: @game.flash_claim %>
   </div>
 
-  <aside class="min-h-0 flex flex-col gap-8 short:gap-4 shorter:gap-3">
+  <aside class="min-h-0 flex flex-col gap-8 h-under-1000:gap-4 h-under-800:gap-3">
     <%= render "room_tile", game: @game %>
     <div class="min-h-0">
-      <p class="mb-3 short:mb-2 shorter:mb-1.5 px-5 text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Players</p>
+      <p class="mb-3 h-under-1000:mb-2 h-under-800:mb-1.5 px-5 text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Players</p>
       <%= render "scoreboard", game: @game %>
     </div>
   </aside>

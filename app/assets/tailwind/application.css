@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
-/* Short windows (SPEC §8 Big screen, Scoreboard): under 1000px tall the rail
-   takes the compact sizes so 8 rows end above the settings button. */
-@custom-variant short (@media (max-height: 999px));
-/* Under 800px tall (1366x768, 1280x720) it shrinks again, down to 1280x720. */
-@custom-variant shorter (@media (max-height: 799px));
-
-/* The big screen's waiting and ended play area (SPEC §8 Big screen, Fit): four
-   steps down from the 1080px design, each smaller than the last, so the hero,
-   pills and podium sit inside the board from 1280x720 up, at every height
-   between. Each step starts where the one above would leave 8 pills of long
-   names too little room, keeping the named windows' sizes: 1280x1024 snug,
-   1440x900 tight, 1280x800 and 1366x768 compact, 1280x720 cramped. */
-@custom-variant snug (@media (max-height: 1079px));
-@custom-variant tight (@media (max-height: 1009px));
-@custom-variant compact (@media (max-height: 899px));
-@custom-variant cramped (@media (max-height: 767px));
-/* With 7 or 8 players, the small pill under 820px tall (DESIGN v10, Waiting pills). */
-@custom-variant low (@media (max-height: 819px));
+/* Height steps: each h-under-N applies under N px tall (max-height: N-1px).
+   Declared tallest first, so a shorter step wins over a taller one on the same
+   property. Each part of the big screen uses the steps it needs:
+   - the Players rail (SPEC §8 Big screen, Scoreboard): h-under-1000 so 8 rows
+     end above the settings button, h-under-800 (1366x768, 1280x720) smaller
+     again, down to 1280x720
+   - the waiting and ended play area (SPEC §8 Big screen, Fit): h-under-1080,
+     h-under-1010, h-under-900 and h-under-768, each smaller than the last, so
+     the hero, pills and podium sit inside the board from 1280x720 up. Each
+     starts where the one above would leave 8 pills of long names too little
+     room, keeping the named windows' sizes: 1280x1024, 1440x900, 1280x800 and
+     1366x768, 1280x720
+   - with 7 or 8 players, the small pill: h-under-820 (DESIGN v10, Waiting pills) */
+@custom-variant h-under-1080 (@media (max-height: 1079px));
+@custom-variant h-under-1010 (@media (max-height: 1009px));
+@custom-variant h-under-1000 (@media (max-height: 999px));
+@custom-variant h-under-900 (@media (max-height: 899px));
+@custom-variant h-under-820 (@media (max-height: 819px));
+@custom-variant h-under-800 (@media (max-height: 799px));
+@custom-variant h-under-768 (@media (max-height: 767px));
 
 /* Themes (SPEC §10): dark is every class as written; `light:` gives an element
    its light value next to it. Keyed on <html> only, never on markup rendered per

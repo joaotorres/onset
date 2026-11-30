@@ -1,13 +1,13 @@
 # 83: Behind the scenes: name the big screen's height variants by what they mean
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 71
 Priority: low
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the big screen's height steps are named by the height they start under.
 
 ## Request
 
@@ -67,3 +67,5 @@ Decided: a fast spec that reads the CSS and the views guards the names, because 
 Decided: no spec change, because nothing a user sees changes; SPEC §8 Big screen, Scoreboard and Fit already decide the sizes. Instead of: a spec note on the variant names.
 
 Decided: Priority low, Feature Page layout (the parent's, 72), Model empty and no Security line, because it is a behind-the-scenes CSS rename with no shared logic and no auth. Instead of: normal.
+
+Decided: named by the thresholds the code has at build time, not the brief's list, because tickets 71 and 73 moved or added steps after triage: snug h-under-1080, tight h-under-1010, short h-under-1000, compact h-under-900, low (73's crowded pill) h-under-820, shorter (71's rail step) h-under-800, cramped h-under-768. Reordering is safe: short and shorter only share elements with each other, and low and cramped sit in exclusive branches of one ternary. Instead of: the brief's 920, 820, 740 names, which would have mislabelled the queries.

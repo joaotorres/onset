@@ -5,9 +5,9 @@
   <% if game.waiting? %>
     <%= render "games/add_bot", game: game %>
   <% else %>
-    <div class="rounded-3xl bg-gray-900 p-5 short:p-4 shorter:p-3 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
+    <div class="rounded-3xl bg-gray-900 p-5 h-under-1000:p-4 h-under-800:p-3 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
       <p class="text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Room</p>
-      <p class="font-display text-5xl shorter:text-4xl font-bold leading-none tracking-wider"><%= game.code %></p>
+      <p class="font-display text-5xl h-under-800:text-4xl font-bold leading-none tracking-wider"><%= game.code %></p>
       <p class="mt-2 truncate text-lg text-gray-400 light:text-gray-600"><%= join_host %></p>
     </div>
   <% end %>
