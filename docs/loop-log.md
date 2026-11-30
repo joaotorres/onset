@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  triage 92: wontfix as already met, two fresh full `bin/test-all` runs named neither realtime sync file (claim 3.6 then 8.8 s, game over 5.0 then 8.3 s), two Decided lines. Next: next ticket.
 - 2026-11-30  triage 91: done in triage, records only, GLOSSARY gains Host, Add-bot control and Bot mark and a Ready vote a bot casts none of, DESIGN drops the locked-entry "you" clause, seven Decided lines. Next: next ticket.
 - 2026-11-30  triage 90: ready, no spec change, `Game#free_colors` and `ApplicationController#host?(game)` as the one home each, 70 and 48 now blocked by it, Security yes, Model fable, nine Decided lines. Next: build.
 - 2026-11-30  triage 89: ready, SPEC §7 Streams says a bot's player stream gets nothing, one guard in `Player#broadcast_controller_status` covers all three render sites, four Decided lines. Next: build.
