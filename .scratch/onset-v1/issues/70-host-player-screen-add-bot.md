@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Kind: visual
-Blocked by: 68
+Blocked by: 68, 90
 Priority: normal
 Feature: AI opponent
 Model:
@@ -70,3 +70,5 @@ Decided: Security yes, because it sets which player stands for the host browser,
 Decided: a later join from the host browser repoints `host_player_id` at the newer player, because the browser holds one player cookie, so its newest player is the screen the host is looking at. Instead of: keeping the first.
 
 Triage 88, 2026-11-30: SPEC Shared: 7 Hooks now says every button inside a hook root carries a stable `id` so it keeps the keyboard focus through a redraw (Keyboard focus survives a redraw). The row's three buttons each take one, unique on the page; if ticket 88 is built first, its id spec over `#controller_status` fails until they have them.
+
+Triage 90, 2026-11-30: blocked by 90, which puts the host check in one `ApplicationController#host?(game)` and the room's free colors in `Game#free_colors`. Setting `host_player_id` on a join from the host browser uses `host?`, not a sixth copy of the cookie comparison, and the row's Room full reads `Game#full?`.
