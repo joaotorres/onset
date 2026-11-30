@@ -1,13 +1,13 @@
 # 95: Split the bots play-fit spec into files under 8 s
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the bots play-fit check now runs as one spec file per screen size, each well under the 8 s limit.
 
 ## Request
 
