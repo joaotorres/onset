@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  triage 95: ready, one file per size with a shared context, five Decided lines. Next: build.
 - 2026-11-30  request 95: filed from 94's Deferred paragraph, split the bots play-fit spec under 8 s. Next: triage.
 - 2026-11-30  build 93: done, the layout renews the display cookies so the two 429 pages renew too, one Decided line. Next: auto.
 - 2026-11-30  build 89: done, Player#broadcast_controller_status skips bots and both Game loops call it. Next: auto.
