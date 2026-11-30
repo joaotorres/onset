@@ -1,13 +1,13 @@
 # 71: Big screen Players rail clears the settings button under 800px tall
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 67, 68
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: On laptops under 800px tall, such as 1366×768 and 1280×720, the big screen's Players list shrinks so all 8 players fit above the settings button.
 
 ## Request
 

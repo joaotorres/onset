@@ -3,6 +3,8 @@
 /* Short windows (SPEC §8 Big screen, Scoreboard): under 1000px tall the rail
    takes the compact sizes so 8 rows end above the settings button. */
 @custom-variant short (@media (max-height: 999px));
+/* Under 800px tall (1366x768, 1280x720) it shrinks again, down to 1280x720. */
+@custom-variant shorter (@media (max-height: 799px));
 
 /* The big screen's waiting and ended play area (SPEC §8 Big screen, Fit): four
    steps down from the 1080px design, each smaller than the last, so the hero,
