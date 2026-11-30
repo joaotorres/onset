@@ -7,7 +7,7 @@ Priority: high
 Feature: AI opponent
 Model: fable
 Effort:
-Changelog: A bot no longer calls SET! on a board that has just been dealt, restarted or freed sooner than its level's delay.
+Changelog: A bot no longer calls SET! sooner than its level's delay after the game starts or restarts, the board changes or a claim ends.
 
 ## Request
 
