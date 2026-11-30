@@ -7,7 +7,7 @@ Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog: Your theme and Color-blind picks stay remembered even when the "Too many new games" or "Too many join attempts" page shows.
+Changelog: Behind the scenes: the "Too many new games" and "Too many join attempts" pages now renew your theme and Color-blind picks for another year, as every other page does.
 
 ## Request
 
