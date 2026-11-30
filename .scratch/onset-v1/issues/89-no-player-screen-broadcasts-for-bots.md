@@ -1,13 +1,13 @@
 # 89: Render and broadcast no player screen for a bot
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: bots no longer get player screen updates nobody receives.
 
 ## Request
 

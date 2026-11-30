@@ -152,12 +152,7 @@ class Game < ApplicationRecord
       target: "scoreboard",
       partial: "games/scoreboard",
       locals: {game: self}
-    players.each do |p|
-      p.broadcast_replace_to "player:#{p.id}",
-        target: "controller_status",
-        partial: "players/controller_status",
-        locals: {player: p, game: self, flash_claim: nil}
-    end
+    players.each { |p| p.broadcast_controller_status(game: self) }
   end
 
   def standings
@@ -329,12 +324,7 @@ class Game < ApplicationRecord
       target: "room_tile",
       partial: "games/room_tile",
       locals: {game: self}
-    players.each do |player|
-      player.broadcast_replace_to "player:#{player.id}",
-        target: "controller_status",
-        partial: "players/controller_status",
-        locals: {player: player, game: self, flash_claim: flash}
-    end
+    players.each { |player| player.broadcast_controller_status(game: self, flash_claim: flash) }
   end
 
   private

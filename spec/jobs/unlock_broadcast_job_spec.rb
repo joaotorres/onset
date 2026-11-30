@@ -31,5 +31,16 @@ RSpec.describe UnlockBroadcastJob do
       expect(version(scoreboard.to_html)).to eq(version(page_scoreboard))
       expect(version(status.to_html)).to eq(version(page_status))
     end
+
+    # SPEC.md, Shared: 7 > Streams: a bot has no player screen.
+    it "sends nothing to a bot's stream and still sends the scoreboard" do
+      bot = game.players.create!(name: "Easy bot", bot_level: "easy", color: Player::PRESET_COLORS.last)
+      bot_streams = nil
+      game_streams = capture_turbo_stream_broadcasts("game:#{game.code}") do
+        bot_streams = capture_turbo_stream_broadcasts("player:#{bot.id}") { described_class.perform_now(bot) }
+      end
+      expect(bot_streams).to be_empty
+      expect(game_streams.map { |s| s["target"] }).to include("scoreboard")
+    end
   end
 end

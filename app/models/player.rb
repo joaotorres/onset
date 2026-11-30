@@ -63,11 +63,14 @@ class Player < ApplicationRecord
     game.claims.where(player: self, result: [:wrong, :expired]).order(:resolved_at).last&.result
   end
 
-  def broadcast_controller_status
+  # A bot has no player screen (§7, Streams), so its stream gets nothing.
+  def broadcast_controller_status(game: nil, flash_claim: nil)
+    return if bot?
+
     broadcast_replace_to "player:#{id}",
       target: "controller_status",
       partial: "players/controller_status",
-      locals: {player: self}
+      locals: {player: self, game: game, flash_claim: flash_claim}
   end
 
   private

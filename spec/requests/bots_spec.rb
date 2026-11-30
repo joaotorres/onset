@@ -2,6 +2,8 @@ require "rails_helper"
 
 # SPEC.md, AI opponent > Adding a bot; §5 Routes (`POST /games/:code/bots`).
 RSpec.describe "Bots" do
+  include Turbo::Broadcastable::TestHelper
+
   let(:presets) { Player::PRESET_COLORS }
 
   def html = Nokogiri::HTML(response.body)
@@ -27,6 +29,24 @@ RSpec.describe "Bots" do
         other.players.create!(name: "easy bot", color: presets.last)
         post game_bots_path(other.code), params: {level: "easy"}
         expect(other.players.order(:id).last.name).to eq("Easy bot 2")
+      end
+
+      # SPEC.md, Shared: 7 > Streams: a bot has no player screen.
+      it "sends the lobby update to the person and the room, and nothing to any bot" do
+        alice = create_player(game, name: "Alice")
+        first = game.add_bot!("hard")
+        first_streams = person = nil
+        game_streams = capture_turbo_stream_broadcasts("game:#{game.code}") do
+          first_streams = capture_turbo_stream_broadcasts("player:#{first.id}") do
+            person = capture_turbo_stream_broadcasts("player:#{alice.id}") { post game_bots_path(game.code), params: {level: "easy"} }
+          end
+        end
+        added = game.players.order(:id).last
+        expect(added).to be_bot
+        expect(capture_turbo_stream_broadcasts("player:#{added.id}")).to be_empty
+        expect(first_streams).to be_empty
+        expect(person.map { |s| s["target"] }).to eq(["controller_status"])
+        expect(game_streams.map { |s| s["target"] }).to include("board", "room_tile", "scoreboard")
       end
 
       it "sets no player cookie" do

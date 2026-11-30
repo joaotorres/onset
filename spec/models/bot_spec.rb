@@ -120,6 +120,49 @@ RSpec.describe "Bots" do
     end
   end
 
+  # SPEC.md, Shared: 7 > Streams: a bot has no player screen, so nothing goes to its stream.
+  describe "per-player broadcasts" do
+    include Turbo::Broadcastable::TestHelper
+
+    let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
+
+    def statuses(player, &block)
+      capture_turbo_stream_broadcasts("player:#{player.id}", &block).select { |s| s["target"] == "controller_status" }
+    end
+
+    it "sends the lobby state to the person's stream alone" do
+      easy, hard = game.add_bot!("easy"), game.add_bot!("hard")
+      hard_streams = person = nil
+      easy_streams = capture_turbo_stream_broadcasts("player:#{easy.id}") do
+        hard_streams = capture_turbo_stream_broadcasts("player:#{hard.id}") do
+          person = statuses(alice) { game.broadcast_lobby_state }
+        end
+      end
+      expect(easy_streams).to be_empty
+      expect(hard_streams).to be_empty
+      expect(person.size).to eq(1)
+    end
+
+    it "sends the game state to the person's stream alone, with the flash claim" do
+      bot = game.add_bot!("easy")
+      game.start!
+      claim = game.claims.create!(player: alice, result: :correct, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
+      game.update_column(:flash_claim_id, claim.id)
+      game.reload
+
+      expect(capture_turbo_stream_broadcasts("player:#{bot.id}") { game.broadcast_game_state }).to be_empty
+      person = statuses(alice) { game.broadcast_game_state }
+      expect(person.size).to eq(1)
+      expect(person.first.at_css("[data-found-banner]")).to be_present
+    end
+
+    it "sends nothing to a bot's stream on its own update, and a person's still gets one" do
+      bot = game.add_bot!("easy")
+      expect(capture_turbo_stream_broadcasts("player:#{bot.id}") { bot.update!(score: 3) }).to be_empty
+      expect(statuses(alice) { alice.update!(score: 3) }.size).to eq(1)
+    end
+  end
+
   describe "votes in play" do
     let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
     let!(:bot) { game.add_bot!("easy") }
