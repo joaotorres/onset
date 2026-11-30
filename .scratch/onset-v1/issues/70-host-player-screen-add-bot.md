@@ -68,3 +68,5 @@ Decided: split from 47 as its third child, blocked by 68, because it reuses 68's
 Decided: Security yes, because it sets which player stands for the host browser, so who sees a host-only control, though the server's check stays the cookie. Instead of: no flag.
 
 Decided: a later join from the host browser repoints `host_player_id` at the newer player, because the browser holds one player cookie, so its newest player is the screen the host is looking at. Instead of: keeping the first.
+
+Triage 88, 2026-11-30: SPEC Shared: 7 Hooks now says every button inside a hook root carries a stable `id` so it keeps the keyboard focus through a redraw (Keyboard focus survives a redraw). The row's three buttons each take one, unique on the page; if ticket 88 is built first, its id spec over `#controller_status` fails until they have them.
