@@ -12,7 +12,7 @@
   <div class="mt-3 flex gap-2.5">
     <% Player.bot_levels.each_key do |level| %>
       <%= button_to game_bots_path(game.code), method: :post, params: {level: level},
-            form_class: "min-w-0 flex-1", class: "#{button} #{look}", disabled: full,
+            form_class: "min-w-0 flex-1", class: "#{button} #{look}", disabled: full, id: "add_bot_#{level}",
             aria: {label: "Add #{level.capitalize} bot", describedby: ("add_bot_full" if full)},
             data: {action: "click->add-bot#track", add_bot_level_param: level} do %>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="size-[18px] shrink-0"><path d="M12 5v14M5 12h14"></path></svg>

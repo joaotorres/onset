@@ -1,13 +1,13 @@
 # 88: Add-bot buttons keep the keyboard focus after the room redraws
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Live sync
 Model:
 Effort:
-Changelog:
+Changelog: With a keyboard, the button you pressed keeps its focus when the screen updates, so adding three bots takes three presses of Enter.
 
 ## Request
 
@@ -73,3 +73,7 @@ Decided: `Conflicts with: 48, 70` settled with no blocker: this ticket gives an 
 Decided: when the redraw removes or disables the focused control, the focus falls to the page as Turbo leaves it, except where a control's own section says otherwise (ticket 48's remove control), because where it should go differs by control and the request asks only that a surviving control keep it. Instead of: a general fallback, such as the region's first control.
 
 Decided: if the big screen system spec keeps the focus before any id is added, the build parks as `ready-for-human` with what it saw, since the §7 rule rests on Turbo's source and the request says to close the ticket as covered then. Instead of: adding the ids anyway.
+
+Decided: the focus loss reproduced (system specs red, focus on body), so the build went ahead. Ids alone kept the focus through others' redraws, not through the button's own action: Turbo disables the submitting button for the request's length and Chrome drops the focus from a disabled button before the add's own broadcast lands. So `Turbo.config.forms.submitter = "aria-disabled"` (Turbo's built-in mode: clicks cancelled during the request, no double submit), written into SPEC §7 Hooks, because it is the only way the ticket's first criterion holds and no view styles a `disabled` submitter, so nothing looks different. Instead of: an add-bot controller that refocuses after the submit, which the ticket's Out of scope rules out.
+
+Decided: ids are `add_bot_easy|medium|hard`, `join_here_link`, `start_game_button` (enabled and disabled), `play_again_button` (each screen), `how_to_play_link`, `ready_button`, `invite_link_button`, `show_qr_button`, `big_screen_link`, `qr_sheet_done_button`, `set_button` (idle, No Set countdown, someone else claiming, locked), `no_set_button` (enabled, disabled, blocked), `agree_no_set_button`, `refuse_no_set_button`, `end_game_button`, `submit_button`, and `board_card_<card id>` in tap and select modes alike; hidden inputs get none, being unfocusable. Instead of: separate ids per state of one control.

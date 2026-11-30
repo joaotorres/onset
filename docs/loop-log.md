@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  build 88: done, stable ids on every control in every hook root on both screens and Turbo's submitter set to aria-disabled so an own action keeps the focus, two Decided lines. Next: auto.
 - 2026-11-30  build 73: done, waiting pills capped at half or a third of the row with the name truncating, the small and 44px pills for 7 or 8 players, hero height steps moved so 5 to 8 long names and the ended screen fit at every height from 720 to 1080px, four Decided lines. Next: build.
 - 2026-11-30  build 69: done, `players.bot_timer` migration, timers drawn after commit on start, restart, board change and claim resolved, `BotMoveJob` and `BotSubmitJob`, the bot mark in every play and game over place, three Decided lines. Next: build.
 - 2026-11-30  build 71: done, a `shorter:` height variant under 800px tall shrinks the big screen rail (44px rows, 4px gaps) so 8 rows clear the settings button at 1280×720 and 1366×768. Next: build.

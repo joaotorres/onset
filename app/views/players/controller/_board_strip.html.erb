@@ -12,7 +12,7 @@
     <% if mode == :tap %>
       <%= form_with url: game_claims_path(game.code), method: :post, class: grid, data: {controller: "card-tap"} do %>
         <% game.board_cards.each do |card| %>
-          <button type="submit" class="<%= size %> <%= arrive.call(card) %> cursor-pointer"
+          <button type="submit" id="board_card_<%= card.id %>" class="<%= size %> <%= arrive.call(card) %> cursor-pointer"
                   data-card-id="<%= card.id %>"
                   data-action="click->card-tap#tap">
             <%= edged.call(card) %>
@@ -24,7 +24,7 @@
       <% picked = claim.card_ids || [] %>
       <div class="<%= grid %>">
         <% game.board_cards.each do |card| %>
-          <button type="button"
+          <button type="button" id="board_card_<%= card.id %>"
                   class="<%= size %> <%= arrive.call(card) %> transition <%= "ring-4 ring-blue-400 light:ring-blue-500 scale-95" if picked.include?(card.id) %>"
                   aria-pressed="<%= picked.include?(card.id) %>"
                   data-card-selection-target="card"

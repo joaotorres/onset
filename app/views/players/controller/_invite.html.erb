@@ -9,17 +9,17 @@
     <span class="text-sm text-gray-400 lg:text-base light:text-gray-600">or open <strong class="font-semibold text-gray-200 light:text-gray-800"><%= join_host %></strong> and enter the code</span>
   </div>
   <div class="flex gap-2.5 landscape:max-lg:gap-2 lg:gap-3">
-    <button type="button" class="<%= button %>" data-invite-target="link" data-action="click->invite#share">
+    <button type="button" id="invite_link_button" class="<%= button %>" data-invite-target="link" data-action="click->invite#share">
       <svg data-invite-target="copyIcon" class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
       <svg data-invite-target="shareIcon" class="hidden size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
       <span data-invite-target="label">Copy link</span>
     </button>
-    <button type="button" class="<%= button %>" data-action="click->invite#open">
+    <button type="button" id="show_qr_button" class="<%= button %>" data-action="click->invite#open">
       <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>
       <span>Show QR</span>
     </button>
   </div>
-  <%= link_to "Show on a big screen →", game_path(game.code), target: "_blank", rel: "noopener",
+  <%= link_to "Show on a big screen →", game_path(game.code), target: "_blank", rel: "noopener", id: "big_screen_link",
         class: "self-center p-1 text-[15px] text-blue-300 light:text-blue-700 underline-offset-[3px] hover:underline landscape:max-lg:text-sm lg:text-base" %>
   <%= render "players/controller/qr_sheet", game: game %>
 </section>

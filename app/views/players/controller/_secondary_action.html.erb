@@ -7,7 +7,7 @@
 <%# Both disabled No Set pills follow the v5 rule in both themes (DESIGN v6): the fill at 35% with full-strength text, never the button faded. %>
 <% disabled_pill = "#{size} cursor-not-allowed bg-purple-700/35 font-bold text-purple-200 light:bg-purple-100 light:text-purple-700" %>
 <% if local_assigns[:disabled] %>
-  <button type="button" disabled class="<%= disabled_pill %>">No Set</button>
+  <button type="button" id="no_set_button" disabled class="<%= disabled_pill %>">No Set</button>
 <% elsif game.no_set_active? %>
   <% waiting_for = [game.players.select(&:active?).size - game.no_set_voters.size, 0].max %>
   <% if game.no_set_caller == player %>
@@ -19,15 +19,15 @@
     <% half = "h-11 min-w-0 flex-1 rounded-full px-1 text-base font-bold leading-tight text-white landscape:max-lg:text-[13px] lg:h-[46px] lg:text-[15px]" %>
     <div class="flex w-full gap-2 landscape:max-lg:gap-1.5">
       <%= button_to "There's a Set", refuse_game_no_set_path(game.code), method: :post,
-            form_class: "contents", data: {turbo_submits_with: "…"},
+            form_class: "contents", id: "refuse_no_set_button", data: {turbo_submits_with: "…"},
             class: "#{half} border-2 border-purple-400 hover:bg-purple-400/10 light:border-purple-600 light:text-purple-700 light:hover:bg-purple-50 active:scale-95 transition" %>
       <%= button_to "I agree, no Set", game_no_set_path(game.code), method: :post,
-            form_class: "contents", data: {turbo_submits_with: "…"},
+            form_class: "contents", id: "agree_no_set_button", data: {turbo_submits_with: "…"},
             class: "#{half} bg-purple-700 hover:bg-purple-600 active:scale-95 transition" %>
     </div>
   <% else %>
     <%= button_to "I agree, no Set", game_no_set_path(game.code), method: :post,
-          form_class: "contents", data: {turbo_submits_with: "…"},
+          form_class: "contents", id: "agree_no_set_button", data: {turbo_submits_with: "…"},
           class: "#{pill} bg-purple-700 hover:bg-purple-600 active:scale-95 transition" %>
   <% end %>
 <% elsif game.deck.empty? %>
@@ -36,7 +36,7 @@
     <p class="<%= outlined %> flex flex-col gap-0 border-orange-700 leading-tight text-orange-300 light:text-orange-800">Voted to end<span class="text-[11px] font-medium"><%= count %></span></p>
   <% else %>
     <%= button_to game_end_game_path(game.code), method: :post,
-          form_class: "contents", data: {turbo_submits_with: "…"},
+          form_class: "contents", id: "end_game_button", data: {turbo_submits_with: "…"},
           class: "#{pill} flex flex-col items-center justify-center leading-tight bg-orange-700 hover:bg-orange-600 active:scale-95 transition" do %>
       <span class="text-[15px]">End game</span>
       <span class="text-[11px] font-medium text-orange-50"><%= count %></span>
@@ -44,12 +44,12 @@
   <% end %>
 <% elsif game.no_set_blocked? %>
   <% left = [(game.no_set_refused_at + Game::NO_SET_TIMEOUT.seconds - Time.current).ceil, 0].max %>
-  <button type="button" disabled class="<%= disabled_pill %>"
+  <button type="button" id="no_set_button" disabled class="<%= disabled_pill %>"
           data-controller="countdown"
           data-countdown-started-at-value="<%= game.no_set_refused_at.iso8601 %>"
           data-countdown-duration-value="<%= Game::NO_SET_TIMEOUT %>">No Set in <span data-countdown-target="display" class="font-display tabular-nums"><%= left %></span> s</button>
 <% else %>
   <%= button_to "No Set", game_no_set_path(game.code), method: :post,
-        form_class: "contents", data: {turbo_submits_with: "…"},
+        form_class: "contents", id: "no_set_button", data: {turbo_submits_with: "…"},
         class: "#{pill} bg-purple-700 hover:bg-purple-600 active:scale-95 transition" %>
 <% end %>

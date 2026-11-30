@@ -39,7 +39,7 @@
         </div>
         <h2 class="font-display text-[30px] font-extrabold leading-none landscape:max-lg:text-2xl lg:text-4xl">You're in</h2>
         <%= render "players/controller/roster", game: game, player: player %>
-        <%= link_to "New to Set? How to play →", how_to_play_path(game: game.code), class: "-my-1.5 inline-flex min-h-8 items-center self-start text-sm font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800" %>
+        <%= link_to "New to Set? How to play →", how_to_play_path(game: game.code), id: "how_to_play_link", class: "-my-1.5 inline-flex min-h-8 items-center self-start text-sm font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800" %>
         <div class="portrait:order-last portrait:mt-auto landscape:mt-auto">
           <% if total < 2 %>
             <p class="<%= ready_box %> grid place-items-center border-2 border-gray-700 px-3 text-center font-semibold text-gray-400 light:border-gray-300 light:text-gray-600">Waiting for more players to join…</p>
@@ -47,7 +47,7 @@
             <p class="<%= ready_box %> grid place-items-center border-2 border-green-700 bg-green-700/12 px-3 text-center text-[17px] font-semibold text-green-300 landscape:max-lg:text-base lg:text-lg light:bg-green-50 light:text-green-800">Ready ✓ · waiting for <%= game.ready_waiting_count %> more</p>
           <% else %>
             <%= button_to "I'm ready", ready_game_path(game.code), method: :post,
-                  form_class: "contents", data: {turbo_submits_with: "…"},
+                  form_class: "contents", id: "ready_button", data: {turbo_submits_with: "…"},
                   class: "#{ready_box} bg-green-700 hover:bg-green-800 active:scale-95 transition font-display text-[22px] font-bold text-white shadow-xl landscape:max-lg:text-xl" %>
           <% end %>
         </div>
@@ -80,7 +80,7 @@
           <p class="grid h-14 w-full place-items-center rounded-2xl border-2 border-green-700 bg-green-700/12 px-3 text-center text-[17px] font-semibold text-green-300 landscape:max-lg:h-[50px] landscape:max-lg:text-[15px] lg:h-15 lg:text-lg light:bg-green-50 light:text-green-800">Ready ✓ · waiting for <%= game.play_again_waiting_count %> more</p>
         <% else %>
           <%= button_to "Play again", ready_game_path(game.code), method: :post,
-                form_class: "contents", data: {turbo_submits_with: "…"},
+                form_class: "contents", id: "play_again_button", data: {turbo_submits_with: "…"},
                 class: "h-14 w-full rounded-2xl bg-green-700 hover:bg-green-800 active:scale-95 transition font-display text-[22px] font-bold text-white shadow-xl landscape:max-lg:h-[50px] landscape:max-lg:text-xl lg:h-15 lg:text-2xl" %>
         <% end %>
       </div>
@@ -126,7 +126,7 @@
              data-countdown-started-at-value="<%= game.claim_started_at.iso8601 %>"
              data-countdown-duration-value="<%= Game::CLAIM_TIMEOUT %>">
           <%= render "players/controller/button_ring", stroke: "stroke-yellow-400 light:stroke-yellow-600" %>
-          <button type="button" disabled aria-label="SET! unavailable, <%= game.claiming_player.name %> is claiming" class="<%= set_ring %> gap-0.5 text-gray-200 light:text-gray-800">
+          <button type="button" id="set_button" disabled aria-label="SET! unavailable, <%= game.claiming_player.name %> is claiming" class="<%= set_ring %> gap-0.5 text-gray-200 light:text-gray-800">
             <span data-countdown-target="display" class="font-display text-[38px] font-extrabold leading-none tabular-nums"><%= Game::CLAIM_TIMEOUT %></span>
             <span class="text-[11px] font-semibold text-gray-400 light:text-gray-600">SET!</span>
           </button>
@@ -147,7 +147,7 @@
         <% else %>
           <div data-set-slot class="<%= slot %>">
             <%= button_to "SET!", game_claims_path(game.code), method: :post,
-                  form_class: "contents", data: {turbo_submits_with: "…"}, class: set_idle %>
+                  form_class: "contents", id: "set_button", data: {turbo_submits_with: "…"}, class: set_idle %>
           </div>
         <% end %>
         <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
@@ -176,7 +176,7 @@
         <%= render "players/controller/status_panel", game: game, player: player, variant: (:refused if blocked) %>
         <div data-set-slot class="<%= slot %>">
           <%= button_to "SET!", game_claims_path(game.code), method: :post,
-                form_class: "contents", data: {turbo_submits_with: "…"}, class: set_idle %>
+                form_class: "contents", id: "set_button", data: {turbo_submits_with: "…"}, class: set_idle %>
         </div>
         <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
       </div>

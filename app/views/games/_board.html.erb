@@ -5,7 +5,7 @@
       <div class="shrink-0 flex flex-col items-center gap-4 compact:gap-2">
         <div class="rounded-3xl bg-white p-6 compact:p-4 light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]" data-qr-tile><%= join_qr_svg(game, "size-72 snug:size-60 tight:size-52 compact:size-44 cramped:size-40") %></div>
         <%= link_to "Join from this computer →", join_game_players_path(game.code),
-              target: "_blank", rel: "noopener",
+              target: "_blank", rel: "noopener", id: "join_here_link",
               class: "whitespace-nowrap text-2xl leading-8 tight:text-xl tight:leading-7 compact:text-base compact:leading-6 cramped:text-sm font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800", data: {join_here: true} %>
       </div>
       <%# The code shrinks with this column so it never runs into the rail at laptop widths. %>
@@ -69,7 +69,7 @@
     <% end %>
 
     <%= button_to "Play again", restart_game_path(game.code), method: :post,
-          form_class: "mt-14 snug:mt-10 compact:mt-5",
+          form_class: "mt-14 snug:mt-10 compact:mt-5", id: "play_again_button",
           class: "h-20 compact:h-14 rounded-2xl bg-green-700 text-white hover:bg-green-800 active:scale-95 transition px-14 font-display text-3xl font-bold" %>
   </div>
 
