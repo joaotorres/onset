@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  quick review 20261130-055323: 10 tickets, no hard breach, 2 follow-ups deferred (69 bot timer race, 73 SPEC Fit range), Changelog of 73 and 93 corrected, 1 pending decision carried. Next: file the follow-ups.
 - 2026-11-30  build 95: play-fit spec split into portrait, landscape and computer files, about 2 s each, same 3 titles. Next: auto.
 - 2026-11-30  triage 95: ready, one file per size with a shared context, five Decided lines. Next: build.
 - 2026-11-30  request 95: filed from 94's Deferred paragraph, split the bots play-fit spec under 8 s. Next: triage.

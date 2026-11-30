@@ -7,7 +7,7 @@ Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog: Your light theme and colorblind cards stay remembered even when the "Too many new games" or "Too many join attempts" page shows.
+Changelog: Your theme and Color-blind picks stay remembered even when the "Too many new games" or "Too many join attempts" page shows.
 
 ## Request
 

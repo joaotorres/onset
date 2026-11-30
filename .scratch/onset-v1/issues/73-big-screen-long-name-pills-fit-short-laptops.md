@@ -7,7 +7,7 @@ Priority: normal
 Feature: Page layout
 Model:
 Effort:
-Changelog: On the big screen, a full room of long names now fits on laptop screens of any height, with smaller player pills on short screens and a name too long for its pill ending in "…".
+Changelog: On the big screen, a full room of long names now fits on laptop screens 720px tall and up, with smaller player pills on short screens and a name too long for its pill ending in "…".
 
 ## Request
 
@@ -120,3 +120,7 @@ Decided: rooms of up to 6 take a 6px row gap under 800px tall, so 3 rows of long
 Decided: the ended podium sits 40px under the headline instead of 48px on a play area under 64rem wide at 1080px tall and up (a container query on `#board`), because at 1280×1080 the winner's long name wraps to two 96px lines and ran 2px out; 1920×1080 is unchanged. Instead of: smaller margins at 1920×1080 too.
 
 Decided: the bots spec's 22px bot mark at 1280×800 with 8 players now expects the small pill's 18px (DESIGN v10, Components > Bot mark), because the spec moved under it; no big_screen_fit, layout or theme expectation changed. Instead of: keeping 22px for that room.
+
+Decided (quick review 20261130-055323): the stale range in SPEC Fit is a follow-up, because the build follows its own Decided line and only the spec's figure lags. Instead of: a pending decision.
+
+Deferred: Behind the scenes: SPEC §8 Big screen, Fit says the 44px pill with 24px text runs "from 820px to 919px" for 7 or 8 players; the build runs it from 820px to 1009px (`app/views/games/_board.html.erb:27`, the `h-under-1010` step), as this ticket's Decided line on the moved steps chose. Correct SPEC Fit to "from 820px to 1009px", and check the rest of the Fit bullet and DESIGN v10's Waiting pills against the steps as built (820, 1010, 900 and 768px, and the up-to-6 rooms' 6px row gap under 800px).
