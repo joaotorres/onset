@@ -339,7 +339,7 @@ Use Turbo Streams via `broadcasts_to` for almost all updates. Drop down to a cus
 ### Streams
 
 - **`game:#{code}`** — broadcast to everyone in the room. Used for: board state, scoreboard, claim/no-set announcements, game phase transitions.
-- **`player:#{player.id}`** — broadcast to a single player screen. Used for: lockout-state UI, "your claim is active, pick 3 cards", error toasts.
+- **`player:#{player.id}`** — broadcast to a single player screen. Used for: lockout-state UI, "your claim is active, pick 3 cards", error toasts. A bot has no player screen (AI opponent), so nothing is rendered or sent to a bot's stream: every per-player broadcast, a room update's and a player's own update's alike, skips bots. Until ticket 89 each room update rendered `#controller_status` for every bot too, for a stream nobody holds.
 
 ### Pattern
 
