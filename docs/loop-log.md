@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-11-30  request 91: filed from 68's deferral, glossary and one design system line match the bots as built, behavioural. Next: triage.
 - 2026-11-30  request 90: filed from 68's deferral, one home for the free preset colors and the host check, behavioural. Next: triage.
 - 2026-11-30  request 89: filed from 68's deferral, no player screen rendered or broadcast for a bot, behavioural. Next: triage.
 - 2026-11-30  request 88: filed from 68's deferral, add-bot buttons keep the keyboard focus, behavioural, conflicts with 48 and 70 for triage. Next: triage.
