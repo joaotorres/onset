@@ -182,9 +182,14 @@ class Card
     end
   end
 
-  def self.any_set_on?(cards)
-    cards.combination(3).any? { |trio| valid_set?(*trio) }
+  # Every Set among the cards, each a trio in the order `combination(3)` walks them,
+  # lazily, so `any?` stops at the first. The one Set scan: `any_set_on?` and a bot's
+  # move (`BotMoveJob`, which samples one) both read it.
+  def self.sets_among(cards)
+    cards.combination(3).lazy.select { |trio| valid_set?(*trio) }
   end
+
+  def self.any_set_on?(cards) = sets_among(cards).any?
 end
 ```
 
