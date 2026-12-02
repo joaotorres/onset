@@ -48,6 +48,13 @@ RSpec.describe "Ids on the controls inside every hook root", type: :request do
       expect(big_screen_ids).to include("add_bot_easy")
     end
 
+    it "covers each bot's remove control, on the big screen and the host's player screen" do
+      bots = Array.new(2) { game.add_bot!("easy") }
+      expected = bots.map { |b| "remove_bot_#{b.id}" }
+      expect(big_screen_ids).to include(*expected)
+      expect(player_screen_ids).to include(*expected)
+    end
+
     it "covers the player screen alone, before and after the ready vote" do
       expect(player_screen_ids).to include("how_to_play_link", "invite_link_button", "show_qr_button", "big_screen_link", "qr_sheet_done_button")
       create_player(game, name: "Alex")

@@ -9,4 +9,13 @@ class BotsController < ApplicationController
     game.add_bot!(params[:level])
     head :no_content
   end
+
+  def destroy
+    game = Game.find_by!(code: params[:game_code])
+    head :forbidden and return unless host?(game)
+
+    # Ignored, still 204, unless the room is waiting and the id is a bot of this room.
+    game.remove_bot!(params[:id])
+    head :no_content
+  end
 end

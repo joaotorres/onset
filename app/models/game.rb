@@ -87,6 +87,24 @@ class Game < ApplicationRecord
     nil
   end
 
+  # The host removes a bot (SPEC, AI opponent > Removing a bot): only while waiting, checked under the
+  # lock as starting is, and only a bot of this room. Nil when ignored. The game's updated_at is written
+  # in the same transaction: deleting the newest player would lower the stream version below what screens
+  # show (SPEC §7), and that write also sends the broadcasts a join sends.
+  def remove_bot!(id)
+    with_lock do
+      return nil unless waiting?
+
+      bot = players.where.not(bot_level: nil).find_by(id: id)
+      return nil unless bot
+
+      bot.destroy!
+      players.reset
+      touch
+      bot
+    end
+  end
+
   # Every preset color taken: no join and no bot fits (SPEC §4, The 8-player cap).
   def full?
     free_colors.empty?

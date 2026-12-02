@@ -29,6 +29,13 @@
             <span class="min-w-0 truncate" data-pill-name><%= p.name %></span>
             <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
             <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part>✓</span><% end %>
+            <%# Last on a bot's pill, never a person's; 44px from 1080px tall, 36px under it, 28px on the small pill (DESIGN v10, Remove control). %>
+            <% if p.bot? %>
+              <%= render "players/remove_bot", game: game, bot: p,
+                    margin: "-my-1 -mr-2.5 -ml-1 h-under-1080:-my-0.5 h-under-1080:-mr-2 #{"h-under-820:my-0 h-under-820:-mr-1.5" if crowded}",
+                    box: "size-11 rounded-xl h-under-1080:size-9 h-under-1080:rounded-[10px] #{"h-under-820:size-7 h-under-820:rounded-lg" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900",
+                    glyph: "size-6 h-under-1080:size-5 #{"h-under-820:size-4" if crowded}" %>
+            <% end %>
           </li>
         <% end %>
       </ul>

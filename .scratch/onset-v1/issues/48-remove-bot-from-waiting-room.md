@@ -1,6 +1,6 @@
 # 48: The host can remove a bot from a waiting room
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 68, 70, 90
 Priority: normal
@@ -8,7 +8,7 @@ Feature: AI opponent
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: The host can remove a bot from a waiting room with an x on its pill or row, and the keyboard focus moves on to the next bot.
 
 ## Request
 
