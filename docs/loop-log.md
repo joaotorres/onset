@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 114: ready, 4 Decided lines (no spec change, per-instance memo valid for the current locked_until and cleared by reload, priority low). Next: build.
 - 2026-12-02  triage 113: ready, 6 Decided lines (no spec change, records-only edit of the design system's lockout note and a v11 entry for 111). Next: build.
 - 2026-12-02  triage 112: ready, 4 Decided lines (restore 20px link line under 768px tall, three computed-style assertions in the fit helpers). Next: build.
 - 2026-12-02  request 114: filed from the deferral in 111 (memoize Player#lockout_claim per render), behavioural. Next: triage.
