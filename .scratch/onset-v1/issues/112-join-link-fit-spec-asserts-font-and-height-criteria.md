@@ -1,13 +1,13 @@
 # 112: Join link fit spec asserts font and height criteria
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: The join link under the QR code keeps its 20px line on screens under 768px tall, so the QR column is no taller than before.
 
 ## Request
 

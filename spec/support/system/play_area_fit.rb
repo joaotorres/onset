@@ -112,9 +112,36 @@ RSpec.shared_context "waiting fit" do
     JS
   end
 
+  # The join link's face and line, by height step (SPEC §8 Big screen, Fit): the default sans, 24px from 1080px up,
+  # a 32/32/28/24/20px line at each step, and under 768px tall a column no taller than before the link's size was set by hand.
+  def join_link_style_misfits
+    page.evaluate_script(<<~JS)
+      (() => {
+        const height = window.innerHeight
+        const link = document.querySelector("[data-join-here]")
+        const style = getComputedStyle(link)
+        const out = []
+        const family = getComputedStyle(document.body).fontFamily
+        if (style.fontFamily !== family) out.push(`link font ${style.fontFamily} is not the body's ${family}`)
+        if (style.fontFamily === getComputedStyle(document.querySelector("[data-room-code]")).fontFamily) out.push("link uses the room code's font")
+        if (height >= 1080 && style.fontSize !== "24px") out.push(`link font ${style.fontSize} at ${height}px tall, not 24px`)
+        const want = height >= 1010 ? 32 : height >= 900 ? 28 : height >= 768 ? 24 : 20
+        if (parseFloat(style.lineHeight) !== want) out.push(`link line ${style.lineHeight} at ${height}px tall, not ${want}px`)
+        if (height < 768) {
+          const column = link.parentElement
+          const tile = document.querySelector("[data-qr-tile]").getBoundingClientRect().height
+          const gap = parseFloat(getComputedStyle(column).rowGap)
+          const taller = column.getBoundingClientRect().height - (tile + gap + 20)
+          if (taller > 0.5) out.push(`QR column ${taller}px taller than its tile, gap and a 20px line at ${height}px tall`)
+        }
+        return out
+      })()
+    JS
+  end
+
   def expect_waiting_fits_at(width, height)
     resize(width, height)
-    expect(waiting_misfits).to eq([]), "at #{width}x#{height}"
+    expect(waiting_misfits + join_link_style_misfits).to eq([]), "at #{width}x#{height}"
   end
 
   def expect_waiting_fits
@@ -135,6 +162,7 @@ RSpec.shared_context "waiting fit" do
     expect(link["height"]).to be <= line + 0.5, "link #{link["height"]}px tall, more than one #{line}px line"
     size = page.evaluate_script("parseFloat(getComputedStyle(document.querySelector('[data-join-here]')).fontSize)")
     expect(size).to be <= qr["width"] / 13.8 + 0.5, "link font #{size}px over the cap of its #{qr["width"]}px tile (#{qr["width"] / 13.8}px)"
+    expect(join_link_style_misfits).to eq([])
   end
 end
 

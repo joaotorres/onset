@@ -11,4 +11,10 @@ RSpec.describe "Big screen waiting fit, taller windows", type: :system do
       expect_waiting_fits
     end
   end
+
+  it "fits at 1920x1200, taller than the design window" do
+    resize(1920, 1200)
+    visit_big_screen
+    expect_waiting_fits
+  end
 end

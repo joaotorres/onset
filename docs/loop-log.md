@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 112: join link font, 24px and line-height assertions added to the waiting fit helpers; h-under-768:leading-5 restores the 20px line. Next: build 113.
 - 2026-12-02  triage 114: ready, 4 Decided lines (no spec change, per-instance memo valid for the current locked_until and cleared by reload, priority low). Next: build.
 - 2026-12-02  triage 113: ready, 6 Decided lines (no spec change, records-only edit of the design system's lockout note and a v11 entry for 111). Next: build.
 - 2026-12-02  triage 112: ready, 4 Decided lines (restore 20px link line under 768px tall, three computed-style assertions in the fit helpers). Next: build.
