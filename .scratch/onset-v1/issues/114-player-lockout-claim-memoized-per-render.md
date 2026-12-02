@@ -1,13 +1,13 @@
 # 114: Player lockout claim memoized per render
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: a locked-out player's screen looks up the failed claim once per render instead of twice.
 
 ## Request
 

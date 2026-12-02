@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 114: Player#lockout_claim memoized per instance and locked_until, cleared by reload, nil included. Next: review.
 - 2026-12-02  priority 104, 105: set high at the owner's request. Next: design pass.
 - 2026-12-02  build 113: design system's lockout note gives 3 s and 15 s, two v11 records entries (111, 113). Next: build 114.
 - 2026-12-02  build 112: join link font, 24px and line-height assertions added to the waiting fit helpers; h-under-768:leading-5 restores the 20px line. Next: build 113.

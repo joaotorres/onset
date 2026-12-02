@@ -132,6 +132,26 @@ RSpec.describe "Games" do
       end
     end
 
+    it "looks up a locked-out player's failed claim once per render" do
+      game.claims.create!(player: alice, result: :wrong, card_ids: [0, 1, 2], penalized: true, started_at: Time.current, resolved_at: Time.current)
+      alice.update!(locked_until: 5.seconds.from_now)
+      expect(claim_queries { status }).to eq(1)
+    end
+
+    it "looks up the lockout claim once during a No Set countdown while locked out" do
+      game.claims.create!(player: alice, result: :wrong, card_ids: [0, 1, 2], penalized: true, started_at: Time.current, resolved_at: Time.current)
+      alice.update!(locked_until: 5.seconds.from_now)
+      game.call_no_set!(bob)
+      expect(claim_queries(only: /"result" IN/) { status }).to eq(1)
+    end
+
+    it "looks up the lockout claim at most once during the block after a refusal" do
+      game.claims.create!(player: alice, result: :wrong, card_ids: [0, 1, 2], penalized: true, started_at: Time.current, resolved_at: Time.current)
+      alice.update!(locked_until: 5.seconds.from_now)
+      game.update!(no_set_refuser_id: bob.id, no_set_refused_at: 1.second.ago)
+      expect(claim_queries(only: /"result" IN/) { status }).to be <= 1
+    end
+
     it "counts SET! down from the claim time while locked out" do
       locked_until = Game::CLAIM_TIMEOUT.seconds.from_now.change(usec: 0)
       alice.update!(locked_until: locked_until)

@@ -181,6 +181,7 @@ RSpec.describe Player do
     it "is the claim time after an unpenalized claim, wrong or expired" do
       fail_claim(:wrong, penalized: false)
       expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
+      player.reload
       fail_claim(:expired, penalized: false, at: 1.minute.from_now)
       expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
     end
@@ -193,6 +194,46 @@ RSpec.describe Player do
 
     it "is the claim time without a failed claim" do
       expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
+    end
+  end
+
+  describe "#lockout_claim memo" do
+    let(:game) { Game.create!.tap(&:start!) }
+    let(:player) { create_player(game, name: "Alice") }
+
+    def fail_claim(penalized:, at: Time.current)
+      game.claims.create!(player: player, started_at: at, resolved_at: at, result: :wrong, penalized: penalized)
+    end
+
+    it "looks the claim up once for repeated calls" do
+      fail_claim(penalized: true)
+      player.update_column(:locked_until, 5.seconds.from_now)
+      expect(claim_queries {
+        2.times { player.lockout_claim }
+        player.lockout_reason
+        player.lockout_seconds
+      }).to eq(1)
+    end
+
+    it "reads the newer claim once locked_until changes on the same instance" do
+      older = fail_claim(penalized: false, at: 1.minute.ago)
+      player.update!(locked_until: 5.seconds.from_now)
+      expect(player.lockout_claim).to eq(older)
+      newer = fail_claim(penalized: true)
+      player.update!(locked_until: 10.seconds.from_now)
+      expect(player.lockout_claim).to eq(newer)
+      expect(player.lockout_seconds).to eq(Game::SHORT_LOCKOUT)
+    end
+
+    it "looks up again after reload" do
+      fail_claim(penalized: true)
+      player.lockout_claim
+      player.reload
+      expect(claim_queries { player.lockout_claim }).to eq(1)
+    end
+
+    it "memoizes an empty result" do
+      expect(claim_queries { 3.times { player.lockout_claim } }).to eq(1)
     end
   end
 

@@ -66,8 +66,18 @@ class Player < ApplicationRecord
 
   # The wrong or expired claim behind the current lockout: its reason, length and whether
   # it cost a point all come from this one claim.
+  #
+  # Memoized per instance, for the current locked_until only (a new lockout looks again), nil included.
   def lockout_claim
-    game.claims.where(player: self, result: [:wrong, :expired]).order(:resolved_at).last
+    return @lockout_claim if defined?(@lockout_claim) && @lockout_claim_until == locked_until
+
+    @lockout_claim_until = locked_until
+    @lockout_claim = game.claims.where(player: self, result: [:wrong, :expired]).order(:resolved_at).last
+  end
+
+  def reload(*)
+    remove_instance_variable(:@lockout_claim) if defined?(@lockout_claim)
+    super
   end
 
   # A bot has no player screen (§7, Streams), so its stream gets nothing.
