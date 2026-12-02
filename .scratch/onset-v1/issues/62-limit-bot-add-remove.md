@@ -1,6 +1,6 @@
 # 62: Limit how often the host may add or remove a bot
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 68, 48, 60
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Rate limits
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: The host can add or remove a bot at most 30 times a minute, apart from the Start game limit.
 
 ## Request
 

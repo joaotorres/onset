@@ -1,6 +1,10 @@
 # The host's bot controls (SPEC, AI opponent). The host is the browser holding
 # the room's host_game cookie, checked on every action as Start game checks it.
 class BotsController < ApplicationController
+  # SPEC.md §5, Rate limits: adding and removing are one count, apart from Start game and Play again's.
+  # Declared before anything looks up the room, so a request for an unknown code is counted too.
+  rate_limit to: 30, within: 1.minute, by: :host_limit_key, name: "bots", with: :refuse_over_limit
+
   def create
     game = Game.find_by!(code: params[:game_code])
     head :forbidden and return unless host?(game)

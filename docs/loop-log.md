@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 62: done, bots create and destroy limited to 30 a minute under one count keyed by the host key (reused from ApplicationController), declared before the room lookup, suite green. Next: build.
 - 2026-12-02  build 48: done, DELETE /games/:code/bots/:id (host only, ignored unless waiting and a bot of the room, touches the game), remove controls on bot pills and the host's roster, remove-bot Stimulus controller for the focus move and bot_removed, suite green. Next: build.
 - 2026-12-02  build 70: done, host_player_id set on a join from the host browser and the add-bot row on the host's waiting player screen, suite green. Next: build.
 - 2026-12-02  build 90: done, Game#free_colors and ApplicationController#host? replace the copies, no behaviour change, suite green. Next: build.
