@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 118: join re-render's next free color from Game#free_colors, deferred from 90, behavioural. Next: triage.
 - 2026-12-02  request 117: one shared expect_no_page_scroll helper, deferred from 70, behavioural. Next: triage.
 - 2026-12-02  quick review 20261202-204819: 1 pending decision, 3 Deferred follow-ups (90, 70, 116), no scope creep. Next: file the Deferred follow-ups.
 - 2026-12-02  copy pass: 0 fixed, 0 flagged, text added by 48, 62, 70 and 115 and the 6 Changelog lines read clean. Next: quick review.
