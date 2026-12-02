@@ -16,21 +16,17 @@ class GamesController < ApplicationController
   end
 
   def show
-    @is_host = cookies.encrypted[:host_game] == @game.code
   end
 
   def start
-    unless cookies.encrypted[:host_game] == @game.code
-      head :forbidden and return
-    end
+    head :forbidden and return unless host?(@game)
+
     @game.start! if @game.startable?
     head :no_content
   end
 
   def restart
-    unless cookies.encrypted[:host_game] == @game.code
-      head :forbidden and return
-    end
+    head :forbidden and return unless host?(@game)
     @game.restart!
     head :no_content
   end

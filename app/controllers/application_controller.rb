@@ -2,6 +2,8 @@ class ApplicationController < ActionController::Base
   include TracksEvents
   include RenewsDisplayCookies
 
+  helper_method :host?
+
   # SPEC.md §8, Search engines: every page is noindex unless its controller
   # skips this, so a new page stays out of search results. First, so it
   # covers pages a before_action renders too.
@@ -28,6 +30,11 @@ class ApplicationController < ActionController::Base
   # The room the host cookie names; by IP without it, so a stranger never uses up the host's count.
   def host_limit_key
     cookies.encrypted[:host_game].presence || request.remote_ip
+  end
+
+  # This browser holds the room's host cookie (SPEC.md §5): never true without one.
+  def host?(game)
+    cookies.encrypted[:host_game] == game.code
   end
 
   def keep_out_of_search_results

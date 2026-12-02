@@ -1,6 +1,6 @@
 # 90: One home for the room's free colors and for the host check
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
@@ -8,7 +8,7 @@ Feature: AI opponent
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Behind the scenes: the room's free colors and the host check each have one home.
 
 ## Request
 

@@ -2,6 +2,8 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 90: done, Game#free_colors and ApplicationController#host? replace the copies, no behaviour change, suite green. Next: build.
+
 - 2026-12-02  triage 110: design gap settled, eleven Decided lines; SPEC new Deck levels section, `games.deck_levels`, landing checkbox, the deck line on the big screen and player screen shows beginning, middle or end with no count, telemetry `deck_levels`. Next: design brief.
 - 2026-12-02  triage 109: design gap settled, ten Decided lines; SPEC new Hide scores section, `games.hide_scores`, landing checkbox, big screen and player screen carry the placeholder, join order and the "Scores hidden" notes. Next: design brief.
 - 2026-12-02  triage 105: design gap settled, five Decided lines; SPEC §8 Claiming band and player state 4 and §10 meaning table: the call's announcement takes the caller's color, scoreboard rows and the claimer's own bar stay yellow. Next: design brief.

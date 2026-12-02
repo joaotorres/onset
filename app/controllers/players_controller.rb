@@ -1,7 +1,7 @@
 class PlayersController < ApplicationController
   before_action :set_game
-  before_action :set_color_owners, only: [:new, :join, :create]
-  helper_method :creator?, :full?
+  before_action :set_color_owners, :set_free_colors, only: [:new, :join, :create]
+  helper_method :full?
   rate_limit to: 20, within: 1.minute, only: :create, with: -> {
     @player = Player.new(color: first_free_color)
     flash.now[:alert] = "Too many join attempts. Try again in a minute."
@@ -25,11 +25,12 @@ class PlayersController < ApplicationController
     @player = @game.players.build(player_params)
     if save_player
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
-      track_event("player_joined", player_count: @game.players.count, is_creator: creator?, mode: @game.mode)
+      track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode)
       redirect_to game_controller_path(@game.code)
     else
       # Another join may have committed since the before_action loaded them.
       set_color_owners
+      set_free_colors
       @player.color = color_for_rerender(@player.color)
       render :new, status: :unprocessable_entity
     end
@@ -56,23 +57,23 @@ class PlayersController < ApplicationController
     @color_owners = Player.where(game: @game).index_by(&:color)
   end
 
-  def creator? = cookies.encrypted[:host_game] == @game.code
+  def set_free_colors
+    @free_colors = @game.free_colors
+  end
 
-  def full? = first_free_color.nil?
+  def full? = @free_colors.empty?
 
-  def free?(hex) = Player::PRESET_COLORS.include?(hex) && !@color_owners.key?(hex)
-
-  def first_free_color = Player::PRESET_COLORS.find { |hex| free?(hex) }
+  def first_free_color = @free_colors.first
 
   # A clashed color moves to the next free preset after it, wrapping; a free
   # choice is kept; anything else falls back to the first free color.
   def color_for_rerender(posted)
-    return posted if free?(posted)
+    return posted if @free_colors.include?(posted)
 
     index = Player::PRESET_COLORS.index(posted)
     return first_free_color unless index
 
-    Player::PRESET_COLORS.rotate(index + 1).find { |hex| free?(hex) }
+    Player::PRESET_COLORS.rotate(index + 1).find { |hex| @free_colors.include?(hex) }
   end
 
   def player_params

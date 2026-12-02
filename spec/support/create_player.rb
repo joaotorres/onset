@@ -3,10 +3,9 @@
 # Passed attributes win. With no preset free, the model's validations raise.
 module CreatePlayer
   def create_player(game, **attrs)
-    taken = game.players.pluck(:color)
     defaults = {
       name: "Player #{game.players.count + 1}",
-      color: Player::PRESET_COLORS.find { |hex| !taken.include?(hex) }
+      color: game.free_colors.first
     }
     game.players.create!(defaults.merge(attrs))
   end

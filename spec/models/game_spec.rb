@@ -63,6 +63,39 @@ RSpec.describe Game do
     end
   end
 
+  describe "#free_colors and #full?" do
+    let(:game) { Game.create! }
+    let(:presets) { Player::PRESET_COLORS }
+
+    it "is all 8 presets in preset order for an empty room" do
+      expect(game.free_colors).to eq(presets)
+      expect(game).not_to be_full
+    end
+
+    it "leaves out the colors its players hold, a bot's included, keeping preset order" do
+      game.players.create!(name: "Alice", color: presets[1])
+      game.add_bot!("easy")
+      game.players.create!(name: "Bob", color: presets[4])
+
+      expect(game.free_colors).to eq(presets - [presets[0], presets[1], presets[4]])
+    end
+
+    it "does not count a player built on the association but not saved" do
+      game.players.build(name: "Alice", color: presets[0])
+
+      expect(game.free_colors).to eq(presets)
+    end
+
+    it "is full exactly when no color is free" do
+      presets.first(7).each_with_index { |hex, i| game.players.create!(name: "P#{i}", color: hex) }
+      expect(game).not_to be_full
+
+      game.players.create!(name: "P7", color: presets.last)
+      expect(game.free_colors).to be_empty
+      expect(game).to be_full
+    end
+  end
+
   describe "#start!" do
     let(:game) { Game.create! }
 

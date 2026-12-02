@@ -77,11 +77,11 @@ class Game < ApplicationRecord
     with_lock do
       return nil unless waiting?
 
-      taken = players.reload.to_a
-      color = (Player::PRESET_COLORS - taken.map(&:color)).first
+      color = free_colors.first
       return nil unless color
 
-      players.create!(name: Player.bot_name(level, taken.map(&:name)), color: color, bot_level: level)
+      names = players.reload.map(&:name)
+      players.create!(name: Player.bot_name(level, names), color: color, bot_level: level)
     end
   rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
     nil
@@ -89,7 +89,13 @@ class Game < ApplicationRecord
 
   # Every preset color taken: no join and no bot fits (SPEC §4, The 8-player cap).
   def full?
-    (Player::PRESET_COLORS - players.map(&:color)).empty?
+    free_colors.empty?
+  end
+
+  # The presets no player of the room holds, in preset order. A fresh query each call, never the
+  # players association's cache, which holds the unsaved join PlayersController#create builds.
+  def free_colors
+    Player::PRESET_COLORS - Player.where(game_id: id).pluck(:color)
   end
 
   # A bot counts as voted from the moment it joins.

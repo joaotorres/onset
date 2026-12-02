@@ -3,7 +3,7 @@
 class BotsController < ApplicationController
   def create
     game = Game.find_by!(code: params[:game_code])
-    head :forbidden and return unless cookies.encrypted[:host_game] == game.code
+    head :forbidden and return unless host?(game)
 
     # Ignored, still 204, unless the room is waiting, the level is one of the three and a color is free.
     game.add_bot!(params[:level])
