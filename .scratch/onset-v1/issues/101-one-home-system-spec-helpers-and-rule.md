@@ -1,6 +1,6 @@
 # 101: One home for the system spec helpers written twice, and the rule written down
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 100
 Priority: low

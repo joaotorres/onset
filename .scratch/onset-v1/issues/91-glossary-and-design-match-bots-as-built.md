@@ -1,6 +1,6 @@
 # 91: Glossary and design system match the bots as built
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

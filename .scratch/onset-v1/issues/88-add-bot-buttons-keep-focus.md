@@ -1,6 +1,6 @@
 # 88: Add-bot buttons keep the keyboard focus after the room redraws
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

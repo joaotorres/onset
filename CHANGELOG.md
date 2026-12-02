@@ -2,6 +2,25 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-02, deploy-20261202-1119
+
+- Bots now play: each calls SET! on a Set after its level's delay, and the bot mark shows beside its name during play and at game over. (69)
+- On laptops under 800px tall, such as 1366×768 and 1280×720, the big screen's Players list shrinks so all 8 players fit above the settings button. (71)
+- On the big screen, a full room of long names now fits on laptop screens 720px tall and up, with smaller player pills on short screens and a name too long for its pill ending in "…". (73)
+- With a keyboard, the button you pressed keeps its focus when the screen updates, so adding three bots takes three presses of Enter. (88)
+- A bot no longer calls SET! sooner than its level's delay after the game starts or restarts, the board changes or a claim ends. (96)
+- Behind the scenes: the big screen's height steps are named by the height they start under. (83)
+- Behind the scenes: bots no longer get player screen updates nobody receives. (89)
+- Behind the scenes: the glossary defines the host, the add-bot control and the bot mark and says a bot casts no ready vote, and the design system drops a wrong line about a locked bot on the player scoreboard. (91)
+- Behind the scenes: the "Too many new games" and "Too many join attempts" pages now renew your theme and Color-blind picks for another year, as every other page does. (93)
+- Behind the scenes: each shared spec helper now has one home, and locked-player specs no longer fail on a slow run. (94)
+- Behind the scenes: the bots play-fit check now runs as one spec file per screen size, each well under the 8 s limit. (95)
+- Behind the scenes: the spec and design system give the big screen's waiting pill sizes at the window heights the build uses. (97)
+- Behind the scenes: one method lists the Sets among some cards, shared by the game-end check and the bot, and the specs share one helper for a Set's ids. (99)
+- Behind the scenes: the request, model and job spec helpers written twice now live once in spec/support. (100)
+- Behind the scenes: each system spec helper has one home in spec/support, the big screen height sweeps read the stylesheet's steps, and CLAUDE.md says where a shared helper lives. (101)
+- Behind the scenes: spec helpers written twice, mostly in the player-screen request specs, now have one copy each. (102)
+
 ## 2026-11-25, deploy-20261125-1633
 
 - The host can add Easy, Medium and Hard bots to a waiting room from the big screen; they show in the room with a bot mark and count as ready, but do not play yet. (68)

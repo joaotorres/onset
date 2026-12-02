@@ -1,6 +1,6 @@
 # 83: Behind the scenes: name the big screen's height variants by what they mean
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 71
 Priority: low

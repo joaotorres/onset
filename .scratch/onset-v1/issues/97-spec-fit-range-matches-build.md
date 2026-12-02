@@ -1,6 +1,6 @@
 # 97: SPEC Fit names the big screen pill steps as built
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

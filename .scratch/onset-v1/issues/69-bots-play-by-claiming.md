@@ -1,6 +1,6 @@
 # 69: Bots play: each claims a Set after its level's delay
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 68
 Priority: normal

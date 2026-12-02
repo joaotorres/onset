@@ -1,6 +1,6 @@
 # 71: Big screen Players rail clears the settings button under 800px tall
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 67, 68
 Priority: high

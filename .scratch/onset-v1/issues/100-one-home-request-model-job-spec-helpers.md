@@ -1,6 +1,6 @@
 # 100: One home for the request, model and job spec helpers written twice
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 99
 Priority: low

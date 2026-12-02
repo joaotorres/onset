@@ -1,6 +1,6 @@
 # 89: Render and broadcast no player screen for a bot
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

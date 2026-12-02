@@ -1,6 +1,6 @@
 # 96: A bot never calls SET! sooner than its level's delay after a board change
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

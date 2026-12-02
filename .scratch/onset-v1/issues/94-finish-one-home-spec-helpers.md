@@ -1,6 +1,6 @@
 # 94: Finish the one-home rule for spec helpers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

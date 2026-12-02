@@ -1,6 +1,6 @@
 # 73: Big screen waiting pills with long names fit laptops 800px tall and shorter
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

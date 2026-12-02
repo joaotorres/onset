@@ -1,6 +1,6 @@
 # 99: One home for the Set scan
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

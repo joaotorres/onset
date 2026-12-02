@@ -1,6 +1,6 @@
 # 95: Split the bots play-fit spec into files under 8 s
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

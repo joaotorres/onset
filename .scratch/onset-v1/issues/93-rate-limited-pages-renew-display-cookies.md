@@ -1,6 +1,6 @@
 # 93: Rate-limited landing and join pages renew the display cookies
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low
