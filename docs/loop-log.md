@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 118: ready, low, one preset walk in PlayersController to replace, 3 Decided lines. Next: build.
 - 2026-12-02  triage 117: ready, low, scope widened to all 7 copies of the no-page-scroll assertion, 4 Decided lines. Next: build.
 - 2026-12-02  request 119: one shared Set-Cookie parsing helper, deferred from 116, behavioural. Next: triage.
 - 2026-12-02  request 118: join re-render's next free color from Game#free_colors, deferred from 90, behavioural. Next: triage.
