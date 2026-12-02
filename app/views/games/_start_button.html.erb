@@ -7,7 +7,7 @@
             class: "h-24 h-under-1080:h-20 h-under-768:h-16 rounded-3xl bg-green-700 text-white hover:bg-green-800 active:scale-95 transition px-16 font-display text-4xl font-bold" %>
       <p class="text-3xl text-gray-400 light:text-gray-600"><span class="font-display font-bold text-white light:text-gray-900"><%= game.ready_count %></span> of <%= total %> ready</p>
     <% else %>
-      <%# Under 2 players, or every player a bot: nobody could call No Set or vote to end (SPEC, AI opponent). %>
+      <%# Under 2 players, or every player a bot: nobody could call No Set (SPEC, AI opponent). %>
       <button type="button" id="start_game_button" disabled aria-describedby="start_why" class="h-24 h-under-1080:h-20 h-under-768:h-16 cursor-not-allowed rounded-3xl bg-gray-800 px-16 font-display text-4xl font-bold text-gray-500 light:bg-gray-200 light:text-gray-600">Start game</button>
       <p id="start_why" class="text-3xl text-gray-400 light:text-gray-600"><%= (total >= 2) ? "Need a person to play" : "Need at least 2 players" %></p>
     <% end %>

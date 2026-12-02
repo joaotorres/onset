@@ -39,15 +39,10 @@ RSpec.describe TrackingHelper do
     expect(helper.game_events_tag(game, alice)).to include('data-game-events-reporter-value="true"')
   end
 
-  it "names the end every active player voted for" do
+  it "names a standard game's end the deck running out, never a vote" do
     [alice, bob].each(&:seen!)
-    game.update!(mode: :standard, status: :ended, end_game_voters: [alice.id, bob.id])
-    expect(props).to include("end_reason" => "vote", "is_tie" => true)
-  end
-
-  it "names any other end the deck running out" do
-    game.update!(mode: :standard, status: :ended, end_game_voters: [alice.id])
-    expect(props).to include("end_reason" => "deck_exhausted")
+    game.update!(mode: :standard, status: :ended)
+    expect(props).to include("end_reason" => "deck_exhausted", "is_tie" => true)
   end
 
   it "makes only the player at the top of the standings the reporter" do

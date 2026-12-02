@@ -70,13 +70,11 @@ RSpec.describe "In-game rate limits" do
       expect(game.claims.count).to eq(1)
     end
 
-    it "is a count of its own: ready, No Set and End game still answer at the claims limit" do
+    it "is a count of its own: ready and No Set still answer at the claims limit" do
       preload("claims", "claims", token_of("Alice"), 180)
       alice.post ready_game_path(game.code)
       expect(alice.response).to have_http_status(:no_content)
       alice.post game_no_set_path(game.code)
-      expect(alice.response).to have_http_status(:no_content)
-      alice.post game_end_game_path(game.code)
       expect(alice.response).to have_http_status(:no_content)
     end
 
@@ -142,26 +140,6 @@ RSpec.describe "In-game rate limits" do
     it "counts each player apart although they share an IP" do
       preload("no_sets", "no_set", token_of("Alice"), 30)
       bob.post game_no_set_path(game.code)
-      expect(bob.response).to have_http_status(:no_content)
-    end
-  end
-
-  describe "End game" do
-    before { play! }
-
-    it "answers up to 30 a minute and refuses the 31st, counting no vote" do
-      preload("end_games", "end_game", token_of("Alice"), 29)
-      alice.post game_end_game_path(game.code)
-      expect(alice.response).to have_http_status(:no_content)
-      game.update!(end_game_voters: [])
-      alice.post game_end_game_path(game.code)
-      expect(alice.response).to have_http_status(:too_many_requests)
-      expect(game.reload.end_game_voters).to be_empty
-    end
-
-    it "counts each player apart although they share an IP" do
-      preload("end_games", "end_game", token_of("Alice"), 30)
-      bob.post game_end_game_path(game.code)
       expect(bob.response).to have_http_status(:no_content)
     end
   end
@@ -269,11 +247,6 @@ RSpec.describe "In-game rate limits" do
       expect_silent(alice) { alice.post game_no_set_path(game.code) }
     end
 
-    it "for End game" do
-      preload("end_games", "end_game", token_of("Alice"), 30)
-      expect_silent(alice) { alice.post game_end_game_path(game.code) }
-    end
-
     it "for the host's Start game and Play again" do
       host = open_session
       hosted = host_room(host)
@@ -298,8 +271,7 @@ RSpec.describe "In-game rate limits" do
     [
       ["claims", "claims", 180, :game_claims_path],
       ["games", "ready", 30, :ready_game_path],
-      ["no_sets", "no_set", 30, :game_no_set_path],
-      ["end_games", "end_game", 30, :game_end_game_path]
+      ["no_sets", "no_set", 30, :game_no_set_path]
     ].each do |scope, name, limit, route|
       it "for #{name}: refused at the IP's limit, a second IP and the cookie holder answered as today" do
         preload(scope, name, "127.0.0.1", limit)

@@ -184,12 +184,6 @@ RSpec.describe "Bots" do
       expect(game.players.select(&:active?)).to eq([alice])
     end
 
-    it "ends on the people's End game votes alone" do
-      game.update!(deck: [])
-      game.vote_end_game!(alice)
-      expect(game.reload).to be_ended
-    end
-
     it "restarts on the people's Play again votes alone, the bots kept at score 0" do
       bot.update!(score: 4)
       game.update!(status: :ended)

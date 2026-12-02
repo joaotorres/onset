@@ -75,11 +75,7 @@
 
 <% else %>
   <div id="board" data-version="<%= stream_version(game) %>" class="flex-1 min-h-0 flex flex-col gap-4">
-    <% if game.deck.empty? %>
-      <p class="text-right"><span class="inline-block rounded-full bg-orange-500/15 px-5 py-1.5 text-xl font-semibold text-orange-400 ring-1 ring-inset ring-orange-500/40 light:bg-orange-50 light:text-orange-800 light:ring-orange-600/45">Deck is empty · play out the remaining cards</span></p>
-    <% else %>
-      <p class="text-right text-xl text-gray-400 light:text-gray-600"><span class="font-display text-3xl font-bold text-white tabular-nums light:text-gray-900"><%= game.deck.size %></span> cards left in the deck</p>
-    <% end %>
+    <p class="text-right text-xl text-gray-400 light:text-gray-600"><span class="font-display text-3xl font-bold text-white tabular-nums light:text-gray-900"><%= game.deck.size %></span> cards left in the deck</p>
     <%# Cards take the largest size at which cards / 3 columns fit the play area's width and 3 rows its height, never over 15rem tall (SPEC §10).
         The light card edge (DESIGN v6) sits on a span inside the wrapper, so it never meets the arrive outline. %>
     <div class="flex-1 min-h-0 [container-type:size] [--gap:24px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">

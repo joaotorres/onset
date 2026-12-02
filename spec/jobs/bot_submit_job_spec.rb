@@ -40,7 +40,7 @@ RSpec.describe BotSubmitJob do
   it "never leaves a bot in any vote" do
     described_class.perform_now(claim)
     game.reload
-    expect(game.no_set_voters + game.end_game_voters).not_to include(bot.id)
+    expect(game.no_set_voters).not_to include(bot.id)
     expect(game.no_set_refuser_id).not_to eq(bot.id)
   end
 end

@@ -20,7 +20,6 @@ Rails.application.routes.draw do
     resource :no_set, only: [:create, :update, :destroy] do
       post :refuse
     end
-    resource :end_game, only: [:create]
   end
 
   mount ActionCable.server => "/cable"

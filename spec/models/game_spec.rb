@@ -226,41 +226,6 @@ RSpec.describe Game do
     end
   end
 
-  describe "#vote_end_game!" do
-    let(:game) {
-      Game.create!.tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: [], discard: []) }
-    }
-    let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
-    let!(:bob) { create_player(game, name: "Bob", last_seen_at: Time.current) }
-
-    it "records the vote and ends the room once every active player has voted" do
-      expect(game.vote_end_game!(alice)).to eq(game)
-      expect(game.reload.end_game_voters).to eq([alice.id])
-      expect(game).to be_playing
-
-      game.vote_end_game!(bob)
-      expect(game.reload).to be_ended
-    end
-
-    context "while a claim runs" do
-      it "is ignored: nil, the vote not recorded, the room still playing" do
-        game.try_claim!(alice)
-        expect(game.vote_end_game!(bob)).to be_nil
-        expect(game.reload.end_game_voters).to eq([])
-        expect(game).to be_playing
-      end
-
-      it "is ignored even when it would be the last vote" do
-        game.vote_end_game!(bob)
-        game.try_claim!(bob)
-        expect(game.vote_end_game!(alice)).to be_nil
-        expect(game.reload.end_game_voters).to eq([bob.id])
-        expect(game).to be_playing
-        expect(game.claim_player_id).to eq(bob.id)
-      end
-    end
-  end
-
   describe "#call_no_set!" do
     let(:game) { Game.create!.tap(&:start!) }
     let(:player) { create_player(game, name: "Alice", last_seen_at: Time.current) }
@@ -387,6 +352,32 @@ RSpec.describe Game do
       game.resolve_no_set!
       game.reload
       expect(game.deck).to be_empty
+    end
+
+    it "ends the game when the deal takes the last cards, even with a Set among the new cards" do
+      game.update!(board: (0..11).to_a, deck: [12, 13, 14])
+      game.resolve_no_set!
+      game.reload
+      expect(Card.any_set_on?(game.board_cards)).to be true
+      expect(game).to be_ended
+    end
+
+    it "ends a room already playing with an empty deck" do
+      game.update!(deck: [])
+      game.resolve_no_set!
+      expect(game.reload).to be_ended
+    end
+
+    it "keeps a standard game going while cards are left in the deck, a Set on the board or not" do
+      game.update!(board: (0..11).to_a, deck: [12, 13, 14, 15])
+      game.resolve_no_set!
+      expect(game.reload).to be_playing
+    end
+
+    it "keeps playing on a board of 18 with cards left in the deck" do
+      game.update!(board: (0..17).to_a, deck: (18..80).to_a)
+      game.resolve_no_set!
+      expect(game.reload).to be_playing
     end
   end
 

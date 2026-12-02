@@ -71,7 +71,8 @@ class Claim < ApplicationRecord
     drawn = game.deck.first(needed)
     new_board_final = new_board + drawn
 
-    game_ended = drawn.size < needed && !Card.any_set_on?(new_board_final.map { |id| Card.new(id) })
+    # The game ends in the update that deals the deck's last cards, whatever the board holds (§2 Game end).
+    game_ended = game.deck.drop(needed).empty?
 
     update!(result: :correct, card_ids: submitted_ids, resolved_at: Time.current)
     player.increment!(:score)

@@ -108,11 +108,6 @@ RSpec.describe "Ids on the controls inside every hook root", type: :request do
       expect(player_screen_ids).to include("set_button", "no_set_button")
     end
 
-    it "covers deck empty" do
-      game.update!(deck: [])
-      expect(player_screen_ids).to include("end_game_button")
-    end
-
     it "covers ended, on both screens" do
       game.update!(status: :ended)
       expect(big_screen_ids).to eq(["play_again_button"])

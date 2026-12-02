@@ -68,6 +68,50 @@ RSpec.describe Claim do
     end
   end
 
+  describe "#expire! on a Set that empties the deck (§2 Game end)" do
+    it "ends the game even when the new board holds a Set, the Set still scoring first" do
+      game.update!(deck: [12, 13, 14])
+      ids = set_ids(game)
+      judge(ids)
+      game.reload
+      expect(Card.any_set_on?(game.board_cards)).to be true
+      expect(game.deck).to be_empty
+      expect(game).to be_ended
+      expect(player.reload.score).to eq(1)
+    end
+
+    it "ends the game when the last cards are only part of the replacements" do
+      game.update!(deck: [12])
+      judge(set_ids(game))
+      expect(game.reload).to be_ended
+    end
+
+    it "does not end a standard game that leaves cards in the deck" do
+      game.update!(deck: [12, 13, 14, 15])
+      judge(set_ids(game))
+      expect(game.reload).to be_playing
+    end
+
+    it "does not end the game on a board of 15 with cards left in the deck, dealing nothing" do
+      game.update!(board: (0..14).to_a, deck: (15..80).to_a)
+      judge(set_ids(game))
+      expect(game.reload).to be_playing
+      expect(game.last_dealt).to eq([])
+    end
+
+    it "ends a room already playing with an empty deck at its next correct Set" do
+      game.update!(deck: [])
+      judge(set_ids(game))
+      expect(game.reload).to be_ended
+    end
+
+    it "ends a quick game when a deal empties the deck before anyone reaches 5" do
+      game.update!(mode: :quick, deck: [12, 13, 14])
+      judge(set_ids(game))
+      expect(game.reload).to be_ended
+    end
+  end
+
   describe "#expire! on three picks that do not form a Set" do
     it "marks the claim as wrong" do
       judge(non_set_ids(game))

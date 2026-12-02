@@ -1,13 +1,13 @@
 # 108: The game ends once the deck is empty
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog:
+Changelog: The game now ends as soon as the deck runs out, and the End game vote is gone.
 
 ## Request
 

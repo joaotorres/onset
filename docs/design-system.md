@@ -1,4 +1,4 @@
-# Onset design system, version 10
+# Onset design system, version 11
 
 The tokens, components and visual rules the views use, and the devices-first screens drawn for tickets 07, 08, 09 and 10, the No Set refusal drawn for ticket 21, the claim's Submit button drawn for ticket 37, the light theme, the settings menu and the two card palettes drawn for tickets 40 and 41, the static error pages drawn for ticket 42, the dark contrast shades drawn for ticket 46, the bots (the add-bot control and the bot mark) drawn for ticket 47, and the remove control and the big screen's long-name pills drawn for tickets 48 and 73. Kind: visual tickets wait for an entry under `## Changelog` that covers them (loop-rules gate 2).
 
@@ -64,7 +64,7 @@ Text
 
 Dark text ladder on `gray-950` (v7): primary 19.27:1, values 16.25:1, body 13.66:1, secondary 7.93:1 (6.99:1 on `gray-900`), muted 5.28:1. Muted stays a step apart from secondary rather than merging into `gray-400`, so the footer, the empty band, "No one yet" and a locked player's row stay quieter than labels and the deck line, and dark keeps the five steps light has.
 
-Meaning colors as fills with white text are the same in both themes: `blue-600`, `violet-600`, `purple-700`, `red-600`, `green-700`, `orange-700`. So is the claim fill, `yellow-400` with `gray-950` text.
+Meaning colors as fills with white text are the same in both themes: `blue-600`, `violet-600`, `purple-700`, `red-600`, `green-700`. So is the claim fill, `yellow-400` with `gray-950` text.
 
 Meaning colors as tinted panels. Light: the 50 tint, a 600 border or ring (yellow uses 500), text in 700 or 800
 
@@ -82,7 +82,6 @@ Meaning colors as tinted panels. Light: the 50 tint, a 600 border or ring (yello
 | Band, Correct | `green-500` 10%, `green-500` ring, `green-400` | `green-50`, `green-600` ring, `green-700` |
 | Band, Wrong / Time's up | `red-500` 10%, `red-500` ring, `red-400` | `red-50`, `red-600` ring, `red-700` |
 | Big screen Locked pill | `red-500` 15%, `red-400` | `red-100`, `red-700` |
-| Big screen Deck is empty pill | `orange-500` 15%, ring `orange-500/40`, `orange-400` | `orange-50`, ring `orange-600/45`, `orange-800` |
 | How to play rings and rows | `green-500/40`, `red-500/40` with a `red-500` 10% row, `blue-500` 10% panels with `blue-500/40`, `purple-800` ring | `green-600/45`, `red-600/45` with a `red-50` row, `blue-50` panels with `blue-600/35`, `purple-300` ring |
 
 Meaning colors as text
@@ -121,7 +120,7 @@ Disabled, rings, outlines and the rest
 
 ## Shared: Rules added in v2
 
-- White text on green uses `green-700` (`#15803D`); `green-600` is about 3.3:1, as with `orange-700`. I'm ready and Play again on the player screen
+- White text on green uses `green-700` (`#15803D`); `green-600` is about 3.3:1. I'm ready and Play again on the player screen
 - Filled purple pills (No Set, I agree, no Set) use `purple-700` with white text. The waiting text after agreeing is outlined `purple-500` with `purple-200` text
 - Card face `#FAFAFA` with a `#E5E5E5` border. Selected: a 4px `blue-400` ring and scale 0.95. Arrive: a 3px `green-400` ring. Light shades of both rings in Shared: Themes (v6)
 - Taken color swatch: the preset blended 30% over the page (`gray-950`, light `gray-50`) with the initial in `gray-300` (light `gray-700`), not opacity, which would fade the initial too
@@ -252,7 +251,6 @@ Each color means one thing everywhere:
 | purple | No Set. It used to be red; red now only means wrong or locked |
 | red | wrong claim, timeout, lockout |
 | green | ready, correct, start, play again (`green-700` for white text; `green-600` is only about 3.3:1) |
-| orange | deck empty and the End game vote (`orange-700` for white text; `orange-600` is only about 3.3:1) |
 
 Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip and podium bars.
 
@@ -299,7 +297,7 @@ ERB partials, no component library.
 ### players/controller/_small_ring
 - `players/controller/_small_ring`: countdown ring with seconds, any size
 ### players/controller/_secondary_action
-- `players/controller/_secondary_action`: the pill under SET!: No Set, the End game vote, or during a No Set countdown I agree, no Set (filled purple) or the waiting text (outlined purple). v4 variants:
+- `players/controller/_secondary_action`: the pill under SET!: No Set, or during a No Set countdown I agree, no Set (filled purple) or the waiting text (outlined purple). v4 variants:
   - refusal pair, while the player may refuse: two equal pills side by side, There's a Set on the left (outlined, 2px `purple-400` border, no fill, white bold text), I agree, no Set on the right (filled `purple-700`, white text). The pair fills its column: portrait the status slot's width (351px at 375, 8px gap, 16px labels), landscape the 9rem column (two 69×44 pills, 6px gap, 13px labels on two lines), computer 248×46 (two 120px pills, 8px gap, 15px labels). SET! does not move. Once this board's refusal is used, the lone I agree, no Set sits as before (220×44 in portrait, centered)
   - blocked No Set, after a refusal: the No Set pill at its usual size (portrait 220×44, landscape 144×44, computer 248×46), disabled, `purple-700` at 35% with `purple-200` text, "No Set in 12 s" with the seconds in display type. The block's seconds show only here, not in the status panel
   - disabled No Set while someone else claims (v6): the same look as blocked No Set, "No Set", in both themes (Shared: Rules added in v6). Light: `purple-100` with `purple-700` text
@@ -472,7 +470,7 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 - Portrait, top to bottom: the scoreboard, the board at full width, the status slot (64px, empty in idle), the 128×128 SET! slot and its pill
 - Landscape: the board on the left, a 9rem action column (status panel, SET!, pill), a scores column
 - Computer: the board on the left; a 248px side column with the scoreboard stacked above the status panel, SET! and its pill
-- Deck: "N cards left in the deck" with the board, or an orange "Deck is empty" pill
+- Deck: "N cards left in the deck" with the board
 - Claiming (mine): portrait, the claim bar takes the status slot and the 3-slot tray and Submit replace SET! and its pill. Landscape and computer: one yellow block replaces the panel and SET!, and Submit takes the pill slot (v5)
 - Portrait tray (v5): a 128px row of three 72×101 slots, 14px apart, above the 44px pill slot holding Submit, 4px between, 176px in all, the height SET! and its pill take, so nothing else moves. An empty slot is a dashed `gray-700` box with its number (1, 2, 3) centred in display type, 24px/700 (`text-2xl`), in muted text (dark `#7C8390` since v7, light `gray-500`); a filled slot shows the picked card. Slots fill in pick order
 - Submitted (v5): the board's cards are disabled, the three picks keep the selected ring, the tray and the n/3 count stay as at 3/3, the countdown ring keeps draining and Submit shows its submitted state. The board never dims, at 3 picks or after the tap
@@ -531,6 +529,7 @@ None
 
 ## Changelog
 
+- v11, 2026-12-02: ticket 108, parts removed, nothing added: the game ends as the deck empties, so the Deck is empty pills (the big screen's row in the meaning fills, the player screen's deck line), the End game vote in `players/controller/_secondary_action` and the orange meaning row with `orange-700` in the meaning fills are gone (Shared: Rules, Components, Screens > Player screen).
 - v10, 2026-11-30: ticket 97, the records corrected to the build, nothing new designed: Waiting pills give the up-to-6 pill's steps as built (48px with 12px gaps under 900px, 44px under 768px, rows 6px apart under 800px) and the 1440×900 row's 44px pill for 7 or 8 players runs from 820px to 1009px tall (Screens > Big screen).
 - v10, 2026-11-30: ticket 91, the records corrected to the build, nothing new designed: the play scoreboard's locked entry no longer says the bot mark and "you" take its color, since the play scoreboard shows no "you" and a bot is never locked (Components > Bot mark).
 - v10, 2026-11-24: ticket 48, the remove control: an "×" icon button on a bot's big screen pill and on a bot's row in the host's own waiting roster, last after the ✓, transparent at rest in secondary text, a raised borderless fill and primary glyph on hover (where the device hovers), the focus outline on keyboard focus, never red or green, at 44, 36 and 28px on the big screen and 28, 26 and 32px on the host's roster in portrait, landscape and computer, all at least 24px (Components > Remove control, Shared: Rules added in v10, Screens > Big screen, Screens > Player screen, Waiting); the one-person state after a removal; six boards in both themes.

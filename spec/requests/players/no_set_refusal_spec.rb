@@ -135,14 +135,6 @@ RSpec.describe "Players" do
           expect(set.ancestors("form").first["action"]).to eq(game_claims_path(game.code))
         end
 
-        it "shows the End game vote instead of the pill once the deck is empty, the panel staying" do
-          game.update!(deck: [])
-          show
-          expect(pill_slot.text).to include("End game")
-          expect(pill_slot.text).not_to include("No Set in")
-          expect(status_slot.text.squish).to include("Cat says there's a Set")
-        end
-
         it "shows a locked-out player the refused panel, the lockout ring and the blocked pill" do
           me.update!(locked_until: 5.seconds.from_now)
           show

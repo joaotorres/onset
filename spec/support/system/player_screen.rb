@@ -6,7 +6,6 @@ module PlayerScreenStates
   # Each runs inside the example, so it sees game, me, other and resolve.
   ALL = {
     "idle" => proc {},
-    "deck empty" => proc { game.update!(deck: []) },
     "claiming (mine)" => proc { game.try_claim!(me) },
     "someone else claiming" => proc { game.try_claim!(other) },
     "No Set countdown" => proc { game.call_no_set!(other) },
@@ -185,7 +184,7 @@ RSpec.shared_examples "fits the computer screen" do |*names|
 end
 
 RSpec.shared_examples "centres the footer on the board" do |width, height|
-  ["idle", "claiming (mine)", "No Set countdown", "deck empty"].each do |name|
+  ["idle", "claiming (mine)", "No Set countdown"].each do |name|
     it "centres the footer on the board at #{width}x#{height} while #{name}" do
       resize(width, height)
       play_state(name)

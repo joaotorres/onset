@@ -6,6 +6,6 @@ RSpec.describe "Player screen during play, landscape", type: :system do
   context "with 8 players and 18 cards" do
     include_context "player screen with 8 players and 18 cards", 667, 375
 
-    include_examples "fits the landscape screen", "idle", "deck empty"
+    include_examples "fits the landscape screen", "idle"
   end
 end

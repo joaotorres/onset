@@ -3,19 +3,13 @@ require "rails_helper"
 RSpec.describe "Realtime sync", type: :system do
   include_context "realtime sync"
 
-  # Regression: phone actions used to redirect, and the page reload dropped the
-  # phone's stream subscription for ~500 ms. A second vote landing in that window
-  # left the first voter stuck on "Voted to end".
-  it "both phones see game over when the end game votes land back to back" do
-    Game.find_by!(code: @code).update!(deck: [])
-    on("phone1") { expect(page).to have_button("End game") }
-    on("phone2") { expect(page).to have_button("End game") }
-
-    on("phone1") do
-      click_button "End game"
-      expect(page).to have_content("Voted to end")
-    end
-    on("phone2") { click_button "End game" }
+  # A Set that deals the deck's last cards ends the game (§2 Game end): both phones
+  # and no vote, so no screen ever waits on a vote.
+  it "both phones see game over when a Set empties the deck" do
+    game = Game.find_by!(code: @code)
+    game.update!(board: (0..11).to_a, deck: [12, 13, 14], discard: [])
+    claim = game.try_claim!(game.players.find_by!(name: "Alice"))
+    claim.submit!(set_ids(game.reload))
 
     on("phone1") { expect(page).to have_content(/game over/i) }
     on("phone2") { expect(page).to have_content(/game over/i) }

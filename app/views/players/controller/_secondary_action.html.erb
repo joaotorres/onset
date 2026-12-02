@@ -1,5 +1,5 @@
 <%# The pill under SET!: No Set, the agree vote during a No Set countdown (beside There's a Set while the player may refuse),
-    No Set blocked after a refusal, or the End game vote once the deck is empty.
+    or No Set blocked after a refusal.
     Filled purple pills are purple-700 with white text in every layout. %>
 <% size = "h-11 rounded-full portrait:max-lg:w-[220px] landscape:max-lg:w-full landscape:max-lg:px-2 lg:h-[46px] lg:w-full lg:text-base" %>
 <% pill = "#{size} font-bold text-white" %>
@@ -29,18 +29,6 @@
     <%= button_to "I agree, no Set", game_no_set_path(game.code), method: :post,
           form_class: "contents", id: "agree_no_set_button", data: {turbo_submits_with: "…"},
           class: "#{pill} bg-purple-700 hover:bg-purple-600 active:scale-95 transition" %>
-  <% end %>
-<% elsif game.deck.empty? %>
-  <% count = "Deck empty · #{game.end_game_voters.size}/#{game.players.select(&:active?).size} voted" %>
-  <% if game.end_game_voters.include?(player.id) %>
-    <p class="<%= outlined %> flex flex-col gap-0 border-orange-700 leading-tight text-orange-300 light:text-orange-800">Voted to end<span class="text-[11px] font-medium"><%= count %></span></p>
-  <% else %>
-    <%= button_to game_end_game_path(game.code), method: :post,
-          form_class: "contents", id: "end_game_button", data: {turbo_submits_with: "…"},
-          class: "#{pill} flex flex-col items-center justify-center leading-tight bg-orange-700 hover:bg-orange-600 active:scale-95 transition" do %>
-      <span class="text-[15px]">End game</span>
-      <span class="text-[11px] font-medium text-orange-50"><%= count %></span>
-    <% end %>
   <% end %>
 <% elsif game.no_set_blocked? %>
   <% left = [(game.no_set_refused_at + Game::NO_SET_TIMEOUT.seconds - Time.current).ceil, 0].max %>

@@ -28,11 +28,8 @@ module TrackingHelper
   end
 
   def end_reason(game)
-    active_ids = game.players.select(&:active?).map(&:id)
     if game.quick? && game.standings.first.score >= Game::QUICK_WIN_SCORE
       "quick_win"
-    elsif active_ids.any? && (active_ids - game.end_game_voters).empty?
-      "vote"
     else
       "deck_exhausted"
     end

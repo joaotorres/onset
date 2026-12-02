@@ -61,7 +61,6 @@ class Game < ApplicationRecord
         no_set_caller_id: nil,
         no_set_started_at: nil,
         no_set_voters: [],
-        end_game_voters: [],
         start_voters: [],
         last_dealt: [],
         **CLEAR_REFUSAL
@@ -107,7 +106,7 @@ class Game < ApplicationRecord
     players.to_a.count { |p| !ready?(p) }
   end
 
-  # 2 or more players, bots included, at least one a person: nobody else could call No Set or vote to end.
+  # 2 or more players, bots included, at least one a person: nobody else could call No Set.
   def startable?
     people, bots = players.to_a.partition { |p| !p.bot? }
     people.any? && people.size + bots.size >= 2
@@ -261,21 +260,6 @@ class Game < ApplicationRecord
     end
   end
 
-  def vote_end_game!(player)
-    with_lock do
-      return nil unless playing? && deck.empty?
-      return nil if claim_active?
-      return self if end_game_voters.include?(player.id)
-
-      new_voters = end_game_voters + [player.id]
-      active_ids = players.select(&:active?).map(&:id)
-      game_ends = active_ids.any? && (active_ids - new_voters).empty?
-
-      update!(end_game_voters: new_voters, status: game_ends ? :ended : :playing)
-      self
-    end
-  end
-
   def cancel_no_set!
     update!(no_set_caller_id: nil, no_set_started_at: nil, no_set_voters: [])
   end
@@ -286,8 +270,6 @@ class Game < ApplicationRecord
     new_board = board + drawn
     new_deck = deck.drop(can_add)
 
-    game_ended = new_deck.empty? && !Card.any_set_on?(new_board.map { |id| Card.new(id) })
-
     update!(
       board: new_board,
       deck: new_deck,
@@ -295,7 +277,7 @@ class Game < ApplicationRecord
       no_set_started_at: nil,
       no_set_voters: [],
       last_dealt: drawn,
-      status: game_ended ? :ended : :playing,
+      status: new_deck.empty? ? :ended : :playing,
       **CLEAR_REFUSAL
     )
     ClearLastDealtJob.set(wait: 3.seconds).perform_later(self, drawn) if drawn.any?

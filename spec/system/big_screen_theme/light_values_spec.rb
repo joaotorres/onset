@@ -44,10 +44,6 @@ RSpec.describe "Big screen light values", type: :system do
     game.call_no_set!(players.first)
     expect(page).to have_content("called No Set")
     expect(style("#announcement > div", "background-color")).to eq(color("purple-50"))
-
-    game.update!(deck: [], no_set_caller_id: nil, no_set_started_at: nil)
-    pill = find("#board span", text: "Deck is empty")
-    expect(style_of(pill, "background-color")).to eq(color("orange-50"))
   end
 
   it "takes the light values when the game ends" do

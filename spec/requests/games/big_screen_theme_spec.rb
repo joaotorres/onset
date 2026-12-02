@@ -47,10 +47,6 @@ RSpec.describe "Big screen and the theme cookie" do
     },
     "correct" => -> { flash!(:correct) },
     "wrong" => -> { flash!(:wrong) },
-    "deck empty" => -> {
-      game.start!
-      game.update!(deck: [])
-    },
     "ended" => -> {
       alice.update!(score: 3)
       game.update!(status: :ended)

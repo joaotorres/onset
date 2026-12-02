@@ -41,10 +41,10 @@ RSpec.describe "Games" do
       expect(status.text).to include("#{game.deck.size} cards left in the deck")
     end
 
-    it "shows an orange Deck is empty pill once the deck runs out" do
+    it "shows no Deck is empty pill, even for a room left with an empty deck" do
       game.update!(deck: [])
-      pill = status.css("span").find { |n| n.text.strip == "Deck is empty" }
-      expect(pill["class"]).to include("bg-orange-700")
+      expect(status.text).to include("0 cards left in the deck")
+      expect(status.text).not_to include("Deck is empty")
     end
 
     it "outlines the cards dealt by the last replace" do
@@ -84,12 +84,11 @@ RSpec.describe "Games" do
       expect(no_set.map { |b| b["disabled"] }).to all(be_nil)
     end
 
-    it "keeps the End game vote enabled while locked out with the deck empty" do
+    it "offers no End game vote with the deck empty, only No Set" do
       game.update!(deck: [])
-      alice.update!(locked_until: 5.seconds.from_now)
-      end_game = buttons(status, "End game")
-      expect(end_game).not_to be_empty
-      expect(end_game.map { |b| b["disabled"] }).to all(be_nil)
+      expect(buttons(status, "End game")).to be_empty
+      expect(status.text).not_to include("Deck empty")
+      expect(buttons(status, "No Set")).not_to be_empty
     end
 
     it "offers no No Set during the player's own claim" do
