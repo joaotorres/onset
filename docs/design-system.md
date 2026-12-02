@@ -315,7 +315,7 @@ ERB partials, no component library.
   - claim bar: `yellow-400`, ring, "Your SET!", "Tap 3 cards", n/3
   - someone else claiming: `gray-900` with a `yellow-400` border, "Alex is calling SET!"
   - No Set: `purple-950` with a `purple-500` border, ring, "No Set called by Alex", "n/m agreed"
-  - locked out: `red-950` with a `red-600` border, "Wrong! −1" or "Time's up! −1", `animate-shake`
+  - locked out: `red-950` with a `red-600` border, "Wrong! −1" or "Time's up! −1", the "−1" only when a point was lost (SPEC §8 Player screen, state 6), `animate-shake`
   - refused (v4): `gray-900` with a `purple-500` border, laid out as someone else claiming in each layout: the refuser's dot, the name bold and "says there's a Set" in `gray-300`. No ring. `gray-900`, not `purple-950`, so it does not read as a call still running
   - idle: empty, the slot keeps its size
 ### players/controller/_found_banner

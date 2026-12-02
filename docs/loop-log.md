@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 111: ready, normal, blocked by 106, SPEC §8 Player screen state 6 shows "−1" only when the claim was penalized, five Decided lines. Next: build after 106.
 - 2026-12-02  triage 108: ready, normal, SPEC §2 Game end now ends the game in the deal that empties the deck and retires the End game vote and Deck is empty pills, eight Decided lines. Next: build.
 - 2026-12-02  triage 107: ready, big screen cards sized by the play area's width and height, SPEC §10 Component, four Decided lines. Next: build.
 - 2026-12-02  request 111: filed from 106's deferral, player lockout panel shows −1 only when a point was lost, behavioural. Next: triage.
