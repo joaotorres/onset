@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 116: ready, seven Decided lines; SPEC Settings menu gains The year, Routes gains POST /display_preferences and its rate limit. Next: build.
 - 2026-12-02  triage 115: ready, four Decided lines; SPEC How a bot plays and BotMoveJob: a bot's own Set restarts only that bot's timer. Next: build.
 - 2026-12-02  triage 48: ready, three Decided lines; SPEC Removing a bot gains Keyboard focus (the design's focus proposal accepted). Next: build once 70 and 90 are done.
 - 2026-12-02  design-brief 104, 105, 109, 110: spec gap, 3 questions on 104, 3 on 105, 5 on 109, 5 on 110; 48 left out, its design is done (v10). Next: triage.
