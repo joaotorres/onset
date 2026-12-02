@@ -19,7 +19,10 @@ class Card
     end
   end
 
-  def self.any_set_on?(cards)
-    cards.combination(3).any? { |trio| valid_set?(*trio) }
+  # The one Set scan: every Set among the cards, in combination(3) order, lazily.
+  def self.sets_among(cards)
+    cards.combination(3).lazy.select { |trio| valid_set?(*trio) }
   end
+
+  def self.any_set_on?(cards) = sets_among(cards).any?
 end

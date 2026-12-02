@@ -9,15 +9,6 @@ RSpec.describe Claim do
   let(:player) { create_player(game, name: "Alice") }
   let(:claim) { game.try_claim!(player) }
 
-  # Find a valid set on the board so tests are deterministic
-  def find_set_on_board
-    game.board_cards.combination(3).find { |trio| Card.valid_set?(*trio) }.map(&:id)
-  end
-
-  def find_non_set_on_board
-    game.board_cards.combination(3).find { |trio| !Card.valid_set?(*trio) }.map(&:id)
-  end
-
   # The claim is judged when its time runs out (§11): pick, then expire.
   def judge(ids)
     claim.pick!(ids)
@@ -26,51 +17,51 @@ RSpec.describe Claim do
 
   describe "#expire! on three picks that form a Set" do
     it "marks the claim as correct" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(claim.reload).to be_correct
     end
 
     it "increments the player score by 1" do
-      expect { judge(find_set_on_board) }
+      expect { judge(set_ids(game)) }
         .to change { player.reload.score }.by(1)
     end
 
     it "removes the 3 cards from the board" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       judge(ids)
       expect(game.reload.board).not_to include(*ids)
     end
 
     it "deals replacement cards so the board stays at 12" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload.board.size).to eq(12)
     end
 
     it "records the replacement cards as just dealt" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload.last_dealt).to eq([12, 13, 14])
     end
 
     it "deals nothing new when the board had more than 12 cards" do
       game.update!(board: (0..14).to_a, deck: (15..80).to_a)
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload.last_dealt).to eq([])
     end
 
     it "moves submitted cards to discard" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       judge(ids)
       expect(game.reload.discard).to include(*ids)
     end
 
     it "releases the claim lock on the game" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload.claim_player_id).to be_nil
     end
 
     it "clears this board's No Set refusal" do
       game.update!(no_set_refuser_id: player.id, no_set_refused_at: Time.current)
-      judge(find_set_on_board)
+      judge(set_ids(game))
       game.reload
       expect(game.no_set_refuser_id).to be_nil
       expect(game.no_set_refused_at).to be_nil
@@ -79,25 +70,25 @@ RSpec.describe Claim do
 
   describe "#expire! on three picks that do not form a Set" do
     it "marks the claim as wrong" do
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(claim.reload).to be_wrong
     end
 
     it "decrements the player score by 1" do
       player.update!(score: 3)
-      expect { judge(find_non_set_on_board) }
+      expect { judge(non_set_ids(game)) }
         .to change { player.reload.score }.by(-1)
     end
 
     it "does not reduce score below zero" do
       player.update!(score: 0)
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(player.reload.score).to eq(0)
     end
 
     it "locks the player out for the claim time" do
       freeze_time
-      expect { judge(find_non_set_on_board) }.to have_enqueued_job(UnlockBroadcastJob)
+      expect { judge(non_set_ids(game)) }.to have_enqueued_job(UnlockBroadcastJob)
         .with(player).at(Game::CLAIM_TIMEOUT.seconds.from_now)
       expect(player.reload).to be_locked
       expect(player.locked_until).to eq(Game::CLAIM_TIMEOUT.seconds.from_now)
@@ -105,12 +96,12 @@ RSpec.describe Claim do
 
     it "does not change the board" do
       board_before = game.board.dup
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(game.reload.board).to eq(board_before)
     end
 
     it "releases the claim lock on the game" do
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(game.reload.claim_player_id).to be_nil
     end
   end
@@ -161,14 +152,14 @@ RSpec.describe Claim do
 
     it "is not shown for a wrong claim at score 0" do
       player.update!(score: 0)
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(claim.reload).not_to be_penalized
       expect(announcement_for(claim)).not_to include("−1")
     end
 
     it "is shown for a wrong claim at score 2" do
       player.update!(score: 2)
-      judge(find_non_set_on_board)
+      judge(non_set_ids(game))
       expect(claim.reload).to be_penalized
       expect(announcement_for(claim)).to include("−1")
     end
@@ -188,13 +179,13 @@ RSpec.describe Claim do
 
     it "ends the game when a player reaches 5 points" do
       player.update!(score: 4)
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload).to be_ended
     end
 
     it "does not end the game if the player has fewer than 5 points" do
       player.update!(score: 2)
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload).to be_playing
     end
   end
@@ -209,7 +200,7 @@ RSpec.describe Claim do
     end
 
     it "stores three picks that form a Set without judging them" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       expect { claim.pick!(ids) }.not_to change { player.reload.score }
       expect(claim.reload).to be_pending
       expect(claim.card_ids).to eq(ids)
@@ -239,19 +230,19 @@ RSpec.describe Claim do
     end
 
     it "is a no-op on an already-resolved claim" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect { claim.pick!([3]) }.not_to change { claim.reload.card_ids }
     end
   end
 
   describe "#expire! judging the picks it finds" do
     it "sets the flash on a correct Set" do
-      judge(find_set_on_board)
+      judge(set_ids(game))
       expect(game.reload.flash_claim_id).to eq(claim.id)
     end
 
     it "sets the flash and schedules the unlock broadcast on a wrong Set" do
-      expect { judge(find_non_set_on_board) }.to have_enqueued_job(UnlockBroadcastJob)
+      expect { judge(non_set_ids(game)) }.to have_enqueued_job(UnlockBroadcastJob)
       expect(game.reload.flash_claim_id).to eq(claim.id)
       expect(player.reload.locked_until).to be_within(1.second).of(Game::CLAIM_TIMEOUT.seconds.from_now)
     end
@@ -265,7 +256,7 @@ RSpec.describe Claim do
 
   describe "#submit!" do
     it "judges a submitted Set at once, as expiry would" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       claim.submit!(ids)
       expect(claim.reload).to be_correct
       expect(claim.card_ids).to eq(ids)
@@ -278,7 +269,7 @@ RSpec.describe Claim do
 
     it "judges a submitted non-Set as wrong with the lockout" do
       player.update!(score: 2)
-      ids = find_non_set_on_board
+      ids = non_set_ids(game)
       claim.submit!(ids)
       expect(claim.reload).to be_wrong
       expect(claim.card_ids).to eq(ids)
@@ -288,7 +279,7 @@ RSpec.describe Claim do
     end
 
     it "judges the submitted selection, not the stored picks" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       claim.pick!((game.board - ids).first(2))
       claim.submit!(ids)
       expect(claim.reload).to be_correct
@@ -296,7 +287,7 @@ RSpec.describe Claim do
     end
 
     it "ignores a selection that is not 3 distinct board cards" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       [ids.first(2), ids + [ids.first], [ids[0], ids[0], ids[1]], [ids[0], ids[1], 50], nil, [], ["a", 1, 2]].each do |bad|
         claim.submit!(bad)
         expect(claim.reload).to be_pending
@@ -308,24 +299,24 @@ RSpec.describe Claim do
 
     it "ignores a submit once the claim is no longer pending" do
       claim.expire!
-      expect { claim.submit!(find_set_on_board) }.not_to change { [claim.reload.attributes, player.reload.score] }
+      expect { claim.submit!(set_ids(game)) }.not_to change { [claim.reload.attributes, player.reload.score] }
       expect(claim).to be_expired
     end
 
     it "ignores a second submit" do
-      ids = find_set_on_board
+      ids = set_ids(game)
       claim.submit!(ids)
-      expect { claim.submit!(find_non_set_on_board) }.not_to change { [claim.reload.attributes, player.reload.score, game.reload.board] }
+      expect { claim.submit!(non_set_ids(game)) }.not_to change { [claim.reload.attributes, player.reload.score, game.reload.board] }
     end
 
     it "leaves nothing for ExpireClaimJob to judge after a submit" do
-      claim.submit!(find_set_on_board)
+      claim.submit!(set_ids(game))
       expect { ExpireClaimJob.new.perform(claim) }.not_to change { [claim.reload.attributes, player.reload.score, game.reload.board] }
     end
 
     it "holds the game lock while judging" do
       expect(claim.game).to receive(:with_lock).and_call_original
-      claim.submit!(find_set_on_board)
+      claim.submit!(set_ids(game))
     end
   end
 
@@ -333,12 +324,12 @@ RSpec.describe Claim do
   describe "a claim that is not the room's current one" do
     shared_examples "an ignored claim" do
       it "ignores submit! with a valid Set" do
-        expect { claim.submit!(find_set_on_board) }.not_to change { state }
+        expect { claim.submit!(set_ids(game)) }.not_to change { state }
         expect(claim).to be_pending
       end
 
       it "ignores submit! with a wrong selection" do
-        expect { claim.submit!(find_non_set_on_board) }.not_to change { state }
+        expect { claim.submit!(non_set_ids(game)) }.not_to change { state }
         expect(claim).to be_pending
       end
 
@@ -350,7 +341,7 @@ RSpec.describe Claim do
 
     shared_examples "an ignored claim when superseded" do
       it "still judges the newer claim" do
-        ids = find_set_on_board
+        ids = set_ids(game)
         claim.submit!(ids)
         newer.pick!(ids.first(2))
         expect(newer.reload.card_ids).to eq(ids.first(2))

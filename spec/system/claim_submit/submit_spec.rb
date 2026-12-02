@@ -8,7 +8,7 @@ RSpec.describe "Submitting a claim", type: :system do
 
     it "sends the three picks at once, freezes the screen and shows the found Set" do
       claim = claim!
-      ids = set_ids
+      ids = set_ids(game)
       hold_requests!
       ids.each { |id| tap(id) }
       submit_button.click
@@ -40,7 +40,7 @@ RSpec.describe "Submitting a claim", type: :system do
 
     it "shows the locked-out state after a wrong submit" do
       claim = claim!
-      non_set_ids.each { |id| tap(id) }
+      non_set_ids(game).each { |id| tap(id) }
       submit_button.click
       expect(page).to have_content("Wrong! −1")
       expect(page).to have_css("button[aria-label='SET! locked']")

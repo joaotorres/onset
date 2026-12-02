@@ -13,7 +13,7 @@ RSpec.describe BotMoveJob do
 
   def latest = bot.reload.bot_timer
 
-  def sets_on_board = game.reload.board_cards.combination(3).select { |t| Card.valid_set?(*t) }.map { |t| t.map(&:id) }
+  def sets_on_board = Card.sets_among(game.reload.board_cards).map { |t| t.map(&:id) }.to_a
 
   it "claims for the bot with a random Set on the board when it is the latest draw" do
     described_class.perform_now(bot, latest)
@@ -66,11 +66,7 @@ RSpec.describe BotMoveJob do
   end
 
   it "does nothing with no Set on the board" do
-    # Greedy: take each card that makes no Set with two already taken.
-    no_set_board = (0..80).each_with_object([]) do |id, taken|
-      taken << id unless taken.combination(2).any? { |a, b| Card.valid_set?(Card.new(a), Card.new(b), Card.new(id)) }
-    end.first(12)
-    game.update!(board: no_set_board)
+    game.update!(board: set_free_ids.first(12))
     described_class.perform_now(bot, latest)
     expect(game.reload.claims).to be_empty
   end

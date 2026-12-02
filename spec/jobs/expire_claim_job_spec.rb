@@ -6,10 +6,6 @@ RSpec.describe ExpireClaimJob do
   }
   let(:player) { create_player(game, name: "Alice") }
 
-  def valid_set_ids
-    game.board_cards.combination(3).find { |trio| Card.valid_set?(*trio) }.map(&:id)
-  end
-
   describe "#perform" do
     it "expires a pending claim" do
       claim = game.try_claim!(player)
@@ -26,7 +22,7 @@ RSpec.describe ExpireClaimJob do
 
     it "is a no-op on an already-resolved claim" do
       claim = game.try_claim!(player)
-      claim.pick!(valid_set_ids)
+      claim.pick!(set_ids(game))
       claim.expire!
       board_after = game.reload.board.dup
       described_class.new.perform(claim)
@@ -36,13 +32,9 @@ RSpec.describe ExpireClaimJob do
   end
 
   describe "judging the picks" do
-    def non_set_ids
-      game.board_cards.combination(3).find { |trio| !Card.valid_set?(*trio) }.map(&:id)
-    end
-
     it "resolves three picks that form a Set as correct" do
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
       claim.pick!(ids)
       described_class.new.perform(claim)
 
@@ -58,7 +50,7 @@ RSpec.describe ExpireClaimJob do
       game.update!(mode: :quick)
       player.update!(score: Game::QUICK_WIN_SCORE - 1)
       claim = game.try_claim!(player)
-      claim.pick!(valid_set_ids)
+      claim.pick!(set_ids(game))
       described_class.new.perform(claim)
       expect(game.reload).to be_ended
     end
@@ -66,7 +58,7 @@ RSpec.describe ExpireClaimJob do
     it "resolves three picks that do not form a Set as wrong" do
       player.update!(score: 2)
       claim = game.try_claim!(player)
-      claim.pick!(non_set_ids)
+      claim.pick!(non_set_ids(game))
 
       expect { described_class.new.perform(claim) }.to have_enqueued_job(UnlockBroadcastJob)
       expect(claim.reload).to be_wrong
@@ -99,7 +91,7 @@ RSpec.describe ExpireClaimJob do
       end
 
       it "changes nothing with three picks that form a Set" do
-        claim.update_columns(card_ids: valid_set_ids)
+        claim.update_columns(card_ids: set_ids(game))
         expect { described_class.new.perform(claim) }.not_to change { state }
         expect(claim).to be_pending
       end

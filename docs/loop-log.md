@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 99: Card.sets_among (lazy) behind any_set_on? and BotMoveJob, spec/support/set_board.rb holds set_ids, non_set_ids, set_free_ids; Verification green. Next: build 100.
 - 2026-12-02  triage 98: split into 99 (the Set scan, SPEC Card block gains `sets_among`), 100 (request, model and job spec helpers) and 101 (system spec helpers, `SWEEP_HEIGHTS` from the CSS, the `CLAUDE.md` rule), chained, all low. Next: build 99.
 - 2026-12-02  request 98: filed 94's deferred follow-up (one home for the Set scan and the spec helpers still written twice), behavioural. Next: triage.
 - 2026-11-30  review 20261130-081833: deep, 12 tickets, no build flaw and no hard breach, 1 new pending decision (bots of different levels: only the fastest takes Sets) and 1 carried, 93's Changelog corrected, 1 follow-up deferred on 94 (duplicated Set scan and spec helpers). Next: file the follow-up, deploy when you like.

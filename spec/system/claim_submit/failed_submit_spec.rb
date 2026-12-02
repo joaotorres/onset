@@ -8,7 +8,7 @@ RSpec.describe "Submitting a claim", type: :system do
 
     it "gives the screen back at 3/3 when the submit never reaches the server" do
       claim = claim!
-      ids = set_ids
+      ids = set_ids(game)
       hold_requests!(fail_submits: true)
       ids.each { |id| tap(id) }
       submit_button.click
@@ -22,7 +22,7 @@ RSpec.describe "Submitting a claim", type: :system do
 
     it "gives the redrawn screen back at 3/3 when the submit fails after a redraw" do
       claim = claim!
-      ids = set_ids
+      ids = set_ids(game)
       hold_requests!(fail_submits: :held)
       ids.each { |id| tap(id) }
       submit_button.click

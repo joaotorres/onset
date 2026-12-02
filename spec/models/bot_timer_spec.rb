@@ -23,10 +23,6 @@ RSpec.describe "Bot timers" do
     game.update!(board: (0..11).to_a, deck: (12..80).to_a)
   end
 
-  def set_on_board = game.reload.board_cards.combination(3).find { |t| Card.valid_set?(*t) }.map(&:id)
-
-  def non_set_on_board = game.reload.board_cards.combination(3).find { |t| !Card.valid_set?(*t) }.map(&:id)
-
   it "is 0 for a person and for a bot that has not drawn" do
     bot = game.add_bot!("easy")
     expect([alice.reload.bot_timer, bot.reload.bot_timer]).to eq([0, 0])
@@ -105,12 +101,12 @@ RSpec.describe "Bot timers" do
 
       it "a correct claim" do
         claim = game.try_claim!(alice)
-        expect_raised_at_commit { claim.submit!(set_on_board) }
+        expect_raised_at_commit { claim.submit!(set_ids(game.reload)) }
       end
 
       it "a wrong claim" do
         claim = game.try_claim!(alice)
-        expect_raised_at_commit { claim.submit!(non_set_on_board) }
+        expect_raised_at_commit { claim.submit!(non_set_ids(game.reload)) }
       end
 
       it "a claim expiring" do
@@ -120,7 +116,7 @@ RSpec.describe "Bot timers" do
 
       it "a bot's own claim submitted by BotSubmitJob" do
         claim = game.try_claim!(bot)
-        claim.update!(card_ids: set_on_board)
+        claim.update!(card_ids: set_ids(game.reload))
         expect_raised_at_commit { BotSubmitJob.perform_now(claim) }
       end
 
@@ -169,7 +165,7 @@ RSpec.describe "Bot timers" do
           BotMoveJob.perform_now(bot, old_number)
         end
 
-        claim.submit!(set_on_board)
+        claim.submit!(set_ids(game.reload))
 
         expect(after_change[1]).to be_nil
         expect(claims_and_board).to eq(after_change)
@@ -209,7 +205,7 @@ RSpec.describe "Bot timers" do
       claim = game.try_claim!(alice)
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
 
-      claim.submit!(set_on_board)
+      claim.submit!(set_ids(game.reload))
 
       expect(bot_jobs.map { |j| j["arguments"].last }).to eq([bot, other].map { |b| b.reload.bot_timer })
     end
@@ -247,12 +243,12 @@ RSpec.describe "Bot timers" do
 
     it "a person's correct claim (a Set removed)" do
       claim = game.try_claim!(alice)
-      expect_new_draw { claim.submit!(set_on_board) }
+      expect_new_draw { claim.submit!(set_ids(game.reload)) }
     end
 
     it "a person's wrong claim" do
       claim = game.try_claim!(alice)
-      expect_new_draw { claim.submit!(non_set_on_board) }
+      expect_new_draw { claim.submit!(non_set_ids(game.reload)) }
     end
 
     it "a person's claim expiring" do
@@ -286,9 +282,9 @@ RSpec.describe "Bot timers" do
     it "not once the room ends" do
       game.update!(deck: [])
       claim = game.try_claim!(alice)
-      game.update!(board: set_on_board)
+      game.update!(board: set_ids(game.reload))
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
-      claim.submit!(set_on_board)
+      claim.submit!(set_ids(game.reload))
       expect(game.reload).to be_ended
       expect(bot_jobs).to be_empty
     end

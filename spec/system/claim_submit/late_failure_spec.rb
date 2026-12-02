@@ -8,7 +8,7 @@ RSpec.describe "Submitting a claim", type: :system do
 
     it "leaves a new claim's screen alone when the old claim's submit fails late" do
       claim = claim!
-      ids = set_ids
+      ids = set_ids(game)
       hold_requests!(fail_submits: :held)
       ids.each { |id| tap(id) }
       submit_button.click

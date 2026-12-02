@@ -33,10 +33,6 @@ RSpec.describe "In-game rate limits" do
     store.increment(["rate-limit", scope, name, by].compact.join(":"), n, expires_in: 1.minute)
   end
 
-  def valid_set_ids
-    game.board_cards.combination(3).find { |trio| Card.valid_set?(*trio) }.map(&:id)
-  end
-
   describe "claims" do
     before { play! }
 
@@ -46,17 +42,17 @@ RSpec.describe "In-game rate limits" do
       alice.post game_claims_path(game.code)
       expect(alice.response).to have_http_status(:no_content)
       claim = game.claims.last
-      alice.patch game_claim_path(game.code, claim), params: {card_ids: valid_set_ids.first(2)}
+      alice.patch game_claim_path(game.code, claim), params: {card_ids: set_ids(game).first(2)}
       expect(alice.response).to have_http_status(:no_content)
-      alice.patch game_claim_path(game.code, claim), params: {card_ids: valid_set_ids}
+      alice.patch game_claim_path(game.code, claim), params: {card_ids: set_ids(game)}
       expect(alice.response).to have_http_status(:no_content)
 
-      alice.patch game_claim_path(game.code, claim), params: {card_ids: valid_set_ids.first(1)}
+      alice.patch game_claim_path(game.code, claim), params: {card_ids: set_ids(game).first(1)}
       expect(alice.response).to have_http_status(:too_many_requests)
       expect(alice.response.body).to be_empty
-      expect(claim.reload.card_ids).to eq(valid_set_ids)
+      expect(claim.reload.card_ids).to eq(set_ids(game))
 
-      alice.post submit_game_claim_path(game.code, claim), params: {card_ids: valid_set_ids}
+      alice.post submit_game_claim_path(game.code, claim), params: {card_ids: set_ids(game)}
       expect(alice.response).to have_http_status(:too_many_requests)
       expect(claim.reload).to be_pending
     end

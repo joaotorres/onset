@@ -69,18 +69,37 @@ RSpec.describe Card do
     end
   end
 
+  describe ".sets_among" do
+    it "lists the 1080 Sets of the full deck, the first being cards 0, 1, 2" do
+      sets = Card.sets_among(Card.deck).to_a
+      expect(sets.size).to eq(1080)
+      expect(sets).to all(satisfy { |trio| Card.valid_set?(*trio) })
+      expect(sets.first.map(&:id)).to eq([0, 1, 2])
+    end
+
+    it "is empty for the greedy Set-free cards" do
+      expect(Card.sets_among(set_free_ids.map { |id| card(id) }).to_a).to be_empty
+    end
+
+    it "lists the Sets of 12 cards in combination(3) order" do
+      cards = (0..11).map { |id| card(id) }
+      by_hand = cards.combination(3).select { |trio| Card.valid_set?(*trio) }
+      expect(by_hand).not_to be_empty
+      expect(Card.sets_among(cards).map { |trio| trio.map(&:id) }.to_a).to eq(by_hand.map { |trio| trio.map(&:id) })
+    end
+
+    it "is lazy" do
+      expect(Card.sets_among(Card.deck)).to be_a(Enumerator::Lazy)
+    end
+  end
+
   describe ".any_set_on?" do
     it "returns true when the full deck is on the board" do
       expect(Card.any_set_on?(Card.deck)).to be true
     end
 
     it "returns false for a cap set" do
-      # Greedy maximal cap set: add each card (in id order) only if it creates no Set with existing pairs.
-      # In AG(4,3) the maximum cap has 20 elements; this greedy finds it deterministically.
-      cap_set = Card.deck.each_with_object([]) do |c, cap|
-        cap << c unless cap.combination(2).any? { |a, b| Card.valid_set?(a, b, c) }
-      end
-      expect(Card.any_set_on?(cap_set)).to be false
+      expect(Card.any_set_on?(set_free_ids.map { |id| card(id) })).to be false
     end
   end
 end

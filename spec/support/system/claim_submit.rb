@@ -41,10 +41,6 @@ RSpec.shared_context "claim submit" do
     claim
   end
 
-  def set_ids = game.board_cards.combination(3).find { |trio| Card.valid_set?(*trio) }.map(&:id)
-
-  def non_set_ids = game.board_cards.combination(3).find { |trio| !Card.valid_set?(*trio) }.map(&:id)
-
   def tap(id) = find("[data-card-id='#{id}']").click
 
   def submit_button = find("[data-card-selection-target='submit']", visible: true)
@@ -110,7 +106,7 @@ RSpec.shared_examples "keeps no page scroll during a claim" do |width, height|
     expect(page).to have_css("[data-card-id]", count: 18)
     expect(page).to have_css("[data-pill-slot] [data-card-selection-target='submit']", visible: true)
     expect(hint).to eq(["Tap 3 cards"])
-    set_ids.each { |id| tap(id) }
+    set_ids(game).each { |id| tap(id) }
     expect(hint).to eq(["Tap Submit"])
     expect(submit_button).not_to be_disabled
     expect(overflow).to eq([0, 0, 0])

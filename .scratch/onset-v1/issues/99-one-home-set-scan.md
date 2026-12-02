@@ -1,13 +1,13 @@
 # 99: One home for the Set scan
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: one method lists the Sets among some cards, shared by the game-end check and the bot, and the specs share one helper for a Set's ids.
 
 ## Request
 

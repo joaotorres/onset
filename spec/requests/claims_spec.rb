@@ -16,10 +16,6 @@ RSpec.describe "Claims" do
     game.reload.players.find_by!(name: name)
   end
 
-  def valid_set_ids
-    game.board_cards.combination(3).find { |trio| Card.valid_set?(*trio) }.map(&:id)
-  end
-
   describe "POST /games/:code/claims" do
     it "acquires a claim and answers 204 so the page is not reloaded" do
       sign_in
@@ -39,8 +35,7 @@ RSpec.describe "Claims" do
     it "ignores a claim from a locked-out player, still answering 204" do
       player = sign_in
       claim = game.try_claim!(player)
-      non_set_ids = game.board_cards.combination(3).find { |trio| !Card.valid_set?(*trio) }.map(&:id)
-      claim.pick!(non_set_ids)
+      claim.pick!(non_set_ids(game))
       claim.expire!
       expect(player.reload).to be_locked
 
@@ -116,7 +111,7 @@ RSpec.describe "Claims" do
     it "stores three picks that form a Set without judging them" do
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
 
       pick(claim, ids)
       expect(response).to have_http_status(:no_content)
@@ -149,7 +144,7 @@ RSpec.describe "Claims" do
       player = sign_in(name: "Alice")
       claim = game.try_claim!(player)
       sign_in(name: "Bob", color: "#2ECC71")  # switch cookie to Bob
-      pick(claim, valid_set_ids)
+      pick(claim, set_ids(game))
       expect(response).to have_http_status(:forbidden)
       expect(claim.reload.card_ids).to be_nil
       expect(claim).to be_pending
@@ -170,7 +165,7 @@ RSpec.describe "Claims" do
 
     it "answers 204 to a submit and changes nothing" do
       expect {
-        post submit_game_claim_path(game.code, leftover.id), params: {card_ids: valid_set_ids}, as: :json
+        post submit_game_claim_path(game.code, leftover.id), params: {card_ids: set_ids(game)}, as: :json
       }.not_to change { state }
       expect(response).to have_http_status(:no_content)
       expect(leftover).to be_pending
@@ -194,14 +189,10 @@ RSpec.describe "Claims" do
       end
     end
 
-    def non_set_ids
-      game.board_cards.combination(3).find { |trio| !Card.valid_set?(*trio) }.map(&:id)
-    end
-
     it "judges three cards that form a Set at once, as expiry does, and answers 204" do
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
 
       submit(claim, ids)
       expect(response).to have_http_status(:no_content)
@@ -222,7 +213,7 @@ RSpec.describe "Claims" do
       player.update!(score: 2)
       claim = game.try_claim!(player)
 
-      submit(claim, non_set_ids)
+      submit(claim, non_set_ids(game))
       expect(response).to have_http_status(:no_content)
       expect(claim.reload).to be_wrong
       expect(player.reload.score).to eq(1)
@@ -233,14 +224,14 @@ RSpec.describe "Claims" do
     it "floors the score at 0 on a wrong submit" do
       player = sign_in
       claim = game.try_claim!(player)
-      submit(claim, non_set_ids)
+      submit(claim, non_set_ids(game))
       expect(player.reload.score).to eq(0)
     end
 
     it "judges the submitted selection, not the stored picks" do
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
       claim.pick!((game.board - ids).first(2))
 
       submit(claim, ids, as: :form)
@@ -251,7 +242,7 @@ RSpec.describe "Claims" do
     it "ignores a selection that is not 3 distinct board cards, still answering 204" do
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
 
       [ids.first(2), ids + [(game.board - ids).first], [ids[0], ids[0], ids[1]], [ids[0], ids[1], 50], ["x", ids[0], ids[1]], nil].each do |bad|
         submit(claim, bad)
@@ -267,10 +258,10 @@ RSpec.describe "Claims" do
     it "ignores a submit once the claim is no longer pending, and the timer no-ops after a submit" do
       player = sign_in
       claim = game.try_claim!(player)
-      submit(claim, valid_set_ids)
+      submit(claim, set_ids(game))
       before = [claim.reload.attributes, player.reload.score, game.reload.board]
 
-      submit(claim, non_set_ids)
+      submit(claim, non_set_ids(game))
       expect(response).to have_http_status(:no_content)
       ExpireClaimJob.new.perform(claim)
       expect([claim.reload.attributes, player.reload.score, game.reload.board]).to eq(before)
@@ -280,7 +271,7 @@ RSpec.describe "Claims" do
       player = sign_in
       claim = game.try_claim!(player)
       ExpireClaimJob.new.perform(claim)
-      submit(claim, valid_set_ids)
+      submit(claim, set_ids(game))
       expect(response).to have_http_status(:no_content)
       expect(claim.reload).to be_expired
     end
@@ -289,7 +280,7 @@ RSpec.describe "Claims" do
       player = sign_in(name: "Alice")
       claim = game.try_claim!(player)
       sign_in(name: "Bob", color: "#2ECC71")
-      submit(claim, valid_set_ids)
+      submit(claim, set_ids(game))
       expect(response).to have_http_status(:forbidden)
       expect(claim.reload).to be_pending
       expect(claim.card_ids).to be_nil
@@ -299,7 +290,7 @@ RSpec.describe "Claims" do
     it "holds the game lock while judging" do
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
       expect_any_instance_of(Game).to receive(:with_lock).once.and_call_original
       submit(claim, ids)
       expect(claim.reload).to be_correct
@@ -310,7 +301,7 @@ RSpec.describe "Claims" do
 
       player = sign_in
       claim = game.try_claim!(player)
-      ids = valid_set_ids
+      ids = set_ids(game)
       submitted = capture_turbo_stream_broadcasts("game:#{game.code}") { submit(claim, ids) }
 
       other_game = Game.create!.tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: []) }

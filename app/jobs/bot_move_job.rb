@@ -11,8 +11,7 @@ class BotMoveJob < ApplicationJob
     game.with_lock do
       return unless bot.reload.bot_timer == number && game.playing?
 
-      set = game.board_cards.combination(3).select { |trio| Card.valid_set?(*trio) }
-        .sample(random: Player.bot_random)
+      set = Card.sets_among(game.board_cards).to_a.sample(random: Player.bot_random)
       return unless set
 
       claim = game.try_claim!(bot)
