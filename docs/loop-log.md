@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 109: filed from an idea shaped with the owner, a room option that hides points until the game ends, one Decided line, visual. Next: design pass.
 - 2026-12-02  request 108: filed, the game ends once the deck is empty, changing SPEC §2 Game end, behavioural. Next: triage.
 - 2026-12-02  request 107: filed, cards overlap the text when the window is resized, behavioural. Next: triage.
 - 2026-12-02  request 106: filed, a shorter lockout after a wrong Set for a player who already has points, behavioural. Next: triage.
