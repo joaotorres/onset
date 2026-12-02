@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority: high
 Feature:
@@ -37,3 +36,15 @@ Design gap: SPEC §11 says the claimer's picks are private and broadcast nothing
 **5.** Show a bot's three cards in its color for its 2 seconds, as a person's picks (recommended: a bot's claim shows on every screen as a person's)
 
 **6.** Show picks only for people, a bot's claim shows only its ring
+
+Decided: the big screen and every other player screen show the claimer's picks live, as a ring in the claimer's color on each picked card, from the first pick the server stores (SPEC §11 Everyone else sees the picks, live), because the request asks for players' picks in real time and a player screen stands alone without a big screen (§1). Instead of: the big screen only. The picks are game state, not personal data, and the other players are locked out of calling SET! while a claim runs, so seeing them gives no advantage.
+
+Decided: the claimer's own screen is unchanged, the blue selected ring, the tray and the n/3 count, and gets no pick broadcast (SPEC §11, §8 Player screen state 3), because blue is the selected-card color everywhere and a redraw of the claimer's screen would race the picks it has in flight. Instead of: ringing its own picks in its color too.
+
+Decided: the picks clear with the claim, when it is found, wrong or time's up, and the existing result banner, lockout and arrival outline take over as today (SPEC §11). Instead of: a separate lifetime for the picks.
+
+Decided: a bot's three cards show in its color for its 2 seconds, from the broadcast that opens its claim (SPEC §11, AI opponent How a bot plays), because a bot is a player everywhere else and its claim already holds the three cards at once. Instead of: showing only its ring.
+
+Decided: a pick request that changes the stored picks redraws only the big screen's `#board` and the other players' `#controller_status`, never the scoreboard, the announcement or the claimer's own screen, and those regions' versions include the claim's `updated_at` so out-of-order pick broadcasts are dropped (SPEC §7, §11), because a pick writes the Claim without touching the game and a room update on every tap would re-render every player's screen for nothing. Instead of: a full room update per tap.
+
+Decided: the ring is a visual mark only, with no per-card text for a screen reader, because the call is already announced by name (SPEC §8). Instead of: an aria label on each of another player's picks. The ring's form and how it reads for all 8 player colors in both themes and both card palettes is the design pass's.
