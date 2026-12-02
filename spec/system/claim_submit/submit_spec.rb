@@ -39,6 +39,7 @@ RSpec.describe "Submitting a claim", type: :system do
     end
 
     it "shows the locked-out state after a wrong submit" do
+      me.update!(score: 1)
       claim = claim!
       non_set_ids(game).each { |id| tap(id) }
       submit_button.click

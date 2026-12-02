@@ -1,13 +1,13 @@
 # 111: Player lockout panel shows −1 only when a point was lost
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 106
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: The locked-out panel shows "−1" only when you actually lost a point.
 
 ## Request
 

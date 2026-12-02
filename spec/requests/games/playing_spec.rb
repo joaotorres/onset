@@ -117,14 +117,19 @@ RSpec.describe "Games" do
       expect(slot.text.squish).to include("No Set called by Bob", "1/3 agreed")
     end
 
-    it "fills the status slot red and shaking when locked out after a wrong claim" do
-      claim = game.try_claim!(alice)
-      claim.update!(result: :wrong, resolved_at: Time.current)
-      game.release_claim!
-      alice.update!(locked_until: 5.seconds.from_now)
-      panel = status.at_css("[data-status-slot] > *")
-      expect(panel.text.strip).to eq("Wrong! −1")
-      expect(panel["class"]).to include("bg-red-950", "border-red-600", "animate-shake")
+    [
+      [:wrong, true, "Wrong! −1"],
+      [:wrong, false, "Wrong!"],
+      [:expired, true, "Time's up! −1"],
+      [:expired, false, "Time's up!"]
+    ].each do |result, penalized, text|
+      it "fills the status slot red and shaking with \"#{text}\" when locked out after a #{result} claim that #{penalized ? "cost" : "cost no"} point" do
+        game.claims.create!(player: alice, result: result, card_ids: [0, 1, 2], penalized: penalized, started_at: Time.current, resolved_at: Time.current)
+        alice.update!(locked_until: 5.seconds.from_now)
+        panel = status.at_css("[data-status-slot] > *")
+        expect(panel.text.strip).to eq(text)
+        expect(panel["class"]).to include("bg-red-950", "border-red-600", "animate-shake")
+      end
     end
 
     it "counts SET! down from the claim time while locked out" do
