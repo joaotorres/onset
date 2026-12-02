@@ -48,3 +48,5 @@ Decided: a bot caller shows in its own color like a person, and a player color n
 Decided: the caller's own "Your SET!" bar stays yellow, with its ring and n/3 count (SPEC §8 Player screen state 3, §10 Player colors), because it is the player's own state, not an announcement to others. Instead of: the bar taking the player's own color too.
 
 Decided: no change to realtime (SPEC §7) or the data model: the band and the status panel already render from the claim's player, whose color is fixed for the room, and a pick broadcast never redraws them, because the color cannot change during a claim. Instead of: a new version field or stream.
+
+Decided: briefed with 104 in one round (brief 20261202-104-105), on the same six boards, because both change what the room sees while one claim runs, on the same two screens; the existing claiming boards are left as drawn, as 104's `Decided:` line says. Instead of: a round of its own.

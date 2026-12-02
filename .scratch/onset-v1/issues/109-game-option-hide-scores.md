@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design held: 20261202-104-105
 Blocked by:
 Priority:
 Feature: Game options
@@ -72,3 +73,5 @@ Decided: no event of its own: `hide_scores` joins the properties of every teleme
 Decided: a "Hide scores" entry in GLOSSARY.md, because the spec adds the term. The placeholder's form, where the notes sit and the checkbox's look are the design pass's.
 
 Decided: 110 (deck levels) is another game option on the same landing form with its own column, so the two do not conflict, and each adds its checkbox beside the toggle. Instead of: one ticket for both options.
+
+Decided: held for the next design round, over the 6-board round (brief 20261202-104-105 took 104 and 105 first, in number order, and its six boards are full), because this ticket alone needs more than six boards: the landing's checkbox on phone and desktop, the big screen waiting, playing and Correct and Wrong states, the player screen's Waiting, scoreboard and found-set banner in three layouts. It is briefed in the next round, which touches the big screen and player screen states 104 and 105 just drew. Instead of: a brief of more than six boards.

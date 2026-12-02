@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  design-brief 104, 105: design-system v11, six boards (two big screen, three player screen, one colors sheet) in .scratch/onset-v1/design/20261202-104-105; 109, 110 held over the 6-board round. Next: draw the brief, then design-entry 104, 105.
 - 2026-12-02  decision 48: focus after a bot removal stays keyboard only, the owner's pick on review 20261202-204819 (option 1). Next: none.
 - 2026-12-02  quick review 20261202-210819: 117 to 120 clean on both axes, no Changelog corrected, nothing deferred, 1 pending decision carried forward. Next: deploy when you like.
 - 2026-12-02  build 120: expect_year_ahead moved into the theme system context, 3 specs use it, 1140 examples green. Next: build.

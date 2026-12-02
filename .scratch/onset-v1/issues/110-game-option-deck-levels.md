@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design held: 20261202-104-105
 Blocked by:
 Priority:
 Feature: Game options
@@ -72,3 +73,5 @@ Decided: no telemetry event of its own: `deck_levels` joins the properties of `g
 Decided: a "Deck levels" entry in GLOSSARY.md, because the spec adds the term. The marker's form, the steps' colors and the label's wording and look are the design pass's.
 
 Decided: 109 (hide scores) is another game option on the same landing form with its own column, so the two do not conflict, and the spec text for each stands on its own. Instead of: one ticket for both options.
+
+Decided: held for the next design round, over the 6-board round (brief 20261202-104-105 took 104 and 105 first, in number order, and its six boards are full; 109 is next in line), because this ticket alone needs more than six boards: the landing's second checkbox on phone and desktop, the big screen's deck line and waiting hero, the player screen's deck line in three layouts and its Waiting screen. Instead of: a brief of more than six boards.
