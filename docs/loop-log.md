@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  quick review 20261202-050409: 102 clean on both axes, its Changelog line corrected, nothing deferred, 2 pending decisions carried forward. Next: deploy when you like.
 - 2026-12-02  build 102: one home in spec/support for doc, the no-GET status reader, agree_button, token and pattern-id stripping, cookie! and presets; 417 request/bot examples unchanged, bin/test-all and standardrb green. Next: review.
 - 2026-12-02  triage 102: ready, low priority, no spec change, scope widened to every spec helper written twice, four Decided lines. Next: build.
 - 2026-12-02  request 102: filed the deferral from 100, one home for the player-screen request spec helpers. Next: triage.

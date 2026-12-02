@@ -7,7 +7,7 @@ Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog: Behind the scenes: the player-screen request specs share one copy of each helper they used to repeat.
+Changelog: Behind the scenes: spec helpers written twice, mostly in the player-screen request specs, now have one copy each.
 
 ## Request
 
