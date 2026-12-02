@@ -1,13 +1,13 @@
 # 115: Mixed-level bots share Sets
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Bots of different levels now share the Sets by pace, instead of the fastest bot taking every one.
 
 ## Request
 

@@ -48,12 +48,30 @@ RSpec.describe BotMoveJob do
     expect(game.reload).not_to be_claim_active
   end
 
-  it "does nothing during a claim, and logs the lost race" do
+  it "does nothing during a person's claim, and logs the lost race" do
     game.try_claim!(alice)
+    timer = latest
     allow(Rails.logger).to receive(:info)
-    described_class.perform_now(bot, latest)
+    expect { described_class.perform_now(bot, timer) }.not_to have_enqueued_job(BotMoveJob)
     expect(game.reload.claim_player_id).to eq(alice.id)
+    expect(latest).to eq(timer)
     expect(Rails.logger).to have_received(:info).with(/\Anear_tie game=#{game.code} winner=#{alice.id} loser=#{bot.id} late_ms=-?\d+\z/)
+  end
+
+  it "draws a new delay for itself alone during another bot's claim, and logs the lost race" do
+    other = create_player(game, name: "Medium bot", bot_level: "medium")
+    game.try_claim!(other)
+    timer = latest
+    other_timer = other.reload.bot_timer
+    allow(Rails.logger).to receive(:info)
+
+    expect { described_class.perform_now(bot, timer) }
+      .to have_enqueued_job(BotMoveJob).with(bot, timer + 1).exactly(:once)
+
+    expect(latest).to eq(timer + 1)
+    expect(other.reload.bot_timer).to eq(other_timer)
+    expect(game.reload.claim_player_id).to eq(other.id)
+    expect(Rails.logger).to have_received(:info).with(/\Anear_tie game=#{game.code} winner=#{other.id} loser=#{bot.id} late_ms=-?\d+\z/)
   end
 
   it "does nothing once the room has ended" do

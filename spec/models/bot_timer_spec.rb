@@ -220,6 +220,68 @@ RSpec.describe "Bot timers" do
     end
   end
 
+  # Ticket 115: a bot's own Set restarts that bot alone.
+  describe "a bot's own Set" do
+    let!(:hard) { game.add_bot!("hard") }
+    let!(:medium) { game.add_bot!("medium") }
+    let!(:easy) { game.add_bot!("easy") }
+
+    before do
+      playing_on_known_board
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+    end
+
+    def submit_bot_set(bot)
+      claim = game.try_claim!(bot)
+      claim.update!(card_ids: set_ids(game.reload))
+      BotSubmitJob.perform_now(claim)
+    end
+
+    it "raises that bot's number and enqueues one job for it alone" do
+      counts = [medium, easy].map { |b| b.reload.bot_timer }
+      hard_count = hard.reload.bot_timer
+
+      submit_bot_set(hard)
+
+      expect(hard.reload.bot_timer).to eq(hard_count + 1)
+      expect([medium, easy].map { |b| b.reload.bot_timer }).to eq(counts)
+      expect(bot_jobs.size).to eq(1)
+      expect(bot_jobs.first["arguments"].last).to eq(hard_count + 1)
+      expect(delay_of(bot_jobs.first)).to be_between(6.0, 15.0)
+    end
+
+    it "draws nothing when the Set ends the game" do
+      game.update!(deck: [])
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+      claim = game.try_claim!(hard)
+      game.update!(board: set_ids(game.reload))
+      claim.update!(card_ids: set_ids(game.reload))
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+      BotSubmitJob.perform_now(claim)
+      expect(game.reload).to be_ended
+      expect(bot_jobs).to be_empty
+    end
+
+    it "lets the slower bots' queued jobs take their Sets in turn" do
+      numbers = [hard, medium, easy].map { |b| b.reload.bot_timer }
+      run_bot_move(hard)
+      BotSubmitJob.perform_now(game.reload.current_claim)
+      run_bot_move(medium)
+      BotSubmitJob.perform_now(game.reload.current_claim)
+      run_bot_move(easy)
+      BotSubmitJob.perform_now(game.reload.current_claim)
+
+      expect([hard, medium, easy].map { |b| b.reload.score }).to eq([1, 1, 1])
+      expect(numbers).to all(be >= 1)
+    end
+
+    it "is still every bot's draw when a person finds the Set" do
+      claim = game.try_claim!(alice)
+      claim.submit!(set_ids(game.reload))
+      expect(bot_jobs.size).to eq(3)
+    end
+  end
+
   describe "each draw trigger raises every bot's number" do
     let!(:bot) { game.add_bot!("medium") }
 

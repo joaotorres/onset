@@ -15,10 +15,21 @@ class BotMoveJob < ApplicationJob
       return unless set
 
       claim = game.try_claim!(bot)
-      return unless claim
+      return redraw_after_bot_claim(bot, game) unless claim
 
       claim.update!(card_ids: set.map(&:id))
       BotSubmitJob.set(wait: SUBMIT_AFTER).perform_later(claim)
     end
+  end
+
+  private
+
+  # The claim running is another bot's: its end restarts no one else, so this bot draws a new delay
+  # for itself. A person's claim is left alone, since its end draws for every bot.
+  def redraw_after_bot_claim(bot, game)
+    return unless game.claiming_player&.bot?
+
+    Player.where(id: bot.id).update_all("bot_timer = bot_timer + 1")
+    bot.enqueue_bot_move(bot.reload.bot_timer)
   end
 end

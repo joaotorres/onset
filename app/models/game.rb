@@ -350,8 +350,16 @@ class Game < ApplicationRecord
     return @bot_moves_due = nil unless playing?
 
     bots = players.where.not(bot_level: nil)
+    bots = bots.where(id: claim_player_id_before_last_save) if bot_set_found?
     bots.update_all("bot_timer = bot_timer + 1")
     @bot_moves_due = bots.to_a.map { |bot| [bot, bot.bot_timer] }
+  end
+
+  # A bot's own Set (SPEC, AI opponent > How a bot plays, Its timer): the board changed as a bot's
+  # claim cleared. Only that bot draws again; a start, a restart or anything a person does draws for all.
+  def bot_set_found?
+    saved_change_to_board? && !saved_change_to_status? && saved_change_to_claim_player_id? &&
+      claim_player_id.nil? && players.where.not(bot_level: nil).exists?(claim_player_id_before_last_save)
   end
 
   def enqueue_bot_moves

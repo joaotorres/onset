@@ -29,6 +29,17 @@ RSpec.describe BotSubmitJob do
     expect(bot.locked_until).to be_nil
   end
 
+  it "draws again for that bot alone, the other bots keeping their draw" do
+    other = create_player(game, name: "Easy bot", bot_level: "easy")
+    other_timer = other.reload.bot_timer
+    timer = bot.reload.bot_timer
+
+    expect { described_class.perform_now(claim) }.to have_enqueued_job(BotMoveJob).exactly(:once)
+
+    expect(bot.reload.bot_timer).to eq(timer + 1)
+    expect(other.reload.bot_timer).to eq(other_timer)
+  end
+
   it "does nothing for a claim that is no longer current" do
     ExpireClaimJob.perform_now(claim)
     expect(claim.reload).to be_correct
