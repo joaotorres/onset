@@ -28,4 +28,10 @@ RSpec.shared_context "resizable window" do
   def page_scroll
     page.evaluate_script("[document.documentElement.scrollHeight, window.innerHeight, document.documentElement.scrollWidth, window.innerWidth]")
   end
+
+  def expect_no_page_scroll
+    scroll_height, inner_height, scroll_width, inner_width = page_scroll
+    expect(scroll_height).to eq(inner_height)
+    expect(scroll_width).to eq(inner_width)
+  end
 end

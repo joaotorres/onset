@@ -35,7 +35,6 @@ RSpec.shared_examples "bots in play fit" do |width, height|
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-standings] li", count: 8)
     expect(find("[data-winner-line]")).to have_text("Hard bot wins with 9")
-    scroll_height, inner_height, scroll_width, inner_width = page_scroll
-    expect([scroll_height, scroll_width]).to eq([inner_height, inner_width])
+    expect_no_page_scroll
   end
 end

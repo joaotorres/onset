@@ -26,7 +26,6 @@ RSpec.shared_context "big screen theme" do
     expect([button["width"], button["height"]]).to eq([56, 56])
     expect(width - button["right"]).to be_within(1).of(40)
     expect(height - button["bottom"]).to be_within(1).of(40)
-    scroll_height, inner_height, scroll_width, inner_width = page_scroll
-    expect([scroll_height, scroll_width]).to eq([inner_height, inner_width])
+    expect_no_page_scroll
   end
 end

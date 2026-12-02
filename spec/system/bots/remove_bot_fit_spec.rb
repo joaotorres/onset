@@ -19,9 +19,7 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
       4.times { |i| game.players.create!(name: "Player #{i}", color: game.free_colors.first) }
       expect(page).to have_css("[data-roster] li", count: 8)
       expect(page).to have_css("[id^=remove_bot_]", count: 3)
-      scroll_height, inner_height, scroll_width, inner_width = page_scroll
-      expect(scroll_height).to eq(inner_height)
-      expect(scroll_width).to eq(inner_width)
+      expect_no_page_scroll
       sizes = page.evaluate_script("[...document.querySelectorAll('[id^=remove_bot_]')].map((el) => Math.min(el.offsetWidth, el.offsetHeight))")
       expect(sizes).to all(be >= 24)
     end

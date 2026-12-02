@@ -1,13 +1,13 @@
 # 117: One shared expect_no_page_scroll system spec helper
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the no-page-scroll check in the system specs now lives in one shared helper.
 
 ## Request
 

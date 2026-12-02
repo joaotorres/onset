@@ -19,12 +19,6 @@ RSpec.describe "The add-bot row on the host's player screen", type: :system do
     Game.last
   end
 
-  def expect_no_page_scroll
-    scroll_height, inner_height, scroll_width, inner_width = page_scroll
-    expect(scroll_height).to eq(inner_height)
-    expect(scroll_width).to eq(inner_width)
-  end
-
   it "lets the host alone add a bot, and shows I'm ready with no reload" do
     host_joins
     expect(page).to have_content("Waiting for more players to join…")

@@ -24,12 +24,6 @@ RSpec.shared_context "waiting invite" do
     (names - game.players.pluck(:name)).first(count).each { |name| create_player(game, name: name) }
   end
 
-  def expect_no_page_scroll
-    scroll_height, inner_height, scroll_width, inner_width = page_scroll
-    expect(scroll_height).to eq(inner_height)
-    expect(scroll_width).to eq(inner_width)
-  end
-
   def sheet_open?
     page.evaluate_script("document.querySelector('dialog[data-invite-target=sheet]')?.open === true")
   end
