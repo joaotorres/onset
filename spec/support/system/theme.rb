@@ -109,6 +109,11 @@ RSpec.shared_context "theme" do
 
   def card_colors_cookie = cookie("card_colors")
 
+  # SPEC §8 Settings menu, "The year": the browser's cookie expires a year ahead.
+  def expect_year_ahead(cookie)
+    expect(cookie[:expires].to_time).to be_within(1.day).of(1.year.from_now)
+  end
+
   # Each theme-color meta as [content, media], media nil with no attribute.
   def theme_color_metas
     page.evaluate_script(<<~JS)

@@ -7,10 +7,6 @@ RSpec.describe "A pick's request to the server", type: :system do
   include_context "settings menu"
   include_context "display preference requests"
 
-  def expect_year_ahead(cookie)
-    expect(cookie[:expires].to_time).to be_within(1.day).of(1.year.from_now)
-  end
-
   context "on a player screen" do
     include_context "player screen"
     include_context "player screen with 3 players and 12 cards", 375, 667

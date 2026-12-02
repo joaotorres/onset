@@ -21,7 +21,7 @@ RSpec.describe "Picking a theme", type: :system do
     expect(cookie[:value]).to eq("light")
     expect(cookie[:path]).to eq("/")
     expect(cookie[:same_site]).to eq("Lax")
-    expect(cookie[:expires].to_time).to be_within(1.day).of(1.year.from_now)
+    expect_year_ahead(cookie)
 
     choose "Dark", allow_label_click: true
     expect(page_background).to eq(color("gray-950"))

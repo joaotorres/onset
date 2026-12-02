@@ -1,13 +1,13 @@
 # 120: One shared year-long cookie expiry helper for system specs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the year-long display cookie check in system specs lives in one shared helper.
 
 ## Request
 
