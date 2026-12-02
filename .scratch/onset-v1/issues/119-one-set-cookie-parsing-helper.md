@@ -46,7 +46,7 @@ Behind the scenes, `spec/` only. Search done: the only specs that read `response
 
 ## Comments
 
-Deferred: Behind the scenes: the three system specs that check a display cookie's year-long expiry (`spec/system/settings_menu/display_preferences_year_spec.rb`, `spec/system/settings_menu/picking_spec.rb`, `spec/system/card_colors/picking_spec.rb`) each repeat `expect(cookie[:expires].to_time).to be_within(1.day).of(1.year.from_now)`; if the repeat is worth a shared helper in `spec/support/system/`, make one. No behaviour change.
+Deferred: Behind the scenes: the three system specs that check a display cookie's year-long expiry (`spec/system/settings_menu/display_preferences_year_spec.rb`, `spec/system/settings_menu/picking_spec.rb`, `spec/system/card_colors/picking_spec.rb`) each repeat `expect(cookie[:expires].to_time).to be_within(1.day).of(1.year.from_now)`; if the repeat is worth a shared helper in `spec/support/system/`, make one. No behaviour change. Filed as 120.
 
 Decided: the year-long assertion moves into the module with the line lookup, because it is the same copied code in the same two files and leaving it would keep a second copy. Instead of: moving only `set_cookie_lines` and `cookie_line`.
 

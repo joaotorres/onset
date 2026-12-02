@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 120: one shared year-long cookie expiry helper, deferred from 119, behavioural. Next: triage.
 - 2026-12-02  build 117: done, one expect_no_page_scroll helper in window.rb used in 7 places, bin/test-all and standardrb green. Next: build.
 - 2026-12-02  triage 119: ready, low, one Set-Cookie module for two request specs, 1 Deferred, 4 Decided lines. Next: build.
 - 2026-12-02  triage 118: ready, low, one preset walk in PlayersController to replace, 3 Decided lines. Next: build.
