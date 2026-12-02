@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 112: ready, 4 Decided lines (restore 20px link line under 768px tall, three computed-style assertions in the fit helpers). Next: build.
 - 2026-12-02  request 114: filed from the deferral in 111 (memoize Player#lockout_claim per render), behavioural. Next: triage.
 - 2026-12-02  request 113: filed from the deferral in 106 (design system lockout notes and missing 111 entry), behavioural. Next: triage.
 - 2026-12-02  request 112: filed from the deferral in 103 (fit spec asserts font family and 24px height criteria), behavioural. Next: triage.
