@@ -1,6 +1,6 @@
-# Onset design system, version 11
+# Onset design system, version 12
 
-The tokens, components and visual rules the views use, and the devices-first screens drawn for tickets 07, 08, 09 and 10, the No Set refusal drawn for ticket 21, the claim's Submit button drawn for ticket 37, the light theme, the settings menu and the two card palettes drawn for tickets 40 and 41, the static error pages drawn for ticket 42, the dark contrast shades drawn for ticket 46, the bots (the add-bot control and the bot mark) drawn for ticket 47, and the remove control and the big screen's long-name pills drawn for tickets 48 and 73. Kind: visual tickets wait for an entry under `## Changelog` that covers them (loop-rules gate 2).
+The tokens, components and visual rules the views use, and the devices-first screens drawn for tickets 07, 08, 09 and 10, the No Set refusal drawn for ticket 21, the claim's Submit button drawn for ticket 37, the light theme, the settings menu and the two card palettes drawn for tickets 40 and 41, the static error pages drawn for ticket 42, the dark contrast shades drawn for ticket 46, the bots (the add-bot control and the bot mark) drawn for ticket 47, the remove control and the big screen's long-name pills drawn for tickets 48 and 73, and the claiming screens in the caller's color, with the pick ring, drawn for tickets 104 and 105. Kind: visual tickets wait for an entry under `## Changelog` that covers them (loop-rules gate 2).
 
 Boards for every screen and state are on the canvas named in `docs/design-handoff.md`. Where this file and a board differ, this file wins; tell the design tool in the next brief.
 
@@ -27,9 +27,34 @@ The Classic shades sit darker than the player presets and apart in hue: red `#C1
 
 Player colors (`Player::PRESET_COLORS`): `#E74C3C #2ECC71 #F1C40F #9B59B6 #1ABC9C #E91E63 #00BCD4 #8BC34A`.
 
+Caller shades (v12, tickets 104, 105): three shades computed from `Player#color` (the hex, `C`) by a fixed percentage per theme, so no markup depends on the theme and a room from before ticket 54, whose player may hold any hex, gets the same rule. CSS computes each with `color-mix`, keyed on `<html>` (Shared: Themes (v6)). Drawn and checked on `claim-colors-sheet`:
+
+| Shade | Dark | Light | Used for |
+|---|---|---|---|
+| `tint` | `color-mix(in srgb, C 10%, transparent)` | `color-mix(in srgb, C 12%, transparent)` | The band's fill and the status panel's fill. An alpha fill, so it sits on what is under it: the page (band) or the panel surface (status panel: `gray-900` dark, white light) |
+| `ring` | `C` | `color-mix(in srgb, C 70%, black)` | The band's 2px edge, the status panel's 2px border, the pick ring |
+| `strong` | `color-mix(in srgb, C 70%, white)` | `color-mix(in srgb, C 55%, black)` | The name and the seconds, the countdown progress, the SET! ring's progress |
+
+The dot stays `C` in both themes. What the formula gives for the 8 presets (`ring` is `C` itself in dark):
+
+| Color | Dark `strong` | Light `ring` | Light `strong` |
+|---|---|---|---|
+| red `#E74C3C` | `#EE8277` | `#A2352A` | `#7F2A21` |
+| green `#2ECC71` | `#6DDB9C` | `#208F4F` | `#19703E` |
+| light yellow `#F1C40F` | `#F5D657` | `#A9890A` | `#856C08` |
+| purple `#9B59B6` | `#B98BCC` | `#6C3E7F` | `#553164` |
+| teal `#1ABC9C` | `#5FD0BA` | `#12846D` | `#0E6756` |
+| pink `#E91E63` | `#F06292` | `#A31545` | `#801036` |
+| cyan `#00BCD4` | `#4DD0E1` | `#008494` | `#006775` |
+| light green `#8BC34A` | `#AED580` | `#618834` | `#4C6B29` |
+
+Every preset passes every bar with the one formula: name and seconds 4.5:1 on the tint, the ring 3:1 against the page, the tint and the track, the progress 3:1 against its track (`gray-700` on the big screen band, `gray-800` on the player screen's SET! ring in dark, `gray-300` in light). The per-preset ratios are on the sheet. The tightest: light yellow in light (name 4.59:1 on the band tint, ring 3.02:1 on it, progress 3.45:1 on `gray-300`) and purple in dark (ring 3.46:1 on the panel tint). Light yellow's progress now passes where the old `yellow-600` countdown (2.81:1) did not. A hex that is not a preset is not checked (Open questions).
+
+Pick ring gap (v12): the page color of the theme, `gray-950` dark, `gray-50` light. No new value.
+
 Byline logo colours (v3, `--wm-*`): light on `:root` green `#009C3B`, blue `#002776`, red `#C60B1E`, gold `#E08A00`; dark on `.byline-footer` in the dark theme: green `#22C35E`, blue `#5B8CFF`, red `#FF4F5E`, gold `#FFD21F`; under the light theme (`@variant light`) `.byline-footer` takes the light values again (SPEC §8 Byline footer, Logo colours).
 
-v2 adds no tokens: every new color is from the Tailwind default palette. v7 adds `muted`, the one color outside it. v8 adds none: the bot mark and the add-bot control use existing roles (secondary text, raised bordered, the disabled gray button, the focus outline, the band name colors). v10 adds none: the remove control uses secondary and primary text, the raised borderless surface and the focus outline.
+v2 adds no tokens: every new color is from the Tailwind default palette. v7 adds `muted`, the one color outside it. v8 adds none: the bot mark and the add-bot control use existing roles (secondary text, raised bordered, the disabled gray button, the focus outline, the band name colors). v10 adds none: the remove control uses secondary and primary text, the raised borderless surface and the focus outline. v12 adds the caller shades above, computed from the player's hex, and no palette value.
 
 ## Shared: Themes (v6)
 
@@ -66,18 +91,18 @@ Dark text ladder on `gray-950` (v7): primary 19.27:1, values 16.25:1, body 13.66
 
 Meaning colors as fills with white text are the same in both themes: `blue-600`, `violet-600`, `purple-700`, `red-600`, `green-700`. So is the claim fill, `yellow-400` with `gray-950` text.
 
-Meaning colors as tinted panels. Light: the 50 tint, a 600 border or ring (yellow uses 500), text in 700 or 800
+Meaning colors as tinted panels. Light: the 50 tint, a 600 border or ring, text in 700 or 800. The two Claiming panels are not meaning colors since v12: they take the caller's shades (Shared: Tokens, Caller shades)
 
 | Panel | Dark | Light |
 |---|---|---|
-| Someone else claiming | `gray-900`, 2px `yellow-400` | white, 2px `yellow-500` |
+| Someone else claiming (v12) | the `tint` (10%) over `gray-900`, 2px border in `ring` (`C`); name bold in `strong`; "is calling SET!" `gray-300` | the `tint` (12%) over white, 2px border in `ring` (`C` 70% + black); name bold in `strong` (`C` 55% + black); "is calling SET!" `gray-700` |
 | No Set status panel | `purple-950`, `purple-500`, sub `purple-200` | `purple-50`, `purple-600`, sub `purple-800`, title `gray-900` |
 | Refused status panel | `gray-900`, `purple-500`, `gray-300` text | white, `purple-600`, `gray-700` text |
 | Locked out | `red-950`, `red-600`, `red-200` text | `red-50`, `red-600`, `red-700` text |
 | Found-set banner | `green-950`, `green-500`, +1 `green-400` | `green-50`, `green-600`, +1 `green-700` |
 | Ready ✓ waiting | `green-700` at 12%, `green-700` border, `green-300` text | `green-50`, `green-700` border, `green-800` text |
 | Base error box | `red-950`, `red-700` border, `red-200` | `red-50`, `red-600` border, `red-800` |
-| Band, Claiming | `yellow-400` 10%, 2px `yellow-400` ring, name and seconds `yellow-400` | `yellow-50`, `yellow-500` ring, name and seconds `yellow-800` |
+| Band, Claiming (v12, replaces the yellow band) | the `tint` (10%) over the page, 2px edge in `ring` (`C`), countdown progress, seconds and name in `strong`, track `gray-700`; "is calling SET!" stays primary text; the bot mark takes the name color | the `tint` (12%) over the page, 2px edge in `ring` (`C` 70% + black), progress, seconds and name in `strong` (`C` 55% + black), track `gray-300` |
 | Band, No Set and Refused | `purple-500` 10%, `purple-500` ring, name `purple-400`, seconds `purple-300` | `purple-50`, `purple-600` ring, name `purple-700`, seconds `purple-800` |
 | Band, Correct | `green-500` 10%, `green-500` ring, `green-400` | `green-50`, `green-600` ring, `green-700` |
 | Band, Wrong / Time's up | `red-500` 10%, `red-500` ring, `red-400` | `red-50`, `red-600` ring, `red-700` |
@@ -101,8 +126,9 @@ Disabled, rings, outlines and the rest
 |---|---|---|
 | Disabled filled pill (v5 rule) | `purple-700` 35% + `purple-200`; `blue-600` 35% + `blue-200` | `purple-100` + `purple-700` (5.92:1); `blue-100` + `blue-700` (5.49:1) |
 | Disabled gray button (Start game with 1 player, Join when full) | `gray-800` + `gray-500` (not `muted`: disabled labels are exempt, v7) | `gray-200` + `gray-600` (6.10:1) |
-| Countdown progress | `yellow-400`, `red-500`, `purple-400` | `yellow-600` (2.81:1, the seconds inside carry the count), `red-600`, `purple-600` |
+| Countdown progress | the caller's `strong` (v12: the Claiming band and the SET! ring while someone else claims), `red-500`, `purple-400` | the caller's `strong`, `red-600`, `purple-600` |
 | Countdown track | `gray-800` (player screen), `gray-700` (big screen) | `gray-300` |
+| Pick ring (v12) | two parts on a picked card's wrapper: the theme's page color, then the caller's `ring`; widths in Components > Pick ring | the same, in `gray-50` and the light `ring` |
 | Focus outline, 2px, offset 2px | `blue-500` | `blue-500` (3.52:1, 3.68:1 on white) |
 | Selected card ring, 4px | `blue-400` | `blue-500` |
 | Arrive outline, 3px | `green-400` | `green-600` (3.15:1) |
@@ -137,11 +163,11 @@ Disabled, rings, outlines and the rest
 
 - Two themes, Dark and Light. A light screen changes colors only, plus the card wrapper's edge: every element, size and position is the dark screen's. Values in Shared: Themes (v6)
 - A panel with no border (big screen room tile and player pills, How to play panels, the QR tile) gets a 1px `gray-200` inset edge in light, as a `box-shadow`, so nothing resizes. Panels that already have a border keep it, recoloured
-- Light tinted panels use the 50 tint of their color, a 600 border or ring (yellow: 500) and text in 700 or 800. Meaning fills with white text are the same in both themes
+- Light tinted panels use the 50 tint of their color, a 600 border or ring and text in 700 or 800 (v12: the Claiming panels, which take the caller's shades, excepted). Meaning fills with white text are the same in both themes
 - Light muted text (`gray-500`) sits only on the page or on white in light, never on `gray-100`. Dark muted: Shared: Rules added in v7
 - The v5 disabled-pill rule in light: the 100 tint of the color as fill, its 700 as text, at full opacity
 - Both disabled No Set pills, while someone else claims and blocked after a refusal, follow the v5 rule in both themes: dark `purple-700` at 35% with `purple-200` text at full opacity, never the whole button at 35%. The old dark boards still draw the whole button faded; this rule wins
-- Countdown rings in light: progress in the 600 shade, track `gray-300`. The seconds digits carry the count
+- Countdown rings in light: progress in the 600 shade, track `gray-300`. The seconds digits carry the count. The Claiming band's and the SET! ring's progress is the caller's `strong` instead (v12)
 - The segmented control's selected segment is `gray-800` in light, so it reads on both the white and the `gray-100` track
 - Card wrapper edge, light only: on the card's wrapper, never inside `_card`, wherever a card sits on a light surface (board, tray, found-set banner, band, landing fan, How to play)
 - Card colors: Classic is the default; Color-blind is the IBM palette plus the color mark (`cards/_card`). Words that name a card color follow the setting: How to play's Color captions ("red, green, purple" or "blue, orange, magenta") and the Not a Set row ("two red, one green" or "two blue, one orange")
@@ -174,6 +200,18 @@ Disabled, rings, outlines and the rest
 - The remove control (Components > Remove control) sits on a bot's big screen pill and on a bot's row in the host's own waiting roster, last after the ✓, nowhere else, never on a person. It exists only while waiting, so it never moves SET!, the pill slot or the board. It is never red or green, in any state: red means wrong or locked, green means ready
 - On a pill or a roster row the name is the only part that gives: it truncates with an ellipsis (`min-width: 0`, one line) while the dot, the bot mark, the ✓ and the remove control are `flex: none` and always show in full
 - The remove control's hover look applies only where the device hovers (`@media (hover: hover)`: the big screen and the computer player screen), so a tap on a phone leaves no stuck hover look
+
+## Shared: Rules added in v12
+
+- The call's announcement to everyone else takes the caller's color, in the derived shades (Shared: Tokens, Caller shades), never a meaning color: the big screen's Claiming band, the other players' status panel and the SET! ring around their disabled button, and the rings on the cards the caller has picked. For a bot caller too: a bot is a player with a color
+- What takes the shades: the band's tint, 2px edge, countdown progress, seconds and name, and the bot mark in the band (the band's name color, in place of `yellow-400` dark and `yellow-800` light); the status panel's tint, 2px border and bold name; the SET! ring's progress (128px ring, 5px stroke, track `gray-800` dark and `gray-300` light, around the 100px disabled button). The dot stays the player's own color
+- What stays neutral: "is calling SET!" (primary text on the band; `gray-300` dark and `gray-700` light on the panel), every hint line, the dot of the caller's scoreboard row, the seconds inside the disabled SET! (38px, `gray-200` dark and `gray-800` light) and its small "SET!" label (12px, `gray-400` dark and `gray-600` light), and the panel's bot mark (`gray-400` dark and `gray-600` light, 16px, 4px closer to the name). The status panel has no ring of its own: the SET! ring is the screen's countdown
+- What stays yellow: the scoreboard rows and chips of the claiming player on both screens (solid `yellow-400`, `gray-950` text, the bot mark `gray-950` on it) and the claimer's own "Your SET!" bar and its ring. So the one sign of whose entry is claiming stays the same everywhere, and yellow now means a claim in progress on those two only
+- The caller's color against the yellow row: the row is a solid fill with dark text; the band and the panel are never solid, always a tint with an edge and colored words. For the yellow player (`#F1C40F`) the light band is a pale gold tint with an olive ring (`#A9890A`) and dark gold words (`#856C08`), the dark band a faint yellow wash with a bright ring and pale gold words (`#F5D657`); for the light green player the band reads green beside the yellow row. On the row itself the dot keeps its 2px black 20% edge, so a `#F1C40F` dot is seen on `#FACC15`
+- The tint on the player screen is the band's alpha fill (10% dark, 12% light) over the panel surface, with the ring-colored border: not a wash on the border alone. Beside the No Set panel (`purple-950`, a solid deep violet, with a countdown ring and "n/m agreed") and the Refused panel (`gray-900`, `purple-500` border, no ring), a purple caller's panel is a faint violet wash with the dot, the name and "is calling SET!"; the words, the dot and the SET! ring with its seconds say it is a call. No other cue was added. A player whose color is near purple, red or green does not change the panel's words
+- The pick ring marks a card in the caller's color and is not a new meaning: the words ("is calling SET!") say what is happening, a call, never a find or a miss. A screen reader reads nothing per card
+- A claim opening with no picks (a tap on a card or on SET! started it) draws no rings, the rest as drawn (`claim-p8-dark` or `claim-c-dark` with the rings removed). The claimer's own screen does not change: the blue selected ring, the tray, the n/3 count, the yellow "Your SET!" bar
+- The other band and panel states (No Set, Refused, Correct, Wrong, Time's up, locked out) are unchanged
 
 ## Shared: Visual rules
 
@@ -247,12 +285,12 @@ Each color means one thing everywhere:
 |---|---|
 | blue-600 | SET! and primary actions |
 | violet-600 | quick game |
-| yellow-400 | a claim in progress (big screen panel, scoreboard entries, player screen claim bar) |
+| yellow-400 | a claim in progress (scoreboard entries, the claimer's own claim bar on their player screen). The call's announcement to everyone else, the big screen's Claiming panel and the other players' status panel and SET! ring, shows in the caller's player color instead (below) |
 | purple | No Set. It used to be red; red now only means wrong or locked |
 | red | wrong claim, timeout, lockout |
 | green | ready, correct, start, play again (`green-700` for white text; `green-600` is only about 3.3:1) |
 
-Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip and podium bars.
+Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip, podium bars, the ring on a card another player has picked while their claim runs (§11) and the call's announcement, the big screen's Claiming panel and the other players' status panel and SET! ring (§8). The claimer's own "Your SET!" bar stays yellow: it is their own state, not an announcement to others.
 
 Countdown rings: `r=45` in a 100 viewBox, gray track, colored progress with round caps, rotated -90° so they drain clockwise from the top. Seconds sit inside the ring, or inside the button the ring surrounds.
 
@@ -280,6 +318,24 @@ ERB partials, no component library.
     - Color 2 (magenta): a five-point star, outer radius 15, inner 6.2, nudged 1.5 down: (0, −13.5) (3.64, −3.52) (14.27, −3.14) (5.9, 3.42) (8.82, 13.64) (0, 7.7) (−8.82, 13.64) (−5.9, 3.42) (−14.27, −3.14) (−3.64, −3.52)
     - About 7.6px at the smallest card (54×76), about 24px on the big screen (171×240)
   - Card wrapper edge (v6, light only): on the wrapper, never inside the partial (Shared: Rules added in v6)
+### Pick ring
+- Pick ring (v12, tickets 104, 105): the mark on each card another player has picked while their claim runs, on the big screen and every player screen but the claimer's (SPEC §11, Everyone else sees the picks, live). Two `box-shadow` spreads on the card's wrapper, so it follows the wrapper's corner radius (radius plus spread) and the card, its shapes, its colors and its size are never touched and the board never moves. Top first: `0 0 0 {k}px <page>, 0 0 0 {k+w}px <ring>`, where `<page>` is the gap color (Shared: Tokens, Pick ring gap) and `<ring>` the caller's `ring` shade
+  - Two parts, because the card face is `#FAFAFA`: a bright ring touching it would fall to 1.6:1 for the light yellow. The page-colored gap flanks the ring, so every ring is 4.31:1 or more on the page in dark and 3.20:1 or more in light (sheet)
+  - Widths, scaled to the card:
+
+  | Place | Card | Gap between cards | `k` (gap) | `w` (ring) | Reaches from the card | Half the gap |
+  |---|---|---|---|---|---|---|
+  | Big screen | 171×240 | 24px | 3px | 6px | 9px | 12px |
+  | Computer player screen | 106×148 | 12px | 2px | 3px | 5px | 6px |
+  | Phone portrait | 54×76 | 5px | 1px | 2px | 3px | 2.5px |
+  | Phone landscape | 55×77 | 5px | 1px | 2px | 3px | 2.5px |
+
+  - On the big screen and the computer two neighboring picked cards keep their rings apart (6px and 2px clear). On a phone two neighboring picked cards' rings overlap by 1px, in one color: the picks of one claim read as one frame, and no card of the neighbor is covered
+  - Never on a focusable card: the board is read-only on the screens that draw it (SPEC §8 state 4), so no focus outline competes with it
+  - Light card edge (`0 0 0 1px #D1D5DB` and its soft shadow): stays on cards with no ring. A picked card in light shows the gap and the ring in its place: the gap, in `gray-50`, covers the 1px edge and the soft shadow is dropped on that card
+  - Blue selected ring (4px, scale 0.95): never on the same screen. The claimer's own screen takes no pick broadcast and draws no pick ring, and every other screen draws no selected ring
+  - Green arrival outline (3px): stays against the card, as built, and the pick ring goes outside it past the same gap, from the card out: 3px `green-400` (`green-600` light), `k` px of page, `w` px of ring. The ring is at `k` from the card with no outline and at `3 + k` while the outline shows (the 3-second window), and steps inward 3px when the outline ends, already invisible. On a phone that reaches 3.5px over the neighbor's edge, only while the outline shows. Drawn on `claim-p8-dark` (a teal caller, the hard case: teal against `green-400` is 1.38:1) and zoomed on the sheet
+  - A ring on the white card face is under 3:1 for some colors in dark (green 2.01, light yellow 1.59, teal 2.31, cyan 2.20, light green 2.01; red 3.66, purple 4.47 and pink 4.16 pass); the sheet marks those with an asterisk. The gap flanks the ring, so the ring against the page is what counts: a note, not an open color
 ### games/_ring
 - `games/_ring`: big screen countdown ring, size-24, seconds inside
 ### games/_scoreboard
@@ -287,13 +343,13 @@ ERB partials, no component library.
 ### games/_start_button
 - `games/_start_button`: Start game with "n of m ready", or disabled with the reason. v8: the reason "Need a person to play" while every player is a bot, in the disabled gray button with the reason beside it in secondary text at the size of "Need at least 2 players", tied to the button with `aria-describedby` (board `bot-big-botsonly-dark`)
 ### games/_announcement
-- `games/_announcement`: the 9rem announcement band and its tinted panels. Refused (v4): the No Set panel's tint, ring and type; the ring counts the block down (`purple-400` progress, `purple-300` seconds), "Alex says there's a Set" in 48px display bold with the name in `purple-400`, "No Set is back when the ring runs out" in 24px `gray-300`, nothing on the right. At 1280px wide the headline wraps onto two balanced lines inside the band, as "Alex called No Set" does
+- `games/_announcement`: the 9rem announcement band and its tinted panels. Claiming (v12): the caller's shades, not yellow: the `tint` fill, a 2px `ring` edge, the countdown ring's progress, the seconds and the name in `strong`, "is calling SET!" in the primary text color, the bot mark in the name color; rows in Shared: Themes (v6), tinted panels. Refused (v4): the No Set panel's tint, ring and type; the ring counts the block down (`purple-400` progress, `purple-300` seconds), "Alex says there's a Set" in 48px display bold with the name in `purple-400`, "No Set is back when the ring runs out" in 24px `gray-300`, nothing on the right. At 1280px wide the headline wraps onto two balanced lines inside the band, as "Alex called No Set" does
 ### players/controller/_header
 - `players/controller/_header`: header with dot, name and score, on Waiting and Game over
 ### players/controller/_board_strip
 - `players/controller/_board_strip`: the play card grid with the deck line, sized by the card size rule in portrait and landscape
 ### players/controller/_button_ring
-- `players/controller/_button_ring`: thin ring around the round SET! button
+- `players/controller/_button_ring`: thin ring around the round SET! button. While someone else claims (v12) it is the countdown: 128px, 5px stroke, progress in the caller's `strong`, track `gray-800` dark and `gray-300` light
 ### players/controller/_small_ring
 - `players/controller/_small_ring`: countdown ring with seconds, any size
 ### players/controller/_secondary_action
@@ -311,7 +367,7 @@ ERB partials, no component library.
 ### players/controller/_status_panel
 - `players/controller/_status_panel` (v2): one fixed slot above SET!, portrait 64px tall, landscape 144×104, computer 248×76. Variants:
   - claim bar: `yellow-400`, ring, "Your SET!", "Tap 3 cards", n/3
-  - someone else claiming: `gray-900` with a `yellow-400` border, "Alex is calling SET!"
+  - someone else claiming (v12): the caller's `tint` over the panel surface with a 2px `ring` border, the dot in the player's color, the name bold in `strong`, "is calling SET!" in `gray-300` dark and `gray-700` light; no ring of its own (Shared: Rules added in v12)
   - No Set: `purple-950` with a `purple-500` border, ring, "No Set called by Alex", "n/m agreed"
   - locked out: `red-950` with a `red-600` border, "Wrong! −1" or "Time's up! −1", the "−1" only when a point was lost (SPEC §8 Player screen, state 6), `animate-shake`
   - refused (v4): `gray-900` with a `purple-500` border, laid out as someone else claiming in each layout: the refuser's dot, the name bold and "says there's a Set" in `gray-300`. No ring. `gray-900`, not `purple-950`, so it does not read as a call still running
@@ -347,12 +403,12 @@ ERB partials, no component library.
   - `gray-600` light: 7.56:1 on white, 7.23:1 on `gray-50`, 6.8:1 on the `gray-100` own row
   - `gray-400` dark: 7.8:1 on `gray-950`, 6.8:1 on `gray-900`, 5.6:1 on the `gray-800` own entry
   - `gray-950` on the `yellow-400` claim fill: 13.2:1
-  - Claiming band: light `yellow-800` on `yellow-50`, 6.6:1; dark `yellow-400` on its 10% tint, about 11:1
+  - Claiming band (v12): the caller's `strong` on its tint, 4.59:1 or more for every preset (Shared: Tokens, Caller shades), above the 3:1 bar
   - Found-set banner: `gray-400` on `green-950`, 5.8:1; `gray-600` on `green-50`, 7.2:1
 - Sizes, per place; the gap to the name is the row's own (4 to 12px):
   - Big screen waiting pills: 26px at 1920 (30px names), 22px at 1280 (24px names), 18px on the small pill (20px names, v10: Screens > Big screen, Waiting pills)
   - Big screen rail scoreboard rows: 26px
-  - Big screen announcement band (Claiming, Correct): 44px inline in the 60px headline, `vertical-align: -4px`, between the name and the rest, in the band's name color (Claiming `yellow-400` dark, `yellow-800` light; Correct `green-400` dark, `green-700` light)
+  - Big screen announcement band (Claiming, Correct): 44px inline in the 60px headline, `vertical-align: -4px`, between the name and the rest, in the band's name color (Claiming: the caller's `strong` since v12, was `yellow-400` dark and `yellow-800` light; Correct `green-400` dark, `green-700` light)
   - Big screen ended headline: 72px between the name and "wins", in secondary text (the headline stays primary)
   - Big screen podium: 30px under the first place's 36px name, 26px under the 30px names
   - Player screen waiting roster: 14px portrait, 13px landscape, 16px computer
@@ -453,6 +509,7 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 
   - Where a name truncates: small pill at 1280px wide (cap 369px), a person's name has about 290px once ready and about 313px before, so every 20-character name in ordinary mixed case shows whole at 20px semibold ("Bartholomew Nakamura", the widest drawn, is about 226px) and only a name of wide capitals is cut (twenty W's, about 380px, end in an ellipsis after about 15). A bot's pill has about 234px for its name: "Medium bot 2" (about 129px) shows whole. Built 24px pill, cap half, at 1280px wide (up to 6 players at 1280×800 and 1280×720, 8 at 1280×1024): about 270px for a person's name, so a name wider than about 11em loses its last character or two. 1920×1080, cap a third (450px): about 334px for a person's name at 30px, the same threshold; names of up to 10 characters are untouched and a bot's pill with its remove control (about 400px for "Medium bot 2") fits whole
   - Boards 1 and 2 draw the hero as built (ticket 72): at 1280×800 a 176px QR on a 16px-padded tile, 16px link, 80px code, 80px Start game (36px text) and "6 of 8 ready" at 30px; at 1280×720 a 160px QR, 14px link, 64px code, 64px Start game and 8px gaps. The QR floor of 160px, the one-line link under its tile and the 9rem band stay. The 1280×720 board draws the rail with ticket 71's orientation sizes (12px under the add-bot tile, 6px under the label, 44px rows with 24px names and 30px scores, 4px apart): the code is the truth there
+- Claiming in the caller's color (v12, tickets 104, 105): `claim-big-dark` (1920×1080, dark, Classic cards: a purple caller, 12 cards, 5 players, 2 picks ringed, countdown at 11) and `claim-big-bot-light` (light, Color-blind cards: Hard bot `#F1C40F` with its mark in the name color, countdown at 15, 15 cards, its three cards ringed at once). The band is the caller's tint, edge, countdown, seconds and name; the rail's claiming row stays solid yellow; the cards wear the pick ring at the 171×240 size (Components > Pick ring). Self-contained boards, imported by none. They win over `l-big-claiming` and `bot-big-claiming-light`, which still draw the yellow band and no rings (Open questions)
 - Waiting after a removal (v10, ticket 48): `bot-big-one-light` draws 1920×1080 with one person left: no bots, Start game disabled with "Need at least 2 players", the add-bot control enabled (the removal freed a color), no remove control anywhere. It centres the play area above the 144px band as the code does (`bot-big-botsonly-dark` centres it in the full height). The remove control at 1920 is the 44×44 one, drawn in the board's callout beside the screen, outside its 1920×1080 frame
 
 ### Player screen, Waiting (tickets 10, 47, 48)
@@ -474,9 +531,10 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 - Claiming (mine): portrait, the claim bar takes the status slot and the 3-slot tray and Submit replace SET! and its pill. Landscape and computer: one yellow block replaces the panel and SET!, and Submit takes the pill slot (v5)
 - Portrait tray (v5): a 128px row of three 72×101 slots, 14px apart, above the 44px pill slot holding Submit, 4px between, 176px in all, the height SET! and its pill take, so nothing else moves. An empty slot is a dashed `gray-700` box with its number (1, 2, 3) centred in display type, 24px/700 (`text-2xl`), in muted text (dark `#7C8390` since v7, light `gray-500`); a filled slot shows the picked card. Slots fill in pick order
 - Submitted (v5): the board's cards are disabled, the three picks keep the selected ring, the tray and the n/3 count stay as at 3/3, the countdown ring keeps draining and Submit shows its submitted state. The board never dims, at 3 picks or after the tap
-- Someone else claiming: the disabled SET! shows the seconds large with a small "SET!" label under them, inside the yellow ring
+- Someone else claiming: the disabled SET! shows the seconds large with a small "SET!" label under them, inside the caller's ring (v12: progress in the caller's `strong`, was yellow). The status panel and the board's rings are in the caller's color too (Shared: Rules added in v12; Components > Pick ring). v12 boards, each self-contained and winning over the older `play-*-other` and `l-play-*-other` boards, which draw yellow and no rings: `claim-p8-dark` (375×667, dark, Classic, 8 players, 18 cards, a teal caller, 3 picks ringed, one also carrying the green arrival outline and two other cards the outline alone, countdown at 9), `claim-l-light` (667×375, light, Classic, a green caller, 1 pick, countdown at 14) and `claim-c-dark` (1024×640, dark, Color-blind, a cyan caller, 2 picks, countdown at 7)
 - Read-only boards (someone else claiming, No Set, locked out) are not dimmed
-- A bot claiming (v8, `bot-play-p8-other-dark`): its chip solid yellow with a `gray-950` mark, the status panel "Hard bot [mark] is calling SET!", the other bots' chips with the mark
+- A bot claiming (v8, `bot-play-p8-other-dark`): its chip solid yellow with a `gray-950` mark, the status panel "Hard bot [mark] is calling SET!", the other bots' chips with the mark. v12: the panel and the SET! ring are in the bot's own color and its three cards are ringed from the broadcast that opens its claim (`claim-big-bot-light` draws it on the big screen)
+- Caller shade samples (v12): `claim-colors-sheet` (1440×5344) is the source of the rule: the formula, the ring at the three card sizes in both themes with the arrival stack, and for each of the 8 player colors in dark and light side by side the band sample, the status panel with SET! ring, the pick ring on the six card colors, the ratios and the shade values
 - No Set countdown, may refuse (v4): the No Set status panel, SET!, and the refusal pair in the pill slot. Locked out at the same time: the No Set panel keeps the status slot, since the call is the news; SET! shows the lockout ring with the seconds and "Locked", as in Locked out, and the chip shows the Locked tag
 - No Set blocked after a refusal (v4): idle with the refused status panel and the blocked No Set pill; SET! stays round blue and enabled
 - Found-set banner: in portrait it covers the scoreboard for its 3s; the board under it shows the replaced cards with the arrive outline
@@ -512,6 +570,10 @@ None
 
 ## Open questions
 
+- A hex outside the presets (a room from before ticket 54): the caller shades are checked on the 8 presets only. A very light hex (near white) fails the dark tint's visibility and the light ring's 3:1; a very dark hex fails the dark ring's 3:1 on `gray-950`. Not designed for: for triage to decide whether the build clamps the lightness of an off-preset color (ticket 105's Comments)
+- The arrival outline and the pick ring (ticket 104): `animate-arrive` fades to transparent and holds (`forwards`), so its class may stay on a card after the 3 seconds. The ring's extra 3px past the outline must end with the animation, not with the class's removal, or a card dealt earlier keeps a ring 3px further out. A build detail in ticket 104's scope (Components > Pick ring)
+- On a phone two adjacent picked cards' rings overlap by 1px (5px gap, 2px ring). A build that prefers no overlap would have to drop the ring to 1.5px, thin on a 54px card; the design keeps the overlap (Components > Pick ring)
+- The v12 claiming boards disagree with the older ones on purpose, and win: `l-big-claiming`, `bot-big-claiming-light`, `play-p8-other`, `play-p3-other`, `play-l-other`, `play-c-other`, `l-play-p-other`, `l-play-l-other`, `l-play-c-other` and `bot-play-p8-other-dark` draw the yellow band, panel and SET! ring and no pick rings, and the light band as a solid `#FEFCE8` fill with an `#EAB308` ring, now a 12% alpha tint with the player's darkened ring. The older player boards also show "Ada" as the viewer and locked entries at 45% opacity, which tickets 76 and 91 changed. The next brief that touches a claiming board redraws them
 - Answered by triage 67 in SPEC §8 Big screen, Scoreboard: with 8 players the rail ends above the settings button in every state; under 1000px tall its rows take `bot-big-waiting8-light`'s 52px (padding 8px 16px, 36px scores, 6px gaps) and its spacing tightens. As built (a 152px room tile, 72px rows, 8px gaps) the play rail is 856px tall and cut the eighth row off at 1280×800
 - The dark Locked out boards (`-wrong`, `-timeup`) still draw the 5-second ring, though lockout is now 3 s when the claim cost a point and 15 s otherwise (ticket 106; it was 15 s for everyone from ticket 20 to 106). The v6 light boards draw 15 s (12 s left), the length of a claim that cost no point. All the Locked out boards, dark and light, are redrawn in the next brief that touches lockout, with the ring at the right length and "−1" only when a point was lost (SPEC §8 Player screen, state 6)
 - Answered by triage 40, then by v7: dark muted text (`gray-500`, 4.16:1 on `gray-950`, 3.67:1 on `gray-900`) and the dark field border at rest (`gray-700`, 1.72:1 on `gray-900`) stayed as built in ticket 40; ticket 46's design pass raises them to `muted` `#7C8390` and `gray-500` (Shared: Themes (v6), Shared: Rules added in v7)
@@ -529,6 +591,8 @@ None
 
 ## Changelog
 
+- v12, 2026-12-02: ticket 104, the pick ring: a two-part ring (the theme's page color, then the caller's `ring` shade) as two `box-shadow` spreads on the wrapper of each card another player has picked, 3px gap and 6px ring on the big screen, 2 and 3px on the computer, 1 and 2px on the phones, with how it sits with the light card edge, the arrival outline and the blue selected ring, which never shares a screen with it (Components > Pick ring, Shared: Tokens, Pick ring gap, Shared: Rules added in v12); five claiming boards and the colors sheet.
+- v12, 2026-12-02: ticket 105, the call's announcement in the caller's color: three shades computed from `Player#color` per theme with `color-mix` (`tint`, `ring`, `strong`), checked on the 8 presets, replacing the yellow of the big screen's Claiming band, the other players' status panel and the SET! ring; scoreboard rows and the claimer's "Your SET!" bar stay yellow (Shared: Tokens, Caller shades, Shared: Themes (v6), Shared: Rules added in v12, Components > games/_announcement, players/controller/_status_panel, players/controller/_button_ring, Bot mark); the SPEC §10 quote's yellow row and player colors line corrected to SPEC; on `claim-colors-sheet` and the five claiming boards.
 - v11, 2026-12-02: ticket 113, the records corrected to SPEC, nothing new designed: the Open questions note on the Locked out boards gives the lockout as 3 s when the claim cost a point and 15 s otherwise (ticket 106), and says all the Locked out boards, dark and light, are redrawn in the next brief that touches lockout.
 - v11, 2026-12-02: ticket 111, the records corrected to the build, nothing new designed: the locked-out `_status_panel` variant reads "Wrong! −1" or "Time's up! −1" with the "−1" only when a point was lost (Components > players/controller/_status_panel).
 - v11, 2026-12-02: ticket 108, parts removed, nothing added: the game ends as the deck empties, so the Deck is empty pills (the big screen's row in the meaning fills, the player screen's deck line), the End game vote in `players/controller/_secondary_action` and the orange meaning row with `orange-700` in the meaning fills are gone (Shared: Rules, Components, Screens > Player screen).
