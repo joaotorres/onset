@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 102: ready, low priority, no spec change, scope widened to every spec helper written twice, four Decided lines. Next: build.
 - 2026-12-02  request 102: filed the deferral from 100, one home for the player-screen request spec helpers. Next: triage.
 - 2026-12-02  quick review 20261202-044359: 99 to 101, Spec clean, Standards 2 one-home breaches deferred on 100, 2 pending decisions carried forward. Next: file the deferral.
 - 2026-12-02  build 101: system spec helpers each one home in spec/support, SWEEP_HEIGHTS read from the stylesheet (adds 999), one-home rule in CLAUDE.md; Verification green, 1040 examples. Next: review.
