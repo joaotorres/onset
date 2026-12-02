@@ -130,3 +130,5 @@ Decided: the `Design proposes` focus line is accepted and now in SPEC AI opponen
 Decided: each remove control takes the id `remove_bot_<player id>`, because SPEC §7 gives every button inside a hook root a stable id named for what it does and the focus move and other screens' focus rest on it. Instead of: an id by list position, which changes when a bot above is removed.
 
 Decided: Priority normal, Feature AI opponent, Security yes (the removal is a host-only permission check), Model left empty, because the check reuses `host?` from ticket 90 and the rest mirrors the add, so a wrong answer is easy to spot in review. Instead of: Model fable.
+
+Decided: after a removal the focus moves only when the keyboard had focused the remove control (`:focus-visible`), not after a mouse click, the owner's pick on review 20261202-204819's pending decision (option 1), because the move exists for keyboard users and a mouse user sees no ring. Instead of: moving the focus after a mouse click too.
