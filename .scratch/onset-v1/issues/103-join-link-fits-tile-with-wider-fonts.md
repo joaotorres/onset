@@ -1,6 +1,6 @@
 # 103: Big screen join link fits its tile whatever the device's font
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

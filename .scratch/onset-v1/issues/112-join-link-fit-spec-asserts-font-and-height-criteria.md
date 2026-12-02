@@ -1,6 +1,6 @@
 # 112: Join link fit spec asserts font and height criteria
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

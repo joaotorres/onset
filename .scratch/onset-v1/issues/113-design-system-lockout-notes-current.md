@@ -1,6 +1,6 @@
 # 113: Design system lockout notes current
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

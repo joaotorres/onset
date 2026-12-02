@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  deploy deploy-20261202-2000: 103, 106, 107, 108, 111, 112, 113, 114 deployed. Next: new requests.
 - 2026-12-02  build 114: Player#lockout_claim memoized per instance and locked_until, cleared by reload, nil included. Next: review.
 - 2026-12-02  priority 104, 105: set high at the owner's request. Next: design pass.
 - 2026-12-02  build 113: design system's lockout note gives 3 s and 15 s, two v11 records entries (111, 113). Next: build 114.

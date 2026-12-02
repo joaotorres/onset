@@ -1,6 +1,6 @@
 # 107: Cards overlap the text when the window is resized
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

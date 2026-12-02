@@ -1,6 +1,6 @@
 # 108: The game ends once the deck is empty
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

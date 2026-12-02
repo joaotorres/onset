@@ -1,6 +1,6 @@
 # 111: Player lockout panel shows −1 only when a point was lost
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 106
 Priority: normal

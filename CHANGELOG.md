@@ -2,6 +2,17 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-02, deploy-20261202-2000
+
+- The big screen join link now fits under its QR code on devices whose font is up to 15% wider than a Mac's. (103)
+- A wrong Set or a Time's up now locks you out for 3 seconds instead of 15 when it cost you a point. (106)
+- Cards on the big screen shrink to fit beside the scoreboard instead of covering it when the window is narrow. (107)
+- The game now ends as soon as the deck runs out, and the End game vote is gone. (108)
+- The locked-out panel shows "−1" only when you actually lost a point. (111)
+- The join link under the QR code keeps its 20px line on screens under 768px tall, so the QR column is no taller than before. (112)
+- Behind the scenes: the design system's lockout notes now match the 3 s and 15 s rule. (113)
+- Behind the scenes: a locked-out player's screen looks up the failed claim once per render instead of twice. (114)
+
 ## 2026-12-02, deploy-20261202-1119
 
 - Bots now play: each calls SET! on a Set after its level's delay, and the bot mark shows beside its name during play and at game over. (69)

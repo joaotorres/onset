@@ -1,6 +1,6 @@
 # 106: Shorter lockout after a wrong Set for a player who already has points
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal
