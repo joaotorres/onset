@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  design-brief 104, 105, 109, 110: spec gap, 3 questions on 104, 3 on 105, 5 on 109, 5 on 110; 48 left out, its design is done (v10). Next: triage.
 - 2026-12-02  request 116: theme and Color-blind picks last a year wherever made, the review's pending decision option 4, behavioural. Next: triage.
 - 2026-12-02  request 115: mixed-level bots share Sets, the review's pending decision option 1, behavioural. Next: triage.
 - 2026-12-02  deploy deploy-20261202-2000: 103, 106, 107, 108, 111, 112, 113, 114 deployed. Next: new requests.

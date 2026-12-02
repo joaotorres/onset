@@ -58,4 +58,6 @@ Design proposes: after a removal, keyboard focus on the screen that removed the 
 
 Triage 88, 2026-11-30: SPEC Shared: 7 Hooks now says every button inside a hook root carries a stable `id` so it keeps the keyboard focus through a redraw (Keyboard focus survives a redraw), and ticket 88's id spec checks every hook root. Each remove control takes one, by its bot's id, unique on the page; "other screens keep their focus" above rests on it. Where the focus goes when the removed bot's own control had it stays this ticket's to settle, through the `Design proposes` line above.
 
+Decided: not briefed in the 2026-12-02 round (104, 105, 109, 110), because its design pass is done (design entry v10 covers it, committed after the ticket) and the ticket waits for triage, not design; the next design round leaves it out. Instead of: drawing the remove control again.
+
 Triage 90, 2026-11-30: blocked by 90, which puts the host check in one `ApplicationController#host?(game)` and the room's free colors in `Game#free_colors`. The removal's `403` uses `host?`, and the freed color comes back through `free_colors` with no code of its own.
