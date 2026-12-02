@@ -22,6 +22,10 @@ _Avoid_: Static page, info page
 A game option, chosen with the game's mode when a room is created, that keeps every points number off every screen until the game ends. Players still see each other and their colors, scoreboards run in join order meanwhile, and the final standings are the reveal.
 _Avoid_: Blind mode, secret scores (a room's mode is Standard or First to 5; Hide scores is a separate option)
 
+**Deck levels**:
+A game option, chosen with the game's mode when a room is created, that shows how far the game is through the deck as beginning, middle or end instead of the number of cards left. It is separate from Hide scores and from the mode, so any mix is allowed.
+_Avoid_: Hidden deck, deck mode (a room's mode is Standard or First to 5; Deck levels is a separate option)
+
 **Settings menu**:
 The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player.
 _Avoid_: Preferences, options page

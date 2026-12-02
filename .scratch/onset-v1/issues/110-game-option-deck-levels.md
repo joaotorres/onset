@@ -2,10 +2,9 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
-Feature:
+Feature: Game options
 Model:
 Effort:
 Changelog:
@@ -51,3 +50,25 @@ Design gap: SPEC has no deck-levels option (§4 Game holds `mode` alone, §8 Lan
 **9.** The waiting screens say "The deck shows as beginning, middle or end", nothing extra while playing (recommended: the line itself is the explanation once play starts)
 
 **10.** No mention before play
+
+Decided: the levels are equal thirds of the 69 cards left after the first deal, beginning 47 to 69, middle 24 to 46, end 0 to 23, cut at `Game::DECK_BEGINNING_MIN` and `Game::DECK_MIDDLE_MIN` in `Game#deck_level` (SPEC Deck levels, The levels), because they are simple and the end level covers the last stretch before the game ends (option 1). Instead of: other cut-offs.
+
+Decided: the words are "Deck: beginning", "Deck: middle" and "Deck: end" with a three-step marker beside them, the marker decorative and skipped by a screen reader (SPEC Deck levels, What it says), because plain words read at 2 m and to a screen reader and the marker gives the glance (option 3). Instead of: the marker alone with an accessible name.
+
+Decided: the level replaces the count on both lines, the big screen's top right and the player screen's Deck line in every layout, and no screen shows the number while the option is on (SPEC Deck levels, Where it replaces the count; §8 Big screen Playing, §8 Player screen Deck), because one number anywhere gives the count away (option 5). Instead of: the big screen only.
+
+Decided: the option is independent of the mode and of Hide scores, any mix allowed, and a First to 5 room ends on points at whatever level it has reached (SPEC Deck levels, The choice), because no rule of either option needs the other (option 7). Instead of: not with First to 5.
+
+Decided: the waiting screens, the big screen's hero and the player screen's Waiting, say "The deck shows as beginning, middle or end", and nothing extra is said while playing (SPEC Deck levels, Telling the players), because the deck line is its own explanation once play starts (option 9). Instead of: no mention before play.
+
+Decided: the option is a second plain checkbox on the landing, right under Hide scores, unchecked by default, in the same form, submitting `deck_levels=1` (SPEC §8 Landing, §5 `POST /games`), because it is an on and off like Hide scores. Its label and look are the design pass's. Instead of: a three-way toggle with the mode.
+
+Decided: the schema change is additive: `games.deck_levels`, boolean, default `false`, not null, one migration with no backfill, so rooms from before have it off (SPEC §4 Game). Instead of: a column on a new table.
+
+Decided: the server renders no number of cards left while the option is on, in the markup, an attribute, an accessible name or a hidden element, and every view that shows the count asks `Game#deck_count_visible?` (SPEC Deck levels, Never in the page), because the count would give the level's precision away. Instead of: hiding the number with CSS.
+
+Decided: no telemetry event of its own: `deck_levels` joins the properties of `game_created` and of every event that carries `mode` (SPEC §17 Custom events), because the option is part of creating the room, as `hide_scores` is. Instead of: a separate event.
+
+Decided: a "Deck levels" entry in GLOSSARY.md, because the spec adds the term. The marker's form, the steps' colors and the label's wording and look are the design pass's.
+
+Decided: 109 (hide scores) is another game option on the same landing form with its own column, so the two do not conflict, and the spec text for each stands on its own. Instead of: one ticket for both options.
