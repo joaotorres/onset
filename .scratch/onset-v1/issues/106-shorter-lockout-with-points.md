@@ -76,6 +76,6 @@ Decided: Kind stays behavioural, because the lockout ring, the "Locked" SET! and
 
 Decided: no conflict with ticket 109 (hide scores): the big screen's "−1" already shows whether a point was lost, and the lockout length tells the same; 109's triage decides what a hidden-scores room shows. Instead of: holding this ticket for it.
 
-Deferred: On the player screen, the locked-out panel shows "Wrong! −1" or "Time's up! −1" even when the player was at 0 and lost no point; show "−1" only when a point was lost, as the big screen's announcement already does.
+Deferred: On the player screen, the locked-out panel shows "Wrong! −1" or "Time's up! −1" even when the player was at 0 and lost no point; show "−1" only when a point was lost, as the big screen's announcement already does. Filed as 111.
 
 Decided: the player screen's "−1" for an unpenalized claim is filed as its own follow-up, because it is a separate mismatch this request did not ask about. Instead of: fixing it in this ticket.
