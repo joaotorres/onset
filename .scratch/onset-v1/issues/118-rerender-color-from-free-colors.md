@@ -1,13 +1,13 @@
 # 118: Join re-render finds the next free color from Game#free_colors
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the join page's color re-render after a clash now picks from the room's free colors only.
 
 ## Request
 

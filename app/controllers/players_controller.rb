@@ -76,7 +76,7 @@ class PlayersController < ApplicationController
     index = Player::PRESET_COLORS.index(posted)
     return first_free_color unless index
 
-    Player::PRESET_COLORS.rotate(index + 1).find { |hex| @free_colors.include?(hex) }
+    @free_colors.find { |hex| Player::PRESET_COLORS.index(hex) > index } || first_free_color
   end
 
   def player_params

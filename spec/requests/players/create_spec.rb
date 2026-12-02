@@ -90,6 +90,14 @@ RSpec.describe "Players" do
       expect(radio_for(presets[7])["checked"]).to be_nil
     end
 
+    it "selects the next free color after a clash in the middle of the order" do
+      game.players.create!(name: "a", color: presets[1])
+      game.players.create!(name: "b", color: presets[2])
+      post game_players_path(game.code), params: {player: {name: "Bob", color: presets[1]}}
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(checked_colors).to eq([presets[3]])
+    end
+
     it "redirects with an alert when the game has already started" do
       game.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: [])
       post game_players_path(game.code), params: valid_params

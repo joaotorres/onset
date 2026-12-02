@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 118: join re-render finds the next free color from Game#free_colors, one mid-order spec added. Next: build.
 - 2026-12-02  triage 120: ready, one shared expect_year_ahead in the theme context for the 3 system specs, 5 Decided lines. Next: build.
 - 2026-12-02  request 120: one shared year-long cookie expiry helper, deferred from 119, behavioural. Next: triage.
 - 2026-12-02  build 117: done, one expect_no_page_scroll helper in window.rb used in 7 places, bin/test-all and standardrb green. Next: build.
