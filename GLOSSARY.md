@@ -18,6 +18,10 @@ _Avoid_: Board, TV, host screen
 A page people read rather than play on, held in the 944px content box with its prose capped at 65ch. Today only How to play.
 _Avoid_: Static page, info page
 
+**Hide scores**:
+A game option, chosen with the game's mode when a room is created, that keeps every points number off every screen until the game ends. Players still see each other and their colors, scoreboards run in join order meanwhile, and the final standings are the reveal.
+_Avoid_: Blind mode, secret scores (a room's mode is Standard or First to 5; Hide scores is a separate option)
+
 **Settings menu**:
 The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player.
 _Avoid_: Preferences, options page

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 109: design gap settled, ten Decided lines; SPEC new Hide scores section, `games.hide_scores`, landing checkbox, big screen and player screen carry the placeholder, join order and the "Scores hidden" notes. Next: design brief.
 - 2026-12-02  triage 105: design gap settled, five Decided lines; SPEC §8 Claiming band and player state 4 and §10 meaning table: the call's announcement takes the caller's color, scoreboard rows and the claimer's own bar stay yellow. Next: design brief.
 - 2026-12-02  triage 104: design gap settled, six Decided lines; SPEC §11 gains Everyone else sees the picks, live (ring in the claimer's color on every other screen, bots included), §7 versions and streams, §8 and §10 follow. Next: design brief.
 - 2026-12-02  triage 116: ready, seven Decided lines; SPEC Settings menu gains The year, Routes gains POST /display_preferences and its rate limit. Next: build.

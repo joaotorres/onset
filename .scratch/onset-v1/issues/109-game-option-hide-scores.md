@@ -2,10 +2,9 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
-Feature:
+Feature: Game options
 Model:
 Effort:
 Changelog:
@@ -51,3 +50,25 @@ Design gap: SPEC has no hide-scores option (§4 Game holds `mode` alone, §8 Lan
 **9.** The waiting screens (the big screen's hero, the player screen) say "Scores are hidden until the game ends", and each scoreboard carries a short "Scores hidden" note while playing (recommended)
 
 **10.** Only the scoreboards' own placeholder, no extra words
+
+Decided: the option is one checkbox on the landing, "Hide scores until the end", unchecked by default, in the same form as the mode toggle (SPEC §8 Landing, §5 `POST /games` `hide_scores=1`), because a plain on and off needs no toggle styling of its own and the words say what it does. Instead of: a second two-option toggle.
+
+Decided: every points number hides while the game runs: the scoreboard scores on both screens, the player screen's header score on Waiting, and the "+1" and "−1" of the found-set banner, the big screen's Correct and Wrong panels and the locked-out panel, which keep their words (SPEC Hide scores, What hides), because a "+1" or "−1" would let players count the scores back. Instead of: hiding the scoreboards' totals only.
+
+Decided: scoreboards run in join order while scores are hidden and in score order once the game ends (SPEC Hide scores, The order; §8 Big screen Scoreboard, §8 Player screen Scoreboard), because score order alone would show who leads and the final standings are the reveal. Instead of: keeping score order.
+
+Decided: the option works with both modes, and First to 5 still ends at 5 points (SPEC Hide scores, The choice), because the choice is independent and the final standings still reveal. Instead of: Standard only.
+
+Decided: players are told in two places, "Scores are hidden until the game ends" on the big screen's waiting hero and the player screen's Waiting, and a short "Scores hidden" note on each scoreboard while the game runs (SPEC Hide scores, Telling the players), because a placeholder alone would look broken to anyone who missed the checkbox. Instead of: the placeholder with no words.
+
+Decided: points show only when `Game#scores_visible?` holds (option off, or the room has ended), so Waiting also shows the placeholder, and the server never renders a hidden number, order or `penalized` sign into the page, not even hidden by CSS (SPEC Hide scores, When points show, Never in the page), because the page source would otherwise give every score away. Instead of: hiding with CSS.
+
+Decided: the lockout's length stays 3 or 15 seconds by the same rule, so a watcher can tell from how long a Locked tag lasts that a player had a point to lose (SPEC Hide scores, What stays), because the lockout is a game rule that holds in every room and the owner settled that only the points hide. Instead of: one lockout length in Hide scores rooms.
+
+Decided: the schema change is additive: `games.hide_scores`, boolean, default `false`, not null, one migration with no backfill, so rooms from before have it off (SPEC §4 Game). Instead of: a third `mode` value, which would exclude First to 5.
+
+Decided: no event of its own: `hide_scores` joins the properties of every telemetry event that carries `mode` (SPEC §17 Custom events), because the option is part of creating the room, not a tap of its own. Instead of: a separate `hide_scores_chosen` event.
+
+Decided: a "Hide scores" entry in GLOSSARY.md, because the spec adds the term. The placeholder's form, where the notes sit and the checkbox's look are the design pass's.
+
+Decided: 110 (deck levels) is another game option on the same landing form with its own column, so the two do not conflict, and each adds its checkbox beside the toggle. Instead of: one ticket for both options.
