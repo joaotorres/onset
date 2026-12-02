@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 104: filed, a player's picks show in real time in their color, visual. Next: design pass.
 - 2026-12-02  request 103: filed, the big screen's join link overflows its tile at 1280x1024 with a font wider than macOS's (CI red since 2026-11-16), behavioural. Next: triage.
 - 2026-12-02  deploy deploy-20261202-1119: 69, 71, 73, 83, 88, 89, 91, 93, 94, 95, 96, 97, 99, 100, 101, 102 deployed. Next: new requests.
 - 2026-12-02  quick review 20261202-050409: 102 clean on both axes, its Changelog line corrected, nothing deferred, 2 pending decisions carried forward. Next: deploy when you like.
