@@ -80,6 +80,6 @@ Deferred: On the player screen, the locked-out panel shows "Wrong! −1" or "Tim
 
 Decided: the player screen's "−1" for an unpenalized claim is filed as its own follow-up, because it is a separate mismatch this request did not ask about. Instead of: fixing it in this ticket.
 
-Deferred: Behind the scenes: the design system's note on the dark Locked out boards (`-wrong`, `-timeup`, `docs/design-system.md`, Open questions) still says they draw a 5-second ring and that lockout is 15 s since ticket 20; say that lockout is 3 s when the claim cost a point and 15 s otherwise (ticket 106), and that the boards are redrawn in the next brief that touches lockout. Also add the missing design-system version entry for ticket 111's change to the locked-out line ("−1" only when a point was lost), whose edit went in with no entry.
+Deferred: Behind the scenes: the design system's note on the dark Locked out boards (`-wrong`, `-timeup`, `docs/design-system.md`, Open questions) still says they draw a 5-second ring and that lockout is 15 s since ticket 20; say that lockout is 3 s when the claim cost a point and 15 s otherwise (ticket 106), and that the boards are redrawn in the next brief that touches lockout. Also add the missing design-system version entry for ticket 111's change to the locked-out line ("−1" only when a point was lost), whose edit went in with no entry. Filed as 113.
 
 Decided: the design-system note is filed as a follow-up, because 106 left the boards alone on purpose and only the note is stale. Instead of: redrawing the boards.
