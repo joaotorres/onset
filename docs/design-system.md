@@ -513,7 +513,7 @@ None
 ## Open questions
 
 - Answered by triage 67 in SPEC §8 Big screen, Scoreboard: with 8 players the rail ends above the settings button in every state; under 1000px tall its rows take `bot-big-waiting8-light`'s 52px (padding 8px 16px, 36px scores, 6px gaps) and its spacing tightens. As built (a 152px room tile, 72px rows, 8px gaps) the play rail is 856px tall and cut the eighth row off at 1280×800
-- The dark Locked out boards (`-wrong`, `-timeup`) still draw the 5-second ring, though lockout is 15 s since ticket 20. The v6 light boards draw it at 15 s (12 s left). Redraw the dark ones in the next brief that touches lockout
+- The dark Locked out boards (`-wrong`, `-timeup`) still draw the 5-second ring, though lockout is now 3 s when the claim cost a point and 15 s otherwise (ticket 106; it was 15 s for everyone from ticket 20 to 106). The v6 light boards draw 15 s (12 s left), the length of a claim that cost no point. All the Locked out boards, dark and light, are redrawn in the next brief that touches lockout, with the ring at the right length and "−1" only when a point was lost (SPEC §8 Player screen, state 6)
 - Answered by triage 40, then by v7: dark muted text (`gray-500`, 4.16:1 on `gray-950`, 3.67:1 on `gray-900`) and the dark field border at rest (`gray-700`, 1.72:1 on `gray-900`) stayed as built in ticket 40; ticket 46's design pass raises them to `muted` `#7C8390` and `gray-500` (Shared: Themes (v6), Shared: Rules added in v7)
 - Answered by triage 42 in SPEC §10 Themes: the static error pages' status code numerals (1.37:1 dark, 1.18:1 light) are a backdrop graphic, not text, so the 4.5:1 text rule does not reach them; the status name, the page title and the graphic's accessible name carry the code
 - Answered by triage 41 in SPEC §10 Palette: the Color-blind blue and orange stay at 2.91:1 against the card face, below 3:1 for graphics, as IBM sets them; the color marks keep them apart by form
@@ -529,6 +529,8 @@ None
 
 ## Changelog
 
+- v11, 2026-12-02: ticket 113, the records corrected to SPEC, nothing new designed: the Open questions note on the Locked out boards gives the lockout as 3 s when the claim cost a point and 15 s otherwise (ticket 106), and says all the Locked out boards, dark and light, are redrawn in the next brief that touches lockout.
+- v11, 2026-12-02: ticket 111, the records corrected to the build, nothing new designed: the locked-out `_status_panel` variant reads "Wrong! −1" or "Time's up! −1" with the "−1" only when a point was lost (Components > players/controller/_status_panel).
 - v11, 2026-12-02: ticket 108, parts removed, nothing added: the game ends as the deck empties, so the Deck is empty pills (the big screen's row in the meaning fills, the player screen's deck line), the End game vote in `players/controller/_secondary_action` and the orange meaning row with `orange-700` in the meaning fills are gone (Shared: Rules, Components, Screens > Player screen).
 - v10, 2026-11-30: ticket 97, the records corrected to the build, nothing new designed: Waiting pills give the up-to-6 pill's steps as built (48px with 12px gaps under 900px, 44px under 768px, rows 6px apart under 800px) and the 1440×900 row's 44px pill for 7 or 8 players runs from 820px to 1009px tall (Screens > Big screen).
 - v10, 2026-11-30: ticket 91, the records corrected to the build, nothing new designed: the play scoreboard's locked entry no longer says the bot mark and "you" take its color, since the play scoreboard shows no "you" and a bot is never locked (Components > Bot mark).

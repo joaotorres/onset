@@ -1,13 +1,13 @@
 # 113: Design system lockout notes current
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the design system's lockout notes now match the 3 s and 15 s rule.
 
 ## Request
 
