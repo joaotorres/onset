@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  quick review 20261202-044359: 99 to 101, Spec clean, Standards 2 one-home breaches deferred on 100, 2 pending decisions carried forward. Next: file the deferral.
 - 2026-12-02  build 101: system spec helpers each one home in spec/support, SWEEP_HEIGHTS read from the stylesheet (adds 999), one-home rule in CLAUDE.md; Verification green, 1040 examples. Next: review.
 - 2026-12-02  build 100: bot draw seam, run_bot_move, sign_in_player, status, doc, big_screen, show, version, micros, near_tie_lines each one home in spec/support; 676 examples unchanged, Verification green. Next: build 101.
 - 2026-12-02  build 99: Card.sets_among (lazy) behind any_set_on? and BotMoveJob, spec/support/set_board.rb holds set_ids, non_set_ids, set_free_ids; Verification green. Next: build 100.
