@@ -2,10 +2,9 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority: high
-Feature:
+Feature: Claiming a SET
 Model:
 Effort:
 Changelog:
@@ -39,3 +38,13 @@ Design gap: SPEC §10's meaning table gives yellow to "a claim in progress" (the
 **6.** Stays yellow (recommended: it is the player's own state, not an announcement to others)
 
 **7.** Takes the player's own color too
+
+Decided: the call's announcement takes the caller's color on the big screen's Claiming band and on every other player's screen, the status panel and the ring around the disabled SET! (SPEC §8 Big screen Announcement band, §8 Player screen state 4, §10 meaning table and Player colors), because they are the two places the room is told who is calling and the ring is the same countdown the panel shows. Instead of: the big screen's band only, or the band, the panel and the scoreboard rows. Both scoreboards keep solid yellow for the claiming row, so yellow stays the one sign of whose row is claiming, and the yellow row in the meaning table now names the scoreboard entries and the claimer's own bar.
+
+Decided: the panel's tint, its ring and countdown, the seconds and the name take the caller's color, and the other words stay in the neutral text colors (SPEC §8 Big screen Announcement band), because the panel then reads as the caller's at a glance. Instead of: only the ring and the name, the tint staying yellow. The shades are the design pass's, one per player color and theme, so the name and the seconds hold the §10 text contrast on the tint for all 8 colors, light yellow, green and teal included.
+
+Decided: a bot caller shows in its own color like a person, and a player color near a meaning color (red, green, purple) leaves the panel's meaning to its words, because every player has a color and the words say whether it is a call, a find or a miss (SPEC §8). Instead of: a bot's claim keeping yellow, or keeping the preset colors away from the meaning colors.
+
+Decided: the caller's own "Your SET!" bar stays yellow, with its ring and n/3 count (SPEC §8 Player screen state 3, §10 Player colors), because it is the player's own state, not an announcement to others. Instead of: the bar taking the player's own color too.
+
+Decided: no change to realtime (SPEC §7) or the data model: the band and the status panel already render from the claim's player, whose color is fixed for the room, and a pick broadcast never redraws them, because the color cannot change during a claim. Instead of: a new version field or stream.
