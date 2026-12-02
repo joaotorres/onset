@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 114: filed from the deferral in 111 (memoize Player#lockout_claim per render), behavioural. Next: triage.
 - 2026-12-02  request 113: filed from the deferral in 106 (design system lockout notes and missing 111 entry), behavioural. Next: triage.
 - 2026-12-02  request 112: filed from the deferral in 103 (fit spec asserts font family and 24px height criteria), behavioural. Next: triage.
 - 2026-12-02  quick review 20261202-190208: tickets 103, 106, 107, 108 and 111 match their specs, no Standards breach, 103's Changelog corrected, 3 follow-ups deferred; 2 pending decisions carried forward. Next: file the deferred follow-ups.
