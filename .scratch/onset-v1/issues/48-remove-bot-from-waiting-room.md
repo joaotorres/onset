@@ -1,16 +1,77 @@
 # 48: The host can remove a bot from a waiting room
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
 Blocked by: 68, 70, 90
-Priority:
+Priority: normal
+Feature: AI opponent
 Model:
+Security: yes
 Effort:
 Changelog:
 
 ## Request
 
 Deferred from 47. The host can remove a bot from a waiting room, from the big screen and the host's player screen.
+
+## Spec references
+
+- SPEC.md, AI opponent > Removing a bot (all bullets: Who and where, When, At once no confirmation, What follows, Keyboard focus, Telemetry); Adding a bot > Name and color (the lowest free name again after a removal)
+- SPEC.md, Shared: 5. Routes (`DELETE /games/:code/bots/:id`, the `403` line, Rate limits > The host's bot controls: ticket 62's, not built here)
+- SPEC.md, Shared: 6. Round State Machine > Key invariants (the action acts only from `waiting`, inside the lock)
+- SPEC.md, Shared: 7. Realtime > Actions answer 204, Screens ignore broadcasts older than what they show (the removal also writes the game's `updated_at`), Hooks that must survive any markup change > Keyboard focus survives a redraw
+- SPEC.md, 8. Big screen (Waiting, Fit), 8. Player screen (1. Waiting, the host's own screen)
+- SPEC.md, Shared: 17. Telemetry > Custom events (`bot_removed`)
+- GLOSSARY.md: Bot, Host
+- docs/design-system.md v10: Components > Remove control; Shared: Rules added in v10 and v8; Screens > Big screen (Waiting pills, Waiting after a removal), Player screen, Waiting (Remove control on the host's roster, Host alone)
+- Boards (canvas in docs/design-handoff.md, rows "Bots: big screen waiting, remove control and long-name pills" and "Bots: player screen waiting (host), remove control"): bot-big-long800-light, bot-big-long720-dark, bot-big-one-light, bot-remove-p8-dark, bot-remove-l7-light, bot-remove-c7-dark
+
+## Scope
+
+- **Route and action**: `DELETE /games/:code/bots/:id` in `BotsController`, beside `create`. `403` without the room's `host_game` cookie (through `ApplicationController#host?(game)`, ticket 90, never a second cookie check). Otherwise `204` always. Inside the game lock, only when the room is waiting and `:id` is a bot of this room, it deletes that `Player` row and writes the game's `updated_at` in the same transaction; any other id (a person, another room's player, an id already gone) and any room that is not waiting changes nothing, still `204`. No migration
+- **Broadcasts**: the removal broadcasts what a join does (the waiting `#board`, `#start_button`, `#room_tile`, and `#controller_status` for every player screen), with a version newer than anything shown, so the bot leaves every roster, pill and count at once. The freed color is the first free one again through `Game#free_colors` (ticket 90), the freed name is the lowest free one for the next add, and a disabled add-bot control comes back at once
+- **The remove control** (DESIGN v10, Components > Remove control): an icon-only "x" `<button>` inside a form that sends `DELETE`, last on each bot's pill on the big screen's waiting `#board` and last on each bot's row in the host's own waiting roster (`players/controller/_roster`, rendered from `host_player_id`, as 70's add-bot row is). Never on a person, never outside waiting. Shown on every big screen, accepted from the host only. `aria-label="Remove <the bot's name>"`. Sizes, margins and the hover (`@media (hover: hover)`), focus and never-red-or-green rules as DESIGN v10 gives them at each pill size and in portrait, landscape and computer. The name is the only part that gives (truncates), the control stays in full
+- **Stable id**: each remove control carries an `id` named for its bot, `remove_bot_<player id>`, unique on the page and the same on every render (SPEC §7, Hooks: Keyboard focus survives a redraw); ticket 88's id spec covers every hook root, so it must pass with the controls on screen
+- **Focus after a removal**: a small Stimulus controller, beside `add_bot_controller.js`, as SPEC Removing a bot > Keyboard focus says: when the pressed remove control had the focus, the screen that sent the removal puts the focus, after the redraw, on the control of the bot now in the removed bot's place, else the previous bot's, else `add_bot_easy` when enabled. Other screens and other controls keep their focus through their ids. A removal the server ignores moves nothing
+- **Telemetry**: the tap sends `bot_removed` with `level` (`easy`, `medium` or `hard`), through the same controller, on the tap and before the page redraws. Add the event to nothing else
+- **Waiting states after a removal**: with one person left the big screen reads "Need at least 2 players" (Start game disabled) and the host's player screen "Waiting for more players to join…", the add-bot control enabled, no remove control; "n of m ready" and the player count drop with the bot. A removal never starts the game
+- Must not touch: the add route and the bot rules (68), the host's add-bot row and `host_player_id` (70), the rate limit on the bots routes (62), the bots' play, timers and jobs (69), the join page, any change to a person's pill or row
+
+## Acceptance criteria
+
+- With the `host_game` cookie, `DELETE /games/:code/bots/:id` for a bot of a waiting room answers `204` and the `Player` row is gone; the room's player count drops by one
+- Without the cookie (or with another room's) the removal answers `403` and removes nothing
+- Ignored, still `204`, with nothing changed: the room is playing or ended; `:id` is a person; `:id` is a player of another room; `:id` is already gone (a second tap)
+- A removal racing the start inside the lock either lands first (the bot never plays) or is ignored (the bot plays): a spec calls the removal after the last ready vote has started the room and sees the bot kept
+- The removal writes the game's `updated_at`: the version a screen holds after the removal is newer than the one it held before, even when the removed bot was the newest player, so the screen applies the removal's broadcasts
+- After removing "Easy bot" of "Easy bot", "Easy bot 2", the next Easy add is "Easy bot" again; the freed color is the first free one for the next add; a full room's disabled add-bot control is enabled again by the removal
+- A removal never starts the room: in a room of two people and a bot where one person has voted, removing the bot leaves "1 of 2 ready" and the room waiting; a removal that leaves one person reads "Need at least 2 players" on the big screen and "Waiting for more players to join…" on the player screen
+- Every big screen's waiting pills show a remove control on each bot and none on a person, hidden once play starts; the host's player screen roster shows one on each bot, a non-host player screen shows none; each is named "Remove <bot name>" and carries the id `remove_bot_<player id>`
+- A tap on a remove control on the big screen or the host's player screen removes the bot's pill or row on every screen without a reload, and sends `bot_removed` with the bot's level
+- Keyboard: pressing Enter on a bot's remove control with the focus on it moves the focus, on that screen, to the control of the bot that took its place, else the previous bot's, else the Easy button; with the removed bot the last of several, the previous bot's control; other screens keep their focus
+- At 8 players with 3 bots there is no page scroll at 375×667, 667×375 and 1024×640 on the host's player screen with the add-bot control and the remove controls; on the big screen at 1280×800 and 1280×720 with 8 long-name players the pills, the remove controls and the add-bot control sit inside the play area, each remove control at least 24×24 CSS px
+- In both themes the control takes DESIGN v10's values (spot checks: transparent at rest in secondary text, the raised fill and primary glyph on hover where the device hovers, the focus outline on keyboard focus, never red or green)
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Tests first:
+
+- Request specs for `DELETE /games/:code/bots/:id`: removed, `403`, each ignored case (playing, ended, a person, another room's player, already gone), the removal after the room has started, the game's `updated_at` written and the version newer than before
+- Model specs: the next add's name and color after a removal (lowest free name, first free color), a full room accepting an add again
+- Request or view specs: the remove control on a bot's pill and roster row only, absent on a person, in play and for a non-host player screen; its `aria-label` and `id`; the existing id spec (ticket 88) passing with the controls rendered
+- A system spec on the big screen: tap a bot's remove control, the pill goes on that screen and on a second screen, and the count and "Need at least 2 players" follow; a system spec on the host's player screen for the roster, and for the focus moves (next, previous, then Easy)
+- A telemetry spec: `bot_removed` with the level from the tap
+
+## Out of scope
+
+- Removing a person, a kick, or a confirmation step
+- Soft removal (`left_at`) or any migration
+- The rate limit on adding and removing (62)
+- Removing a bot once play has started, or a bot's play (69)
+- A level picker, an undo, or any change to the add-bot control
+- Moving the focus on a screen that did not send the removal
 
 ## Comments
 
@@ -61,3 +122,11 @@ Triage 88, 2026-11-30: SPEC Shared: 7 Hooks now says every button inside a hook 
 Decided: not briefed in the 2026-12-02 round (104, 105, 109, 110), because its design pass is done (design entry v10 covers it, committed after the ticket) and the ticket waits for triage, not design; the next design round leaves it out. Instead of: drawing the remove control again.
 
 Triage 90, 2026-11-30: blocked by 90, which puts the host check in one `ApplicationController#host?(game)` and the room's free colors in `Game#free_colors`. The removal's `403` uses `host?`, and the freed color comes back through `free_colors` with no code of its own.
+
+Triage 48, 2026-12-02: ready. Gate 2 passes: design entry v10 (commit 40bac86, after the ticket was filed) covers the remove control, the one-person state and the host roster. Gate 5: the spec changes since the last recheck (88, 90, 97, 111, 113) and the open tickets (62, 70, 90, 104, 105, 109, 110, 115, 116) do not touch the removal; 62 is blocked by this ticket and its rate limit already lists the DELETE route; 115 and 109/110 change play, not the waiting room. Blockers: 68 is deployed, 70 and 90 stay.
+
+Decided: the `Design proposes` focus line is accepted and now in SPEC AI opponent > Removing a bot > Keyboard focus (the bot now in the removed one's place, else the previous bot's, else Easy, only on the screen that sent the removal, none on a tap that held no focus, none for an ignored removal), because a keyboard user would otherwise lose their place in the list to the page on every removal and the add-bot control's own rule already keeps focus through a redraw. Instead of: leaving the focus to fall to the page, or always sending it to the Easy button.
+
+Decided: each remove control takes the id `remove_bot_<player id>`, because SPEC §7 gives every button inside a hook root a stable id named for what it does and the focus move and other screens' focus rest on it. Instead of: an id by list position, which changes when a bot above is removed.
+
+Decided: Priority normal, Feature AI opponent, Security yes (the removal is a host-only permission check), Model left empty, because the check reuses `host?` from ticket 90 and the rest mirrors the add, so a wrong answer is easy to spot in review. Instead of: Model fable.
