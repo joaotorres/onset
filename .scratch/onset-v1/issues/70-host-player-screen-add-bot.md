@@ -1,6 +1,6 @@
 # 70: The host adds bots from their own player screen
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 68, 90
 Priority: normal
@@ -8,7 +8,7 @@ Feature: AI opponent
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: The host can add an Easy, Medium or Hard bot from their own phone's waiting screen, with no big screen needed.
 
 ## Request
 

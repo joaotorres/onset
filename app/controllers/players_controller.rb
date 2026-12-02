@@ -24,6 +24,9 @@ class PlayersController < ApplicationController
 
     @player = @game.players.build(player_params)
     if save_player
+      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
+      # sees the add-bot row; the bots route still checks the cookie.
+      @game.update!(host_player_id: @player.id) if host?(@game)
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
       track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode)
       redirect_to game_controller_path(@game.code)

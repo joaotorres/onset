@@ -20,11 +20,35 @@ RSpec.describe "Players" do
       end
     end
 
-    it "does not make the creator the host player" do
+    # SPEC.md, §8 Join page: joining from the host browser records host_player_id.
+    it "makes a player joining from the host browser the host player" do
       created = host_room
       post game_players_path(created.code), params: valid_params
-      expect(created.players.count).to eq(1)
-      expect(created.reload.host_player_id).to be_nil
+      expect(created.reload.host_player_id).to eq(created.players.sole.id)
+    end
+
+    it "points host_player_id at the newer player on a later join from the host browser" do
+      created = host_room
+      post game_players_path(created.code), params: valid_params
+      post game_players_path(created.code), params: {player: {name: "Bob", color: presets[1]}}
+      expect(created.reload.host_player_id).to eq(created.players.find_by!(name: "Bob").id)
+    end
+
+    it "leaves host_player_id alone for a player joining from another browser" do
+      created = host_room
+      post game_players_path(created.code), params: valid_params
+      host_id = created.reload.host_player_id
+
+      open_session do |other|
+        other.post game_players_path(created.code), params: {player: {name: "Bob", color: presets[1]}}
+      end
+      expect(created.players.count).to eq(2)
+      expect(created.reload.host_player_id).to eq(host_id)
+    end
+
+    it "sets no host player for a join from a browser with no host cookie" do
+      post game_players_path(game.code), params: valid_params
+      expect(game.reload.host_player_id).to be_nil
     end
 
     it "creates a player and redirects to the controller view" do

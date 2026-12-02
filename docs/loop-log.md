@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 70: done, host_player_id set on a join from the host browser and the add-bot row on the host's waiting player screen, suite green. Next: build.
 - 2026-12-02  build 90: done, Game#free_colors and ApplicationController#host? replace the copies, no behaviour change, suite green. Next: build.
 
 - 2026-12-02  triage 110: design gap settled, eleven Decided lines; SPEC new Deck levels section, `games.deck_levels`, landing checkbox, the deck line on the big screen and player screen shows beginning, middle or end with no count, telemetry `deck_levels`. Next: design brief.
