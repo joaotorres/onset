@@ -24,5 +24,6 @@ Rails.application.routes.draw do
 
   mount ActionCable.server => "/cable"
   get "clock" => "clocks#show"
+  post "display_preferences" => "display_preferences#create"
   get "up" => "rails/health#show", :as => :rails_health_check
 end

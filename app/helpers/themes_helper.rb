@@ -2,6 +2,7 @@
 # here so the layout renders it on <html> before the first paint.
 module ThemesHelper
   THEMES = %w[light dark].freeze
+  CARD_COLORS = %w[colorblind].freeze
   THEME_COLORS = {"light" => "#F9FAFB", "dark" => "#030712"}.freeze
 
   # "light", "dark", or nil for Match device.
@@ -12,7 +13,7 @@ module ThemesHelper
   # SPEC §10 Palette: "colorblind", or nil for Classic. Rendered on <html>
   # beside the theme, never in a broadcast.
   def chosen_card_colors
-    cookies[:card_colors].presence_in(%w[colorblind])
+    cookies[:card_colors].presence_in(CARD_COLORS)
   end
 
   # The theme-color metas for a choice ("device", "light", "dark"): with a

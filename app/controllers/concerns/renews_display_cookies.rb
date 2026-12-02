@@ -4,7 +4,9 @@
 # 7 days; one the server sends keeps its full year. The application layout
 # calls this, so exactly the pages it renders renew, whether an action or a
 # halting callback (a rate limit's page) rendered them, and a 204, a redirect,
-# a head answer or a static error page never does.
+# a head answer or a static error page never does. DisplayPreferencesController
+# (§8, Settings menu, "The year") writes the same cookies, with the same
+# attributes, after a pick.
 module RenewsDisplayCookies
   extend ActiveSupport::Concern
 
@@ -18,9 +20,13 @@ module RenewsDisplayCookies
     {theme: helpers.chosen_theme, card_colors: helpers.chosen_card_colors}.each do |name, value|
       next unless value
 
-      # Not HttpOnly: the settings menu still reads and writes it.
-      cookies[name] = {value: value, path: "/", expires: 1.year.from_now, same_site: :lax, httponly: false}
+      cookies[name] = display_cookie(value)
     end
     nil
+  end
+
+  # Not HttpOnly: the settings menu still reads and writes it.
+  def display_cookie(value)
+    {value: value, path: "/", expires: 1.year.from_now, same_site: :lax, httponly: false}
   end
 end

@@ -3,9 +3,16 @@ import { Controller } from "@hotwired/stimulus"
 // SPEC.md §8, Settings menu, and §10, Themes. The theme lives in the `theme`
 // cookie and on <html data-theme>; Match device deletes both and leaves the
 // page to the media query. Card colors works the same way (pickCardColors).
-// Picking never reaches the server. The theme-color metas for each choice come
-// from ThemesHelper#theme_color_values.
+// A pick applies and writes its cookies first, never waiting for the server;
+// then one background POST /display_preferences (syncToServer) has the server
+// send the cookies back a year long, since Safari keeps a script's cookie 7
+// days. The theme-color metas for each choice come from
+// ThemesHelper#theme_color_values.
 const YEAR = 60 * 60 * 24 * 365
+
+// One request at a time, shared by every controller instance (a Turbo render
+// may replace the controller while one is out).
+const sync = { inFlight: false, dirty: false }
 
 export default class extends Controller {
   static targets = ["button", "menu", "shield"]
@@ -96,6 +103,46 @@ export default class extends Controller {
 
     this.applyTheme(theme)
     window.jtTrack?.("theme_changed", { theme })
+    this.syncToServer()
+  }
+
+  // Sends both picks as the page shows them now. A pick made while a request
+  // is out goes when it returns. Any failure writes both cookies again from
+  // the page's picks, so a stale answer never leaves an older pick behind,
+  // and sends nothing more.
+  async syncToServer() {
+    if (sync.inFlight) {
+      sync.dirty = true
+      return
+    }
+
+    sync.inFlight = true
+    sync.dirty = false
+    let ok = false
+    try {
+      const response = await fetch("/display_preferences", {
+        method: "POST",
+        keepalive: true,
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": document.querySelector("meta[name='csrf-token']")?.content || ""
+        },
+        body: JSON.stringify({ theme: this.theme, card_colors: this.cardColors })
+      })
+      ok = response.ok
+    } catch (_error) {
+      ok = false
+    }
+    sync.inFlight = false
+
+    if (!ok) {
+      sync.dirty = false
+      this.store("theme", "theme", this.theme, "device")
+      this.store("card_colors", "cardColors", this.cardColors, "classic")
+    } else if (sync.dirty) {
+      this.syncToServer()
+    }
   }
 
   get cardColors() {
@@ -110,6 +157,7 @@ export default class extends Controller {
 
     this.store("card_colors", "cardColors", cardColors, "classic")
     window.jtTrack?.("card_colors_changed", { card_colors: cardColors })
+    this.syncToServer()
   }
 
   applyTheme(theme) {

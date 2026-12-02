@@ -1,13 +1,13 @@
 # 116: A theme or Color-blind pick lasts a year wherever it was made
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: A theme or Color-blind pick now lasts a year wherever you made it, even on a screen that never reloads.
 
 ## Request
 
