@@ -7,7 +7,7 @@ Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog: The big screen join link now fits under its QR code on every device font.
+Changelog: The big screen join link now fits under its QR code on devices whose font is up to 15% wider than a Mac's.
 
 ## Request
 
@@ -58,3 +58,7 @@ Decided: on a Mac the link gets 1px to 3px smaller under 1080px tall (about 20.9
 Decided: the fix covers only the join link, because a search of the views for single-line text held to a box found two, the link and the room code, and the room code is set in the display font the layout loads from Google Fonts, the same on every device, its size a share of its column's width, so its fit does not hang on the device's sans. Instead of: also capping the room code.
 
 Decided: the test checks the font size against the tile's width, the same on every machine, besides the rendered width, because the Mac renders the link in SF and would never see the overflow CI sees. Instead of: a test that only measures the rendered width.
+
+Deferred: Behind the scenes: the join link's fit spec only checks an upper bound, so two acceptance criteria of 103 have no assertion: the link keeps the default sans font family, and it stays 24px from 1080px tall up. Add both as computed-style assertions to the big screen fit spec, and check under 768px tall that `text-[13.8px]` with `leading-6` (24px, where `text-sm` gave 20px) does not grow the hero.
+
+Decided: the missing assertions are filed as a follow-up of their own, because they add tests and may show a 4px height change under 768px, not a rebuild of 103. Instead of: reopening 103.

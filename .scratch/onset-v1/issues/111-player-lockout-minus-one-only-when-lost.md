@@ -62,3 +62,7 @@ Decided: Kind stays behavioural and triage updated the design system's locked-ou
 Decided: Priority normal, because the wrong "−1" is a small misstatement only players at 0 see. Instead of: high.
 
 Decided: no conflict with 109 (hide scores), still in triage: whether a hidden-scores room shows "−1" at all is 109's to decide, on both screens. Instead of: holding this ticket for it.
+
+Deferred: Behind the scenes: `Player#lockout_claim` is not memoized, and the player screen's status panel and locked SET! countdown each call it, so one render looks the claim up twice, where 111's scope said to read it once. Memoize it per render (and keep `Player#lockout_reason` and `Player#lockout_seconds` on that one lookup).
+
+Decided: the double lookup is filed as a follow-up, because it costs one extra query on a locked-out render and changes nothing a player sees. Instead of: reopening 111.

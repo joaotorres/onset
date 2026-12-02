@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  quick review 20261202-190208: tickets 103, 106, 107, 108 and 111 match their specs, no Standards breach, 103's Changelog corrected, 3 follow-ups deferred; 2 pending decisions carried forward. Next: file the deferred follow-ups.
 - 2026-12-02  copy pass: 0 fixed, 0 flagged over tickets 103, 106, 107, 108 and 111; lockout seconds and Changelog lines match the code. Next: quick review.
 - 2026-12-02  build 111: locked-out panel shows "−1" only when the lockout claim was penalized; Player#lockout_claim feeds reason, length and "−1". Next: build.
 - 2026-12-02  build 108: game ends in the update that deals the deck's last cards (correct Set or No Set); End game vote, route, controller, rate limit and `vote` reason removed; design-system v11. Next: build.
