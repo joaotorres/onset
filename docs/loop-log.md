@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  quick review 20261202-210819: 117 to 120 clean on both axes, no Changelog corrected, nothing deferred, 1 pending decision carried forward. Next: deploy when you like.
 - 2026-12-02  build 120: expect_year_ahead moved into the theme system context, 3 specs use it, 1140 examples green. Next: build.
 - 2026-12-02  build 119: Set-Cookie parsing and year-long check moved to spec/support/requests/set_cookie.rb, 23 examples unchanged. Next: build.
 - 2026-12-02  build 118: join re-render finds the next free color from Game#free_colors, one mid-order spec added. Next: build.
