@@ -7,8 +7,7 @@ RSpec.describe "Games" do
     def end_with(scores)
       game.players.order(:id).zip(scores).each { |p, s| p.update!(score: s) }
       game.update!(status: :ended, board: [], deck: [], discard: [])
-      get game_controller_path(game.code)
-      Nokogiri::HTML(response.body).at_css("#controller_status")
+      status
     end
 
     let!(:alice) { sign_in_player }

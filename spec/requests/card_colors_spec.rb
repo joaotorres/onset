@@ -7,11 +7,6 @@ RSpec.describe "Card colors" do
   let(:game) { Game.create! }
 
   def html_card_colors = doc.at_css("html")["data-card-colors"]
-  def normalised(html) = html.gsub(/(stripes-\w+)-\h{8}/, '\1')
-
-  def cookie!(name, value)
-    value ? cookies[name] = value : cookies.delete(name)
-  end
 
   {"landing" => -> { root_path }, "How to play" => -> { how_to_play_path }, "join page" => -> { join_game_players_path(game.code) }}.each do |name, path|
     context "on the #{name}" do
@@ -49,7 +44,7 @@ RSpec.describe "Card colors" do
   end
 
   it "renders the same card markup with and without the cookie, pattern ids aside" do
-    cards = -> { normalised(doc.css("main svg").map(&:to_html).join) }
+    cards = -> { stable_pattern_ids(doc.css("main svg").map(&:to_html).join) }
     get how_to_play_path
     classic = cards.call
     expect(classic).to include("color-mark")
@@ -71,9 +66,7 @@ RSpec.describe "Card colors" do
       cookie!(:card_colors, card_colors)
       cookie!(:theme, theme)
       get game_controller_path(game.code)
-      status = doc.at_css("#controller_status")
-      status.css('input[name="authenticity_token"]').each(&:remove)
-      normalised(status.to_html)
+      stable_pattern_ids(without_tokens(doc.at_css("#controller_status")).to_html)
     end
 
     it "holds the Card colors group in the settings menu" do
@@ -101,7 +94,7 @@ RSpec.describe "Card colors" do
       cookie!(:card_colors, card_colors)
       cookie!(:theme, theme)
       get game_path(game.code)
-      normalised(doc.at_css("#board").to_html)
+      stable_pattern_ids(doc.at_css("#board").to_html)
     end
 
     it "holds the Card colors group in the settings menu" do

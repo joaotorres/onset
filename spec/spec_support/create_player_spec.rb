@@ -3,7 +3,6 @@ require "rails_helper"
 # The spec helper in spec/support/create_player.rb.
 RSpec.describe "create_player" do
   let(:game) { Game.create! }
-  let(:presets) { Player::PRESET_COLORS }
 
   it "gives the first player the first preset and names it" do
     player = create_player(game)

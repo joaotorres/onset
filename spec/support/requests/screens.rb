@@ -24,6 +24,20 @@ module Screens
     get game_path(game.code)
     doc
   end
+
+  # Sets a cookie for the next request, or deletes it when the value is nil.
+  def cookie!(name, value)
+    value ? cookies[name] = value : cookies.delete(name)
+  end
+
+  # Two renders of a broadcast partial differ only by these, so strip them
+  # before comparing: each request's CSRF token and each render's card pattern ids.
+  def without_tokens(node)
+    node.css('input[name="authenticity_token"]').each(&:remove)
+    node
+  end
+
+  def stable_pattern_ids(html) = html.gsub(/(stripes-\w+)-\h{8}/, '\1')
 end
 
 RSpec.configure { |config| config.include Screens, type: :request }

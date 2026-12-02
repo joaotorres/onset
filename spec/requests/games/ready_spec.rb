@@ -58,18 +58,16 @@ RSpec.describe "Games" do
       end
 
       it "shows a Play again button on the player screen" do
-        get game_controller_path(game.code)
-        status = Nokogiri::HTML(response.body).at_css("#controller_status")
-        expect(status.at_css("form[action='#{ready_game_path(game.code)}'] button").text).to include("Play again")
-        expect(status.text).not_to include("Play again from the big screen")
+        player_status = status
+        expect(player_status.at_css("form[action='#{ready_game_path(game.code)}'] button").text).to include("Play again")
+        expect(player_status.text).not_to include("Play again from the big screen")
       end
 
       it "shows the waiting line after voting, without the button" do
         post ready_game_path(game.code)
-        get game_controller_path(game.code)
-        status = Nokogiri::HTML(response.body).at_css("#controller_status")
-        expect(status.text).to include("Ready ✓ · waiting for 1 more")
-        expect(status.at_css("form[action='#{ready_game_path(game.code)}']")).to be_nil
+        player_status = status
+        expect(player_status.text).to include("Ready ✓ · waiting for 1 more")
+        expect(player_status.at_css("form[action='#{ready_game_path(game.code)}']")).to be_nil
       end
     end
 

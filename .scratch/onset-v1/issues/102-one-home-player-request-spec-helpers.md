@@ -1,13 +1,13 @@
 # 102: One home for the player-screen request spec helpers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the player-screen request specs share one copy of each helper they used to repeat.
 
 ## Request
 

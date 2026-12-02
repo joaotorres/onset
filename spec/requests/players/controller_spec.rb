@@ -25,8 +25,7 @@ RSpec.describe "Players" do
     context "the landscape board strip" do
       let(:me) { game.players.find_by!(name: "Alice") }
       let!(:bob) { game.players.create!(name: "Bob", color: "#2ECC71", last_seen_at: Time.current) }
-      let(:status) { Nokogiri::HTML(response.body).at_css("#controller_status") }
-      let(:card_svgs) { status.css("svg").select { |svg| svg.ancestors("[class*='aspect-[5/7]']").any? } }
+      let(:card_svgs) { shown_status.css("svg").select { |svg| svg.ancestors("[class*='aspect-[5/7]']").any? } }
 
       before do
         post game_players_path(game.code), params: {player: {name: "Alice", color: "#E74C3C"}}
@@ -35,13 +34,13 @@ RSpec.describe "Players" do
 
       def expect_read_only_board
         expect(card_svgs.size).to eq(game.board.size)
-        expect(status.css("button[data-card-id]")).to be_empty
+        expect(shown_status.css("button[data-card-id]")).to be_empty
         card_svgs.each { |svg| expect(svg.ancestors("form")).to be_empty }
       end
 
       it "makes each idle card a button with data-card-id in a form posting the claim" do
         show
-        buttons = status.css("button[data-card-id]")
+        buttons = shown_status.css("button[data-card-id]")
         expect(buttons.map { |b| b["data-card-id"].to_i }).to eq(game.board)
         buttons.each do |b|
           expect(b["class"]).to include("cursor-pointer")
@@ -58,7 +57,7 @@ RSpec.describe "Players" do
       it "keeps the board read-only while someone else claims" do
         game.try_claim!(bob)
         show
-        expect(status.text).to include("is calling SET!")
+        expect(shown_status.text).to include("is calling SET!")
         expect_read_only_board
       end
 
@@ -68,7 +67,7 @@ RSpec.describe "Players" do
         game.restart!
         running = game.try_claim!(me)
         show
-        selection = status.at_css("[data-controller='card-selection']")
+        selection = shown_status.at_css("[data-controller='card-selection']")
         expect(selection["data-card-selection-url-value"]).to eq(game_claim_path(game.code, running.id))
         expect(selection["data-card-selection-submit-url-value"]).to eq(submit_game_claim_path(game.code, running.id))
         expect(leftover.reload).to be_pending
@@ -77,7 +76,7 @@ RSpec.describe "Players" do
       it "keeps the board read-only during a No Set countdown" do
         game.call_no_set!(bob)
         show
-        expect(status.text).to include("No Set called by")
+        expect(shown_status.text).to include("No Set called by")
         expect_read_only_board
       end
     end

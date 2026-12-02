@@ -5,8 +5,6 @@ require "rails_helper"
 RSpec.describe "The add-bot tile and the bot mark on the big screen", type: :system do
   include_context "big screen theme"
 
-  let(:presets) { Player::PRESET_COLORS }
-
   def tile = "#room_tile [role=group]"
   def easy = find("#{tile} button[aria-label='Add Easy bot']")
   def mark = find("#board li svg[aria-label=bot]", match: :first)

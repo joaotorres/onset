@@ -4,8 +4,6 @@ require "rails_helper"
 RSpec.describe "Bots" do
   include Turbo::Broadcastable::TestHelper
 
-  let(:presets) { Player::PRESET_COLORS }
-
   describe "POST /games/:code/bots" do
     context "as the host" do
       let!(:game) { host_room }

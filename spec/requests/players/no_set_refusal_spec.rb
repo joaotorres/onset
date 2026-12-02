@@ -10,14 +10,11 @@ RSpec.describe "Players" do
       let(:me) { game.players.find_by!(name: "Alice") }
       let!(:bob) { game.players.create!(name: "Bob", color: "#2ECC71", last_seen_at: Time.current) }
       let!(:cat) { game.players.create!(name: "Cat", color: "#F1C40F", last_seen_at: Time.current) }
-      let(:doc) { Nokogiri::HTML(response.body) }
-      let(:status) { doc.at_css("#controller_status") }
-      let(:pill_slot) { status.at_css("[data-pill-slot]") }
-      let(:status_slot) { status.at_css("[data-status-slot]") }
+      let(:pill_slot) { shown_status.at_css("[data-pill-slot]") }
+      let(:status_slot) { shown_status.at_css("[data-status-slot]") }
 
-      def button(label) = status.css("button").find { |b| b.text.strip == label }
+      def button(label) = shown_status.css("button").find { |b| b.text.strip == label }
       def refuse_button = button("There's a Set")
-      def agree_button = button("I agree, no Set")
 
       before do
         post game_players_path(game.code), params: {player: {name: "Alice", color: "#E74C3C"}}
@@ -52,7 +49,7 @@ RSpec.describe "Players" do
         it "keeps SET! as it is" do
           game.call_no_set!(bob)
           show
-          set = status.css("button").find { |b| b.text.strip == "SET!" }
+          set = shown_status.css("button").find { |b| b.text.strip == "SET!" }
           expect(set["class"]).to include("size-[104px]", "rounded-full")
           expect(set.ancestors("form").first["action"]).to eq(game_claims_path(game.code))
         end
@@ -61,7 +58,7 @@ RSpec.describe "Players" do
           game.call_no_set!(me)
           show
           expect(refuse_button).to be_nil
-          expect(status.text).to include("You called No Set · waiting for")
+          expect(shown_status.text).to include("You called No Set · waiting for")
         end
 
         it "offers no refusal to a player who agreed" do
@@ -69,7 +66,7 @@ RSpec.describe "Players" do
           game.join_no_set!(me)
           show
           expect(refuse_button).to be_nil
-          expect(status.text).to include("You agreed · waiting for")
+          expect(shown_status.text).to include("You agreed · waiting for")
         end
 
         it "shows the lone I agree, no Set once this board's refusal is used" do
@@ -86,7 +83,7 @@ RSpec.describe "Players" do
           game.call_no_set!(bob)
           show
           expect(status_slot.text).to include("No Set called by Bob")
-          expect(status.at_css("button[aria-label='SET! locked']")).to be_present
+          expect(shown_status.at_css("button[aria-label='SET! locked']")).to be_present
           expect(refuse_button).to be_present
           expect(agree_button).to be_present
         end
@@ -132,7 +129,7 @@ RSpec.describe "Players" do
 
         it "keeps SET! round, blue and enabled" do
           show
-          set = status.css("button").find { |b| b.text.strip == "SET!" }
+          set = shown_status.css("button").find { |b| b.text.strip == "SET!" }
           expect(set["disabled"]).to be_nil
           expect(set["class"]).to include("bg-blue-600", "rounded-full")
           expect(set.ancestors("form").first["action"]).to eq(game_claims_path(game.code))
@@ -151,7 +148,7 @@ RSpec.describe "Players" do
           show
           expect(status_slot.text.squish).to include("Cat says there's a Set")
           expect(status_slot.text).not_to include("Wrong!")
-          expect(status.at_css("button[aria-label='SET! locked']")).to be_present
+          expect(shown_status.at_css("button[aria-label='SET! locked']")).to be_present
           expect(blocked_pill.text.squish).to start_with("No Set in")
         end
 

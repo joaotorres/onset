@@ -8,14 +8,11 @@ RSpec.describe "Players" do
       let(:me) { game.players.find_by!(name: "Alice") }
       let!(:bob) { game.players.create!(name: "Bob", color: "#2ECC71", last_seen_at: Time.current) }
       let!(:cat) { game.players.create!(name: "Cat", color: "#F1C40F", last_seen_at: Time.current) }
-      let(:doc) { Nokogiri::HTML(response.body) }
-      let(:status) { doc.at_css("#controller_status") }
-      let(:nodes) { status.css("*").to_a }
+      let(:nodes) { shown_status.css("*").to_a }
 
       def pos(node) = nodes.index(node)
-      def set_button = status.css("button").find { |b| b.text.strip.start_with?("SET!") }
-      def agree_button = status.css("button").find { |b| b.text.strip == "I agree, no Set" }
-      def text_node(text) = status.css("p").find { |n| n.text.include?(text) }
+      def set_button = shown_status.css("button").find { |b| b.text.strip.start_with?("SET!") }
+      def text_node(text) = shown_status.css("p").find { |n| n.text.include?(text) }
       def panel = text_node("No Set called by")
 
       before do
@@ -58,7 +55,7 @@ RSpec.describe "Players" do
         me.update!(locked_until: 5.seconds.from_now)
         game.call_no_set!(bob)
         show
-        locked = status.at_css("button[aria-label='SET! locked']")
+        locked = shown_status.at_css("button[aria-label='SET! locked']")
         expect(locked["disabled"]).not_to be_nil
         expect(locked.text).to include("Locked")
         slot = locked.ancestors("[data-set-slot]").first

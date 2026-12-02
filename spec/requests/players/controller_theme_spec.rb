@@ -11,13 +11,10 @@ RSpec.describe "Player screen and the theme cookie" do
   before { post game_players_path(game.code), params: {player: {name: "Alice", color: "#E74C3C"}} }
 
   def status_with(theme)
-    theme ? cookies[:theme] = theme : cookies.delete(:theme)
-    get game_controller_path(game.code)
-    expect(response).to have_http_status(:ok)
-    status = Nokogiri::HTML(response.body).at_css("#controller_status")
+    cookie!(:theme, theme)
+    show
     # Each request has its own CSRF token and card pattern ids; nothing else may differ.
-    status.css('input[name="authenticity_token"]').each(&:remove)
-    status.to_html.gsub(/(stripes-\w+)-\h{8}/, '\1')
+    stable_pattern_ids(without_tokens(doc.at_css("#controller_status")).to_html)
   end
 
   {

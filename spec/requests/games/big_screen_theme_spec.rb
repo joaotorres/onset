@@ -11,13 +11,12 @@ RSpec.describe "Big screen and the theme cookie" do
   def targets = %w[#board #scoreboard #announcement #start_button #room_tile]
 
   def targets_with(theme)
-    theme ? cookies[:theme] = theme : cookies.delete(:theme)
+    cookie!(:theme, theme)
     get game_path(game.code)
     expect(response).to have_http_status(:ok)
-    doc = Nokogiri::HTML(response.body)
-    doc.css('input[name="authenticity_token"]').each(&:remove)
+    page_doc = without_tokens(doc)
     # Card pattern ids are unique per render; nothing else may differ. #start_button renders only while waiting.
-    targets.map { |id| doc.at_css(id)&.to_html&.gsub(/(stripes-\w+)-\h{8}/, '\1') }
+    targets.map { |id| page_doc.at_css(id)&.to_html&.then { |html| stable_pattern_ids(html) } }
   end
 
   def flash!(result)

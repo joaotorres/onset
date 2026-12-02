@@ -3,7 +3,6 @@ require "rails_helper"
 # SPEC.md, AI opponent > Adding a bot; §2 Edge cases (the bot bullet); §4 `Player`.
 RSpec.describe "Bots" do
   let(:game) { Game.create! }
-  let(:presets) { Player::PRESET_COLORS }
 
   describe "Player" do
     it "is a bot when it has a level, a person otherwise" do
