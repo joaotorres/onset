@@ -4,9 +4,6 @@ require "rails_helper"
 RSpec.describe "Bot timers" do
   include ActiveSupport::Testing::TimeHelpers
 
-  # The seam: each draw takes the lowest delay of its range, so the job's time is exact.
-  let(:lowest) { Class.new { def rand(arg) = arg.is_a?(Range) ? arg.min : 0 }.new }
-
   let(:game) { Game.create! }
   let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
 
@@ -41,11 +38,10 @@ RSpec.describe "Bot timers" do
     end
 
     it "draws through the seam, the job carrying the bot and the new number" do
-      Player.bot_random = lowest
-      bot = game.add_bot!("hard")
-      expect { game.start! }.to have_enqueued_job(BotMoveJob).with(bot, 1).at(6.seconds.from_now)
-    ensure
-      Player.bot_random = Random
+      with_lowest_bot_draws do
+        bot = game.add_bot!("hard")
+        expect { game.start! }.to have_enqueued_job(BotMoveJob).with(bot, 1).at(6.seconds.from_now)
+      end
     end
 
     it "draws for every bot, each on its own number" do

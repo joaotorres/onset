@@ -5,8 +5,6 @@ RSpec.describe ApplicationHelper do
     let(:game) { Game.create! }
     let(:player) { create_player(game, name: "Alice") }
 
-    def micros(time) = (time.to_r * 1_000_000).to_i
-
     it "is the game's updated_at in integer microseconds" do
       expect(helper.stream_version(game)).to eq(micros(game.updated_at))
       expect(helper.stream_version(game)).to be_an(Integer)

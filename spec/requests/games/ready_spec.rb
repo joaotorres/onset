@@ -4,11 +4,6 @@ RSpec.describe "Games" do
   describe "POST /games/:code/ready" do
     let(:game) { Game.create! }
 
-    def sign_in_player(name: "Alice", color: "#E74C3C")
-      post game_players_path(game.code), params: {player: {name: name, color: color}}
-      game.players.find_by!(name: name)
-    end
-
     it "records the player's vote without starting the game when others haven't voted" do
       player = sign_in_player
       create_player(game, name: "Bob")

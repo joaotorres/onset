@@ -9,7 +9,7 @@ RSpec.describe BotSubmitJob do
   before do
     game.start!
     game.update!(board: (0..11).to_a, deck: (12..80).to_a)
-    BotMoveJob.perform_now(bot, bot.reload.bot_timer)
+    run_bot_move(bot)
   end
 
   let(:claim) { game.reload.current_claim }

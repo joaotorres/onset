@@ -17,7 +17,7 @@ RSpec.shared_examples "bots in play fit" do |width, height|
   it "keeps no page scroll at #{width}x#{height} while a bot claims, after its Set and at game over" do
     resize(width, height)
 
-    BotMoveJob.perform_now(hard_bot, hard_bot.reload.bot_timer)
+    run_bot_move(hard_bot)
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-scoreboard] li", count: 8)
     expect(page).to have_css("[data-card-id]", count: 18)

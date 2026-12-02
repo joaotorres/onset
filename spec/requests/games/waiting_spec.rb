@@ -4,16 +4,6 @@ RSpec.describe "Games" do
   describe "GET /games/:code/controller while waiting" do
     let(:game) { Game.create! }
 
-    def sign_in_player(name: "Alice", color: "#E74C3C")
-      post game_players_path(game.code), params: {player: {name: name, color: color}}
-      game.players.find_by!(name: name)
-    end
-
-    def status
-      get game_controller_path(game.code)
-      Nokogiri::HTML(response.body).at_css("#controller_status")
-    end
-
     let(:join_url) { "http://www.example.com/games/#{game.code}/players/join" }
 
     context "with two players" do

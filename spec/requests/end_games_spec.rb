@@ -5,16 +5,9 @@ RSpec.describe "EndGames" do
     Game.create!.tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: [], discard: []) }
   }
 
-  def sign_in(name: "Alice", color: "#E74C3C")
-    game.update_columns(status: 0)
-    post game_players_path(game.code), params: {player: {name: name, color: color}}
-    game.update_columns(status: 1)
-    game.reload.players.find_by!(name: name)
-  end
-
   describe "POST /games/:code/end_game" do
     it "records the vote and answers 204 so the page is not reloaded" do
-      player = sign_in
+      player = sign_in_player
       create_player(game, name: "Bob", last_seen_at: Time.current)
       post game_end_game_path(game.code)
       expect(game.reload.end_game_voters).to eq([player.id])
@@ -22,14 +15,14 @@ RSpec.describe "EndGames" do
     end
 
     it "marks the voter as seen, so a lone active voter ends the game" do
-      player = sign_in
+      player = sign_in_player
       expect { post game_end_game_path(game.code) }
         .to change { player.reload.last_seen_at }
       expect(game.reload).to be_ended
     end
 
     it "ignores a vote while a claim runs, still answering 204" do
-      player = sign_in
+      player = sign_in_player
       game.try_claim!(player)
       post game_end_game_path(game.code)
       expect(response).to have_http_status(:no_content)

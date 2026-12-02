@@ -5,7 +5,6 @@ require "rails_helper"
 RSpec.describe "Themes" do
   let(:game) { Game.create! }
 
-  def doc = Nokogiri::HTML(response.body)
   def html_theme = doc.at_css("html")["data-theme"]
   def theme_colors = doc.css('meta[name="theme-color"]').map { |m| [m["content"], m["media"]] }
 

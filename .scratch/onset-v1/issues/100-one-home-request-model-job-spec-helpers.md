@@ -1,13 +1,13 @@
 # 100: One home for the request, model and job spec helpers written twice
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 99
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the request, model and job spec helpers written twice now live once in spec/support.
 
 ## Request
 

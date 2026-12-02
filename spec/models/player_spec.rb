@@ -164,9 +164,6 @@ RSpec.describe Player do
     include ActiveSupport::Testing::Assertions
     include Turbo::Broadcastable::TestHelper
 
-    def version(stream) = stream.to_html[/data-version="(\d+)"/, 1].to_i
-    def micros(time) = (time.to_r * 1_000_000).to_i
-
     it "stamps a lockout's controller_status with the player's time, and the room's scoreboard after it" do
       game.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: [])
       player = create_player(game, name: "Alice")

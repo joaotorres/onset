@@ -3,7 +3,6 @@ require "rails_helper"
 # Ticket 50: the card palette, the card face, the color marks and the theme
 # colors each have one source, which the settings menu and the cards read.
 RSpec.describe "One source for the palette, the marks and the theme colors" do
-  def doc = Nokogiri::HTML(response.body)
   def chips = doc.css('[role="dialog"] fieldset')[1]
 
   describe "the Card colors chips" do

@@ -33,11 +33,6 @@ RSpec.describe "Players" do
         game.start!
       end
 
-      def show
-        get game_controller_path(game.code)
-        expect(response).to have_http_status(:ok)
-      end
-
       def expect_read_only_board
         expect(card_svgs.size).to eq(game.board.size)
         expect(status.css("button[data-card-id]")).to be_empty

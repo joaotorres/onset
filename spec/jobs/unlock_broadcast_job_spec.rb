@@ -10,7 +10,7 @@ RSpec.describe UnlockBroadcastJob do
   let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
   let!(:bob) { create_player(game, name: "Bob", last_seen_at: Time.current) }
 
-  def version(html) = html[/data-version="(\d+)"/, 1]
+  def version_of(html) = html[/data-version="(\d+)"/, 1]
 
   describe "#perform" do
     # §7: the job rebroadcasts because time passed, with no write, so its version equals the page's and renders.
@@ -27,9 +27,9 @@ RSpec.describe UnlockBroadcastJob do
 
       scoreboard = game_streams.find { |s| s["target"] == "scoreboard" }
       status = status_streams.find { |s| s["target"] == "controller_status" }
-      expect(version(page_scoreboard)).to be_present
-      expect(version(scoreboard.to_html)).to eq(version(page_scoreboard))
-      expect(version(status.to_html)).to eq(version(page_status))
+      expect(version_of(page_scoreboard)).to be_present
+      expect(version_of(scoreboard.to_html)).to eq(version_of(page_scoreboard))
+      expect(version_of(status.to_html)).to eq(version_of(page_status))
     end
 
     # SPEC.md, Shared: 7 > Streams: a bot has no player screen.

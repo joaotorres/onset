@@ -24,11 +24,6 @@ RSpec.describe "Players" do
         game.start!
       end
 
-      def show
-        get game_controller_path(game.code)
-        expect(response).to have_http_status(:ok)
-      end
-
       describe "during a No Set countdown" do
         it "reads the No Set panel's duration from NO_SET_TIMEOUT" do
           stub_const("Game::NO_SET_TIMEOUT", 20)

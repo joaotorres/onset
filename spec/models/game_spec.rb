@@ -189,13 +189,6 @@ RSpec.describe Game do
     describe "near-tie log" do
       let(:bob) { create_player(game, name: "Bob") }
 
-      def near_tie_lines
-        lines = []
-        allow(Rails.logger).to receive(:info) { |msg = nil, &blk| lines << (msg || blk&.call).to_s }
-        yield
-        lines.grep(/near_tie/)
-      end
-
       it "logs how late a call lost to a running claim arrived" do
         game.try_claim!(player)
         game.reload
@@ -742,8 +735,6 @@ RSpec.describe Game do
   describe "broadcast versions (§7, Screens ignore broadcasts older than what they show)" do
     include ActiveSupport::Testing::Assertions
     include Turbo::Broadcastable::TestHelper
-
-    def version(stream) = stream.to_html[/data-version="(\d+)"/, 1].to_i
 
     it "stamps the starting vote's board with the game's new updated_at, newer than the earlier vote's" do
       game = Game.create!

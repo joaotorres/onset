@@ -26,11 +26,8 @@ RSpec.describe BotMoveJob do
   end
 
   it "chooses the Set through the seam" do
-    Player.bot_random = Class.new { def rand(arg) = arg.is_a?(Range) ? arg.min : 0 }.new
-    described_class.perform_now(bot, latest)
+    with_lowest_bot_draws { described_class.perform_now(bot, latest) }
     expect(game.reload.current_claim.card_ids).to eq(sets_on_board.first)
-  ensure
-    Player.bot_random = Random
   end
 
   it "enqueues the bot's submit 2 seconds after the claim, and the usual expiry" do

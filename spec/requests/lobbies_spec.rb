@@ -7,8 +7,6 @@ RSpec.describe "Lobbies", type: :request do
       expect(response).to have_http_status(:ok)
     end
 
-    def doc = Nokogiri::HTML(response.body)
-
     it "has one Start a game form with a Standard / First to 5 toggle, Standard checked" do
       get root_path
       forms = doc.css("form[action='#{games_path}'][method=post]")

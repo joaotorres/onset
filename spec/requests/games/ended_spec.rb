@@ -4,11 +4,6 @@ RSpec.describe "Games" do
   describe "GET /games/:code/controller once ended" do
     let(:game) { Game.create! }
 
-    def sign_in_player(name: "Alice", color: "#E74C3C")
-      post game_players_path(game.code), params: {player: {name: name, color: color}}
-      game.players.find_by!(name: name)
-    end
-
     def end_with(scores)
       game.players.order(:id).zip(scores).each { |p, s| p.update!(score: s) }
       game.update!(status: :ended, board: [], deck: [], discard: [])

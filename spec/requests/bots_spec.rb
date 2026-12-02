@@ -6,8 +6,6 @@ RSpec.describe "Bots" do
 
   let(:presets) { Player::PRESET_COLORS }
 
-  def html = Nokogiri::HTML(response.body)
-
   describe "POST /games/:code/bots" do
     context "as the host" do
       let!(:game) { host_room }
@@ -160,11 +158,6 @@ RSpec.describe "Bots" do
   describe "the big screen while waiting" do
     let(:game) { Game.create! }
 
-    def big_screen
-      get game_path(game.code)
-      html
-    end
-
     it "shows the add-bot tile to every viewer, with its accessible names" do
       tile = big_screen.at_css("#room_tile [role=group][aria-label='Add a bot']")
       expect(tile.text).to include("Add a bot")
@@ -249,11 +242,6 @@ RSpec.describe "Bots" do
 
   describe "the player screen while waiting" do
     let(:game) { Game.create! }
-
-    def status
-      get game_controller_path(game.code)
-      html.at_css("#controller_status")
-    end
 
     before { post game_players_path(game.code), params: {player: {name: "Alice", color: presets.last}} }
 

@@ -7,18 +7,9 @@ RSpec.describe "Claims" do
     Game.create!.tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: []) }
   }
 
-  def sign_in(name: "Alice", color: "#E74C3C")
-    # Temporarily reset to waiting so the join HTTP flow is accepted, then restore
-    was_playing = game.playing?
-    game.update_columns(status: 0) if was_playing
-    post game_players_path(game.code), params: {player: {name: name, color: color}}
-    game.update_columns(status: 1) if was_playing
-    game.reload.players.find_by!(name: name)
-  end
-
   describe "POST /games/:code/claims" do
     it "acquires a claim and answers 204 so the page is not reloaded" do
-      sign_in
+      sign_in_player
       expect { post game_claims_path(game.code) }
         .to change(Claim, :count).by(1)
       expect(response).to have_http_status(:no_content)
@@ -27,13 +18,13 @@ RSpec.describe "Claims" do
     it "ignores a claim while another is active, still answering 204" do
       other = game.players.create!(name: "Bob", color: "#2ECC71")
       game.try_claim!(other)
-      sign_in
+      sign_in_player
       expect { post game_claims_path(game.code) }.not_to change(Claim, :count)
       expect(response).to have_http_status(:no_content)
     end
 
     it "ignores a claim from a locked-out player, still answering 204" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       claim.pick!(non_set_ids(game))
       claim.expire!
@@ -43,17 +34,10 @@ RSpec.describe "Claims" do
       expect(response).to have_http_status(:no_content)
     end
 
-    def near_tie_lines
-      lines = []
-      allow(Rails.logger).to receive(:info) { |msg = nil, &blk| lines << (msg || blk&.call).to_s }
-      yield
-      lines.grep(/near_tie/)
-    end
-
     it "logs a near-tie when the call loses to another player's running claim" do
       other = game.players.create!(name: "Bob", color: "#2ECC71")
       game.try_claim!(other)
-      player = sign_in
+      player = sign_in_player
       lines = near_tie_lines do
         expect { post game_claims_path(game.code) }.not_to change(Claim, :count)
       end
@@ -63,7 +47,7 @@ RSpec.describe "Claims" do
     end
 
     it "logs no near-tie for a locked-out player while another claim runs" do
-      player = sign_in
+      player = sign_in_player
       player.update!(locked_until: 5.seconds.from_now)
       other = create_player(game, name: "Bob")
       game.try_claim!(other)
@@ -83,7 +67,7 @@ RSpec.describe "Claims" do
     end
 
     it "stores one or two picks, answers 204 and leaves the game alone" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       game_before = game.reload.attributes
 
@@ -98,7 +82,7 @@ RSpec.describe "Claims" do
     end
 
     it "broadcasts nothing" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       player_streams = nil
       game_streams = capture_turbo_stream_broadcasts("game:#{game.code}") do
@@ -109,7 +93,7 @@ RSpec.describe "Claims" do
     end
 
     it "stores three picks that form a Set without judging them" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
 
@@ -122,14 +106,14 @@ RSpec.describe "Claims" do
     end
 
     it "accepts the picks as a JSON string param too" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       pick(claim, [0, 5], as: :form)
       expect(claim.reload.card_ids).to eq([0, 5])
     end
 
     it "ignores a card off the board, a duplicate or more than three cards" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       pick(claim, [0])
 
@@ -141,9 +125,9 @@ RSpec.describe "Claims" do
     end
 
     it "rejects picks from a player who does not hold the claim" do
-      player = sign_in(name: "Alice")
+      player = sign_in_player(name: "Alice")
       claim = game.try_claim!(player)
-      sign_in(name: "Bob", color: "#2ECC71")  # switch cookie to Bob
+      sign_in_player(name: "Bob", color: "#2ECC71")  # switch cookie to Bob
       pick(claim, set_ids(game))
       expect(response).to have_http_status(:forbidden)
       expect(claim.reload.card_ids).to be_nil
@@ -155,7 +139,7 @@ RSpec.describe "Claims" do
   describe "a leftover claim, from its player" do
     include_context "restart with a known board"
 
-    let(:player) { sign_in }
+    let(:player) { sign_in_player }
     let!(:leftover) { game.try_claim!(player).tap { restart_with_known_board } }
 
     def state
@@ -190,7 +174,7 @@ RSpec.describe "Claims" do
     end
 
     it "judges three cards that form a Set at once, as expiry does, and answers 204" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
 
@@ -209,7 +193,7 @@ RSpec.describe "Claims" do
     end
 
     it "judges three cards that do not form a Set as wrong, with the lockout, and answers 204" do
-      player = sign_in
+      player = sign_in_player
       player.update!(score: 2)
       claim = game.try_claim!(player)
 
@@ -222,14 +206,14 @@ RSpec.describe "Claims" do
     end
 
     it "floors the score at 0 on a wrong submit" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       submit(claim, non_set_ids(game))
       expect(player.reload.score).to eq(0)
     end
 
     it "judges the submitted selection, not the stored picks" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
       claim.pick!((game.board - ids).first(2))
@@ -240,7 +224,7 @@ RSpec.describe "Claims" do
     end
 
     it "ignores a selection that is not 3 distinct board cards, still answering 204" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
 
@@ -256,7 +240,7 @@ RSpec.describe "Claims" do
     end
 
     it "ignores a submit once the claim is no longer pending, and the timer no-ops after a submit" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       submit(claim, set_ids(game))
       before = [claim.reload.attributes, player.reload.score, game.reload.board]
@@ -268,7 +252,7 @@ RSpec.describe "Claims" do
     end
 
     it "ignores a submit on an expired claim" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ExpireClaimJob.new.perform(claim)
       submit(claim, set_ids(game))
@@ -277,9 +261,9 @@ RSpec.describe "Claims" do
     end
 
     it "rejects a submit from a player who does not hold the claim" do
-      player = sign_in(name: "Alice")
+      player = sign_in_player(name: "Alice")
       claim = game.try_claim!(player)
-      sign_in(name: "Bob", color: "#2ECC71")
+      sign_in_player(name: "Bob", color: "#2ECC71")
       submit(claim, set_ids(game))
       expect(response).to have_http_status(:forbidden)
       expect(claim.reload).to be_pending
@@ -288,7 +272,7 @@ RSpec.describe "Claims" do
     end
 
     it "holds the game lock while judging" do
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
       expect_any_instance_of(Game).to receive(:with_lock).once.and_call_original
@@ -299,7 +283,7 @@ RSpec.describe "Claims" do
     it "sends the broadcasts a claim judged at expiry sends" do
       targets = ->(streams) { streams.map { |s| s["target"] } }
 
-      player = sign_in
+      player = sign_in_player
       claim = game.try_claim!(player)
       ids = set_ids(game)
       submitted = capture_turbo_stream_broadcasts("game:#{game.code}") { submit(claim, ids) }

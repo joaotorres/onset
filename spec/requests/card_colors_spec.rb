@@ -6,7 +6,6 @@ require "rails_helper"
 RSpec.describe "Card colors" do
   let(:game) { Game.create! }
 
-  def doc = Nokogiri::HTML(response.body)
   def html_card_colors = doc.at_css("html")["data-card-colors"]
   def normalised(html) = html.gsub(/(stripes-\w+)-\h{8}/, '\1')
 

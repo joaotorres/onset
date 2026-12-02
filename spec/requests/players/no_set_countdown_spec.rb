@@ -23,11 +23,6 @@ RSpec.describe "Players" do
         game.start!
       end
 
-      def show
-        get game_controller_path(game.code)
-        expect(response).to have_http_status(:ok)
-      end
-
       it "puts the panel, then SET!, then I agree, no Set for a player who has not agreed" do
         game.call_no_set!(bob)
         show
