@@ -1,13 +1,13 @@
 # 119: One shared Set-Cookie parsing helper for request specs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the two request specs that read Set-Cookie headers share one helper module.
 
 ## Request
 

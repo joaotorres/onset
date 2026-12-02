@@ -3,21 +3,7 @@ require "rails_helper"
 # SPEC §5, POST /display_preferences, and §8 Settings menu, "The year": the
 # server answers a pick with each accepted cookie a year long.
 RSpec.describe "Display preferences", type: :request do
-  def set_cookie_lines = Array(response.headers["Set-Cookie"]).flat_map { |h| h.split("\n") }
-
-  def cookie_line(name) = set_cookie_lines.find { |l| l.start_with?("#{name}=") }
-
   def post_prefs(body) = post("/display_preferences", params: body.to_json, headers: {"Content-Type" => "application/json"})
-
-  def expect_year_long(name, value)
-    parts = cookie_line(name).split(/;\s*/)
-    expect(parts.first).to eq("#{name}=#{value}")
-    attrs = parts.drop(1).map(&:downcase)
-    expect(attrs).to include("path=/", "samesite=lax")
-    expect(attrs).not_to include("httponly")
-    expires = parts.find { |p| p.downcase.start_with?("expires=") }
-    expect(Time.httpdate(expires.split("=", 2).last)).to be_within(1.minute).of(1.year.from_now)
-  end
 
   def expect_deleted(name)
     parts = cookie_line(name).split(/;\s*/)
@@ -31,14 +17,14 @@ RSpec.describe "Display preferences", type: :request do
     post_prefs(theme: "light", card_colors: "colorblind")
 
     expect(response).to have_http_status(:no_content)
-    expect_year_long("theme", "light")
-    expect_year_long("card_colors", "colorblind")
+    expect_year_long_cookie("theme", "light")
+    expect_year_long_cookie("card_colors", "colorblind")
   end
 
   it "deletes the cookie for classic and sets dark" do
     post_prefs(theme: "dark", card_colors: "classic")
 
-    expect_year_long("theme", "dark")
+    expect_year_long_cookie("theme", "dark")
     expect_deleted("card_colors")
   end
 
