@@ -59,6 +59,6 @@ Decided: the fix covers only the join link, because a search of the views for si
 
 Decided: the test checks the font size against the tile's width, the same on every machine, besides the rendered width, because the Mac renders the link in SF and would never see the overflow CI sees. Instead of: a test that only measures the rendered width.
 
-Deferred: Behind the scenes: the join link's fit spec only checks an upper bound, so two acceptance criteria of 103 have no assertion: the link keeps the default sans font family, and it stays 24px from 1080px tall up. Add both as computed-style assertions to the big screen fit spec, and check under 768px tall that `text-[13.8px]` with `leading-6` (24px, where `text-sm` gave 20px) does not grow the hero.
+Deferred: Behind the scenes: the join link's fit spec only checks an upper bound, so two acceptance criteria of 103 have no assertion: the link keeps the default sans font family, and it stays 24px from 1080px tall up. Add both as computed-style assertions to the big screen fit spec, and check under 768px tall that `text-[13.8px]` with `leading-6` (24px, where `text-sm` gave 20px) does not grow the hero. Filed as 112.
 
 Decided: the missing assertions are filed as a follow-up of their own, because they add tests and may show a 4px height change under 768px, not a rebuild of 103. Instead of: reopening 103.
