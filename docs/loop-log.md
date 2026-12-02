@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  copy pass: 0 fixed, 0 flagged, text added by 48, 62, 70 and 115 and the 6 Changelog lines read clean. Next: quick review.
 - 2026-12-02  build 116: done, a theme or Color-blind pick sends one background request and the server renews its cookie a year, in order and with a cookie fallback on failure, suite green. Next: build.
 - 2026-12-02  build 115: done, a bot's own Set redraws that bot alone and a bot whose timer meets another bot's claim redraws itself, people's actions still redraw every bot, suite green. Next: build.
 - 2026-12-02  build 62: done, bots create and destroy limited to 30 a minute under one count keyed by the host key (reused from ApplicationController), declared before the room lookup, suite green. Next: build.
