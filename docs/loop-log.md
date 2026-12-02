@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 108: filed, the game ends once the deck is empty, changing SPEC §2 Game end, behavioural. Next: triage.
 - 2026-12-02  request 107: filed, cards overlap the text when the window is resized, behavioural. Next: triage.
 - 2026-12-02  request 106: filed, a shorter lockout after a wrong Set for a player who already has points, behavioural. Next: triage.
 - 2026-12-02  request 105: filed, the SET! call announcement takes the caller's color, visual. Next: design pass.
