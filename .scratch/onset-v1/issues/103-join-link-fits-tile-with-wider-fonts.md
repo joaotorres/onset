@@ -1,13 +1,13 @@
 # 103: Big screen join link fits its tile whatever the device's font
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: The big screen join link now fits under its QR code on every device font.
 
 ## Request
 

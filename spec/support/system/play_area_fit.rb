@@ -104,6 +104,9 @@ RSpec.shared_context "waiting fit" do
         const link = document.querySelector("[data-join-here]")
         const line = parseFloat(getComputedStyle(link).lineHeight)
         if (link.getBoundingClientRect().height > line + 0.5) out.push("link wraps")
+        const tile = document.querySelector("[data-qr-tile]").getBoundingClientRect().width
+        const size = parseFloat(getComputedStyle(link).fontSize)
+        if (size > tile / 13.8 + 0.5) out.push(`link font ${size}px over its ${tile}px tile's cap ${tile / 13.8}px`)
         return out
       })()
     JS
@@ -130,6 +133,8 @@ RSpec.shared_context "waiting fit" do
     expect(link["width"]).to be <= qr["width"], "link #{link["width"]}px wider than its #{qr["width"]}px tile"
     line = page.evaluate_script("parseFloat(getComputedStyle(document.querySelector('[data-join-here]')).lineHeight)")
     expect(link["height"]).to be <= line + 0.5, "link #{link["height"]}px tall, more than one #{line}px line"
+    size = page.evaluate_script("parseFloat(getComputedStyle(document.querySelector('[data-join-here]')).fontSize)")
+    expect(size).to be <= qr["width"] / 13.8 + 0.5, "link font #{size}px over the cap of its #{qr["width"]}px tile (#{qr["width"] / 13.8}px)"
   end
 end
 
