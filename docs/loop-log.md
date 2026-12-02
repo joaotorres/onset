@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 103: ready, high, SPEC §8 Big screen Fit caps the join link's font size at its tile's width / 13.8, four Decided lines. Next: build.
 - 2026-12-02  request 110: filed, a room option that shows the deck as beginning, middle or end instead of a card count, one Decided line, visual. Next: design pass.
 - 2026-12-02  request 109: filed from an idea shaped with the owner, a room option that hides points until the game ends, one Decided line, visual. Next: design pass.
 - 2026-12-02  request 108: filed, the game ends once the deck is empty, changing SPEC §2 Game end, behavioural. Next: triage.
