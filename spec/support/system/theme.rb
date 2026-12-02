@@ -16,9 +16,40 @@ RSpec.shared_context "theme" do
   # Leave the next spec on the suite's default, light (chrome_driver.rb).
   after { emulate_color_scheme("light") }
 
-  # "light", "dark" or "" (no preference stated).
+  # "light" or "dark". Chrome cannot emulate a device with no preference: any
+  # other value, "" included, falls back to the host's own appearance, dark on
+  # one machine and light on another. See expect_dark_without_preference.
   def emulate_color_scheme(value)
     page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "", features: [{name: "prefers-color-scheme", value: value}])
+  end
+
+  # A device with no preference gets dark (SPEC §10) when the page's styles
+  # switch to light only under (prefers-color-scheme: light): a device that
+  # does not report light keeps the dark values the "dark" examples check.
+  def expect_dark_without_preference
+    expect(color_scheme_queries).to eq(["(prefers-color-scheme: light)"])
+  end
+
+  # Every distinct media condition on the page's same-origin stylesheets that
+  # names prefers-color-scheme, nested rules included.
+  def color_scheme_queries
+    page.evaluate_script(<<~JS)
+      (() => {
+        const found = new Set()
+        const walk = rules => {
+          for (const rule of rules) {
+            if (rule.media && /prefers-color-scheme/.test(rule.media.mediaText)) found.add(rule.media.mediaText)
+            if (rule.cssRules) walk(rule.cssRules)
+          }
+        }
+        for (const sheet of document.styleSheets) {
+          let rules
+          try { rules = sheet.cssRules } catch { continue } // a cross-origin sheet, not the app's own
+          walk(rules)
+        }
+        return [...found].sort()
+      })()
+    JS
   end
 
   # The computed value of a Tailwind color, through a probe on the page.

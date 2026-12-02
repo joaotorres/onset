@@ -21,10 +21,8 @@ RSpec.describe "Static error pages on the device's setting", type: :system do
       end
 
       it "is dark when the device states no preference" do
-        emulate_color_scheme("")
         visit path
-        expect_parts(StaticErrorPages::DARK_PARTS)
-        expect(color_scheme).to eq("dark")
+        expect_dark_without_preference
       end
     end
   end

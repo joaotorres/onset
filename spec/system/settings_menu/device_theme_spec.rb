@@ -19,10 +19,8 @@ RSpec.describe "Theme from the device and the cookie", type: :system do
     expect(color_scheme).to eq("dark")
     expect(theme_color_in_effect).to eq("#030712")
 
-    emulate_color_scheme("")
     visit root_path
-    expect(page_background).to eq(color("gray-950"))
-    expect(color_scheme).to eq("dark")
+    expect_dark_without_preference
   end
 
   it "takes the cookie over the device on every page" do
