@@ -58,3 +58,7 @@ Decided: the fix is limited to under 768px tall, because a search of the other f
 Decided: no spec change, because the Fit bullet already states the default sans, the 1920×1080 sizes and the tile-width cap; the line height is a size the spec leaves to the code. Instead of: adding a line-height rule to SPEC §8.
 
 Decided: Priority low and Feature Page layout (103's), because this adds test assertions and a 4px correction on short windows only. Instead of: normal.
+
+Deferred: Behind the scenes: ticket 101's criterion is "No literal list of height steps under spec/", yet `spec/support/system/play_area_fit.rb:128` (`join_link_style_misfits`) hard-codes the 1010, 900 and 768 steps (`height >= 1010 ? 32 : ...`) that `HeightSteps` already reads from the stylesheet, and the 13.8px tile cap is asserted in two places in the same file (about lines 109 and 164). Read the steps from `HeightSteps`, assert the cap once, and check every other `spec/support/system/` file for a literal height-step list or a repeated cap. No behaviour change.
+
+Decided: the hard-coded height steps are a Deferred follow-up from the deep review 20261202-205336, because 101's criterion is plain and the fix changes nothing a user sees. Instead of: a pending decision.

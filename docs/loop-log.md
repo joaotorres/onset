@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  review 20261202-205336: deep, 1 pending decision carried forward, 12 Deferred follow-ups on tickets 62, 90, 48, 70, 106, 112, 115 and 116, no scope creep. Next: file the Deferred follow-ups.
 - 2026-12-02  quick review 20261202-204819: 1 pending decision, 3 Deferred follow-ups (90, 70, 116), no scope creep. Next: file the Deferred follow-ups.
 - 2026-12-02  copy pass: 0 fixed, 0 flagged, text added by 48, 62, 70 and 115 and the 6 Changelog lines read clean. Next: quick review.
 - 2026-12-02  build 116: done, a theme or Color-blind pick sends one background request and the server renews its cookie a year, in order and with a cookie fallback on failure, suite green. Next: build.
