@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  triage 108: ready, normal, SPEC §2 Game end now ends the game in the deal that empties the deck and retires the End game vote and Deck is empty pills, eight Decided lines. Next: build.
 - 2026-12-02  triage 107: ready, big screen cards sized by the play area's width and height, SPEC §10 Component, four Decided lines. Next: build.
 - 2026-12-02  request 111: filed from 106's deferral, player lockout panel shows −1 only when a point was lost, behavioural. Next: triage.
 - 2026-12-02  context cap: the chain run stopped over 200k after triaging 103 and 106; the design round for 48, 104, 105, 109 and 110 was skipped. Next: bin/auto --unattended.

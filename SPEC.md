@@ -50,15 +50,15 @@ Three cards form a Set if, for **each** of the four attributes, the three values
    - On resolution: deal 3 additional cards from the deck (board grows to 15, then 18 if called again). Hard cap at **18 cards**.
    - If anyone calls **"SET!"** during the countdown, the No-Set call is **cancelled** and the claim flow begins.
    - **Refusal**: any other active player who has not agreed can tap **"There's a Set"** to refuse the call. The call is cancelled at once and nobody, the refuser included, can call No Set for **15 seconds** (`Game::NO_SET_TIMEOUT`, the countdown's own length, so the two never drift): time to find the Set the refuser says is there. SET! stays open throughout. Refusing costs nothing. One refusal per board: the next No Set call on the same board cannot be refused, and the refusal comes back once the board changes (a Set removed or cards dealt).
-6. **Game end**: when the deck is empty and **no valid Set exists** on the remaining board cards. Once the deck is empty, players can also end early: every active player taps **"End game"**. A vote that lands while a claim runs is ignored, as a No Set call is: the claim is judged first, and no screen offers End game during it (§8, Player screen), so the player taps again once it resolves. The room therefore never ends with a claim pending. In quick mode the game ends when a player reaches 5 points (`Game::QUICK_WIN_SCORE`). The big screen shows the podium and a "Play again" button that restarts the room at once. Each player screen shows **Play again** as a ready vote: the room restarts once every active player has voted (§8, Player screen, Game over).
+6. **Game end**: the game ends **once the deck is empty**, in the same update that deals its last cards: the correct Set whose replacements empty it (that Set scores its +1 first) or the No Set resolution that deals them. The cards left on the board are not played out. A deal happens only when a claim resolves correct or a No Set call resolves, never while a claim runs, so the room never ends with a claim pending. A room still playing with an empty deck (one from before this rule) ends at its next correct Set or No Set resolution. History: until ticket 108 the game ended when the deck was empty and no Set was left on the board, and once the deck was empty every active player could also end it early with an **End game** vote. In quick mode the game ends when a player reaches 5 points (`Game::QUICK_WIN_SCORE`). The big screen shows the podium and a "Play again" button that restarts the room at once. Each player screen shows **Play again** as a ready vote: the room restarts once every active player has voted (§8, Player screen, Game over).
 
 ### Edge cases
 
 - A player can call No Set even if they were never going to find one — that's the point.
 - Wrong-claim lockout (3s with a point lost, `Game::SHORT_LOCKOUT`, else 15s, `Game::CLAIM_TIMEOUT`) only prevents that player from calling SET; they can still observe, call No Set, join No-Set votes and refuse a call.
 - If the board grows beyond 12 (after No-Set draws), it stays oversized until a Set is found and removed; replacement cards only re-fill up to 12. Concretely: if board has 15 and a Set is found, board shrinks to 12 (no replacements).
-- If the deck runs out mid-game, the board is not refilled. Game continues until no Sets remain on the board.
-- A bot (AI opponent) plays only by claiming. It never calls No Set, agrees, refuses or votes to end or play again, and it is never active, so every vote above that counts active players counts people only. The ready vote to start counts it as voted.
+- The deck running out ends the game (Round flow, Game end), so no screen ever plays with an empty deck.
+- A bot (AI opponent) plays only by claiming. It never calls No Set, agrees, refuses or votes to play again, and it is never active, so every vote above that counts active players counts people only. The ready vote to start counts it as voted.
 
 ---
 
@@ -107,7 +107,7 @@ The room.
 | `no_set_refused_at` | datetime | nullable; when they refused. No Set is blocked for `NO_SET_TIMEOUT` from it, and no second refusal is accepted while it is set. Both cleared when the board changes (a Set removed or cards dealt) |
 | `mode` | enum | `standard`, `quick` (first to `QUICK_WIN_SCORE` points) |
 | `start_voters` | json | Player ids who tapped "I'm ready" while waiting, or "Play again" once ended (default `[]`) |
-| `end_game_voters` | json | Player ids who voted to end once the deck is empty (default `[]`) |
+| `end_game_voters` | json | unused since ticket 108, which retired the End game vote (§2 Round flow, Game end); kept rather than dropped, so no migration loses data. Nothing reads or writes it (default `[]`) |
 | `flash_claim_id` | bigint | nullable; the just-resolved claim the screens announce for 3s |
 | `last_dealt` | json | Card ids dealt by the last replace, outlined on the big screen and every player screen for 3s (default `[]`) |
 | `last_activity_at` | datetime | unused; idle cleanup uses `updated_at` |
@@ -223,7 +223,6 @@ Rails.application.routes.draw do
     resource :no_set, only: [:create, :update, :destroy] do
       post :refuse
     end
-    resource :end_game, only: [:create]
   end
 
   get "clock" => "clocks#show"
@@ -236,7 +235,7 @@ end
 URL surface. Every action a player screen or the big screen sends (a POST, or the PATCH of a pick and the DELETEs of No Set and of a bot) answers `204 No Content`, one the server ignores included; the broadcast updates the screens (§7). The other answers only a stale page or a script meets, never a person's taps on a current screen:
 
 - `403`: a pick or a submit from a player who does not hold the claim; Start game, Play again, adding or removing a bot from a browser without the room's `host_game` cookie; a ready vote from a browser that is no player of the room
-- `404`: a room code or a claim that does not exist (a room the idle cleanup deleted, §12), and SET!, a pick, Submit, No Set and End game from a browser that is no player of the room
+- `404`: a room code or a claim that does not exist (a room the idle cleanup deleted, §12), and SET!, a pick, Submit and No Set from a browser that is no player of the room
 - `429`: a request over its limit, which changes nothing (Rate limits, below)
 - `406`: any request, a page load included, from a browser older than `allow_browser versions: :modern` accepts (`ApplicationController`), which gets the static unsupported-browser page (§10, Themes) and changes nothing: such a browser never shows a screen to tap
 - `422`: a POST, PATCH or DELETE, a form's included, whose CSRF token is missing or no longer matches the session (Rails' forgery protection, on by default), which changes nothing: a page left open after the browser dropped its session cookie, or a script
@@ -251,7 +250,6 @@ The landing's and join page's forms (`POST /games`, `POST /games/:code/players`)
   - **Claims**: SET!, card picks and Submit (`POST /claims`, `PATCH /claims/:id`, `POST /claims/:id/submit`), one count across the three, **180 a minute**. Picks are sent one at a time (§11), so even a player tapping 8 times a second through a whole 15-second claim sends 120; normal play is about 5 a claim. A player picking fast is therefore never refused mid-claim, where a refused pick would leave the server judging older picks at expiry
   - **Ready** (`POST /ready`, I'm ready and Play again): 30 a minute
   - **No Set** (`POST`, `DELETE /no_set` and `POST /no_set/refuse`, calling, agreeing, withdrawing and There's a Set), one count: 30 a minute
-  - **End game** (`POST /end_game`): 30 a minute
 - **The host's room actions**: Start game and Play again on the big screen (`POST /start`, `POST /restart`), one count, 30 a minute, by the room the `host_game` cookie names; a request without the cookie, refused with `403` anyway, is counted by IP, so a stranger's requests never use up the host's.
 - **The host's bot controls** (ticket 62): adding and removing a bot in the waiting room (`POST /bots`, `DELETE /bots/:id`), one count across the two, 30 a minute, keyed as Start game and Play again are, by the room the `host_game` cookie names and by IP without it, but a count of its own: a host who has added and removed bots still has every Start game. A refused add adds no bot and a refused removal leaves the bot in the room.
 
@@ -278,7 +276,6 @@ A refused in-game action shows nothing on the screen: the `429` has no body, so 
 | POST | `/games/:code/no_set` | Initiate No-Set countdown OR join existing call |
 | DELETE | `/games/:code/no_set` | Withdraw your vote (rare; no UI button v1) |
 | POST | `/games/:code/no_set/refuse` | Refuse the running call: cancel it and block No Set for `NO_SET_TIMEOUT` (§2). Once per board. Ignored from the caller, from a player who agreed and once this board's refusal is used (`can_refuse_no_set?`, §4) |
-| POST | `/games/:code/end_game` | Vote to end once the deck is empty; ends when every active player has voted. Ignored, still `204`, while a claim runs (§2 Round flow, §6) |
 | GET | `/clock` | The server's current time, JSON `{"now": <milliseconds since the epoch>}`, uncached. Screens measure their clock offset against it (§6 Server-side timers) |
 
 ---
@@ -314,7 +311,7 @@ A round is the period between deals. Transitions are owned by the `Game` model a
    │                              │
    │                              ↓ (back to idle)
    │
-   └─── deck_empty AND no_set_on_board ──→ ended
+   └─── a deal empties the deck ──→ ended
 ```
 
 ### Key invariants
@@ -325,7 +322,7 @@ A round is the period between deals. Transitions are owned by the `Game` model a
 - A refusal is accepted only while a call is active and `no_set_refused_at` is nil; `no_set_refuser_id` and `no_set_refused_at` are cleared whenever the board changes.
 - Lockout (`Player#locked_until`) is checked **inside** the claim acquisition transaction.
 - The room's own transitions check their status **inside** the lock too: starting acts only from `waiting` and restarting only from `ended` (§17 names them `waiting` to `playing` and `ended` to `playing`), whether the host's button or the ready vote calls them, so a late or repeated Start game or Play again never deals a new board mid-game nor clears the scores (§5).
-- The End game vote is not accepted while a claim is active, checked inside the lock as a No Set call is, so the room never ends with a claim pending (§2 Round flow).
+- The room ends from `playing` only in the transaction of the deal that empties the deck (or of the claim that reaches `QUICK_WIN_SCORE`), so it never ends with a claim pending (§2 Round flow).
 - A claim is acted on (a pick, a submit, its expiry, a bot's submit) only while it is the room's current claim: the room is playing, the claim is pending, `claim_player_id` is its player and it is the room's newest `Claim`, checked inside the lock. `try_claim!` creates a claim only when none runs, so the newest is the running one. A claim left pending by an earlier game is never judged: it scores nothing, costs nothing, never changes the status and never touches the new board. The claiming player's screen reads its claim the same way, so it never picks up a leftover one.
 
 **Lost races are logged.** A SET! call that arrives while another claim runs loses the race and changes nothing (§5), but the server logs how late it was: one `info` line, `near_tie game=<code> winner=<player id> loser=<player id> late_ms=<n>`, where `late_ms` is the losing call's arrival minus the running claim's `claim_started_at`, in whole ms. Arrival is stamped as soon as the request reaches the app, before the game and player are looked up and before the lock is taken, so a wait for the lock does not inflate the gap; a negative value means the call reached the app before the winner's claim was stamped and the lock order decided. Only a call that lost on the running claim alone is logged: a call from a locked-out player, or outside play, is refused for its own reason and logs nothing. The line carries ids, never names. Why: the server already judges claims in arrival order, so the unfairness, if any, comes before it (network differences between phones, `click` firing on finger release, an occasional cold connection), and the arrival gap is the signal for whether the order could have flipped. §14 Claim fairness says what the lines are for.
@@ -371,7 +368,7 @@ The big screen subscribes to `game:CODE` only. The player screen subscribes to *
 
 ### Actions answer 204, broadcasts update the screen
 
-Every action a player screen or the big screen sends (SET!, a card pick, Submit, No Set, agree, There's a Set, End game, ready, Start game, Play again, adding and removing a bot) answers `204 No Content`. The answers a stale page or a script meets instead (`403`, `404`, `406`, `422`, `429`) are listed in §5, URL surface. Turbo leaves the page alone, and the broadcast the action triggers updates every screen, including the one that acted.
+Every action a player screen or the big screen sends (SET!, a card pick, Submit, No Set, agree, There's a Set, ready, Start game, Play again, adding and removing a bot) answers `204 No Content`. The answers a stale page or a script meets instead (`403`, `404`, `406`, `422`, `429`) are listed in §5, URL surface. Turbo leaves the page alone, and the broadcast the action triggers updates every screen, including the one that acted.
 
 Do not redirect back to the same page. A redirect reloads it, which drops its stream subscriptions for about 500 ms, and any broadcast in that window is lost. Do not send per-player broadcasts for bookkeeping either (see `last_seen_at`): a broadcast per heartbeat is traffic with nothing new to show. `Player#seen!` writes `last_seen_at` without callbacks for that reason; the guard against a stale message is the version check below, not the bookkeeping.
 
@@ -484,7 +481,6 @@ Each color means one thing everywhere:
 | purple | No Set. It used to be red; red now only means wrong or locked |
 | red | wrong claim, timeout, lockout |
 | green | ready, correct, start, play again (`green-700` for white text; `green-600` is only about 3.3:1) |
-| orange | deck empty and the End game vote (`orange-700` for white text; `orange-600` is only about 3.3:1) |
 
 Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip and podium bars.
 
@@ -510,7 +506,7 @@ QR codes: dark modules on a white tile. Inverted codes fail on some phone camera
 
 - **`CleanupIdleGamesJob`** — runs hourly via `recurring.yml`. Deletes Games with `updated_at < 24.hours.ago` (every gameplay action goes through `Game#update!`). Cascades to Players and Claims.
 - **`ExpireClaimJob`** — enqueued with `wait: Game::CLAIM_TIMEOUT` when a claim is acquired. The fallback for a claim never submitted (§11): if it is still the room's current claim (§6 Key invariants), judge the picks it holds: `correct`, `wrong` or `expired` with fewer than three. Clear the lock, broadcast. A submitted claim is already resolved, so the job no-ops.
-- **`ExpireNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a No-Set is called. If still active, draw 3 cards (or end game), clear the call, broadcast.
+- **`ExpireNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a No-Set is called. If still active, draw 3 cards, ending the game when they empty the deck (§2 Round flow, Game end), clear the call, broadcast.
 - **`UnblockNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a call is refused. Broadcasts so the No Set pill and the big screen band return to idle; the block itself is enforced by `no_set_refused_at` at call time.
 - **`ExpirePlayerLockoutJob`** — optional; the lockout is enforced by checking `locked_until` at claim time, but a job that broadcasts UI updates when the lockout expires is nice-to-have.
 
@@ -570,7 +566,7 @@ Every event goes through `window.jtTrack(name, props)`, which the gem defines in
 | `bot_removed` | `level`: `easy`, `medium` or `hard`, the removed bot's | A bot's remove control (AI opponent, Removing a bot), on the tap, from the big screen or the host's player screen |
 | `game_started` | `mode`, `player_count`, `bot_count` (the bots among `player_count`) | Status `waiting` to `playing`: the host's Start game or the ready vote |
 | `game_restarted` | `mode`, `player_count`, `bot_count` | Status `ended` to `playing`: the big screen's Play again or the ready vote |
-| `game_finished` | `mode`, `player_count`, `bot_count`, `end_reason` (`quick_win`, `vote` or `deck_exhausted`), `is_tie` (no sole winner), `duration_seconds` when known | Status `playing` to `ended` |
+| `game_finished` | `mode`, `player_count`, `bot_count`, `end_reason` (`quick_win` or `deck_exhausted`; `vote` until ticket 108 retired the End game vote), `is_tie` (no sole winner), `duration_seconds` when known | Status `playing` to `ended` |
 | `theme_changed` | `theme`: `device`, `light` or `dark`, the option picked | The settings menu (§8), when the player picks a theme other than the one already chosen |
 | `card_colors_changed` | `card_colors`: `classic` or `colorblind`, the option picked | The settings menu (§8), when the player picks card colors other than the ones already chosen |
 
@@ -615,7 +611,7 @@ Full screen, built for a TV at 2m, and must also fit a laptop down to 1280px wid
 
 - **Scoreboard**: rows sorted by score, dot, name, big score. The claiming player's row turns solid yellow. A locked-out player is greyed with a red **Locked** tag. With 8 players every row shows in full and the rail ends above the settings button (Settings menu below), waiting, playing and ended alike, on laptops down to 1280×720 and 1366×768 as at 1280×800 and 1920×1080: on a screen under 1000px tall the rows and the rail's spacing shrink, the rows as the design system's 1280×800 board draws them, and under 800px tall they shrink again (shorter rows, smaller names and scores, a tighter room tile), the code choosing the sizes. History: until ticket 67 the rail kept its 1080 sizes at every height, so at 1280×800 its last rows ran under the settings button and, in play and once ended, the eighth player's row was cut off the screen; until ticket 71 the 1280×800 sizes held under 800px tall, so at 1366×768 and 1280×720 the last rows still ran under the button or off the screen.
 - **Waiting**: a join hero with a 288px QR (smaller on shorter windows: Fit, below) and, under it, a **Join from this computer →** link that opens the join page in a new tab, for someone playing on the same computer as the big screen. A browser holds one player (one `player_token` cookie), so a second player on that computer needs a private window or another browser. Beside the QR, "Scan to join, or open HOST and enter" and the room code at up to 10rem, shrinking with the viewport so it never runs past the play area into the rail. The hero's text wraps or shrinks the same way. Player pills with a ✓ once ready, bots included with their bot mark (AI opponent). `#start_button`: **Start game** with "n of m ready" beside it, or disabled with "Need at least 2 players", or with "Need a person to play" when every player is a bot. The **add-bot control** (AI opponent) sits in the waiting state, and each bot's pill carries a **remove control** (AI opponent, Removing a bot), both shown on every big screen and accepted from the host only, as Start game is.
-- **Playing**: "N cards left in the deck" top right, or an orange "Deck is empty" pill. The card grid (§10). Cards dealt by the last replace get a green outline that fades over 3s.
+- **Playing**: "N cards left in the deck" top right. The card grid (§10). Cards dealt by the last replace get a green outline that fades over 3s.
 - **Announcement band**: always 9rem tall so the grid never jumps. Empty while playing: "Spot a Set? Hit SET! on your screen." Otherwise one tinted panel:
   - Claiming (yellow): countdown ring, "Alex is calling SET!".
   - No Set (purple): ring, "Alex called No Set", "Agree on your screen, or find one first", and "n/m agreed".
@@ -640,12 +636,12 @@ Full height, no page scroll. A strip of the player's color across the top, "Room
 Shared by all three during play:
 
 - **Scoreboard**: every player in score order, ties in join order, each a dot, the name (truncated) and the score. The claiming player's entry turns solid yellow and a locked-out player's is greyed with a red **Locked** tag, as on the big screen. The player's own entry has a surface tint, as in the game over standings. Portrait fits 8 players in at most two rows.
-- **Deck**: "N cards left in the deck" under the board, centred on it, or an orange "Deck is empty" pill once it runs out. In the computer layout the "Room CODE" footer sits directly under that line, centred on the board as well, so the two lines share one centre and nothing sits under the side column. Portrait and landscape keep the footer centred on the screen, and so do waiting and game over in every layout, since they show no board.
+- **Deck**: "N cards left in the deck" under the board, centred on it. In the computer layout the "Room CODE" footer sits directly under that line, centred on the board as well, so the two lines share one centre and nothing sits under the side column. Portrait and landscape keep the footer centred on the screen, and so do waiting and game over in every layout, since they show no board.
 - **Board**: cards dealt by the last replace get the green outline that fades over 3s (§10 `animate-arrive`), in every state that shows the board. The board is read-only in every state but idle and claiming (mine).
 - Other players' wrong claims and time's ups show only on the scoreboard (their Locked tag and score), with no banner.
 - With 8 players and 18 cards there is no page scroll at 375×667 portrait, 667×375 landscape and 1024×640 computer, in every state: the cards shrink to fit.
 
-SET! sits in the same fixed slot across idle, locked out, someone else claiming and the No Set countdown, so the thumb never has to move. The pill slot under it holds the state's secondary action: **No Set**, the **End game** vote or **I agree, no Set**, with **There's a Set** (the refusal) beside it while the player may refuse.
+SET! sits in the same fixed slot across idle, locked out, someone else claiming and the No Set countdown, so the thumb never has to move. The pill slot under it holds the state's secondary action: **No Set** or **I agree, no Set**, with **There's a Set** (the refusal) beside it while the player may refuse.
 
 1. **Waiting**: "You're in", a two-column roster with "you" and ✓ marks, then **I'm ready** (the ready vote, §5 `POST /games/:code/ready`). Once voted: "Ready ✓ · waiting for n more", n counting people only, since a bot is always ready. Alone in the room, a player cannot vote: "Waiting for more players to join…" takes the place of I'm ready, so the voted line never reads "waiting for 0 more". A bot in the room counts as a player here, so a person with a bot can vote and play (AI opponent). Bots sit in the roster with their bot mark and ✓.
 
@@ -658,11 +654,11 @@ SET! sits in the same fixed slot across idle, locked out, someone else claiming 
    - **Show on a big screen →**: a text link that opens the room's big screen `/games/:code` in a new tab, as **Join from this computer →** does, so the player screen stays open.
 
    With 8 players and the invite, and on the host's screen the add-bot control and the remove controls, there is no page scroll at 375×667 portrait, 667×375 landscape and 1024×640. The exact layout comes from the design pass.
-2. **Idle**: round blue **SET!** with a halo, a purple **No Set** pill under it. During the block after a refusal (§2), No Set is disabled and shows the seconds left ("No Set in 12 s"), the status slot reads "Alex says there's a Set" ("You say there's a Set" on the refuser's own screen, with their own dot) and SET! stays as it is; the pill comes back on its own when the block ends. Once the block ends the refusal stays used until the board changes: No Set works again, but a call on this board cannot be refused. Deck empty: an orange **End game** vote with "Deck empty · n/m voted". Tapping a card on the board, in every layout, calls SET! and, once the claim is this player's, starts it with that card selected. Only the first tap counts until the screen changes. If someone else wins the race the tap does nothing, and it never selects a card in a later claim. Accepted risk: a stray tap starts a 15-second claim and can cost −1, the same as a stray SET!.
+2. **Idle**: round blue **SET!** with a halo, a purple **No Set** pill under it. During the block after a refusal (§2), No Set is disabled and shows the seconds left ("No Set in 12 s"), the status slot reads "Alex says there's a Set" ("You say there's a Set" on the refuser's own screen, with their own dot) and SET! stays as it is; the pill comes back on its own when the block ends. Once the block ends the refusal stays used until the board changes: No Set works again, but a call on this board cannot be refused. Tapping a card on the board, in every layout, calls SET! and, once the claim is this player's, starts it with that card selected. Only the first tap counts until the screen changes. If someone else wins the race the tap does nothing, and it never selects a card in a later claim. Accepted risk: a stray tap starts a 15-second claim and can cost −1, the same as a stray SET!.
 3. **Claiming (mine)**: a solid yellow bar with the countdown ring, "Your SET!", a hint line and an n/3 count, and the **Submit** pill in the pill slot, in every layout. Portrait puts the bar in the status slot above a tray of three slots, which fill as cards are tapped, in place of SET!; landscape and computer show the bar as one block in place of the panel and SET!. The hint follows the picks: "Tap 3 cards" at 0, 1 and 2 picks, "Tap Submit" at 3, "Judging…" from the Submit tap until the claim resolves. It says "Tap" in every layout, since the layout is chosen by the viewport, not the input. No Set is not offered during the player's own claim. A claim started by tapping a card opens with that card picked (1/3) if it is still on the board. Tap a card to pick it, tap again to unpick, up to three; three picks stay changeable until Submit is tapped or the time runs out. Submit is shown disabled below three picks and enabled at exactly three, whatever pick request is still in flight, in its fixed slot as SET! keeps its own. Tapping it sends the three picks and the server judges them at once (§11): correct or wrong, announced on every screen exactly as a claim judged at expiry (the found-set banner, or state 6). From the tap the screen is frozen, Submit reading "Submitted", until the broadcast that resolves the claim replaces it; a request that never reaches the server gives the screen back at 3/3 with no further cue, and the player taps again (§11). A redraw of the screen during the claim (any room update, §7) shows the picks again, tray and count included, the latest ones even with a pick still on its way to the server (§11).
 4. **Someone else claiming**: caller's dot and name, "is calling SET!", a yellow ring around the disabled SET! with the seconds inside. No Set disabled.
 5. **No Set countdown**: a purple status panel (ring, "No Set called by Alex", n/m agreed in every layout) above the round blue **SET!**, which cancels the call, and a purple **I agree, no Set** pill under SET!. A player who may refuse (§4 `can_refuse_no_set?`: not the caller, has not agreed, and no refusal used on this board) also gets **There's a Set**, the refusal, in the pill slot; how the two pills share it comes from the design pass. After agreeing, or for the caller, the pill slot shows "You agreed · waiting for n more". Locked out, the No Set panel keeps the status slot and SET! shows the lockout countdown as in state 6 (ring, seconds, "Locked"); the refusal stays available. A refusal returns every screen to idle with No Set blocked (state 2).
-6. **Locked out** (after a wrong claim or a timeout): the panel tints red and shakes once. "Wrong! −1" or "Time's up! −1". SET! becomes the lockout countdown with "Locked", counting the lockout's own length (`Player#lockout_seconds`): 3 seconds when the player lost a point, else 15, the claim ring's length. The pill slot keeps the idle secondary action, **No Set** or the **End game** vote, enabled: lockout only blocks SET! (§2 Edge cases). Locked out during the block after a refusal, the refused panel takes the status slot (state 2), SET! keeps its lockout countdown and the pill is the blocked No Set.
+6. **Locked out** (after a wrong claim or a timeout): the panel tints red and shakes once. "Wrong! −1" or "Time's up! −1". SET! becomes the lockout countdown with "Locked", counting the lockout's own length (`Player#lockout_seconds`): 3 seconds when the player lost a point, else 15, the claim ring's length. The pill slot keeps the idle secondary action, **No Set**, enabled: lockout only blocks SET! (§2 Edge cases). Locked out during the block after a refusal, the refused panel takes the status slot (state 2), SET! keeps its lockout countdown and the pill is the blocked No Set.
 7. **Found-set banner**: when anyone finds a Set, a banner across the top shows the cards, "Alex found a Set" and "+1", then fades. It ignores taps.
 8. **Game over**: the player's rank ("2nd"), "of N players · P points", the winner line ("★ Alex wins with 9", "★ You win with 9" when the player is the sole winner, or "★ Tied for first at 9"), the standings, then a green **Play again** button, the ready vote (§5 `POST /games/:code/ready`). Once voted: "Ready ✓ · waiting for n more", n being the active players who have not voted. The room restarts with the same mode, fresh deck and zero scores once every active player has voted, straight into play. Accepted risk: active means seen in the last 30s and only a player's own requests refresh it, so after 30s on this screen the first tap may restart the room alone.
 
@@ -727,7 +723,7 @@ A **bot** is a player Onset plays itself (`GLOSSARY.md`), so a room can play wit
 - **Levels**: **Easy**, **Medium** and **Hard**, one button each in the **add-bot control**. One tap adds one bot at that level, so three bots take three taps, or three presses of Enter, since the focused button keeps the focus through the redraw (§7, Hooks: Keyboard focus survives a redraw); there is no level picker to open or close, and the control does not change while the add is on its way: the broadcast shows the bot (§7). A room may hold several bots, of any levels, up to its eight colors. With every color taken the three buttons are disabled, as Join is on a full room, with the reason "Room full" beside them
 - **Accessible names**: the control is a group named "Add a bot", its buttons "Add Easy bot", "Add Medium bot" and "Add Hard bot", the visible level word inside each name. Disabled, the buttons point to the "Room full" reason with `aria-describedby`
 - **Name and color**: "Easy bot", "Medium bot", "Hard bot"; a second bot at the same level is "Easy bot 2", and so on, so names stay unique (§4). A new bot takes the lowest free name of its level, matched case-insensitively as §4 matches names, so after a removal (Removing a bot) "Easy bot" is used again before "Easy bot 3", and a name a person already took ("easy bot") is skipped. The first free color in preset order, as the join page selects one
-- **Ready at once**: a bot counts as voted in the ready vote from the moment it joins, so its ✓ shows at once. A room starts with at least 2 players, bots included, and at least one person: the ready vote starts it when every person has voted, and the big screen's Start game is disabled while every player is a bot, since nobody could call No Set or vote to end
+- **Ready at once**: a bot counts as voted in the ready vote from the moment it joins, so its ✓ shows at once. A room starts with at least 2 players, bots included, and at least one person: the ready vote starts it when every person has voted, and the big screen's Start game is disabled while every player is a bot, since nobody could call No Set or vote to play again
 - **Shown everywhere a player is**: the waiting roster and pills, both scoreboards, the standings, the podium and the announcements ("Easy bot is calling SET!", "Easy bot found a Set", "Easy bot wins"), with a bot mark beside the name. The mark is not decoration: it reads "bot" to a screen reader (`role="img"`, `aria-label="bot"`), so "Easy bot, bot" is heard in every list, pill, row and announcement, and a person who named themselves "Easy bot" still reads apart from a bot. The control's look, where it sits on each screen and the bot mark come from the design pass
 - **Telemetry**: each tap sends `bot_added` with its level (§17)
 
@@ -743,7 +739,7 @@ A **bot** is a player Onset plays itself (`GLOSSARY.md`), so a room can play wit
 
 - **When it runs out**, if it is the bot's latest timer, the room is playing and no claim runs, the bot calls SET! on a random Set among those on the board, through the same lock a person's claim takes (§6), so a person's SET! that reaches the server first wins. A running No Set countdown is cancelled, as a person's SET! cancels it. With no Set on the board it does nothing until the board changes. A timer runs out during a claim only when the claim began after it was drawn, and then does nothing: the claim's end draws a new one
 - **Its claim** shows on every screen as a person's, with the ring. After 2 seconds it submits its three cards, judged as any Submit (§11), so a bot never makes a wrong claim and is never locked out
-- **It never votes** (§2 Edge cases): no No Set call, agreement or refusal, no End game or Play again vote. A No Set call on a board that holds a Set still meets the bot's timer, and the bot claims that Set when its delay runs out
+- **It never votes** (§2 Edge cases): no No Set call, agreement or refusal, no Play again vote. A No Set call on a board that holds a Set still meets the bot's timer, and the bot claims that Set when its delay runs out
 - **It cannot be impersonated**: it keeps a random `session_token` no browser holds (§4)
 
 ### Removing a bot
@@ -912,7 +908,7 @@ without callbacks.
 ### Step 13 — Game end + Play again
 **Goal:** the game has a clean stop and restart.
 
-- `Game#ended?` per §6 (deck empty AND no Set on board).
+- `Game#ended?` per §6 (deck empty AND no Set on board; since ticket 108, deck empty alone, §2 Round flow).
 - End screen on board (final scoreboard, top-3 podium); end screen on phone ("Game over — final score: X").
 - `POST /games/:code/restart` resets deck/scores, status → `playing`.
 - "Play again" button (host only).
