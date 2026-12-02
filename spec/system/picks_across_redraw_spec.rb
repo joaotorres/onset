@@ -8,25 +8,8 @@ RSpec.describe "Picks across a redraw", type: :system do
     page.driver.browser.manage.window.resize_to(420, 900)
   end
 
-  def setup_claim_state
-    visit root_path
-    click_button "Start a game"
-    expect(page).to have_current_path(%r{\A/games/\w+/players/join\z})
-    game_code = current_path.split("/")[2]
-
-    fill_in "player[name]", with: "Alice"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game_code))
-
-    game = Game.find_by!(code: game_code)
-    game.start!
-
-    player = game.players.find_by!(name: "Alice")
-    claim = game.claims.create!(player: player, result: :pending, started_at: Time.current)
-    game.update!(claim_player_id: player.id, claim_started_at: Time.current)
-
-    visit game_controller_path(game_code)
+  def open_claim
+    claim = setup_claim_state
     expect(page).to have_css("[data-controller='card-selection']")
     claim
   end
@@ -68,8 +51,6 @@ RSpec.describe "Picks across a redraw", type: :system do
     expect(page).to have_no_css("#controller_status[data-before-redraw]")
   end
 
-  def tap(id) = find("[data-card-id='#{id}']").click
-
   def expect_picks(ids, board)
     ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'].ring-4") }
     (board - ids).each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='false']") }
@@ -79,7 +60,7 @@ RSpec.describe "Picks across a redraw", type: :system do
   end
 
   it "shows a pick still on its way and the one after it on the redrawn screen" do
-    claim = setup_claim_state
+    claim = open_claim
     game = claim.game
     a, b = game.board.first(2)
     hold_picks!
@@ -96,7 +77,7 @@ RSpec.describe "Picks across a redraw", type: :system do
   end
 
   it "sends one pick request at a time across the redraw" do
-    claim = setup_claim_state
+    claim = open_claim
     game = claim.game
     a, b = game.board.first(2)
     hold_picks!
@@ -114,7 +95,7 @@ RSpec.describe "Picks across a redraw", type: :system do
   end
 
   it "unpicks on the redrawn screen a pick still on its way" do
-    claim = setup_claim_state
+    claim = open_claim
     game = claim.game
     a = game.board.first
     hold_picks!

@@ -1,12 +1,20 @@
 require "spec_helper"
+require "support/height_steps"
 
 # Height variants are max-height steps named by the height they start under
 # (ticket 83), declared tallest first so a shorter step wins.
 RSpec.describe "Tailwind height variants" do
   root = File.expand_path("../..", __dir__)
-  css = File.read(File.join(root, "app/assets/tailwind/application.css"))
-  height_variants = css.scan(/@custom-variant\s+(\S+)\s+\(@media \(max-height:\s*(\d+)px\)\)/)
+  height_variants = HeightSteps.variants
   old_names = %w[short shorter snug tight compact cramped low]
+
+  it "reads every step the stylesheet declares" do
+    expect(HeightSteps.steps).to eq([1080, 1010, 1000, 900, 820, 800, 768])
+  end
+
+  it "sweeps both sides of every step, so the h-under-1000 edge is checked" do
+    expect(HeightSteps.sweep).to include(999, 1000, 767, 768, 1079, 1080)
+  end
 
   it "names each one h-under-N, N one more than its max-height" do
     expect(height_variants).not_to be_empty

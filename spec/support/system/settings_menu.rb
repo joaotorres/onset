@@ -2,6 +2,10 @@
 RSpec.shared_context "settings menu" do
   include_context "theme"
 
+  def settings_button = find('button[aria-label="Settings"]')
+
+  def menu_open? = page.has_css?("#settings_menu", visible: true, wait: 0)
+
   def record_tracks
     page.execute_script("window.tracks = []; window.jtTrack = (name, props) => window.tracks.push([name, props])")
   end

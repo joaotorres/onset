@@ -32,9 +32,8 @@ RSpec.describe "Stimulus polish", type: :system do
 
   it "shows the picks again after a redraw mid-claim in a portrait window" do
     page.driver.browser.manage.window.resize_to(420, 900)
-    player = setup_claim_state
-    game = player.game
-    claim = game.claims.find_by!(player: player, result: :pending)
+    claim = setup_claim_state
+    game = claim.game
     ids = game.board.first(2)
 
     ids.each { |id| find("[data-card-id='#{id}']").click }

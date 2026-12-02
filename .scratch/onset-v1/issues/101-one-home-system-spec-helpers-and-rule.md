@@ -1,13 +1,13 @@
 # 101: One home for the system spec helpers written twice, and the rule written down
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 100
 Priority: low
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: each system spec helper has one home in spec/support, the big screen height sweeps read the stylesheet's steps, and CLAUDE.md says where a shared helper lives.
 
 ## Request
 
@@ -73,3 +73,11 @@ Decided: `SWEEP_HEIGHTS` adds each step's own height and the one under it, read 
 Decided: a sweep that fails at a newly checked height parks the ticket instead of changing a view, because a view change is a fix a user would notice and outside a spec refactor. Instead of: fixing the layout here.
 
 Decided: the rule goes in `CLAUDE.md`, Testing, as the request asks, in the last child, after every copy is gone. Instead of: a separate ticket.
+
+Decided: `menu_open?` (identical in `big_screen_theme.rb` and `player_screen_theme/menu_spec.rb`) moved into the "settings menu" context, because it was a real second copy the def-name grep found. Instead of: listing it as kept apart.
+
+Decided: `setup_claim_state` and `tap` live in a `ClaimState` module included for `type: :system` (`spec/support/system/claim_state.rb`), and the focus pair in a new "keyboard focus" context, because their callers share no one existing context. Callers keep their own waits as `start_countdown` and `open_claim`. Instead of: adding them to "resizable window".
+
+Duplicate `def` names left, each a different helper: `redraw!` (claim submit takes no argument, picks_across_redraw takes the game), `cookie!` (request spec cookie jar vs browser cookie in the "theme" context), `version_of` (parses a response body by id vs an HTML string by regex). The numbered list's `join`, `card`, `entry`, `rows`, `pick`, `tile`, `state`, `agree_button`, `status_with`, `card_size`, `add_players` also remain.
+
+Baseline and after: the listed system specs run 200 examples both times. `settings_menu/closing_spec.rb` "closes on a tap outside" failed in that combined run both before and after, and passes alone: a pre-existing flake of the combined run, not this change. 999 joined the sweeps and every sweep passed, so no view needed a fix. `bin/test-all` still names `rail_fit_1280_spec.rb`, `big_screen_fit/ended_spec.rb` and `player_screen_theme/portrait_spec.rb` over 8 s; none of them uses `SWEEP_HEIGHTS`, and they were over before.

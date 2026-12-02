@@ -2,13 +2,9 @@ require "rails_helper"
 
 # SPEC.md, Shared: 7 > Hooks that must survive any markup change (Keyboard focus survives a redraw).
 RSpec.describe "Keyboard focus on the player screen", type: :system do
-  include_context "resizable window"
+  include_context "keyboard focus"
 
   before { resize(1280, 800) }
-
-  def focused_label = page.evaluate_script("(e => e === document.body ? 'body' : e.getAttribute('aria-label') || e.textContent.trim())(document.activeElement)")
-
-  def focus(selector) = page.execute_script("document.querySelector(arguments[0]).focus()", selector)
 
   it "keeps the focus on I'm ready through a join, and on SET! through another player's No Set call" do
     game = Game.create!

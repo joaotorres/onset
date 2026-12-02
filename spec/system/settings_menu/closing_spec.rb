@@ -7,8 +7,7 @@ RSpec.describe "Closing the settings menu", type: :system do
 
   let(:game) { Game.create! }
 
-  def settings_button = find('button[aria-label="Settings"]')
-  def focused_label = page.evaluate_script("document.activeElement.getAttribute('aria-label')")
+  def focused_aria_label = page.evaluate_script("document.activeElement.getAttribute('aria-label')")
 
   it "shows the button on every page and opens the menu with the Theme radios" do
     [root_path, how_to_play_path, join_game_players_path(game.code)].each do |path|
@@ -31,12 +30,12 @@ RSpec.describe "Closing the settings menu", type: :system do
     find_field("Match device", visible: :all).send_keys(:escape)
     expect(page).to have_no_css('[role="dialog"]', visible: true)
     expect(settings_button["aria-expanded"]).to eq("false")
-    expect(focused_label).to eq("Settings")
+    expect(focused_aria_label).to eq("Settings")
 
     open_settings
     find('button[aria-label="Close settings"]').click
     expect(page).to have_no_css('[role="dialog"]', visible: true)
-    expect(focused_label).to eq("Settings")
+    expect(focused_aria_label).to eq("Settings")
   end
 
   it "closes on Escape after a click on blank space in the menu drops focus to the page" do
@@ -47,7 +46,7 @@ RSpec.describe "Closing the settings menu", type: :system do
     page.driver.browser.action.send_keys(:escape).perform
     expect(page).to have_no_css('[role="dialog"]', visible: true)
     expect(settings_button["aria-expanded"]).to eq("false")
-    expect(focused_label).to eq("Settings")
+    expect(focused_aria_label).to eq("Settings")
   end
 
   it "does nothing on Escape with the menu closed" do

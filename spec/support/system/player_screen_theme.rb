@@ -4,7 +4,14 @@ RSpec.shared_context "player screen theme" do
   include_context "player screen"
   include_context "settings menu"
 
-  def settings_button = find('button[aria-label="Settings"]')
+  # The open menu's distance from the viewport's right and bottom edges, in the named state.
+  def expect_menu_offsets(state, right:, bottom:)
+    open_settings
+    menu = rect("#settings_menu")
+    width, height = page.evaluate_script("[window.innerWidth, window.innerHeight]")
+    expect(width - menu["right"]).to be_within(1).of(right), state
+    expect(height - menu["bottom"]).to be_within(1).of(bottom), state
+  end
 
   # The settings button sits in the "Room CODE" footer row, outside
   # #controller_status, at the given size, and the screen keeps its fit.

@@ -3,16 +3,7 @@ require "rails_helper"
 # SPEC.md, Shared: 8. Views & UX, Width: a content page holds its content in a
 # centred 944px box inside a 20/32/40px gutter; the byline footer shares it.
 RSpec.describe "Content page width", type: :system do
-  before { driven_by :selenium, using: :headless_chrome }
-  # Later specs expect the default window size.
-  after { page.driver.browser.manage.window.resize_to(1400, 1400) }
-
-  def resize(width, height)
-    page.driver.browser.manage.window.resize_to(width, height)
-    # Headless Chrome sizes the window, not the viewport: pad until the viewport matches.
-    inner = page.evaluate_script("[window.innerWidth, window.innerHeight]")
-    page.driver.browser.manage.window.resize_to(2 * width - inner[0], 2 * height - inner[1])
-  end
+  include_context "resizable window"
 
   def box(selector)
     page.evaluate_script("(() => { const r = document.querySelector(#{selector.to_json}).getBoundingClientRect(); return {left: r.left, width: r.width}; })()")

@@ -7,8 +7,6 @@ RSpec.describe "Theme from the device and the cookie", type: :system do
 
   let(:game) { Game.create! }
 
-  def color_scheme = style("html", "color-scheme")
-
   it "follows the device with no cookie, live, and gets dark with no preference" do
     emulate_color_scheme("light")
     visit root_path

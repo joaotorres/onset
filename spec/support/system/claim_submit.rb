@@ -8,17 +8,8 @@ RSpec.shared_context "claim submit" do
   let(:game) { Game.create! }
   let(:me) { game.players.order(:id).first }
 
-  def overflow
-    page.evaluate_script(<<~JS)
-      (() => {
-        const d = document.documentElement, m = document.querySelector("main")
-        return [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
-      })()
-    JS
-  end
-
   # The first visible match: the tray and pill slot exist once per layout.
-  def rect(selector)
+  def visible_rect(selector)
     page.evaluate_script("(() => { const r = [...document.querySelectorAll(#{selector.to_json})].find(e => e.offsetParent).getBoundingClientRect(); return {top: r.top, height: r.height, width: r.width}; })()")
   end
 
@@ -40,8 +31,6 @@ RSpec.shared_context "claim submit" do
     expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
     claim
   end
-
-  def tap(id) = find("[data-card-id='#{id}']").click
 
   def submit_button = find("[data-card-selection-target='submit']", visible: true)
 

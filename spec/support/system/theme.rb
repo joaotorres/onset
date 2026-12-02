@@ -57,6 +57,8 @@ RSpec.shared_context "theme" do
     JS
   end
 
+  def color_scheme = style(":root", "color-scheme")
+
   def page_background = style("body > main", "background-color")
 
   # Cookies; the page must already be on the app's host.

@@ -15,6 +15,16 @@ RSpec.shared_context "resizable window" do
     page.evaluate_script("(() => { const r = document.querySelector(#{selector.to_json}).getBoundingClientRect(); return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height}; })()")
   end
 
+  # The page itself, and main inside it (h-dvh, overflow hidden), must not overflow.
+  def overflow
+    page.evaluate_script(<<~JS)
+      (() => {
+        const d = document.documentElement, m = document.querySelector("main")
+        return [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
+      })()
+    JS
+  end
+
   def page_scroll
     page.evaluate_script("[document.documentElement.scrollHeight, window.innerHeight, document.documentElement.scrollWidth, window.innerWidth]")
   end

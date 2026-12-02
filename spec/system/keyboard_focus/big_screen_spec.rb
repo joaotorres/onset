@@ -3,15 +3,11 @@ require "rails_helper"
 # SPEC.md, Shared: 7 > Hooks that must survive any markup change (Keyboard focus survives a redraw);
 # AI opponent > Adding a bot (three presses of Enter).
 RSpec.describe "Keyboard focus on the big screen", type: :system do
-  include_context "resizable window"
+  include_context "keyboard focus"
 
   before { resize(1440, 900) }
 
-  def focused_label = page.evaluate_script("(e => e === document.body ? 'body' : e.getAttribute('aria-label') || e.textContent.trim())(document.activeElement)")
-
   def press_enter = page.driver.browser.switch_to.active_element.send_keys(:enter)
-
-  def focus(selector) = page.execute_script("document.querySelector(arguments[0]).focus()", selector)
 
   def host_big_screen
     visit root_path

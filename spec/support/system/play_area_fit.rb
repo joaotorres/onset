@@ -35,9 +35,9 @@ FIT_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024]].f
 LONG_NAMES = ["Bartholomew Nakamura", "Alexandria Pemberton", "Konstantin Rasmussen", "Maximilian Fairweath",
   "Evangeline Montagues", "Jacqueline Delacroix", "Christopher Ashworth", "Gwendolyn Whitehorse"].freeze
 
-# Every height step the waiting and ended boards use (app/assets/tailwind/application.css), 1px either side,
+# Every height step the stylesheet declares (HeightSteps), 1px either side,
 # plus 720 to 1080 in steps of 10 (SPEC §8 Big screen, Fit: every height between the named windows).
-SWEEP_HEIGHTS = (720..1080).step(10).to_a.union([768, 800, 820, 900, 1010, 1080].flat_map { |h| [h - 1, h] }).sort.freeze
+SWEEP_HEIGHTS = HeightSteps.sweep
 
 # Shared by big_screen_fit/waiting*_spec.rb: 8 players, 4 start votes in.
 # A spec sets player_names for another room, and bot_count to make its last players bots.

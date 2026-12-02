@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 101: system spec helpers each one home in spec/support, SWEEP_HEIGHTS read from the stylesheet (adds 999), one-home rule in CLAUDE.md; Verification green, 1040 examples. Next: review.
 - 2026-12-02  build 100: bot draw seam, run_bot_move, sign_in_player, status, doc, big_screen, show, version, micros, near_tie_lines each one home in spec/support; 676 examples unchanged, Verification green. Next: build 101.
 - 2026-12-02  build 99: Card.sets_among (lazy) behind any_set_on? and BotMoveJob, spec/support/set_board.rb holds set_ids, non_set_ids, set_free_ids; Verification green. Next: build 100.
 - 2026-12-02  triage 98: split into 99 (the Set scan, SPEC Card block gains `sets_among`), 100 (request, model and job spec helpers) and 101 (system spec helpers, `SWEEP_HEIGHTS` from the CSS, the `CLAUDE.md` rule), chained, all low. Next: build 99.

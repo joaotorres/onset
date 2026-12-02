@@ -7,8 +7,6 @@ RSpec.describe "Settings menu on the player screen", type: :system do
   # On a computer, where the open menu leaves SET! and the first card uncovered.
   include_context "player screen with 3 players and 12 cards", 1024, 640
 
-  def menu_open? = page.has_css?("#settings_menu", visible: true, wait: 0)
-
   before do
     visit game_controller_path(game.code)
     expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)

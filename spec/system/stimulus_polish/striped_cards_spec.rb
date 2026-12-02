@@ -27,9 +27,9 @@ RSpec.describe "Stimulus polish", type: :system do
     # Ids 1, 4 and 7 are blue striped, 10 orange striped.
     def setup_striped_claim(width:, height:)
       page.driver.browser.manage.window.resize_to(width, height)
-      player = setup_claim_state
-      player.game.update!(board: (0..11).to_a)
-      visit game_controller_path(player.game.code)
+      game = setup_claim_state.game
+      game.update!(board: (0..11).to_a)
+      visit game_controller_path(game.code)
     end
 
     def striped_cards_resolve!

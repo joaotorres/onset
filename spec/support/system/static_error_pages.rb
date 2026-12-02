@@ -66,8 +66,6 @@ module StaticErrorPages
   def expect_parts(parts)
     parts.each { |selector, value| expect(paint(selector)).to eq(value), "#{selector}: #{paint(selector)}" }
   end
-
-  def color_scheme = style(":root", "color-scheme")
 end
 
 RSpec.shared_context "static error pages" do

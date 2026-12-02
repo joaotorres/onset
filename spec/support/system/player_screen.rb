@@ -40,16 +40,6 @@ RSpec.shared_context "player screen" do
 
   def play_state(name) = instance_exec(&PlayerScreenStates::ALL.fetch(name))
 
-  # The page itself, and main inside it (h-dvh, overflow hidden), must not overflow.
-  def overflow
-    page.evaluate_script(<<~JS)
-      (() => {
-        const d = document.documentElement, m = document.querySelector("main")
-        return [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
-      })()
-    JS
-  end
-
   # The board must never scroll sideways: its scroll width equals its client width.
   def board_overflow
     page.evaluate_script("(() => { const b = document.querySelector('[data-board]'); return [b.scrollWidth - b.clientWidth, b.scrollHeight - b.clientHeight]; })()")

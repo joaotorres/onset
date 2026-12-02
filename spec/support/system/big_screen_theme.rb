@@ -6,9 +6,6 @@ RSpec.shared_context "big screen theme" do
 
   let(:game) { Game.create! }
 
-  def settings_button = find('button[aria-label="Settings"]')
-  def menu_open? = page.has_css?("#settings_menu", visible: true, wait: 0)
-
   def add_players(count)
     Array.new(count) { create_player(game, last_seen_at: Time.current) }
   end
