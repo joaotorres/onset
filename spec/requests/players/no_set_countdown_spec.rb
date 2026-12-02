@@ -66,6 +66,17 @@ RSpec.describe "Players" do
         expect(pos(locked)).to be < pos(agree_button)
       end
 
+      it "counts the short lockout on SET! for a player who lost a point, in a No Set countdown" do
+        game.claims.create!(player: me, result: :wrong, card_ids: [0, 1, 2], penalized: true, started_at: Time.current, resolved_at: Time.current)
+        me.update!(locked_until: Game::SHORT_LOCKOUT.seconds.from_now)
+        game.call_no_set!(bob)
+        show
+        slot = shown_status.at_css("button[aria-label='SET! locked']").ancestors("[data-set-slot]").first
+        expect(slot["data-countdown-started-at-value"]).to eq((me.locked_until - Game::SHORT_LOCKOUT.seconds).iso8601)
+        expect(slot["data-countdown-duration-value"]).to eq(Game::SHORT_LOCKOUT.to_s)
+        expect(slot.at_css("[data-countdown-target=display]").text.strip).to eq(Game::SHORT_LOCKOUT.to_s)
+      end
+
       it "no longer shows the Spotted one after all? lead-in" do
         game.call_no_set!(bob)
         show

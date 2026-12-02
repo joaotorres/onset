@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  build 106: lockout is 3 s (Game::SHORT_LOCKOUT) when the claim cost a point, else 15 s; Player#lockout_seconds feeds the locked SET! countdown, announcement and How to play. Next: build.
 - 2026-12-02  build 107: big screen card grid sized by a CSS size container (width and height share, 15rem cap), fit spec at 7 sizes. Next: build.
 - 2026-12-02  build 103: join link font capped at tile width / 13.8 in fixed steps, cap check in the fit helpers. Next: build.
 - 2026-12-02  triage 111: ready, normal, blocked by 106, SPEC §8 Player screen state 6 shows "−1" only when the claim was penalized, five Decided lines. Next: build after 106.

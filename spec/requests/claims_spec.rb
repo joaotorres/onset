@@ -201,7 +201,7 @@ RSpec.describe "Claims" do
       expect(response).to have_http_status(:no_content)
       expect(claim.reload).to be_wrong
       expect(player.reload.score).to eq(1)
-      expect(player.locked_until).to be_within(2.seconds).of(Game::CLAIM_TIMEOUT.seconds.from_now)
+      expect(player.locked_until).to be_within(1.second).of(Game::SHORT_LOCKOUT.seconds.from_now)
       expect(game.reload.claim_player_id).to be_nil
     end
 

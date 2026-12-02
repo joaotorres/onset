@@ -1,11 +1,12 @@
-<%# SET! as the lockout countdown: the red ring, the seconds and "Locked", from locked_until. %>
+<%# SET! as the lockout countdown: the red ring, the seconds and "Locked", from locked_until over the lockout's own length. %>
+<% length = player.lockout_seconds %>
 <div data-set-slot class="<%= slot %>"
      data-controller="countdown"
-     data-countdown-started-at-value="<%= (player.locked_until - Game::CLAIM_TIMEOUT.seconds).iso8601 %>"
-     data-countdown-duration-value="<%= Game::CLAIM_TIMEOUT %>">
+     data-countdown-started-at-value="<%= (player.locked_until - length.seconds).iso8601 %>"
+     data-countdown-duration-value="<%= length %>">
   <%= render "players/controller/button_ring", stroke: "stroke-red-500 light:stroke-red-600" %>
   <button type="button" id="set_button" disabled aria-label="SET! locked" class="<%= set_ring %> gap-0.5 text-gray-200 light:text-gray-800">
-    <span data-countdown-target="display" class="font-display text-[38px] font-extrabold leading-none tabular-nums"><%= Game::CLAIM_TIMEOUT %></span>
+    <span data-countdown-target="display" class="font-display text-[38px] font-extrabold leading-none tabular-nums"><%= length %></span>
     <span class="text-xs font-bold text-red-300 light:text-red-700">Locked</span>
   </button>
 </div>

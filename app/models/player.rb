@@ -56,7 +56,12 @@ class Player < ApplicationRecord
 
   # "wrong" or "expired": why the current lockout happened.
   def lockout_reason
-    game.claims.where(player: self, result: [:wrong, :expired]).order(:resolved_at).last&.result
+    last_failed_claim&.result
+  end
+
+  # The current lockout's length, from the claim that caused it.
+  def lockout_seconds
+    last_failed_claim&.lockout_seconds || Game::CLAIM_TIMEOUT
   end
 
   # A bot has no player screen (§7, Streams), so its stream gets nothing.
@@ -70,6 +75,10 @@ class Player < ApplicationRecord
   end
 
   private
+
+  def last_failed_claim
+    game.claims.where(player: self, result: [:wrong, :expired]).order(:resolved_at).last
+  end
 
   def broadcast_player_joined
     game.broadcast_lobby_state

@@ -56,9 +56,9 @@ RSpec.describe "Lobbies", type: :request do
   end
 
   describe "GET /how-to-play" do
-    it "says the lockout lasts the claim time" do
+    it "names both lockout lengths" do
       get how_to_play_path
-      expect(response.parsed_body.text.squish).to include("you're locked out for #{Game::CLAIM_TIMEOUT} seconds")
+      expect(response.parsed_body.text.squish).to include("you're locked out for #{Game::SHORT_LOCKOUT} seconds, or #{Game::CLAIM_TIMEOUT} if you had no point to lose")
     end
 
     it "returns 200 and renders the four sections" do

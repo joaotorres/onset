@@ -52,6 +52,9 @@ class Claim < ApplicationRecord
     end
   end
 
+  # A player who lost a point by this claim waits out the short lockout; one at 0, the claim time.
+  def lockout_seconds = penalized? ? Game::SHORT_LOCKOUT : Game::CLAIM_TIMEOUT
+
   private
 
   def valid_selection?(ids)
@@ -99,10 +102,11 @@ class Claim < ApplicationRecord
   end
 
   def lock_out!
-    player.update!(score: [player.score - 1, 0].max, locked_until: Game::CLAIM_TIMEOUT.seconds.from_now)
+    length = lockout_seconds
+    player.update!(score: [player.score - 1, 0].max, locked_until: length.seconds.from_now)
     game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: id)
     ClearClaimFlashJob.set(wait: 3.seconds).perform_later(self)
-    UnlockBroadcastJob.set(wait: Game::CLAIM_TIMEOUT.seconds).perform_later(player)
+    UnlockBroadcastJob.set(wait: length.seconds).perform_later(player)
   end
 
   # At most 3 picks while pending or expired, exactly 3 once judged (§4).

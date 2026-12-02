@@ -137,19 +137,27 @@ RSpec.describe "Games" do
       context "after a wrong claim or a time's up" do
         let(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
 
-        def flash(result, card_ids)
-          claim = game.claims.create!(player: alice, result: result, card_ids: card_ids, started_at: Time.current, resolved_at: Time.current)
+        def flash(result, card_ids, penalized: false)
+          claim = game.claims.create!(player: alice, result: result, card_ids: card_ids, penalized: penalized, started_at: Time.current, resolved_at: Time.current)
           game.update!(flash_claim_id: claim.id)
           get game_path(game.code)
           Nokogiri::HTML(response.body).at_css("#announcement").text.squish
         end
 
-        it "names the lockout length from the claim time on a wrong claim" do
+        it "names the claim time as the lockout on a wrong claim that cost no point" do
           expect(flash(:wrong, [0, 1, 2])).to include("Not a Set · locked out for #{Game::CLAIM_TIMEOUT} seconds")
         end
 
-        it "names the lockout length from the claim time on a time's up" do
+        it "names the claim time as the lockout on a time's up that cost no point" do
           expect(flash(:expired, [0])).to include("ran out · locked out for #{Game::CLAIM_TIMEOUT} seconds")
+        end
+
+        it "names the short lockout on a wrong claim that cost a point" do
+          expect(flash(:wrong, [0, 1, 2], penalized: true)).to include("Not a Set · locked out for #{Game::SHORT_LOCKOUT} seconds")
+        end
+
+        it "names the short lockout on a time's up that cost a point" do
+          expect(flash(:expired, [0], penalized: true)).to include("ran out · locked out for #{Game::SHORT_LOCKOUT} seconds")
         end
       end
     end

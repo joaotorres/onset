@@ -137,6 +137,18 @@ RSpec.describe "Games" do
       expect(slot.at_css("[data-countdown-target=display]").text.strip).to eq(Game::CLAIM_TIMEOUT.to_s)
     end
 
+    [[true, Game::SHORT_LOCKOUT], [false, Game::CLAIM_TIMEOUT]].each do |penalized, length|
+      it "counts SET! down over #{length} seconds after a claim that #{penalized ? "cost" : "cost no"} point" do
+        game.claims.create!(player: alice, result: :wrong, card_ids: [0, 1, 2], penalized: penalized, started_at: Time.current, resolved_at: Time.current)
+        locked_until = length.seconds.from_now.change(usec: 0)
+        alice.update!(locked_until: locked_until)
+        slot = status.at_css("[data-set-slot]")
+        expect(slot["data-countdown-duration-value"]).to eq(length.to_s)
+        expect(slot["data-countdown-started-at-value"]).to eq((locked_until - length.seconds).iso8601)
+        expect(slot.at_css("[data-countdown-target=display]").text.strip).to eq(length.to_s)
+      end
+    end
+
     it "shows the found-set banner with the finder and +1" do
       claim = game.claims.create!(player: bob, result: :correct, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
       game.update!(flash_claim_id: claim.id)

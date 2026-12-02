@@ -86,12 +86,30 @@ RSpec.describe Claim do
       expect(player.reload.score).to eq(0)
     end
 
-    it "locks the player out for the claim time" do
+    it "locks a player at 0 out for the claim time" do
       freeze_time
       expect { judge(non_set_ids(game)) }.to have_enqueued_job(UnlockBroadcastJob)
         .with(player).at(Game::CLAIM_TIMEOUT.seconds.from_now)
       expect(player.reload).to be_locked
       expect(player.locked_until).to eq(Game::CLAIM_TIMEOUT.seconds.from_now)
+    end
+
+    it "locks a player who lost a point out for the short lockout" do
+      player.update!(score: 2)
+      freeze_time
+      expect { judge(non_set_ids(game)) }.to have_enqueued_job(UnlockBroadcastJob)
+        .with(player).at(Game::SHORT_LOCKOUT.seconds.from_now)
+      expect(player.reload.locked_until).to eq(Game::SHORT_LOCKOUT.seconds.from_now)
+      expect(Game::SHORT_LOCKOUT).to eq(3)
+    end
+
+    it "lets a player claim again once the short lockout has passed, and not before" do
+      player.update!(score: 2)
+      judge(non_set_ids(game))
+      expect(game.reload.try_claim!(player.reload)).to be_nil
+      travel_to((Game::SHORT_LOCKOUT + 1).seconds.from_now) do
+        expect(game.reload.try_claim!(player.reload)).to be_a(Claim)
+      end
     end
 
     it "does not change the board" do
@@ -123,13 +141,22 @@ RSpec.describe Claim do
       expect(player.reload.score).to eq(0)
     end
 
-    it "locks the player out for the claim time" do
+    it "locks a player at 0 out for the claim time" do
       claim
       freeze_time
       expect { claim.expire! }.to have_enqueued_job(UnlockBroadcastJob)
         .with(player).at(Game::CLAIM_TIMEOUT.seconds.from_now)
       expect(player.reload).to be_locked
       expect(player.locked_until).to eq(Game::CLAIM_TIMEOUT.seconds.from_now)
+    end
+
+    it "locks a player who lost a point out for the short lockout" do
+      player.update!(score: 2)
+      claim
+      freeze_time
+      expect { claim.expire! }.to have_enqueued_job(UnlockBroadcastJob)
+        .with(player).at(Game::SHORT_LOCKOUT.seconds.from_now)
+      expect(player.reload.locked_until).to eq(Game::SHORT_LOCKOUT.seconds.from_now)
     end
 
     it "releases the claim lock on the game" do
@@ -274,7 +301,7 @@ RSpec.describe Claim do
       expect(claim.reload).to be_wrong
       expect(claim.card_ids).to eq(ids)
       expect(player.reload.score).to eq(1)
-      expect(player.locked_until).to be_within(1.second).of(Game::CLAIM_TIMEOUT.seconds.from_now)
+      expect(player.locked_until).to be_within(1.second).of(Game::SHORT_LOCKOUT.seconds.from_now)
       expect(game.reload.claim_player_id).to be_nil
     end
 

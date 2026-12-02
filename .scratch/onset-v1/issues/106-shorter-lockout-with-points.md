@@ -1,13 +1,13 @@
 # 106: Shorter lockout after a wrong Set for a player who already has points
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: A wrong Set or a Time's up now locks you out for 3 seconds instead of 15 when it cost you a point.
 
 ## Request
 

@@ -160,6 +160,42 @@ RSpec.describe Player do
     end
   end
 
+  describe "#lockout_seconds" do
+    let(:game) { Game.create!.tap(&:start!) }
+    let(:player) { create_player(game, name: "Alice") }
+
+    def fail_claim(result, penalized:, at: Time.current)
+      game.claims.create!(player: player, started_at: at, resolved_at: at, result: result, penalized: penalized)
+    end
+
+    it "is the short lockout after a penalized wrong claim" do
+      fail_claim(:wrong, penalized: true)
+      expect(player.lockout_seconds).to eq(Game::SHORT_LOCKOUT)
+    end
+
+    it "is the short lockout after a penalized expired claim" do
+      fail_claim(:expired, penalized: true)
+      expect(player.lockout_seconds).to eq(Game::SHORT_LOCKOUT)
+    end
+
+    it "is the claim time after an unpenalized claim, wrong or expired" do
+      fail_claim(:wrong, penalized: false)
+      expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
+      fail_claim(:expired, penalized: false, at: 1.minute.from_now)
+      expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
+    end
+
+    it "follows the most recent failed claim" do
+      fail_claim(:wrong, penalized: false, at: 2.minutes.ago)
+      fail_claim(:wrong, penalized: true, at: 1.minute.ago)
+      expect(player.lockout_seconds).to eq(Game::SHORT_LOCKOUT)
+    end
+
+    it "is the claim time without a failed claim" do
+      expect(player.lockout_seconds).to eq(Game::CLAIM_TIMEOUT)
+    end
+  end
+
   describe "broadcast versions (§7, Screens ignore broadcasts older than what they show)" do
     include ActiveSupport::Testing::Assertions
     include Turbo::Broadcastable::TestHelper
