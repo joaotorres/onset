@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-02  request 106: filed, a shorter lockout after a wrong Set for a player who already has points, behavioural. Next: triage.
 - 2026-12-02  request 105: filed, the SET! call announcement takes the caller's color, visual. Next: design pass.
 - 2026-12-02  request 104: filed, a player's picks show in real time in their color, visual. Next: design pass.
 - 2026-12-02  request 103: filed, the big screen's join link overflows its tile at 1280x1024 with a font wider than macOS's (CI red since 2026-11-16), behavioural. Next: triage.
