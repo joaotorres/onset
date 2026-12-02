@@ -1,13 +1,13 @@
 # 107: Cards overlap the text when the window is resized
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: Cards on the big screen shrink to fit beside the scoreboard instead of covering it when the window is narrow.
 
 ## Request
 

@@ -80,12 +80,14 @@
     <% else %>
       <p class="text-right text-xl text-gray-400 light:text-gray-600"><span class="font-display text-3xl font-bold text-white tabular-nums light:text-gray-900"><%= game.deck.size %></span> cards left in the deck</p>
     <% end %>
-    <%# Cards are 15rem tall at 1080 px and shrink on shorter screens so row 3 never runs under the announcement.
+    <%# Cards take the largest size at which cards / 3 columns fit the play area's width and 3 rows its height, never over 15rem tall (SPEC §10).
         The light card edge (DESIGN v6) sits on a span inside the wrapper, so it never meets the arrive outline. %>
-    <div class="my-auto grid grid-rows-3 grid-flow-col auto-cols-max justify-center gap-6">
+    <div class="flex-1 min-h-0 [container-type:size] [--gap:24px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">
+    <div class="h-full grid grid-rows-[repeat(3,auto)] grid-flow-col auto-cols-max content-center justify-center gap-(--gap)">
       <% game.board_cards.each do |card| %>
-        <div class="h-[min(15rem,calc((100dvh-22rem)/3))] aspect-[5/7] <%= "rounded-xl outline-4 outline-offset-4 outline-green-400 animate-arrive light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
+        <div data-board-card class="aspect-[5/7] w-[min(10.7143rem,calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]<%= "rounded-xl outline-4 outline-offset-4 outline-green-400 animate-arrive light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
       <% end %>
+    </div>
     </div>
   </div>
 <% end %>

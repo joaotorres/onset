@@ -180,3 +180,43 @@ RSpec.shared_context "ended fit" do
     JS
   end
 end
+
+PLAYING_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024], [1280, 1080], [1920, 1080]].freeze
+
+# Shared by big_screen_fit/playing_spec.rb: the card grid of a playing game (SPEC §10 Big screen grid).
+RSpec.shared_context "playing fit" do
+  include_context "play area fit"
+
+  def start_with_cards(count)
+    add_players(2)
+    game.start!
+    game.update!(board: (0...count).to_a, deck: (count..80).to_a)
+  end
+
+  # Every card inside #board and left of the rail, under the deck line, above the band, one 5:7 size, never over 240px.
+  def card_misfits
+    page.evaluate_script(<<~JS)
+      (() => {
+        const r = s => document.querySelector(s).getBoundingClientRect()
+        const board = r("#board"), rail = r("aside"), band = r("#announcement"), deck = r("#board > p")
+        const cards = [...document.querySelectorAll("#board [data-board-card]")].map(e => e.getBoundingClientRect())
+        const out = []
+        if (!cards.length) out.push("no cards")
+        cards.forEach(c => {
+          if (c.left < board.left - 0.5) out.push(`card left ${c.left} < board ${board.left}`)
+          if (c.right > board.right + 0.5) out.push(`card right ${c.right} > board ${board.right}`)
+          if (c.right > rail.left + 0.5) out.push(`card right ${c.right} > rail ${rail.left}`)
+          if (c.bottom > band.top + 0.5) out.push(`card bottom ${c.bottom} > band ${band.top}`)
+          if (c.top < deck.bottom - 0.5) out.push(`card top ${c.top} < deck line ${deck.bottom}`)
+          if (Math.abs(c.width / c.height - 5 / 7) > 0.01) out.push(`ratio ${c.width / c.height}`)
+          if (c.height > 240.5) out.push(`height ${c.height} > 240`)
+          if (Math.abs(c.height - cards[0].height) > 0.5) out.push("sizes differ")
+        })
+        const d = document.documentElement, m = document.querySelector("main")
+        const over = [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
+        if (over.some(n => n !== 0)) out.push(`overflow ${over}`)
+        return out
+      })()
+    JS
+  end
+end
