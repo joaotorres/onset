@@ -78,3 +78,7 @@ Decided: no migration and no schema change, because nothing is stored on the ser
 Decided: Priority normal, Feature Themes (ticket 78's), Model and Security left empty, because it closes the narrow gap ticket 78 left (a pick made on a screen that loads no page, then no Onset page for a week, on Safari), and the cookies are display preferences with no identity (§17 Privacy), as 78 decided. Instead of: high, Model: fable or Security: yes.
 
 Decided: no conflict with any open ticket, because none of the open tickets touches the settings menu, the display cookies or the routes this adds. Instead of: a blocker.
+
+Deferred: Behind the scenes: `spec/requests/display_preferences_spec.rb` defines `set_cookie_lines` and `cookie_line(name)`, copies of `set_cookie_lines` and `renewed(name)` in `spec/requests/display_cookie_renewal_spec.rb` (same bodies), against CLAUDE.md Testing, "A helper two spec files use lives in `spec/support/`, in the shared context its callers include or a module included for their spec type, never as a second copy". Move the Set-Cookie parsing to one module in `spec/support/` included for request specs, use it from both files, delete both copies, and check no other spec parses `Set-Cookie` the same way. No behaviour change.
+
+Decided: the duplicate helpers are a Deferred follow-up from the quick review 20261202-204819, because it is a plain fix with no user-visible change. Instead of: a pending decision.

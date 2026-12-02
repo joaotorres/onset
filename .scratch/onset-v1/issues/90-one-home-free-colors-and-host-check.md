@@ -85,3 +85,7 @@ Decided: Priority normal, because it is a behind-the-scenes change that the open
 Decided: Feature AI opponent, because the ticket is deferred from 68 and readies the bot controls. Instead of: Waiting room.
 
 Decided: 70 and 48 are now blocked by 90 (62 waits on 48 already), because 70 adds the host browser's check to the join and 48 the bot removal's check and its free color, and each should use the one home rather than add a sixth copy. Instead of: building 90 after them and widening its scope to their copies.
+
+Deferred: Behind the scenes: `PlayersController#color_for_rerender` still walks `Player::PRESET_COLORS` (`rotate(index + 1).find`) to find the next free color after a clash, which this ticket's criterion "No code in `app/` or `spec/support/` outside `Game#free_colors` subtracts the room's colors from `Player::PRESET_COLORS` or searches the presets for a free one" rules out. Find the next free color from `@game.free_colors` instead (the first free one after the posted color in preset order, wrapping to the first free one), so `Game#free_colors` is the only place that reads the presets for a free color, and check every other place that rotates or filters `Player::PRESET_COLORS` (`app/` and `spec/support/`). No behaviour change: the join page's re-render keeps its current rules.
+
+Decided: the leftover preset walk is a Deferred follow-up from the quick review 20261202-204819, because the criterion is plain and the fix changes nothing a user sees. Instead of: a pending decision.
