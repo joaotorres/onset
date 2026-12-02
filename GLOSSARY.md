@@ -71,7 +71,7 @@ _Avoid_: Call, turn
 The claim a room is running: the room is playing, the claim is pending, its player holds the claim lock and it is the room's newest claim. Only the current claim takes picks, a submit (a bot's too) or its expiry; a claim left pending by an earlier game is never judged, scores nothing and costs nothing.
 
 **Lockout**:
-The 15 seconds after a wrong or timed-out claim during which that player cannot claim again.
+The time after a wrong or timed-out claim during which that player cannot claim again: 3 seconds for a player who lost a point by it, 15 for one at 0, who had none to lose.
 _Avoid_: Penalty, cooldown
 
 **No Set call**:
