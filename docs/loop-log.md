@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  request 122: filed from 109's Deferred paragraph (SPEC §4 Game methods list), behavioural. Next: triage.
 - 2026-12-03  request 121: filed from 104's Deferred paragraph (one page_version system spec helper), behavioural. Next: triage.
 - 2026-12-03  quick review 20261203-163138: tickets 104, 105, 109, 110, no pending decisions, 2 Deferred follow-ups (duplicated page_version spec helper, SPEC §4 methods list). Next: file the follow-ups.
 - 2026-12-03  copy pass: 0 fixed, 0 flagged, tickets 104, 105, 109, 110. Next: quick review.
