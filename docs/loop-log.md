@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  triage 122: done, SPEC §4 Game and Player Methods lists name every public method, 3 never-built names dropped, 6 Decided lines. Next: build 121.
 - 2026-12-03  triage 121: ready, 2 Decided lines, no spec change. Next: build.
 - 2026-12-03  request 122: filed from 109's Deferred paragraph (SPEC §4 Game methods list), behavioural. Next: triage.
 - 2026-12-03  request 121: filed from 104's Deferred paragraph (one page_version system spec helper), behavioural. Next: triage.
