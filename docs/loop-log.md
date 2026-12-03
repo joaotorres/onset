@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  triage 104: ready, 8 Decided lines, Security: yes, design question on the arrival outline settled in scope. Next: build.
 - 2026-12-02  5h window: 94% used, resets 01:30; run ended before triage. Next: /skills-loop:auto triages 104, 105 and briefs 109, 110.
 - 2026-12-02  design-entry 104, 105: design-system v12, six boards added (claim-big-dark, claim-big-bot-light, claim-p8-dark, claim-l-light, claim-c-dark, claim-colors-sheet), 0 Design proposes, 2 Design questions, 0 conflicts. Next: triage 104, 105.
 - 2026-12-02  design-brief 104, 105: design-system v11, six boards (two big screen, three player screen, one colors sheet) in .scratch/onset-v1/design/20261202-104-105; 109, 110 held over the 6-board round. Next: draw the brief, then design-entry 104, 105.
