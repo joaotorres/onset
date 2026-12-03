@@ -1,6 +1,6 @@
 # 116: A theme or Color-blind pick lasts a year wherever it was made
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

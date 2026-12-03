@@ -1,6 +1,6 @@
 # 104: Show a player's picks in real time, in their color
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: high

@@ -2,6 +2,21 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-03, deploy-20261203-1119
+
+- The host can remove a bot from a waiting room with an x on its pill or row, and the keyboard focus moves on to the next bot. (48)
+- The host can add or remove a bot at most 30 times a minute, apart from the Start game limit. (62)
+- The host can add an Easy, Medium or Hard bot from their own phone's waiting screen, with no big screen needed. (70)
+- Everyone else now sees the cards a player picks while calling SET!, as they tap, ringed in that player's color. (104)
+- When a player calls SET!, the big screen's announcement and the other players' screens show the call in that player's color. (105)
+- Bots of different levels now share the Sets by pace, instead of the fastest bot taking every one. (115)
+- A theme or Color-blind pick now lasts a year wherever you made it, even on a screen that never reloads. (116)
+- Behind the scenes: the room's free colors and the host check each have one home. (90)
+- Behind the scenes: the no-page-scroll check in the system specs now lives in one shared helper. (117)
+- Behind the scenes: the join page's color re-render after a clash now picks from the room's free colors only. (118)
+- Behind the scenes: the two request specs that read Set-Cookie headers share one helper module. (119)
+- Behind the scenes: the year-long display cookie check in system specs lives in one shared helper. (120)
+
 ## 2026-12-02, deploy-20261202-2000
 
 - The big screen join link now fits under its QR code on devices whose font is up to 15% wider than a Mac's. (103)

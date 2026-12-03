@@ -1,6 +1,6 @@
 # 90: One home for the room's free colors and for the host check
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

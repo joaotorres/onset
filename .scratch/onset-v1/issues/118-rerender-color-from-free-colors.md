@@ -1,6 +1,6 @@
 # 118: Join re-render finds the next free color from Game#free_colors
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

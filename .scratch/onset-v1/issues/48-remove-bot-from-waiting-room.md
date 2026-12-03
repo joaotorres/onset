@@ -1,6 +1,6 @@
 # 48: The host can remove a bot from a waiting room
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 68, 70, 90
 Priority: normal

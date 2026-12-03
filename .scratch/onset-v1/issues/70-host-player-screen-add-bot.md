@@ -1,6 +1,6 @@
 # 70: The host adds bots from their own player screen
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 68, 90
 Priority: normal

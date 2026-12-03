@@ -1,6 +1,6 @@
 # 115: Mixed-level bots share Sets
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

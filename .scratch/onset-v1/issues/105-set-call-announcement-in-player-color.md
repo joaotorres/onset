@@ -1,6 +1,6 @@
 # 105: The SET! call announcement takes the caller's color
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: high

@@ -1,6 +1,6 @@
 # 120: One shared year-long cookie expiry helper for system specs
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

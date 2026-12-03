@@ -1,6 +1,6 @@
 # 62: Limit how often the host may add or remove a bot
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 68, 48, 60
 Priority: normal

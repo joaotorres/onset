@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  deploy deploy-20261203-1119: 48, 62, 70, 90, 104, 105, 115, 116, 117, 118, 119, 120 deployed. Next: new requests.
 - 2026-12-03  build 105: done, bin/test-all and standardrb green; the Claiming band, the other players' status panel and SET! ring take the caller's shades, one Decided line. Next: auto decides.
 - 2026-12-03  build 104: done, bin/test-all and standardrb green; picks ring live in the claimer's color on the big screen and other player screens. Next: build 105.
 - 2026-12-03  triage 110: still waits for the design pass, gap settled in SPEC since a18484b, hold on 20261202-104-105 released (v12 covers 104, 105 only). Next: design-brief 109, 110.
