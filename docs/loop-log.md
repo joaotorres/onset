@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  design-brief 123: brief 20261203-123 against design system v14, 5 boards (big screen Ended at 1920 and 1280×720, player Game over portrait, landscape, computer). Next: draw the brief, then design-entry 123.
 - 2026-12-03  triage 123: design gap settled in SPEC (Leaving after the game: link on both game over screens, to the landing, same tab, no server change), 5 Decided lines. Next: design brief.
 - 2026-12-03  design-brief 123: spec gap, SPEC silent on leaving a room after game over (which screens, where it leads, effect on the room, how it opens). Next: triage 123.
 - 2026-12-03  request 123: filed a way back to the main screen once the game ends, visual, full design pass. Next: design brief.
