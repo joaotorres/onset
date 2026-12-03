@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design held: 20261203-109
 Blocked by:
 Priority:
 Feature: Game options
@@ -48,3 +49,5 @@ Decided: held for the next design round, over the 6-board round (brief 20261202-
 Design held released: the return of brief 20261202-104-105 landed (design-entry 104, 105: v12, commit 2b280d7), so the `Design held:` line is gone and the next design round can take this ticket.
 
 Still waits for the design pass: DESIGN commits checked since the ticket was filed (e69182c): 6f354cb (design-brief 104, 105: v11) and 2b280d7 (design-entry 104, 105: v12). Neither covers deck levels: that brief said to draw no deck level, and v12 has no entry for one. Gate 2 fails, so the ticket stays `needs-triage` until a design entry covers it. The brief must draw the landing's second checkbox, the "Deck: beginning", "Deck: middle" and "Deck: end" line with its three-step marker on the big screen's top right and the player screen's deck line in portrait, landscape and computer layouts, and the "The deck shows as beginning, middle or end" line on the big screen's waiting hero and the player screen's Waiting, against v12's boards.
+
+Decided: held for the next design round, over the 6-board round (brief 20261203-109 took 109 alone, in number order, because 109 alone needs 8 boards and a ticket alone over 6 still goes, and this ticket alone needs more than 6 too), so `Design held: 20261203-109` until that brief returns. The brief leaves room on the landing form and in the two waiting hero slots for this ticket's second checkbox and second line. Instead of: a brief of more than 6 boards, or 109 and 110 drawn together.
