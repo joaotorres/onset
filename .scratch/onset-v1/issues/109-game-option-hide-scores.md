@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261202-104-105
 Blocked by:
 Priority:
 Feature: Game options
@@ -20,37 +19,7 @@ Settled with the owner: while playing, only the points are hidden. The scoreboar
 
 Decided: the option is chosen when the room is created, beside the standard or quick Game mode choice, and holds for the room, because Game mode is the room's one game option today and is chosen there. Instead of: a per-screen setting in the settings menu.
 
-Design gap: SPEC has no hide-scores option (§4 Game holds `mode` alone, §8 Landing has the Standard and First to 5 toggle only), and none of its sentences says what a hidden score looks like where points show today, so the screens cannot be drawn. Triage settles each in SPEC (§4 Game, §5 Routes, §8 Landing, §8 Big screen, §8 Player screen) before the design pass. Points show today in the big screen rail and podium, the player screen's scoreboard chips and rows, the header's score on Waiting and Game over, the "+1" and "−1" of the found-set banner, the announcement band and the locked-out panel, and the standings.
-
-**What the player chooses on the landing.** The option sits beside the Game mode toggle and is off by default.
-
-**1.** One checkbox under the toggle, "Hide scores until the end" (recommended: a plain on and off needs no toggle styling of its own, and the words say what it does)
-
-**2.** A second two-option toggle, "Show scores" and "Hide scores", in the toggle's style
-
-**Which numbers hide while playing.** The settled rule hides the points on the scoreboards and keeps every player listed with their color.
-
-**3.** Every point number: the scoreboards, the player screen header, and the "+1" and "−1" in the found-set banner, the band and the locked-out panel, which keep their words ("Alex found a Set", "Wrong!") (recommended: a "+1" or "−1" would let players count the scores back)
-
-**4.** The scoreboards' totals only, "+1" and "−1" still show
-
-**The order of the scoreboards.** They are sorted by score today, so the order alone would show who leads.
-
-**5.** Join order while scores are hidden, then the standings in score order when the game ends (recommended: no leak, and the final standings are the reveal)
-
-**6.** Keep score order
-
-**The option with First to 5.** That mode ends at 5 points.
-
-**7.** Allowed in both modes (recommended: the choice is independent and the final standings still reveal)
-
-**8.** Only with Standard
-
-**Telling the players.** Everyone in a room needs to know scores are hidden, or a blank looks broken.
-
-**9.** The waiting screens (the big screen's hero, the player screen) say "Scores are hidden until the game ends", and each scoreboard carries a short "Scores hidden" note while playing (recommended)
-
-**10.** Only the scoreboards' own placeholder, no extra words
+Design gap settled: the gap SPEC had (no hide-scores option, and no sentence on what a hidden score looks like) is closed by commit b53818e, SPEC §4 Game, §5 Routes, §8 Landing, §8 Big screen, §8 Player screen and the Hide scores section, under gates 1 and 5. The brief writer of 20261202-104-105 judged SPEC covers it, and it does: what hides, when, the order, the options and the words are all in SPEC, and the placeholder's form, where the notes sit and the checkbox's look are the design pass's. Each question the gap paragraph put is answered by a Decided line below.
 
 Decided: the option is one checkbox on the landing, "Hide scores until the end", unchecked by default, in the same form as the mode toggle (SPEC §8 Landing, §5 `POST /games` `hide_scores=1`), because a plain on and off needs no toggle styling of its own and the words say what it does. Instead of: a second two-option toggle.
 
@@ -75,3 +44,7 @@ Decided: a "Hide scores" entry in GLOSSARY.md, because the spec adds the term. T
 Decided: 110 (deck levels) is another game option on the same landing form with its own column, so the two do not conflict, and each adds its checkbox beside the toggle. Instead of: one ticket for both options.
 
 Decided: held for the next design round, over the 6-board round (brief 20261202-104-105 took 104 and 105 first, in number order, and its six boards are full), because this ticket alone needs more than six boards: the landing's checkbox on phone and desktop, the big screen waiting, playing and Correct and Wrong states, the player screen's Waiting, scoreboard and found-set banner in three layouts. It is briefed in the next round, which touches the big screen and player screen states 104 and 105 just drew. Instead of: a brief of more than six boards.
+
+Design held released: the return of brief 20261202-104-105 landed (design-entry 104, 105: v12, commit 2b280d7), so the `Design held:` line is gone and the next design round can take this ticket.
+
+Still waits for the design pass: DESIGN commits checked since the ticket was filed (2a670f5): 6f354cb (design-brief 104, 105: v11) and 2b280d7 (design-entry 104, 105: v12). Neither covers hide scores: that brief said to draw no placeholder and no "Scores hidden" note, and v12 has no entry for either. Gate 2 fails, so the ticket stays `needs-triage` until a design entry covers it. The brief must draw the landing's checkbox, the placeholder for a hidden score on the big screen rail and the player screen's scoreboard and header, the "Scores hidden" note and the waiting line, against v12's boards for 104 and 105.

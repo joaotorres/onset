@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  triage 109: still waits for the design pass, gap settled in SPEC since b53818e, hold on 20261202-104-105 released (v12 covers 104, 105 only). Next: design-brief 109, 110.
 - 2026-12-03  triage 105: ready, brief written, 6 Decided lines, SPEC state 4 reworded (the panel has no ring of its own), off-preset hex not clamped. Next: build.
 - 2026-12-03  triage 104: ready, 8 Decided lines, Security: yes, design question on the arrival outline settled in scope. Next: build.
 - 2026-12-02  5h window: 94% used, resets 01:30; run ended before triage. Next: /skills-loop:auto triages 104, 105 and briefs 109, 110.
