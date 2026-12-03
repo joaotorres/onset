@@ -108,7 +108,7 @@ RSpec.describe "Games" do
       game.try_claim!(bob)
       slot = status.at_css("[data-status-slot]")
       expect(slot.text.squish).to include("Bob is calling SET!")
-      expect(slot.at_css("[class*='border-yellow-400']")).to be_present
+      expect(slot.at_css("[data-caller][class*='border-(--caller-ring)']")["style"]).to include("--caller: #{bob.color}")
     end
 
     it "fills the status slot with the No Set panel and n/m agreed" do

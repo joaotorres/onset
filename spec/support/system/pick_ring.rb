@@ -3,6 +3,7 @@
 # DESIGN v12, Components > Pick ring).
 RSpec.shared_context "pick ring" do
   include_context "big screen theme"
+  include CallerShadeTables
 
   def big_ring = "#board [data-board-card][data-pick-ring]"
 

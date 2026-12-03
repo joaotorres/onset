@@ -1,13 +1,13 @@
 # 105: The SET! call announcement takes the caller's color
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: high
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: When a player calls SET!, the big screen's announcement and the other players' screens show the call in that player's color.
 
 ## Request
 
@@ -138,3 +138,5 @@ Decided: the existing specs that assert the yellow band, status panel and SET! r
 Decided: gate 2 holds, because the design entry v12 (commit 2b280d7) is newer than this ticket, the entry covers the request (Caller shades, Components, Screens, Changelog v12) and no `Design proposes` or `Design conflicts` line is open. The `Design question` on off-preset hexes and the one on the panel's ring are settled above. Gate 5 holds: ticket 104 (the pick ring on the same two screens) keeps the picks and shares only the shade block above, 109 (Hide scores) and 110 (Deck levels) touch scores and the deck line, and no undeployed spec change conflicts (the SPEC edits since the last deploy are the 104 and 105 design gaps, which agree). Instead of: asking.
 
 Decided: no Security flag, no Model, because the change recolors two announcements from data the room already shows, with no auth, session, permission or privacy change, and the logic is CSS and markup. Priority stays high, the owner's order of 2026-12-02. Instead of: Security: yes.
+
+Decided: the status panel's tint over its surface is a small class, `caller-tint-over` (a one-color gradient as background-image), and the hook and `--caller` come from one helper, `caller_attributes`, because a Tailwind utility cannot lay an alpha fill over the panel's own background color. Instead of: an arbitrary `bg-[image:...]` value in the markup.

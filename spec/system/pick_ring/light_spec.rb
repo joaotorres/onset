@@ -4,9 +4,6 @@ require "rails_helper"
 RSpec.describe "Pick ring in light", type: :system do
   include_context "pick ring"
 
-  # The "Light ring" column of docs/design-system.md, Shared: Tokens, in preset order.
-  def light_rings = %w[#A2352A #208F4F #A9890A #6C3E7F #12846D #A31545 #008494 #618834]
-
   it "is gray-50 then the darker ring shade of each of the 8 presets" do
     resize(1920, 1080)
     claim_on_big_screen

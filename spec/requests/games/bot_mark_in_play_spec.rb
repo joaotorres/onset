@@ -38,7 +38,7 @@ RSpec.describe "The bot mark in play and game over" do
       run_bot_move(bot)
       band = big_screen.at_css("#announcement")
       expect(band.text.squish).to include("Hard bot is calling SET!")
-      expect(marks(band).first["class"]).to include("text-yellow-400", "light:text-yellow-800", "size-11")
+      expect(marks(band).first["class"]).to include("text-(--caller-strong)", "size-11")
     end
 
     it "marks the Correct band in its name color" do

@@ -1,6 +1,7 @@
 <% flash_claim = local_assigns[:flash_claim] %>
 <% empty = !flash_claim && !(game.playing? && (game.claim_active? || game.no_set_active? || game.no_set_blocked?)) %>
-<%# Light panels (DESIGN v6, Shared: Themes): the 50 tint, a 600 ring (yellow 500), names in 700 or 800. %>
+<%# Light panels (DESIGN v6, Shared: Themes): the 50 tint, a 600 ring, names in 700 or 800.
+    Claiming takes the caller's shades instead (DESIGN v12, Caller shades): --caller on the panel, the shades from CSS. %>
 <% purple_panel = "h-full flex items-center gap-6 rounded-3xl bg-purple-500/10 px-8 ring-2 ring-inset ring-purple-500 light:bg-purple-50 light:ring-purple-600" %>
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
 <div id="announcement" data-version="<%= stream_version(game) %>" class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
@@ -34,10 +35,10 @@
     </div>
 
   <% elsif game.playing? && game.claim_active? %>
-    <div class="h-full flex items-center gap-6 rounded-3xl bg-yellow-400/10 px-8 ring-2 ring-inset ring-yellow-400 light:bg-yellow-50 light:ring-yellow-500">
+    <div <%= caller_attributes(game.claiming_player.color) %> class="h-full flex items-center gap-6 rounded-3xl bg-(--caller-tint) px-8 ring-2 ring-inset ring-(--caller-ring)">
       <%= render "games/ring", started_at: game.claim_started_at, duration: Game::CLAIM_TIMEOUT,
-            stroke: "stroke-yellow-400 light:stroke-yellow-600", digits: "text-yellow-400 light:text-yellow-800" %>
-      <p class="font-display text-6xl font-bold"><span class="text-yellow-400 light:text-yellow-800"><%= game.claiming_player.name %></span><% if game.claiming_player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-yellow-400 light:text-yellow-800" %><% end %> is calling SET!</p>
+            stroke: "stroke-(--caller-strong)", digits: "text-(--caller-strong)" %>
+      <p class="font-display text-6xl font-bold"><span class="text-(--caller-strong)"><%= game.claiming_player.name %></span><% if game.claiming_player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-(--caller-strong)" %><% end %> is calling SET!</p>
     </div>
 
   <% elsif game.playing? && game.no_set_active? %>

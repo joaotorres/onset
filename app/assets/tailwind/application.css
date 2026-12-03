@@ -88,15 +88,25 @@
 }
 
 /* Caller shades (DESIGN v12, tickets 104, 105): shades of the claimer's hex, set as --caller on
-   an element, by a fixed percentage per theme, keyed on <html>. ring: the hex in dark, 70% of it
-   over black in light. Ticket 105 adds tint and strong to this block */
-[data-pick-ring] {
+   an element, by a fixed percentage per theme, keyed on <html>. tint: a 10% (dark) or 12% (light)
+   alpha fill; ring: the hex in dark, 70% of it over black in light; strong: 70% of it over white
+   in dark, 55% over black in light. The pick ring (104) and the call's announcement (105) */
+[data-pick-ring],
+[data-caller] {
+  --caller-tint: color-mix(in srgb, var(--caller) 10%, transparent);
   --caller-ring: var(--caller);
-  --pick-page: var(--color-gray-950);
+  --caller-strong: color-mix(in srgb, var(--caller) 70%, white);
   @variant light {
+    --caller-tint: color-mix(in srgb, var(--caller) 12%, transparent);
     --caller-ring: color-mix(in srgb, var(--caller) 70%, black);
-    --pick-page: var(--color-gray-50);
+    --caller-strong: color-mix(in srgb, var(--caller) 55%, black);
   }
+}
+
+/* The tint laid over a panel's own surface, which keeps its background color (DESIGN v12,
+   players/controller/_status_panel, someone else claiming) */
+.caller-tint-over {
+  background-image: linear-gradient(var(--caller-tint), var(--caller-tint));
 }
 
 /* Pick ring (DESIGN v12, SPEC §11): another player's pick, two box-shadow spreads on the card's
@@ -104,8 +114,12 @@
    player screen 1 and 2px on a phone, 2 and 3px from 1024px; the big screen 3 and 6px.
    --pick-extra is the arrival outline's extent while it shows (set by the arrive keyframes) */
 [data-pick-ring] {
+  --pick-page: var(--color-gray-950);
   --pick-k: 1px;
   --pick-w: 2px;
+  @variant light {
+    --pick-page: var(--color-gray-50);
+  }
   box-shadow:
     0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px)) var(--pick-page),
     0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px) + var(--pick-w)) var(--caller-ring);
