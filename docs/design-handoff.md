@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v13, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-109/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12) and the `hide-*` boards (v13), which are self-contained. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v14, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-110/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13) and the `deck-*` boards (v14), which are self-contained. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -51,3 +51,7 @@ Where the design tool's work lives and what it was last given.
 | Hide scores: big screen, waiting and Correct (the placeholder at every size on every fill in a callout) | 109 | hide-big-waiting-light, hide-big-correct-dark | exploring |
 | Hide scores: player screen, Waiting | 109 | hide-waiting-p8-dark | exploring |
 | Hide scores: player screen, play, portrait, landscape (found-set banner) and computer | 109 | hide-play-p8-light, hide-play-l-dark-found, hide-play-c-light | exploring |
+| Deck levels: landing, desktop and phone (the second checkbox) | 110 | deck-landing-d-light, deck-landing-p-dark | exploring |
+| Deck levels: big screen, playing (the deck line at all three levels in a callout) and waiting (two option lines) | 110 | deck-big-play-dark, deck-big-waiting-light | exploring |
+| Deck levels: player screen, Waiting (two lines) | 110 | deck-waiting-p8-light | exploring |
+| Deck levels: player screen, play, portrait (the line at all three levels and layouts in a callout), landscape and computer | 110 | deck-play-p8-dark, deck-play-l-light, deck-play-c-dark | exploring |

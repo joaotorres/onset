@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  design-entry 110: v14, 8 boards (deck-*), the v13 hero and landing rules extended to Deck levels (Decided), 1 Design question, 0 proposes, 0 conflicts. Next: triage 110.
 - 2026-12-03  design-brief 110: brief 20261203-110 against design system v13, 8 boards, hold on 20261203-109 released (v13 landed). Next: draw the brief, then design-entry 110.
 - 2026-12-03  triage 109: ready, design question settled (rules line steps only with an option line), SPEC reporter flag and note clarified, 6 Decided lines. Next: build 109, design-brief 110.
 - 2026-12-03  design-entry 109: v13, 8 boards (hide-*), the hero's text step changed for rooms with an option line (Decided), 1 Design question, 0 proposes, 0 conflicts. Next: triage 109, then design-brief 110.
