@@ -1,6 +1,6 @@
 # 104: Show a player's picks in real time, in their color
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: high
@@ -8,7 +8,7 @@ Feature: Claiming a SET
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: Everyone else now sees the cards a player picks while calling SET!, as they tap, ringed in that player's color.
 
 ## Request
 

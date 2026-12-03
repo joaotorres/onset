@@ -336,6 +336,18 @@ class Game < ApplicationRecord
     players.each { |player| player.broadcast_controller_status(game: self, flash_claim: flash) }
   end
 
+  # A pick shows to every screen but the claimer's (SPEC §11, Everyone else sees the picks,
+  # live): the big screen's board and the other people's status, nothing else. The flash claim is
+  # passed as a room update passes it, so a found-set banner still showing is kept.
+  def broadcast_picks
+    broadcast_replace_to "game:#{code}",
+      target: "board",
+      partial: "games/board",
+      locals: {game: self}
+    flash = flash_claim
+    players.where.not(id: claim_player_id).each { |player| player.broadcast_controller_status(game: self, flash_claim: flash) }
+  end
+
   private
 
   def bot_timers_due_change?

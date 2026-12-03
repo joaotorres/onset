@@ -87,6 +87,46 @@
   }
 }
 
+/* Caller shades (DESIGN v12, tickets 104, 105): shades of the claimer's hex, set as --caller on
+   an element, by a fixed percentage per theme, keyed on <html>. ring: the hex in dark, 70% of it
+   over black in light. Ticket 105 adds tint and strong to this block */
+[data-pick-ring] {
+  --caller-ring: var(--caller);
+  --pick-page: var(--color-gray-950);
+  @variant light {
+    --caller-ring: color-mix(in srgb, var(--caller) 70%, black);
+    --pick-page: var(--color-gray-50);
+  }
+}
+
+/* Pick ring (DESIGN v12, SPEC §11): another player's pick, two box-shadow spreads on the card's
+   wrapper, the page color then the caller's ring, so the board never moves. k and w by place: the
+   player screen 1 and 2px on a phone, 2 and 3px from 1024px; the big screen 3 and 6px.
+   --pick-extra is the arrival outline's extent while it shows (set by the arrive keyframes) */
+[data-pick-ring] {
+  --pick-k: 1px;
+  --pick-w: 2px;
+  box-shadow:
+    0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px)) var(--pick-page),
+    0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px) + var(--pick-w)) var(--caller-ring);
+}
+@media (min-width: 1024px) {
+  [data-pick-ring] {
+    --pick-k: 2px;
+    --pick-w: 3px;
+  }
+}
+[data-board-card][data-pick-ring] {
+  --pick-k: 3px;
+  --pick-w: 6px;
+}
+/* The gap covers the light card edge, so a ringed card drops it */
+[data-pick-ring] > .card-edge {
+  @variant light {
+    box-shadow: none;
+  }
+}
+
 @theme {
   /* Dark muted text and placeholders (DESIGN v7): the one color outside the Tailwind palette */
   --color-muted: #7C8390;
@@ -105,6 +145,10 @@
     /* --arrive-outline: a light screen's shade (the player screen's board), green-400 everywhere else */
     0%, 50% { outline-color: var(--arrive-outline, var(--color-green-400)); }
     100% { outline-color: transparent; }
+    /* The pick ring clears the outline while it shows: --arrive-extent (8px big screen, 3px player screen)
+       until the very end of the animation, driven here and not by the class, which stays on past 3s */
+    0%, 99.9% { --pick-extra: var(--arrive-extent, 0px); }
+    100% { --pick-extra: 0px; }
   }
 }
 

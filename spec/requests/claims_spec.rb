@@ -81,14 +81,14 @@ RSpec.describe "Claims" do
       expect(game.reload.attributes.except("updated_at")).to eq(game_before.except("updated_at"))
     end
 
-    it "broadcasts nothing" do
+    it "shows the picks to the room and sends the claimer nothing (SPEC §11, Everyone else sees the picks, live)" do
       player = sign_in_player
       claim = game.try_claim!(player)
       player_streams = nil
       game_streams = capture_turbo_stream_broadcasts("game:#{game.code}") do
         player_streams = capture_turbo_stream_broadcasts("player:#{player.id}") { pick(claim, [0, 5]) }
       end
-      expect(game_streams).to be_empty
+      expect(game_streams.map { |s| s["target"] }).to eq(["board"])
       expect(player_streams).to be_empty
     end
 

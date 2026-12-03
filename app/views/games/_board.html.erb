@@ -81,14 +81,17 @@
   </div>
 
 <% else %>
-  <div id="board" data-version="<%= stream_version(game) %>" class="flex-1 min-h-0 flex flex-col gap-4">
+  <%# A running claim's picks ring in the claimer's color (SPEC §11); its updated_at joins the version, since a pick writes the claim and not the game (SPEC §7). %>
+  <% claim = game.current_claim %>
+  <% picks = claim&.card_ids || [] %>
+  <div id="board" data-version="<%= stream_version(game, *[claim].compact) %>" class="flex-1 min-h-0 flex flex-col gap-4">
     <p class="text-right text-xl text-gray-400 light:text-gray-600"><span class="font-display text-3xl font-bold text-white tabular-nums light:text-gray-900"><%= game.deck.size %></span> cards left in the deck</p>
     <%# Cards take the largest size at which cards / 3 columns fit the play area's width and 3 rows its height, never over 15rem tall (SPEC §10).
         The light card edge (DESIGN v6) sits on a span inside the wrapper, so it never meets the arrive outline. %>
     <div class="flex-1 min-h-0 [container-type:size] [--gap:24px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">
     <div class="h-full grid grid-rows-[repeat(3,auto)] grid-flow-col auto-cols-max content-center justify-center gap-(--gap)">
       <% game.board_cards.each do |card| %>
-        <div data-board-card class="aspect-[5/7] w-[min(10.7143rem,calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]<%= "rounded-xl outline-4 outline-offset-4 outline-green-400 animate-arrive light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
+        <div data-board-card <%= pick_ring_attributes(card.id, picks, claim&.player&.color) %> class="aspect-[5/7] w-[min(10.7143rem,calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))] <%= pick_ring_radius(card.id, picks) %><%= " #{"rounded-xl" unless picks.include?(card.id)} outline-4 outline-offset-4 outline-green-400 animate-arrive [--arrive-extent:8px] light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
       <% end %>
     </div>
     </div>

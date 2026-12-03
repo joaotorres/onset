@@ -7,6 +7,11 @@ class Claim < ApplicationRecord
   validates :started_at, presence: true
   validate :card_ids_valid, if: -> { card_ids.present? }
 
+  # SPEC §11: a pick that changes the stored picks shows to the room. Read from the database at
+  # commit, not the in-memory game: the resolving update writes card_ids too, but by commit the
+  # claim is no longer current, and the room update's broadcasts carry the result.
+  after_update_commit :broadcast_picks, if: :saved_change_to_card_ids?
+
   # The time ran out (§2, §11): judge the picks the claim holds. The caller
   # (ExpireClaimJob) holds the game lock and has checked the claim is current.
   def expire!
@@ -56,6 +61,11 @@ class Claim < ApplicationRecord
   def lockout_seconds = penalized? ? Game::SHORT_LOCKOUT : Game::CLAIM_TIMEOUT
 
   private
+
+  def broadcast_picks
+    room = Game.find(game_id)
+    room.broadcast_picks if room.current_claim&.id == id
+  end
 
   def valid_selection?(ids)
     return false unless ids.is_a?(Array) && ids.size <= 3
