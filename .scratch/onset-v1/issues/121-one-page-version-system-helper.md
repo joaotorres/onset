@@ -1,6 +1,6 @@
 # 121: One shared page_version helper for system specs
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

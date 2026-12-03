@@ -1,6 +1,6 @@
 # 122: SPEC §4 Game methods list names every method built
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

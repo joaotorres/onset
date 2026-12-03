@@ -1,6 +1,6 @@
 # 110: Game option: show the deck as three levels instead of a card count
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 109
 Priority: normal

@@ -1,6 +1,6 @@
 # 109: Game option: hide scores until the game ends
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

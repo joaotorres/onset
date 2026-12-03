@@ -2,6 +2,13 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-03, deploy-20261203-2026
+
+- A new "Hide scores until the end" option when starting a game keeps every score off the screens until the game ends. (109)
+- A new "Show the deck as levels" option shows the deck as beginning, middle or end instead of the number of cards left. (110)
+- Behind the scenes: the two stale-broadcast system specs share one page_version helper. (121)
+- Behind the scenes: the spec's lists of the Game and Player methods now name every public method the code has, and no longer name three that never existed. (122)
+
 ## 2026-12-03, deploy-20261203-1119
 
 - The host can remove a bot from a waiting room with an x on its pill or row, and the keyboard focus moves on to the next bot. (48)
