@@ -1,13 +1,13 @@
 # 123: A way back to the main screen once the game ends
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog:
+Changelog: Once a game ends, a "Back to the main screen" link under Play again takes you to the main screen from the big screen and from every player's phone, and long names on the winners' podium are cut with an ellipsis.
 
 ## Request
 
@@ -101,3 +101,7 @@ Decided: no spec change for which 20-character names wrap the headline at 1280px
 Decided: SPEC state 8 now says the link keeps its 44px and, if the lines run taller than the boards at 375×667, the 12px gap above Play again gives first, then the list scrolls inside itself (which the spec already allowed), because the link is the new, required element and the gap is the smallest loss. Instead of: shrinking the link, or letting the page scroll.
 
 Decided: priority normal, feature "Game lifecycle", no Security (the link sends nothing and touches no cookie), no Model line, because it is a new way out of a finished room built from existing parts and none of it is logic other code depends on. Instead of: high, or a new feature name.
+
+Decided: the wrapped-headline test name is "WILLIAM WOODWARD MMM" (measured at 1280x720: 744px of room, the headline 96px tall, two lines; "Maximilian Fairweath" is 608px, 48px, one line; all-capitals names such as "MAXIMILIANO WOLFGANG" measure 712px and stay on one line), because the design system's estimate was off. Instead of: the design's example name.
+
+Decided: on the ended big screen the gaps above the podium (40px) and above Play again (44px) tighten from 48 and 56px when the play area is under 90rem wide (a 1920x1080 window's is 1384px, 1280x1080's narrower), because a wrapped headline at 1920x1080 and at 1280x1080 overflowed the play area by 20px and 12px with the link; sizes and order are unchanged and the height steps still win under 1080px. Instead of: stepping a size down, or a smaller link gap.

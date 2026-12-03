@@ -178,13 +178,20 @@ RSpec.shared_context "ended fit" do
     game.update!(status: :ended)
   end
 
-  def expect_ended_fits
+  # A 20-character capitals name the headline wraps to two lines at 1280px wide (measured at 1280x720:
+  # 744px of room, "WILLIAM WOODWARD MMM wins" 96px tall; "Maximilian Fairweath wins" 608px, 48px, one line).
+  let(:wrapping_winner) { "WILLIAM WOODWARD MMM" }
+
+  def name_winner(name) = game.players.order(:id).first.update!(name: name)
+
+  def expect_ended_fits(winner = "Alexandria Pemberton")
     expect(page).to have_button("Play again")
-    expect_inside_board("#board > p", "#board h2", "#board .w-56", "#board form")
+    expect_inside_board("#board > p", "#board h2", "#board .w-56", "#board form", "#main_screen_link")
+    expect(rect("#main_screen_link")["top"]).to be >= rect("#board form")["bottom"]
     headline = page.evaluate_script("(() => { const h = document.querySelector('#board h2'); return [h.scrollWidth, h.clientWidth, getComputedStyle(h).textOverflow, h.textContent]; })()")
     expect(headline[0]).to be <= headline[1]
     expect(headline[2]).not_to eq("ellipsis")
-    expect(headline[3]).to include("Alexandria Pemberton")
+    expect(headline[3]).to include(winner)
     expect_settings_in_corner
   end
 
@@ -196,7 +203,7 @@ RSpec.shared_context "ended fit" do
         const band = document.querySelector("#announcement").getBoundingClientRect()
         const out = []
         if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
-        for (const s of ["#board > p", "#board h2", "#board .w-56", "#board form"]) {
+        for (const s of ["#board > p", "#board h2", "#board .w-56", "#board form", "#main_screen_link"]) {
           const list = [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
           if (!list.length) out.push(`no ${s}`)
           list.forEach(r => {

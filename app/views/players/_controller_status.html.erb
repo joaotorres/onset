@@ -105,6 +105,10 @@
                 form_class: "contents", id: "play_again_button", data: {turbo_submits_with: "…"},
                 class: "h-14 w-full rounded-2xl bg-green-700 hover:bg-green-800 active:scale-95 transition font-display text-[22px] font-bold text-white shadow-xl landscape:max-lg:h-[50px] landscape:max-lg:text-xl lg:h-15 lg:text-2xl" %>
         <% end %>
+        <%# DESIGN v15, Back to the main screen link: a 44px block under Play again or the voted line, on the page ground. %>
+        <%= link_to "Back to the main screen", root_path, id: "main_screen_link",
+              data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "player"},
+              class: "flex h-11 w-full items-center justify-center rounded-lg text-base font-semibold underline decoration-1 underline-offset-4 text-blue-300 landscape:max-lg:text-[15px] lg:text-lg lg:hover:text-blue-200 lg:hover:decoration-2 light:text-blue-700 light:lg:hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
       </div>
     </div>
 

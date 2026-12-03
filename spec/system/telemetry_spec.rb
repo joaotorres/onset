@@ -5,25 +5,7 @@ require "rails_helper"
 # forwards. The game state events come from the player at the top of the
 # standings only: at the start, with every score 0, the first to join.
 RSpec.describe "Telemetry", type: :system do
-  before { driven_by :selenium, using: :headless_chrome }
-
-  def record_events
-    page.driver.browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source: <<~JS)
-      window.tracked = []
-      window.posthog = { capture: (name, props) => window.tracked.push([name, props]) }
-    JS
-  end
-
-  def tracked = page.evaluate_script("window.tracked")
-  def tracked_names = tracked.map(&:first)
-
-  def join(name, swatch)
-    fill_in "player[name]", with: name
-    all("label.cursor-pointer")[swatch].click
-    click_button "Join"
-    expect(page).to have_content("You're in")
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
-  end
+  include_context "telemetry"
 
   it "sends each game event once, from one screen" do
     on("phone1") do

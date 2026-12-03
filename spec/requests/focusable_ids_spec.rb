@@ -117,8 +117,8 @@ RSpec.describe "Ids on the controls inside every hook root", type: :request do
 
     it "covers ended, on both screens" do
       game.update!(status: :ended)
-      expect(big_screen_ids).to eq(["play_again_button"])
-      expect(player_screen_ids).to eq(["play_again_button"])
+      expect(big_screen_ids).to eq(["play_again_button", "main_screen_link"])
+      expect(player_screen_ids).to eq(["play_again_button", "main_screen_link"])
     end
   end
 end
