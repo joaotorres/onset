@@ -1,10 +1,10 @@
 # 123: A way back to the main screen once the game ends
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Game lifecycle
 Model:
 Effort:
 Changelog:
@@ -12,6 +12,55 @@ Changelog:
 ## Request
 
 Once the game ends, present an option to go to the main screen after the game, besides just "Play again".
+
+## Spec references
+
+- SPEC.md, Leaving after the game (the link, where, what it does, how it opens, telemetry)
+- SPEC.md, §8 Big screen, Ended and Fit (the link inside the ended fit; the podium names on one line, cut with an ellipsis)
+- SPEC.md, §8 Player screen, state 8 Game over (the link under Play again or under the voted line; the 44px link, the gap that gives first)
+- SPEC.md, §17 Custom events (`main_screen_opened`)
+- docs/design-system.md v15: Shared: Rules added in v15; Components > Back to the main screen link; Screens > Big screen (Ended, Back to the main screen; Fit with the link; a long podium name) and Screens > Player screen, Game over (Back to the main screen; Game over fit with the link); Open questions (the three ticket 123 entries)
+
+## Scope
+
+- Big screen Ended state (`app/views/games/_board.html.erb`, the `game.ended?` branch): a **Back to the main screen** link under Play again, on every big screen (host or not; Play again itself is shown to all as built). Sizes, gaps, colors, underline, hover and focus as Components > Back to the main screen link draws them, stepping with the window's height (24px text from 1010px tall up; 20px text on a 24px box under 1010px; the gap above 24, 16 or 8px)
+- Player screen Game over (`app/views/players/_controller_status.html.erb`, the `game.ended?` branch): the link under Play again, or under the "Ready ✓ · waiting for n more" line once voted, in portrait, landscape and computer: the 44px block, centred text, no gap above it, 16, 15 and 18px text, the colors and hover rule of the component. It sits on the page ground, never inside the standings panel
+- The link is a plain `<a href="/">` (`root_path`), same tab, no `target`, no confirmation, no request to the server, no route, no model change
+- Telemetry: `main_screen_opened` with `screen` `big_screen` or `player`, fired on the tap through `window.jtTrack?.("main_screen_opened", { screen }, { beacon: true })` (a small Stimulus controller in `app/javascript/controllers/`, in the style of `add_bot_controller.js`, so the link itself stays a plain link). The event is already in SPEC §17
+- Big screen ended podium: each of the three names takes one line and is cut with an ellipsis where it is wider than its 224px column (the same flaw lives in all three, 1st at 30px bold, 2nd and 3rd at 24px semibold, and in the 900px-and-under sizes); the bot mark and the "pts" line always show in full; the headline above keeps the whole name and still wraps to two lines (SPEC, Fit)
+- The fit: nothing already on either screen steps down for the link except where the design system says (the 20px link takes the step-down size). Play again keeps its size, colors, order and primacy but may rise (the owner chose this; SPEC reworded). The player game over keeps no page scroll with 8 players at 375×667, 667×375 and 1024×640. If the built lines run taller than the boards at 375×667, the 12px gap above the Play again block gives first, then the standings list scrolls inside itself, never the link or the page
+- Before writing the fit tests for the wrapped headline, measure in the browser which 20-character names wrap the headline at 1280px wide (the design system's Open questions): pick a capitals name that does wrap for the wrapped case and a mixed-case one for the one-line case, and note the measured widths in the spec comment. No spec change comes of it
+- Update the existing ended fit and game over fit specs (`spec/system/big_screen_fit/ended*`, `spec/system/game_over_standings/*`, `spec/system/keyboard_focus/*`) where the link changes what they assert
+- Must not touch: the restart and ready routes and controllers, `host_game`, the room's players, Play again's vote logic, the settings button and footers, any other screen
+
+## Acceptance criteria
+
+- The big screen's Ended state shows a link "Back to the main screen" under Play again, on a big screen with the `host_game` cookie and on one without it; it points to `/` and opens in the same tab
+- Every player screen's Game over shows the same link: directly under Play again before the player voted, directly under the "Ready ✓ · waiting for n more" line after, in portrait, landscape and computer layouts
+- Pressing the link sends no request to the game (no `POST`, the room's players, scores and status unchanged afterwards), and the player stays a member: the host browser keeps its `host_game` cookie, the player stays in the standings
+- The link is a text link in the link role: underlined, no fill, no border, no icon, never gray; Play again stays the one filled primary action. On the big screen its box is 40px tall at 24px text from 1010px window height up and 24px tall at 20px text under it; on every player layout it is at least 44px tall
+- The link has a visible keyboard focus outline on both screens, and its hover look applies only where the device hovers
+- Tapping it fires `main_screen_opened` once with `screen: "big_screen"` on the big screen and `screen: "player"` on a player screen, sent as a beacon
+- The ended big screen fits (podium, headline, Play again and link inside the play area, nothing under the top padding or over the announcement band) at 1920×1080 and 1280×720 with 8 players and a 20-character winner whose headline wraps, and at 1366×768, 1280×800, 1440×900 and 1280×1024 (the existing sweep sizes)
+- On the ended podium a name wider than its 224px column shows on one line with an ellipsis, for 1st, 2nd and 3rd; the headline still carries the whole name; a short name and a bot's mark are unchanged
+- The player Game over keeps no page scroll with 8 players at 375×667 portrait, 667×375 landscape and 1024×640 computer, voted and not voted; the link is never clipped
+- Play again still works on both screens as before (the big screen's restarts at once, the player's is the ready vote)
+- The link has the colors and contrast the component gives in both themes (dark `blue-400` on the big screen, `blue-300` on the player screen; light `blue-700`)
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first, and see fail: a request spec for the Ended big screen and the player Game over markup (the link, its href, no `target`, present for a big screen without the host cookie, placed after Play again or the voted line); system specs for the fit at the sizes above (extend the ended fit and game over standings shared contexts, not a second copy of the helpers) with the link and a long winner name, for the podium name's ellipsis, for the keyboard focus, and for `main_screen_opened` (in `spec/system/telemetry_spec.rb`'s style, recording what `jtTrack` forwards); a system spec that pressing the link goes to the landing and leaves the room as it was.
+
+## Out of scope
+
+- A "Leave room" action that removes the player, new routes, rate limits or host rules (SPEC, Leaving after the game)
+- Showing the link anywhere but the two game over screens (waiting, playing, the settings menu, the join page)
+- A confirmation, a new tab, an icon or arrow, a second link
+- Redrawing the older ended and game over boards
+- Wrapping the podium names to two lines
+- Changing what Play again does or the 30-second active-player rule
 
 ## Comments
 
@@ -42,3 +91,13 @@ Design question: which 20-character names wrap the big screen headline at 1280px
 Design question: if the build's lines run taller than the board's, the portrait game over screen at 375×667 with 8 players (9px of slack on the board) scrolls its standings list inside itself, which the spec allows (never the page) but loses the 8-rows-visible look. The design tool says the first thing to give up is the 12px gap above the Play again block, not the 44px link (design-system Open questions).
 
 Design question: should SPEC say what a podium name wider than 224px does (cut with an ellipsis, as the board draws it, or wrapped)? If the build wraps it, the 1280×720 wrapped case no longer fits with the 20px link without a further step-down (design-system Open questions).
+
+Decided: SPEC's "it never moves Play again" is reworded (Leaving after the game, What it is) to say the link never changes Play again's size, look or order or makes it less prominent, and may lift it, because the owner chose that on the design entry and no board can satisfy the literal line. Instead of: keeping the literal wording.
+
+Decided: SPEC §8 Big screen, Fit now says each ended podium name takes one line and is cut with an ellipsis past its 224px column, the bot mark and points always showing, the headline carrying the whole name, because wrapping a podium name adds 36px and the 1280×720 wrapped case would no longer fit with the link. The build applies it to all three podium names, since the same overflow lives in each (1st at 30px bold, 2nd and 3rd at 24px). Instead of: wrapping the podium name, or the 1st-place name only.
+
+Decided: no spec change for which 20-character names wrap the headline at 1280px; the build measures it in the browser before writing the wrapped-case fit tests (Scope), because it is a test input and not behaviour. Instead of: settling a width in the spec from an estimate.
+
+Decided: SPEC state 8 now says the link keeps its 44px and, if the lines run taller than the boards at 375×667, the 12px gap above Play again gives first, then the list scrolls inside itself (which the spec already allowed), because the link is the new, required element and the gap is the smallest loss. Instead of: shrinking the link, or letting the page scroll.
+
+Decided: priority normal, feature "Game lifecycle", no Security (the link sends nothing and touches no cookie), no Model line, because it is a new way out of a finished room built from existing parts and none of it is logic other code depends on. Instead of: high, or a new feature name.
