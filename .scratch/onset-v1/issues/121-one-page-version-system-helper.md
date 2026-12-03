@@ -1,13 +1,13 @@
 # 121: One shared page_version helper for system specs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Live sync
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the two stale-broadcast system specs share one page_version helper.
 
 ## Request
 

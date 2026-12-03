@@ -10,8 +10,6 @@ RSpec.describe "Stale broadcasts", type: :system do
     Game.create!.tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: []) }
   }
 
-  def page_version(id) = find("##{id}")["data-version"].to_i
-
   def replace(target, html)
     Turbo::StreamsChannel.broadcast_replace_to("game:#{game.code}", target: target, html: html)
   end

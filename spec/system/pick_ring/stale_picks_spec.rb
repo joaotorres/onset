@@ -5,8 +5,6 @@ require "rails_helper"
 RSpec.describe "Stale pick broadcasts", type: :system do
   include_context "pick ring"
 
-  def page_version(id) = find("##{id}")["data-version"].to_i
-
   def render_board = ApplicationController.render(partial: "games/board", locals: {game: game.reload})
 
   it "drops an older pick's board delivered after a newer one" do

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  build 121: done, page_version helper moved to spec/support/system, test-all and standardrb green. Next: build 122.
 - 2026-12-03  triage 122: done, SPEC §4 Game and Player Methods lists name every public method, 3 never-built names dropped, 6 Decided lines. Next: build 121.
 - 2026-12-03  triage 121: ready, 2 Decided lines, no spec change. Next: build.
 - 2026-12-03  request 122: filed from 109's Deferred paragraph (SPEC §4 Game methods list), behavioural. Next: triage.
