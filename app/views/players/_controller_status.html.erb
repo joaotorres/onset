@@ -31,7 +31,8 @@
     <%# Waiting: portrait stacks the roster, the invite and I'm ready; landscape and computer put the invite beside them. %>
     <% total = game.players.count %>
     <% ready_box = "h-14 w-full rounded-[14px] landscape:max-lg:h-[50px]" %>
-    <div class="flex-1 min-h-0 flex flex-col gap-3.5 landscape:flex-row landscape:gap-4 lg:gap-8 lg:px-6 lg:py-4">
+    <% both_options = game.hide_scores && game.deck_levels %>
+    <div class="flex-1 min-h-0 flex flex-col gap-3.5 <%= "portrait:max-lg:gap-3" if both_options %> landscape:flex-row landscape:gap-4 lg:gap-8 lg:px-6 lg:py-4">
       <div class="portrait:contents flex min-h-0 min-w-0 flex-1 flex-col gap-2.5 lg:gap-[18px] lg:rounded-[20px] lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-7 light:lg:border-gray-200 light:lg:bg-white">
         <div class="hidden landscape:flex h-8 shrink-0 items-center gap-2.5">
           <span class="size-3 shrink-0 rounded-full lg:size-3.5" style="background-color: <%= player.color %>;"></span>
@@ -43,10 +44,18 @@
           <% end %>
         </div>
         <h2 class="font-display text-[30px] font-extrabold leading-none landscape:max-lg:text-2xl lg:text-4xl">You're in</h2>
+        <% line = "flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-gray-300 light:text-gray-700 landscape:max-lg:text-xs landscape:max-lg:leading-4 lg:gap-2 lg:text-base lg:leading-[22px]" %>
         <% if game.hide_scores %>
-          <%# DESIGN v13, Hide scores line: a subtitle of the title, 4px under it, so nothing below it moves. %>
-          <p data-option-line class="-mt-2.5 flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-gray-300 light:text-gray-700 landscape:max-lg:-mt-1.5 landscape:max-lg:text-xs landscape:max-lg:leading-4 lg:-mt-3 lg:gap-2 lg:text-base lg:leading-[22px]">
+          <%# DESIGN v13, Hide scores line: a subtitle of the title, 4px under it, so nothing below it moves. With a second line
+              (v14) the body gap is 12px, so the first sits 2px higher than its offset for 14px. %>
+          <p data-option-line class="<%= both_options ? "-mt-2" : "-mt-2.5" %> <%= line %> landscape:max-lg:-mt-1.5 lg:-mt-3">
             <%= render "players/hidden_score", size: "size-3.5 lg:size-4", decorative: true %>Scores are hidden until the game ends
+          </p>
+        <% end %>
+        <% if game.deck_levels %>
+          <%# DESIGN v14, Deck waiting line: the same line, the marker's hollow scale as its mark; 2px under the Hide scores line when both show. %>
+          <p data-option-line class="<%= both_options ? "-mt-2.5 landscape:max-lg:-mt-2 lg:-mt-4" : "-mt-2.5 landscape:max-lg:-mt-1.5 lg:-mt-3" %> <%= line %>">
+            <%= render "games/deck_marker", level: nil, size: "scale_player" %>The deck shows as beginning, middle or end
           </p>
         <% end %>
         <%= render "players/controller/roster", game: game, player: player %>

@@ -26,7 +26,7 @@ module TrackingHelper
   end
 
   def game_event_props(game)
-    props = {mode: game.mode, hide_scores: game.hide_scores, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
+    props = {mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
     return props unless game.ended?
 
     props.merge(end_reason: end_reason(game), is_tie: game.winner.nil?)

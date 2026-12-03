@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -49,6 +49,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_090000) do
     t.bigint "no_set_refuser_id"
     t.datetime "no_set_refused_at"
     t.boolean "hide_scores", default: false, null: false
+    t.boolean "deck_levels", default: false, null: false
     t.index ["code"], name: "index_games_on_code", unique: true
   end
 

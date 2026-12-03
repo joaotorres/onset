@@ -10,6 +10,10 @@ class Game < ApplicationRecord
 
   QUICK_WIN_SCORE = 5
 
+  # SPEC, Deck levels: equal thirds of the 69 cards left after the first deal. The only place the cut-offs live.
+  DECK_BEGINNING_MIN = 47
+  DECK_MIDDLE_MIN = 24
+
   # The board changed (a Set removed or cards dealt): this board's No Set refusal is free again (§2).
   CLEAR_REFUSAL = {no_set_refuser_id: nil, no_set_refused_at: nil}.freeze
 
@@ -188,6 +192,17 @@ class Game < ApplicationRecord
   # SPEC, Hide scores: points show when the option is off or the room has ended. Every view that
   # shows points, or an order or flag derived from them, asks this.
   def scores_visible? = !hide_scores || ended?
+
+  # SPEC, Deck levels: `beginning`, `middle` or `end` from the cards left in the deck.
+  def deck_level
+    return :beginning if deck.size >= DECK_BEGINNING_MIN
+    return :middle if deck.size >= DECK_MIDDLE_MIN
+
+    :end
+  end
+
+  # The one test every view that shows the number of cards left asks (Deck levels, Never in the page).
+  def deck_count_visible? = !deck_levels
 
   # What a scoreboard lists: by score once scores show, in join order while they are hidden.
   def scoreboard_players

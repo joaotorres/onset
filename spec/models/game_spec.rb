@@ -833,3 +833,34 @@ RSpec.describe Game do
     end
   end
 end
+
+RSpec.describe Game, "deck levels" do
+  it "is off by default" do
+    expect(Game.create!.deck_levels).to be false
+  end
+
+  it "has the cut-offs in constants" do
+    expect([Game::DECK_BEGINNING_MIN, Game::DECK_MIDDLE_MIN]).to eq([47, 24])
+  end
+
+  {69 => "beginning", 47 => "beginning", 46 => "middle", 24 => "middle", 23 => "end", 0 => "end"}.each do |size, level|
+    it "is #{level} with #{size} cards left" do
+      game = Game.new(deck: (0...size).to_a)
+      expect(game.deck_level.to_s).to eq(level)
+    end
+  end
+
+  it "shows the count only with the option off" do
+    expect(Game.new.deck_count_visible?).to be true
+    expect(Game.new(deck_levels: true).deck_count_visible?).to be false
+  end
+
+  it "holds across Play again" do
+    game = Game.create!(deck_levels: true)
+    create_player(game, name: "Alice")
+    game.start!
+    game.update!(status: :ended)
+    game.restart!
+    expect(game.reload.deck_levels).to be true
+  end
+end

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  build 110: done, bin/test-all and standardrb green, deck_levels column, Game#deck_level, landing checkbox, deck level line and marker on both screens, waiting lines, telemetry property. Next: review.
 - 2026-12-03  build 109: done, bin/test-all and standardrb green, hide_scores column, scores_visible?, hidden-score mark, notes, waiting lines, reporter flag by join order. Next: build 110.
 - 2026-12-03  triage 110: ready, brief written, blocked by 109, design question on the phone's "Room not found" settled (nothing special), 3 Decided lines. Next: build 109, then 110.
 - 2026-12-03  design-entry 110: v14, 8 boards (deck-*), the v13 hero and landing rules extended to Deck levels (Decided), 1 Design question, 0 proposes, 0 conflicts. Next: triage 110.

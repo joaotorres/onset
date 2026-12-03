@@ -1,0 +1,9 @@
+<%# The deck level line (DESIGN v14, Components > Deck level line), in the slot "N cards left in the deck" has in other
+    rooms: "Deck:" in secondary text, the level word in primary text, then the marker. No number (SPEC, Deck levels).
+    variant: "big" (the big screen's top right) or "player" (every player layout). %>
+<% level = game.deck_level %>
+<% if local_assigns[:variant] == "big" %>
+  <p data-deck-line class="flex h-9 items-center justify-end text-xl text-gray-400 light:text-gray-600"><span class="mr-1.5">Deck:</span> <span class="font-display text-3xl font-bold text-white light:text-gray-900"><%= level %></span><%= render "games/deck_marker", level: level, size: "big", class: "ml-3 text-white light:text-gray-900" %></p>
+<% else %>
+  <p data-deck-line class="flex h-6 shrink-0 items-center justify-center text-[13px] text-gray-400 landscape:max-lg:text-xs lg:text-sm light:text-gray-600"><span class="mr-1">Deck:</span> <span class="font-semibold text-gray-50 light:text-gray-900"><%= level %></span><%= render "games/deck_marker", level: level, size: "player", class: "ml-2 landscape:max-lg:ml-1.5 text-gray-50 light:text-gray-900" %></p>
+<% end %>

@@ -1,13 +1,13 @@
 # 110: Game option: show the deck as three levels instead of a card count
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 109
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: A new "Show the deck as levels" option shows the deck as beginning, middle or end instead of the number of cards left.
 
 ## Request
 

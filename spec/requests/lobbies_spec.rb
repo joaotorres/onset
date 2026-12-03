@@ -31,6 +31,17 @@ RSpec.describe "Lobbies", type: :request do
       expect(order).to eq(%w[mode mode hide_scores button])
     end
 
+    it "has an unchecked Show the deck as levels checkbox directly under Hide scores, working with no JavaScript" do
+      get root_path
+      form = doc.at_css("form[action='#{games_path}']")
+      box = form.at_css("input[type=checkbox][name=deck_levels]")
+      expect(box["value"]).to eq("1")
+      expect(box["checked"]).to be_nil
+      expect(form.at_css("label:has(input[name=deck_levels])").text.strip).to eq("Show the deck as levels")
+      order = form.css("input[name=mode], input[name=hide_scores], input[name=deck_levels], button").map { |e| e["name"] || "button" }
+      expect(order).to eq(%w[mode mode hide_scores deck_levels button])
+    end
+
     it "uses the devices-first copy and no old wording" do
       get root_path
       text = doc.at_css("body").text

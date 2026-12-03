@@ -10,13 +10,13 @@ RSpec.describe TrackingHelper do
   it "names the end of a quick game won at #{Game::QUICK_WIN_SCORE} points" do
     alice.update!(score: Game::QUICK_WIN_SCORE)
     game.update!(status: :ended)
-    expect(props).to eq("mode" => "quick", "hide_scores" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
   end
 
   it "counts the bots among the players, waiting, playing and ended" do
     game.add_bot!("easy")
     game.add_bot!("hard")
-    expect(props).to eq("mode" => "quick", "hide_scores" => false, "player_count" => 4, "bot_count" => 2)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "player_count" => 4, "bot_count" => 2)
     game.start!
     expect(props).to include("player_count" => 4, "bot_count" => 2)
     game.update!(status: :ended)
@@ -48,6 +48,11 @@ RSpec.describe TrackingHelper do
   it "carries hide_scores on the room's events" do
     game.update!(hide_scores: true)
     expect(props).to include("hide_scores" => true)
+  end
+
+  it "carries deck_levels on the room's events" do
+    game.update!(deck_levels: true)
+    expect(props).to include("deck_levels" => true)
   end
 
   context "in a Hide scores room" do

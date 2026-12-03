@@ -1,0 +1,21 @@
+<%# The deck level marker (DESIGN v14, Components > Deck level marker): three ascending bars, one, two or three lit for
+    beginning, middle, end. Decorative: aria-hidden, no title, label or number (SPEC, Deck levels). One partial for the
+    big screen's line, the player screen's line and the waiting lines' scale.
+    level: nil draws the scale, three hollow steps in the line's own color (Deck waiting line).
+    size: "big", "player" (lg: computer sizes), "scale_big" or "scale_player". %>
+<%
+  lit = {beginning: 1, middle: 2, end: 3}[local_assigns[:level]&.to_sym] || 0
+  spec = {
+    "big" => {wrap: "gap-[5px]", bar: "w-2.5 border-[2.5px] rounded-[3px]", heights: %w[h-3.5 h-[22px] h-[30px]]},
+    "player" => {wrap: "gap-[3px]", bar: "w-[5px] lg:w-1.5 border-[1.5px] rounded-[1.5px]", heights: %w[h-1.5 h-[9px] h-3].zip(%w[lg:h-[7px] lg:h-[11px] lg:h-[15px]]).map { |a| a.join(" ") }},
+    "scale_big" => {wrap: "gap-0.5", bar: "w-1 border-[1.5px] rounded-[1.5px]", heights: %w[h-2 h-[13px] h-[18px]]},
+    "scale_player" => {wrap: "gap-0.5", bar: "w-1 border-[1.5px] rounded-[1.5px]", heights: %w[h-1.5 h-2.5 h-3.5]}
+  }.fetch(local_assigns[:size])
+  scale = local_assigns[:level].nil?
+%>
+<span data-deck-marker aria-hidden="true" class="inline-flex shrink-0 items-end <%= spec[:wrap] %> <%= local_assigns[:class] %>">
+  <% spec[:heights].each_with_index do |height, i| %>
+    <% on = i < lit %>
+    <span data-step="<%= on ? "lit" : "unlit" %>" class="block <%= spec[:bar] %> <%= height %> <%= on ? "border-current bg-current" : (scale ? "border-current" : "border-gray-500") %>"></span>
+  <% end %>
+</span>
