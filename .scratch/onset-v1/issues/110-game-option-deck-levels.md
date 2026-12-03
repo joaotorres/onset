@@ -1,9 +1,9 @@
 # 110: Game option: show the deck as three levels instead of a card count
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
-Blocked by:
-Priority:
+Blocked by: 109
+Priority: normal
 Feature: Game options
 Model:
 Effort:
@@ -14,6 +14,56 @@ Changelog:
 Game option: hide the number of cards left in the deck and show one of three deck levels instead, so players only know roughly whether the game is at the beginning, middle or end, as with a real deck on the table.
 
 Raised by the owner while shaping 109 (hide scores), as a game option of its own.
+
+## Spec references
+
+- SPEC §4 Data Model, `Game` (`deck_levels`, `deck_level`, `deck_count_visible?`, the constants `DECK_BEGINNING_MIN` and `DECK_MIDDLE_MIN`)
+- SPEC §5 Routes, `POST /games` (`deck_levels=1`)
+- SPEC §8 Landing (the "Show the deck as levels" checkbox)
+- SPEC §8 Big screen (Waiting, Playing, Fit)
+- SPEC §8 Player screen (Deck, state 1 Waiting)
+- SPEC Deck levels (the whole section)
+- SPEC §17 Custom events (`deck_levels` on `game_created` and on every event that carries `mode`)
+- GLOSSARY.md, Deck levels
+- DESIGN v14: Components > Deck levels checkbox, Deck level marker, Deck level line, Deck waiting line, players/controller/_board_strip; Shared: Rules added in v13 (hero text step, Landing bullet) and Rules added in v14; Screens > Landing, Big screen, Player screen Waiting and during play. Boards `deck-landing-d-light`, `deck-landing-p-dark`, `deck-big-play-dark`, `deck-big-waiting-light`, `deck-waiting-p8-light`, `deck-play-p8-dark`, `deck-play-l-light`, `deck-play-c-dark`
+
+## Scope
+
+- One additive migration: `games.deck_levels`, boolean, default `false`, not null, no backfill. `Game#deck_level` (`beginning` for 47 or more cards in `deck`, `middle` for 24 to 46, `end` below 24) with the cut-offs in `Game::DECK_BEGINNING_MIN` (47) and `Game::DECK_MIDDLE_MIN` (24) and nowhere else; `Game#deck_count_visible?` is true when `deck_levels` is false. Play again keeps the option
+- `GamesController#create` reads `deck_levels=1` (anything else or none is off). The landing form (`lobbies/new`) gets the "Show the deck as levels" checkbox directly under 109's Hide scores checkbox and before Start a game, as DESIGN v14 draws it on desktop and phone, the same checkbox look
+- The two places that print "N cards left in the deck" ask `deck_count_visible?`: the big screen's top-right line (`games/_board`) and the player screen's Deck line (`players/controller/_board_strip`, every layout). In a Deck levels room each renders the deck level line in the same slot: "Deck:" in secondary text, the level word in primary text and the three-step marker (one, two or three lit steps, `aria-hidden`, no `title`, label or number), at the sizes of Components > Deck level line and Deck level marker. One shared marker partial, so the two screens never draw it twice. The line follows `deck.size` through the same broadcasts as the count
+- While the option is on, the server renders no number of cards left anywhere: not in text, an attribute, an accessible name or a hidden element. The search of the code for the count found only these two views (`game.deck.size`) and `Game`, `Claim` (dealing), so nothing else needs a guard; a spec reads the page source of both screens at each level
+- The waiting line "The deck shows as beginning, middle or end" with the marker's hollow scale as its mark (Components > Deck waiting line) on the big screen's waiting hero and the player screen's Waiting, under the Hide scores line when both are on, in the places and sizes DESIGN v14 draws. The hero's 16px on 22px text step and the 109 mechanism that applies it only in a room with an option line now apply for either option (109 builds the step; this ticket makes "has an option line" true for Deck levels too). Portrait Waiting with two lines: the body gap steps from 14px to 12px. A room with no option line keeps the built hero and Waiting
+- `deck_levels` joins the properties of `game_created`, `player_joined`, `game_started`, `game_restarted` and `game_finished`, beside 109's `hide_scores`
+- A GLOSSARY.md entry, Deck levels, exists already (commit a18484b): check it still matches
+- Does not touch: the lockout length, the claim and No Set rules, the scores and the Hide scores option, `stream_version`, the settings menu, SET!, the pill slot, the board's size and place, the waiting and game over screens' lack of a deck line, the telemetry reporter flag
+
+## Acceptance criteria
+
+- `games.deck_levels` exists, boolean, default false, not null; `POST /games` with `deck_levels=1` creates a Deck levels room, any other value or none creates one with it off; the option holds across Play again, and across `mode` and `hide_scores` in any mix
+- `Game#deck_level` is `beginning` at 69 and 47 cards left, `middle` at 46 and 24, `end` at 23 and 0; `Game#deck_count_visible?` is false only with the option on
+- In a Deck levels room that is playing, the big screen and every player screen layout show "Deck: beginning", "Deck: middle" or "Deck: end" with the marker lit for one, two or three steps, in the slot the count had, and no number of cards left appears in the page source, an attribute, an accessible name or a hidden element, for the full page and each broadcast. The marker is `aria-hidden` and carries no text. The level changes with the broadcast that deals the cards crossing a cut-off
+- A room with the option off shows "N cards left in the deck" exactly as before, on both screens
+- The big screen's waiting hero and the player screen's Waiting say "The deck shows as beginning, middle or end" in a Deck levels room, under "Scores are hidden until the game ends" when both options are on, and neither in a room with neither option; with either option on the hero's text lines are 16px on 22px at 1280×800 and shorter windows, and with neither the built hero
+- The landing's second checkbox reads "Show the deck as levels", is unchecked by default, sits directly under Hide scores, has the focus, checked and unchecked looks of DESIGN v14 in both themes, and the form works with no JavaScript
+- Everything fits the no-scroll and Fit rules at the windows DESIGN v14 names, with 8 players and 18 cards: the big screen's hero at 1280×800 with both option lines and 8 players with long names, the player screen's portrait Waiting (body 549px of 553px), the deck line in portrait, landscape and computer, the desktop landing; nothing moves SET!, the pill slot, the board or a rail row; no player screen or the big screen scrolls. Derived states (landscape and computer Waiting, 1280×720 hero) add no height
+- The landing phone at 375×727 with both checkboxes and no error fits without scroll; with "Room not found" showing the page grows by at most 19px and the byline footer follows the content, never overlapping it
+- The five events named in Scope carry `deck_levels`
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first: model specs for `deck_level` at each boundary, `deck_count_visible?` and the default (with Play again); a request spec for `POST /games` and for the page source of both screens in a Deck levels room at each level, in waiting, playing and ended states, and across the broadcasts (no number of cards left); view or system specs for the marker's steps and `aria-hidden`, the waiting lines in the four option combinations, and the landing checkbox; a telemetry spec for the property on the five events; a system spec at 1280×800 for the waiting hero's fit with 8 players and both option lines, and for portrait Waiting with two lines. Put a helper two spec files use in `spec/support/`.
+
+## Out of scope
+
+- 109's Hide scores option, its placeholder, note, waiting line, column and `hide_scores` property: built by 109, this ticket only sits beside them
+- A per-player or settings-menu way to turn the option on or off, and any way to change it after the room is created
+- Showing the level on the waiting or game over screens, a transition between levels, and any other cut-offs or words
+- Dropping the fanned cards in the landing phone's "Room not found" state, or any new state to avoid the 19px scroll there
+- A rule of its own for First to 5, or a new telemetry event
+- Redrawing any built screen on the canvas
 
 ## Comments
 
@@ -64,3 +114,9 @@ Design question: Landing phone, "Room not found" with both options on. With both
 **1.** Build nothing special (recommended): the rule as written; only the fanned cards and the byline sit 19px lower, a scroll of at most 19px in a state a user is in for a moment.
 
 **2.** Drop the fanned cards and their caption in that state only: no scroll (562px of 667px), but a state that hides decoration, which the spec does not name.
+
+Decided: the design question is answered with option 1: nothing special in "Room not found" with both options on, the page grows by 19px and the byline footer follows the content, as SPEC §8 Byline footer, Where already says, because the spec already decides it, the state lasts a moment and the alternative adds a state that hides decoration the spec does not name. Instead of: dropping the fanned cards and their caption in that state. The DESIGN Open question is marked answered.
+
+Decided: Blocked by 109, because this ticket sits beside 109's parts in the same files and builds on them: the landing's checkbox pair and the form, the waiting hero's 16px text step for a room with an option line (DESIGN v13 rule that v14 extends), the second waiting line under 109's, and 109's property on the same five events. Built first, 109 gives this ticket its base; built in number order anyway, this makes the order explicit. Instead of: no edge, with each ticket building the shared hero step.
+
+Decided: the shared marker is one partial both screens render, and `Game#deck_level` returns `beginning`, `middle` or `end` as a symbol or string the build picks, because the spec fixes the words and the cut-offs, not the Ruby type. Instead of: a marker drawn in each screen's view.
