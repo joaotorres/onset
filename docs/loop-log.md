@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  design-entry 109: v13, 8 boards (hide-*), the hero's text step changed for rooms with an option line (Decided), 1 Design question, 0 proposes, 0 conflicts. Next: triage 109, then design-brief 110.
 - 2026-12-03  design-brief 109: brief 20261203-109 against design system v12, 8 boards; 110 held for it (over the 6-board round). Next: draw the brief, then design-entry 109.
 - 2026-12-03  deploy deploy-20261203-1119: 48, 62, 70, 90, 104, 105, 115, 116, 117, 118, 119, 120 deployed. Next: new requests.
 - 2026-12-03  build 105: done, bin/test-all and standardrb green; the Claiming band, the other players' status panel and SET! ring take the caller's shades, one Decided line. Next: auto decides.

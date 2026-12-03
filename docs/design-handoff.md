@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v12, 2026-12-02 (return in `.scratch/onset-v1/design/20261202-104-105/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8) and the `claim-*` boards (v12), which are self-contained. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v13, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-109/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12) and the `hide-*` boards (v13), which are self-contained. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -47,3 +47,7 @@ Where the design tool's work lives and what it was last given.
 | Claiming, big screen, caller's color and pick rings | 104, 105 | claim-big-dark, claim-big-bot-light | exploring |
 | Claiming, player screen, caller's color and pick rings | 104, 105 | claim-p8-dark, claim-l-light, claim-c-dark | exploring |
 | Claiming, caller colors sheet (the shade rule and the pick ring on the 8 colors) | 104, 105 | claim-colors-sheet | exploring |
+| Hide scores: landing, desktop and phone (the checkbox, its three looks in a callout) | 109 | hide-landing-d-dark, hide-landing-p-light | exploring |
+| Hide scores: big screen, waiting and Correct (the placeholder at every size on every fill in a callout) | 109 | hide-big-waiting-light, hide-big-correct-dark | exploring |
+| Hide scores: player screen, Waiting | 109 | hide-waiting-p8-dark | exploring |
+| Hide scores: player screen, play, portrait, landscape (found-set banner) and computer | 109 | hide-play-p8-light, hide-play-l-dark-found, hide-play-c-light | exploring |
