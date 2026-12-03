@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  request 123: filed a way back to the main screen once the game ends, visual, full design pass. Next: design brief.
 - 2026-12-03  deploy deploy-20261203-2026: 109, 110, 121, 122 deployed. Next: new requests.
 - 2026-12-03  build 121: done, page_version helper moved to spec/support/system, test-all and standardrb green. Next: build 122.
 - 2026-12-03  triage 122: done, SPEC §4 Game and Player Methods lists name every public method, 3 never-built names dropped, 6 Decided lines. Next: build 121.
