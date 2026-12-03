@@ -125,3 +125,7 @@ Decided: the big screen rail's "Scores hidden" note is an absolutely placed firs
 Decided: `Game#scoreboard_players` (join order while hidden, standings otherwise) is the one list both scoreboards and the telemetry reporter flag read, next to `scores_visible?`. Instead of: each view choosing its own order.
 
 Decided: the migration `games.hide_scores` (boolean, default false, not null) is additive and as the ticket names it, with no backfill.
+
+Deferred: Behind the scenes: SPEC §4 Data Model, `Game` Methods lists `scores_visible?`, `deck_level` and `deck_count_visible?` but not `Game#scoreboard_players` (join order while scores are hidden, standings otherwise; the one list both scoreboards and the telemetry reporter flag read, 109) or `Game#broadcast_picks` (redraws the big screen's `#board` and every other player's `#controller_status` when the current claim's picks change, 104); add both to that list, and check the rest of the `Game` methods the range added against it.
+
+Decided: the SPEC §4 methods list is left to a follow-up, because the quick review found the two methods missing after the builds closed and a review changes no spec. Instead of: editing SPEC in the review's commit.

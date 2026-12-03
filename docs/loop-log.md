@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  quick review 20261203-163138: tickets 104, 105, 109, 110, no pending decisions, 2 Deferred follow-ups (duplicated page_version spec helper, SPEC §4 methods list). Next: file the follow-ups.
 - 2026-12-03  copy pass: 0 fixed, 0 flagged, tickets 104, 105, 109, 110. Next: quick review.
 - 2026-12-03  build 110: done, bin/test-all and standardrb green, deck_levels column, Game#deck_level, landing checkbox, deck level line and marker on both screens, waiting lines, telemetry property. Next: review.
 - 2026-12-03  build 109: done, bin/test-all and standardrb green, hide_scores column, scores_visible?, hidden-score mark, notes, waiting lines, reporter flag by join order. Next: build 110.

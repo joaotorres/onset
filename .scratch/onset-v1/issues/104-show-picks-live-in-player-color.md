@@ -154,3 +154,7 @@ Decided: a picked wrapper carries `data-pick-ring` and the claimer's hex as `--c
 Decided: Security: yes, because the build changes who sees what (the claimer's picks go to the whole room, SPEC §11 Privacy), though the request and the earlier decision settle it, so the owner reviews the build before it runs unattended. Priority stays high and Model stays empty: the logic is a broadcast and a render, not code others depend on.
 
 Decided: gate 2 holds, because the design entry v12 (commit 2b280d7) is newer than this ticket, no `Design proposes` or `Design conflicts` line is open and the one `Design question` is settled above. Gate 5 holds: no undeployed spec change or open ticket's request conflicts (105 recolors the announcement on the same screens and keeps the picks to this ticket, 109 and 110 touch scores and the deck line).
+
+Deferred: Behind the scenes: the system specs' `page_version(id)` helper (`find("##{id}")["data-version"].to_i`) is defined in both `spec/system/stale_broadcasts_spec.rb` and `spec/system/pick_ring/stale_picks_spec.rb`; move it to one home under `spec/support/system/` that both include, and check every other system spec for a copy of the same helper.
+
+Decided: the duplicated `page_version` helper is left to a follow-up, because the quick review found it after the build closed and CLAUDE.md says a helper two spec files use lives in `spec/support/`. Instead of: reopening 104.
