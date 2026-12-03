@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261203-109
 Blocked by:
 Priority:
 Feature: Game options
@@ -51,3 +50,9 @@ Design held released: the return of brief 20261202-104-105 landed (design-entry 
 Still waits for the design pass: DESIGN commits checked since the ticket was filed (e69182c): 6f354cb (design-brief 104, 105: v11) and 2b280d7 (design-entry 104, 105: v12). Neither covers deck levels: that brief said to draw no deck level, and v12 has no entry for one. Gate 2 fails, so the ticket stays `needs-triage` until a design entry covers it. The brief must draw the landing's second checkbox, the "Deck: beginning", "Deck: middle" and "Deck: end" line with its three-step marker on the big screen's top right and the player screen's deck line in portrait, landscape and computer layouts, and the "The deck shows as beginning, middle or end" line on the big screen's waiting hero and the player screen's Waiting, against v12's boards.
 
 Decided: held for the next design round, over the 6-board round (brief 20261203-109 took 109 alone, in number order, because 109 alone needs 8 boards and a ticket alone over 6 still goes, and this ticket alone needs more than 6 too), so `Design held: 20261203-109` until that brief returns. The brief leaves room on the landing form and in the two waiting hero slots for this ticket's second checkbox and second line. Instead of: a brief of more than 6 boards, or 109 and 110 drawn together.
+
+Design held released: the return of brief 20261203-109 landed (design-entry 109: v13, commit c34b4c2), so the `Design held:` line is gone and brief 20261203-110 takes this ticket.
+
+Decided: brief 20261203-110 takes this ticket alone with 8 boards, over the 6-board round, because a ticket alone over 6 still goes: the landing on desktop and phone, the big screen's deck line while playing and its waiting hero, the player screen's Waiting and its deck line in portrait, landscape and computer. Instead of: splitting the ticket over two rounds.
+
+Decided: no existing board is redrawn, the eight boards are new states beside the screens' boards, starting from the v13 `hide-*` boards (landing, big screen waiting, player Waiting, landscape and computer play), `claim-big-dark` with its claim removed (big screen playing) and `PlayPortraitTh` with the v9 and v11 entries applied (portrait play), because the changes since those boards (tickets 67, 71, 72, 73, 76, 91, 104, 105, 106, 107, 108) sit in parts this brief does not touch, and 109's boards are `exploring` and untouched. Instead of: redrawing the built screens' boards first.
