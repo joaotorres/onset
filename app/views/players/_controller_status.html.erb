@@ -20,11 +20,11 @@
 <div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" class="relative flex-1 min-h-0 flex flex-col">
   <%= game_events_tag(game, player) %>
   <% if flash_claim&.correct? && flash_claim.card_ids.present? %>
-    <%= render "players/controller/found_banner", claim: flash_claim %>
+    <%= render "players/controller/found_banner", claim: flash_claim, game: game %>
   <% end %>
 
   <% if game.waiting? || game.ended? %>
-    <%= render "players/controller/header", player: player %>
+    <%= render "players/controller/header", player: player, game: game %>
   <% end %>
 
   <% if game.waiting? %>
@@ -36,9 +36,19 @@
         <div class="hidden landscape:flex h-8 shrink-0 items-center gap-2.5">
           <span class="size-3 shrink-0 rounded-full lg:size-3.5" style="background-color: <%= player.color %>;"></span>
           <span class="min-w-0 flex-1 truncate font-semibold lg:text-xl"><%= player.name %></span>
-          <span class="shrink-0 font-display text-[22px] font-bold tabular-nums lg:text-[28px]"><%= player.score %></span>
+          <% if game.scores_visible? %>
+            <span class="shrink-0 font-display text-[22px] font-bold tabular-nums lg:text-[28px]"><%= player.score %></span>
+          <% else %>
+            <span data-score class="flex shrink-0 items-center"><%= render "players/hidden_score", size: "size-[22px] lg:size-7" %></span>
+          <% end %>
         </div>
         <h2 class="font-display text-[30px] font-extrabold leading-none landscape:max-lg:text-2xl lg:text-4xl">You're in</h2>
+        <% if game.hide_scores %>
+          <%# DESIGN v13, Hide scores line: a subtitle of the title, 4px under it, so nothing below it moves. %>
+          <p data-option-line class="-mt-2.5 flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-gray-300 light:text-gray-700 landscape:max-lg:-mt-1.5 landscape:max-lg:text-xs landscape:max-lg:leading-4 lg:-mt-3 lg:gap-2 lg:text-base lg:leading-[22px]">
+            <%= render "players/hidden_score", size: "size-3.5 lg:size-4", decorative: true %>Scores are hidden until the game ends
+          </p>
+        <% end %>
         <%= render "players/controller/roster", game: game, player: player %>
         <%# Only the host's own screen, found through host_player_id (SPEC, AI opponent > Adding a bot). %>
         <%= render "players/controller/add_bot", game: game if game.host_player_id == player.id %>

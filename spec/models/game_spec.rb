@@ -802,4 +802,34 @@ RSpec.describe Game do
       expect(version(status)).to be > alice_join_version
     end
   end
+
+  describe "hide_scores" do
+    it "is off by default" do
+      expect(Game.create!.hide_scores).to be false
+    end
+
+    it "shows scores in any status with the option off" do
+      game = Game.create!
+      Game.statuses.each_key { |s| expect(game.tap { |g| g.status = s }.scores_visible?).to be true }
+    end
+
+    it "shows scores with the option on only once the room has ended" do
+      game = Game.create!(hide_scores: true)
+      expect(game.scores_visible?).to be false
+      game.status = :playing
+      expect(game.scores_visible?).to be false
+      game.status = :ended
+      expect(game.scores_visible?).to be true
+    end
+
+    it "holds across Play again" do
+      game = Game.create!(hide_scores: true)
+      create_player(game, name: "Alice")
+      game.start!
+      game.update!(status: :ended)
+      game.restart!
+      expect(game.reload.hide_scores).to be true
+      expect(game.scores_visible?).to be false
+    end
+  end
 end

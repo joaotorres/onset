@@ -1,5 +1,14 @@
-<% players = game.players.order(score: :desc).to_a %>
-<ol id="scoreboard" data-version="<%= stream_version(game, *players) %>" class="space-y-2 h-under-1000:space-y-1.5 h-under-800:space-y-1">
+<%# Join order, each score the hidden mark and a "Scores hidden" note on the "Players" heading's line while scores
+    are hidden (DESIGN v13). The heading sits outside this broadcast target, so the note rides in the list and is
+    placed over the heading, taking no height. %>
+<% players = game.scoreboard_players %>
+<% hidden = !game.scores_visible? %>
+<ol id="scoreboard" data-version="<%= stream_version(game, *players) %>" class="relative space-y-2 h-under-1000:space-y-1.5 h-under-800:space-y-1">
+  <% if hidden %>
+    <li data-scores-note class="absolute right-5 bottom-full mb-3 h-under-1000:mb-2 h-under-800:mb-1.5 flex h-7 items-center gap-2 text-base h-under-1000:text-sm font-normal text-gray-400 light:text-gray-600">
+      <%= render "players/hidden_score", size: "size-[18px] h-under-1000:size-4", decorative: true %>Scores hidden
+    </li>
+  <% end %>
   <% players.each do |player| %>
     <% claiming = game.claim_player_id == player.id %>
     <% locked = !claiming && player.locked? %>
@@ -12,7 +21,11 @@
       <% if locked %>
         <span class="rounded-full bg-red-500/15 px-3 py-1 h-under-800:py-0.5 text-lg h-under-800:text-base font-semibold text-red-400 light:bg-red-100 light:text-red-700">Locked</span>
       <% end %>
-      <span class="font-display text-5xl h-under-1000:text-4xl h-under-800:text-[30px] font-bold leading-none tabular-nums"><%= player.score %></span>
+      <% if hidden %>
+        <span data-score class="flex h-12 h-under-1000:h-9 h-under-800:h-[30px] items-center"><%= render "players/hidden_score", size: "size-10 h-under-1000:size-[30px] h-under-800:size-6" %></span>
+      <% else %>
+        <span class="font-display text-5xl h-under-1000:text-4xl h-under-800:text-[30px] font-bold leading-none tabular-nums"><%= player.score %></span>
+      <% end %>
     </li>
   <% end %>
   <% if players.none? %>

@@ -31,9 +31,9 @@ RSpec.describe "Telemetry", type: :system do
       visit root_path
       click_button "Start a game"
       expect(page).to have_content("Joining room")
-      expect(tracked).to eq([["game_created", {"mode" => "standard"}]])
+      expect(tracked).to eq([["game_created", {"mode" => "standard", "hide_scores" => false}]])
       join("Alice", 0)
-      expect(tracked.last).to eq(["player_joined", {"player_count" => 1, "is_creator" => true, "mode" => "standard"}])
+      expect(tracked.last).to eq(["player_joined", {"player_count" => 1, "is_creator" => true, "mode" => "standard", "hide_scores" => false}])
     end
     game = Game.last
 
@@ -41,21 +41,21 @@ RSpec.describe "Telemetry", type: :system do
       record_events
       visit join_game_players_path(game.code)
       join("Bob", 1)
-      expect(tracked).to eq([["player_joined", {"player_count" => 2, "is_creator" => false, "mode" => "standard"}]])
+      expect(tracked).to eq([["player_joined", {"player_count" => 2, "is_creator" => false, "mode" => "standard", "hide_scores" => false}]])
     end
 
     on("phone1") { click_button "I'm ready" }
     on("phone2") { click_button "I'm ready" }
     on("phone1") { expect(page).to have_button("SET!") }
     on("phone2") { expect(page).to have_button("SET!") }
-    on("phone1") { expect(tracked.last).to eq(["game_started", {"mode" => "standard", "player_count" => 2, "bot_count" => 0}]) }
+    on("phone1") { expect(tracked.last).to eq(["game_started", {"mode" => "standard", "hide_scores" => false, "player_count" => 2, "bot_count" => 0}]) }
 
     game.reload.update!(status: :ended)
     on("phone1") do
       expect(page).to have_button("Play again")
       name, props = tracked.last
       expect(name).to eq("game_finished")
-      expect(props).to include("mode" => "standard", "player_count" => 2, "bot_count" => 0, "end_reason" => "deck_exhausted", "is_tie" => true)
+      expect(props).to include("mode" => "standard", "hide_scores" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "deck_exhausted", "is_tie" => true)
       expect(props["duration_seconds"]).to be_between(0, 60)
     end
 

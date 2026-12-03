@@ -20,6 +20,17 @@ RSpec.describe "Lobbies", type: :request do
       expect(forms.first.text).to include("Play from this screen, then invite the others")
     end
 
+    it "has an unchecked Hide scores checkbox between the toggle and Start a game, working with no JavaScript" do
+      get root_path
+      form = doc.at_css("form[action='#{games_path}']")
+      box = form.at_css("input[type=checkbox][name=hide_scores]")
+      expect(box["value"]).to eq("1")
+      expect(box["checked"]).to be_nil
+      expect(form.at_css("label:has(input[name=hide_scores])").text.strip).to eq("Hide scores until the end")
+      order = form.css("input[name=mode], input[name=hide_scores], button").map { |e| e["name"] || "button" }
+      expect(order).to eq(%w[mode mode hide_scores button])
+    end
+
     it "uses the devices-first copy and no old wording" do
       get root_path
       text = doc.at_css("body").text

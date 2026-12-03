@@ -10,13 +10,13 @@ RSpec.describe TrackingHelper do
   it "names the end of a quick game won at #{Game::QUICK_WIN_SCORE} points" do
     alice.update!(score: Game::QUICK_WIN_SCORE)
     game.update!(status: :ended)
-    expect(props).to eq("mode" => "quick", "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
   end
 
   it "counts the bots among the players, waiting, playing and ended" do
     game.add_bot!("easy")
     game.add_bot!("hard")
-    expect(props).to eq("mode" => "quick", "player_count" => 4, "bot_count" => 2)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "player_count" => 4, "bot_count" => 2)
     game.start!
     expect(props).to include("player_count" => 4, "bot_count" => 2)
     game.update!(status: :ended)
@@ -43,6 +43,30 @@ RSpec.describe TrackingHelper do
     [alice, bob].each(&:seen!)
     game.update!(mode: :standard, status: :ended)
     expect(props).to include("end_reason" => "deck_exhausted", "is_tie" => true)
+  end
+
+  it "carries hide_scores on the room's events" do
+    game.update!(hide_scores: true)
+    expect(props).to include("hide_scores" => true)
+  end
+
+  context "in a Hide scores room" do
+    before { game.update!(hide_scores: true) }
+
+    it "makes the first non-bot player in join order the reporter, whatever the scores" do
+      bob.update!(score: 3)
+      expect(helper.game_events_tag(game, alice)).to include('data-game-events-reporter-value="true"')
+      expect(helper.game_events_tag(game, bob)).to include('data-game-events-reporter-value="false"')
+      bob.update!(score: 8)
+      expect(helper.game_events_tag(game, alice)).to include('data-game-events-reporter-value="true"')
+    end
+
+    it "makes the top of the standings the reporter once the room has ended" do
+      bob.update!(score: 3)
+      game.update!(status: :ended)
+      expect(helper.game_events_tag(game, bob)).to include('data-game-events-reporter-value="true"')
+      expect(helper.game_events_tag(game, alice)).to include('data-game-events-reporter-value="false"')
+    end
   end
 
   it "makes only the player at the top of the standings the reporter" do

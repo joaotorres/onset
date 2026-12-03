@@ -9,10 +9,16 @@
               class: "whitespace-nowrap text-2xl leading-8 h-under-1080:text-[20.8px] h-under-1010:text-[18.5px] h-under-1010:leading-7 h-under-900:text-[15px] h-under-900:leading-6 h-under-768:text-[13.8px] h-under-768:leading-5 font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800", data: {join_here: true} %>
       </div>
       <%# The code shrinks with this column so it never runs into the rail at laptop widths. %>
-      <div class="@container min-w-0 flex-1" data-hero-text>
+      <%# A room with an option line (Hide scores) steps the lines after the code to 16px on 22px at 1280x800 and shorter
+          (DESIGN v13, Shared: Rules added in v13); a room without one keeps the built hero. %>
+      <% option_lines = game.hide_scores ? 1 : 0 %>
+      <div class="@container min-w-0 flex-1" data-hero-text <%= "data-option-lines=#{option_lines}".html_safe if option_lines > 0 %>>
         <p class="text-3xl h-under-900:text-2xl text-gray-300 light:text-gray-700">Scan to join, or open <span class="font-semibold text-white light:text-gray-900"><%= join_host %></span> and enter</p>
         <p class="mt-3 whitespace-nowrap font-display text-[length:min(10rem,17cqi)] h-under-1080:text-[length:min(8rem,17cqi)] h-under-1010:text-[length:min(6rem,17cqi)] h-under-900:text-[length:min(5rem,17cqi)] h-under-768:text-[length:min(4rem,17cqi)] font-bold leading-none tracking-[0.12em]" data-room-code><%= game.code %></p>
-        <p class="mt-6 h-under-900:mt-3 text-2xl h-under-900:text-xl text-gray-400 wrap-anywhere light:text-gray-600">New to Set? The rules are at <span class="font-semibold text-white light:text-gray-900"><%= join_host %>/how-to-play</span></p>
+        <p class="mt-6 h-under-900:mt-3 text-2xl <%= option_lines > 0 ? "h-under-900:text-base h-under-900:leading-[22px]" : "h-under-900:text-xl" %> text-gray-400 wrap-anywhere light:text-gray-600">New to Set? The rules are at <span class="font-semibold text-white light:text-gray-900"><%= join_host %>/how-to-play</span></p>
+        <% if game.hide_scores %>
+          <p class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "players/hidden_score", size: "size-6 h-under-900:size-[18px]", decorative: true %>Scores are hidden until the game ends</p>
+        <% end %>
       </div>
     </div>
 

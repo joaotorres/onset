@@ -185,6 +185,15 @@ class Game < ApplicationRecord
     players.order(score: :desc, id: :asc).to_a
   end
 
+  # SPEC, Hide scores: points show when the option is off or the room has ended. Every view that
+  # shows points, or an order or flag derived from them, asks this.
+  def scores_visible? = !hide_scores || ended?
+
+  # What a scoreboard lists: by score once scores show, in join order while they are hidden.
+  def scoreboard_players
+    scores_visible? ? standings : players.order(:id).to_a
+  end
+
   # Nil on a tie for first place.
   def winner
     first, second = standings

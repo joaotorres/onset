@@ -9,9 +9,9 @@ class GamesController < ApplicationController
   before_action :set_game, only: [:show, :start, :restart, :ready]
 
   def create
-    game = Game.create!(mode: (params[:mode] == "quick") ? :quick : :standard)
+    game = Game.create!(mode: (params[:mode] == "quick") ? :quick : :standard, hide_scores: params[:hide_scores] == "1")
     cookies.encrypted[:host_game] = {value: game.code, httponly: true, same_site: :lax}
-    track_event("game_created", mode: game.mode)
+    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores)
     redirect_to join_game_players_path(game.code)
   end
 

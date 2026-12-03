@@ -1,0 +1,5 @@
+<%# The hidden-score mark (DESIGN v13, Components > Hidden score): an eye with a slash in a points number's slot,
+    in the row's own text color. Its name is the fixed string, never the number it hides (SPEC, Hide scores).
+    `decorative: true` is the same eye beside the "Scores hidden" words, where the words carry the name. %>
+<% decorative = local_assigns[:decorative] %>
+<svg viewBox="0 0 24 24" <%= decorative ? raw('aria-hidden="true"') : raw('role="img" aria-label="Score hidden"') %> fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-hidden-score class="inline-block shrink-0 <%= size %>"><path d="M10.7 5.1A10.9 10.9 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.3 3.2M6.6 6.6C3.9 8.4 2.5 12 2.5 12s3.5 7 9.5 7a9.6 9.6 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path><path d="m3 3 18 18"></path></svg>

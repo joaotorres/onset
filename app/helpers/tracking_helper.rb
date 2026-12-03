@@ -13,15 +13,20 @@ module TrackingHelper
       controller: "game-events",
       game_events_code_value: game.code,
       game_events_status_value: game.status,
-      game_events_reporter_value: game.standings.find { |p| !p.bot? } == player,
+      game_events_reporter_value: reporter(game) == player,
       game_events_props_value: game_event_props(game).to_json
     })
   end
 
   private
 
+  # Join order while scores are hidden: a flag on the leader would give the lead away in the page source (SPEC, Hide scores).
+  def reporter(game)
+    game.scoreboard_players.find { |p| !p.bot? }
+  end
+
   def game_event_props(game)
-    props = {mode: game.mode, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
+    props = {mode: game.mode, hide_scores: game.hide_scores, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
     return props unless game.ended?
 
     props.merge(end_reason: end_reason(game), is_tie: game.winner.nil?)

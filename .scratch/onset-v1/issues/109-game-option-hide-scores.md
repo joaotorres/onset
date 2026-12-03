@@ -1,13 +1,13 @@
 # 109: Game option: hide scores until the game ends
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: A new "Hide scores until the end" option when starting a game keeps every score off the screens until the game ends.
 
 ## Request
 
@@ -119,3 +119,9 @@ Decided: `hide_scores` joins the properties of the five events that carry `mode`
 Decided: the check lives in one place, `Game#scores_visible?`, and request specs read the page source of each screen in each hidden state, because the spec says never in the page and a forgotten view would show a score. Instead of: a view helper per partial.
 
 Decided: one ticket, not a split, because the migration, the one query and the views all share the one `scores_visible?` check and the design is drawn as one, and a half-built option would show scores in a Hide scores room. Instead of: a ticket for the data and one for the screens.
+
+Decided: the big screen rail's "Scores hidden" note is an absolutely placed first item of the rail's list (over the "Players" heading's line), because the heading sits outside the broadcast target and the note must vanish when the room ends. Instead of: a note in the heading, which no broadcast replaces.
+
+Decided: `Game#scoreboard_players` (join order while hidden, standings otherwise) is the one list both scoreboards and the telemetry reporter flag read, next to `scores_visible?`. Instead of: each view choosing its own order.
+
+Decided: the migration `games.hide_scores` (boolean, default false, not null) is additive and as the ticket names it, with no backfill.
