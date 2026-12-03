@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v14, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-110/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13) and the `deck-*` boards (v14), which are self-contained. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v15, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-123/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14) and the `back-*` boards (v15), which are self-contained. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -55,3 +55,5 @@ Where the design tool's work lives and what it was last given.
 | Deck levels: big screen, playing (the deck line at all three levels in a callout) and waiting (two option lines) | 110 | deck-big-play-dark, deck-big-waiting-light | exploring |
 | Deck levels: player screen, Waiting (two lines) | 110 | deck-waiting-p8-light | exploring |
 | Deck levels: player screen, play, portrait (the line at all three levels and layouts in a callout), landscape and computer | 110 | deck-play-p8-dark, deck-play-l-light, deck-play-c-dark | exploring |
+| Leaving after the game: big screen, Ended at 1920 (the link at rest, hovered and focused in both themes in a callout) and at 1280×720 with a wrapped headline | 123 | back-big-ended-1920-dark, back-big-ended-720-light | exploring |
+| Leaving after the game: player screen, Game over, portrait, landscape (voted) and computer | 123 | back-over-p-dark, back-over-l-light, back-over-c-dark | exploring |
