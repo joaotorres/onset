@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-03  triage 123: design gap settled in SPEC (Leaving after the game: link on both game over screens, to the landing, same tab, no server change), 5 Decided lines. Next: design brief.
 - 2026-12-03  design-brief 123: spec gap, SPEC silent on leaving a room after game over (which screens, where it leads, effect on the room, how it opens). Next: triage 123.
 - 2026-12-03  request 123: filed a way back to the main screen once the game ends, visual, full design pass. Next: design brief.
 - 2026-12-03  deploy deploy-20261203-2026: 109, 110, 121, 122 deployed. Next: new requests.

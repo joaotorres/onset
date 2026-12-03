@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -16,24 +15,14 @@ Once the game ends, present an option to go to the main screen after the game, b
 
 ## Comments
 
-Design gap: SPEC says nothing about leaving a room once the game has ended. §8 Big screen (Ended) and §8 Player screen state 8 (Game over) give each only Play again, and no sentence says which screens get a way out, where it leads or what it does to the room. The drawing needs each settled in SPEC (§8 Big screen Ended, §8 Player screen state 8, §5 Routes if it is more than a link, §17 Custom events for the new action's event) before the design pass.
+Design gap (settled): SPEC said nothing about leaving a room once the game has ended. Now settled in SPEC (Leaving after the game; §8 Big screen Ended; §8 Player screen state 8; §17 Custom events). No route change: it is a link.
 
-**Which screens get it.** Play again shows on the big screen's ended state (host only to press) and on every player screen's Game over.
+Decided: the link shows on both the big screen's Ended state and every player screen's Game over, to anyone, because whoever finishes a game on a phone or at the TV has the same need and leaving needs no host check. Instead of: the player screen only, or the big screen only.
 
-**1.** Both: a plain link on each, shown to anyone, since leaving needs no host check (recommended: whoever finishes a game, on a phone or at the TV, has the same need)
+Decided: it is a link to the landing `/` with no request to the server and nothing changed in the room, so the player stays in the standings and the host keeps the `host_game` cookie, because it is the smallest change and the 30-second rule already lets the others restart without a player who has gone. Instead of: a "Leave room" action that removes the player, which needs a new route, rate limit and rules for the host leaving.
 
-**2.** The player screen only
+Decided: it opens in the same tab with no confirmation, because the game is over so nothing is lost and the host's "Use this screen as the big screen instead" link does the same. Instead of: a new tab, as "Join from this computer" does.
 
-**3.** The big screen only
+Decided: the label is "Back to the main screen", the request's own words, and the main screen is the landing; a text link quieter than Play again, its look and place left to the design pass. Instead of: "Leave room", which would suggest the player is removed.
 
-**Where it leads and what it does to the room.** The request says "the main screen"; the product has no screen by that name, and the design canvas calls the landing (`/`) Main. Players who leave stay members of the room, and Play again waits only on active players, those seen in the last 30 seconds (§8 Player screen state 8), so a player who has left stops holding the vote after 30 seconds.
-
-**4.** A link to the landing `/`, no request to the server and nothing changed in the room: the player stays in the standings and the host keeps the `host_game` cookie (recommended: smallest change, and the 30-second rule already lets the others restart without them)
-
-**5.** A "Leave room" action that removes the player from the room, changing the standings and the Play again count; needs a new route, rate limit and rules for the host leaving
-
-**How it opens.**
-
-**6.** Same tab, no confirmation (recommended: the game is over so nothing is lost, and the host's "Use this screen as the big screen instead" link already opens in the same tab)
-
-**7.** New tab, so the room stays open behind it, as "Join from this computer →" does
+Decided: the new action gets a `main_screen_opened` event with `screen` (`big_screen` or `player`), sent with `{ beacon: true }` since the page navigates away, because CLAUDE.md gives every new user-facing action a `jtTrack` event. Instead of: no event.
