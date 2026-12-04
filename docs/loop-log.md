@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  triage 124: done, SPEC §4 Game Actions lead line split into the locked group and the three unlocked methods, 5 Decided lines. Next: triage 125.
 - 2026-12-04  request 126: deferred from 123, player Game over fit at 375x667 and missing link specs, behavioural. Next: triage.
 - 2026-12-04  request 125: deferred from 123, records give the ended big screen's gaps as built, behavioural. Next: triage.
 - 2026-12-04  request 124: deferred from 122, SPEC §4 Game actions lead line, behavioural. Next: triage.
