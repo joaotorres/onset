@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  request 124: deferred from 122, SPEC §4 Game actions lead line, behavioural. Next: triage.
 - 2026-12-04  quick review 20261204-084513: no pending decisions, no standards breach, 3 Deferred follow-ups (123 records drift, 123 player fit check and missing specs, 122 SPEC lead line), 123 Changelog corrected. Next: file the follow-ups.
 - 2026-12-04  copy pass 20261204-084513: 0 fixed, 0 flagged, the Back to the main screen link and 3 Changelog lines read clean. Next: quick review.
 - 2026-12-03  build 123: done, link on both game over screens, podium names cut, main_screen_opened event, fit specs extended, Verification green. Next: review.

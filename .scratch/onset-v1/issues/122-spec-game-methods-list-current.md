@@ -61,6 +61,6 @@ Decided: no spec conflict with spec changes since deploy-20261203-1119 or open t
 
 Decided: Priority low, Feature "Game options" (109's, the ticket it came from), Model and Security empty, because no user notices a records fix. Instead of: normal.
 
-Deferred: SPEC §4 Game, Actions says every listed action runs "under the lock (§6) and nil when ignored", but `release_claim!`, `cancel_no_set!` and `resolve_no_set!` take no lock and never return nil, `vote_start!` and `vote_play_again!` return the game on a repeat vote; the lead line is reworded so it is true of each method listed (a group for those under the lock, the rest named), and the Player methods list and any other "each ..." lead line in §4 are checked the same way.
+Deferred: SPEC §4 Game, Actions says every listed action runs "under the lock (§6) and nil when ignored", but `release_claim!`, `cancel_no_set!` and `resolve_no_set!` take no lock and never return nil, `vote_start!` and `vote_play_again!` return the game on a repeat vote; the lead line is reworded so it is true of each method listed (a group for those under the lock, the rest named), and the Player methods list and any other "each ..." lead line in §4 are checked the same way. Filed as 124.
 
 Decided: this is left out of 122 and filed as a follow-up, because 122 only had to name every public method, and the lead line's claim was already there. Instead of: reopening 122.
