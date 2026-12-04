@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  copy pass 20261204-084513: 0 fixed, 0 flagged, the Back to the main screen link and 3 Changelog lines read clean. Next: quick review.
 - 2026-12-03  build 123: done, link on both game over screens, podium names cut, main_screen_opened event, fit specs extended, Verification green. Next: review.
 - 2026-12-03  triage 123: ready, 5 Decided lines, SPEC reworded for Play again rising, podium names cut with an ellipsis, portrait gap gives first. Next: build.
 - 2026-12-03  design-entry 123: v15, five boards added (big screen Ended at 1920 and 1280×720, player Game over portrait, landscape, computer), Play again's rise decided with the owner, 2 Design proposes and 3 Design questions. Next: triage 123.
