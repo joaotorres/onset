@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  triage 127: ready, spec-helper cleanup in spec/ only, four flaws scoped, three Decided lines, priority low. Next: build.
 - 2026-12-04  request 127: deferred from 126, game over and link look spec helpers in one home, behavioural. Next: triage.
 - 2026-12-04  quick review 20261204-095504: no pending decisions, 0 hard standards breaches, one spec follow-up deferred on 126 (duplicated spec helpers). Next: file the deferred follow-up.
 - 2026-12-04  build 126: done, portrait game over gap above Play again shrinks before the list scrolls, specs for rows, link colors and hover look added. Next: review.
