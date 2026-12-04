@@ -1,13 +1,13 @@
 # 126: Player Game over fits 8 players on a small phone with the link
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog:
+Changelog: On a short phone screen, the standings keep all 8 rows visible longer: the gap above Play again shrinks to nothing before the list starts to scroll.
 
 ## Request
 
@@ -64,5 +64,9 @@ Decided: the portrait player game over gets the rule SPEC already states and the
 Decided: the measured slack at 375×667 is 5px, not the design system's 9px, so all 8 rows show there and nothing is lost at the phone size the spec names; SPEC state 8 now says it plainly ("in portrait all 8 rows show at 375×667"; the gap shrinks to nothing, then the list scrolls; landscape and computer have no such gap) and design-system v15 gives the built number (changelog entry under v15, the fit arithmetic and the Open question answered), because the check was the ticket's own ask and its answer belongs in the records first. Instead of: leaving the 9px, or a build that finds the difference.
 
 Decided: the new specs measure the gap at 375×667, 375×650 and 375×640 (voted and not), assert the link's computed colors in both themes on both screens, and assert the hover look on the computed style with `hover: hover` and `hover: none` emulated (a stylesheet walk when Chrome cannot emulate it), the player screen's only at 1024×640 and up, because the request asked for the three missing assertions and a computed style is what a user sees. Instead of asserting class names in the markup.
+
+Decided: the gap is a 12px spacer between the list and the block in a portrait-only flex column, with a shrink factor of 100000 against the list's 1, because flex shrinks in proportion to factor times size and the list then loses about 0.003px before the spacer is spent; the 5px slack measured at triage held, so the records needed no change. Instead of: a height calc on fixed header sizes, or padding inside the list.
+
+Decided: the "hover: none" examples read the link's rules from the stylesheet (each inside @media (hover: hover), the player's also inside the 64rem min-width), because headless Chrome did not apply an emulated hover feature (the computed look still changed on hover). Instead of emulating hover: none.
 
 Decided: priority low, feature "Game lifecycle", no Security (colors and layout only), no Model line, because it closes a spec gap at a boundary size and adds missing guards for a built link, and none of it is logic other code depends on. Instead of: normal, or a new feature name.

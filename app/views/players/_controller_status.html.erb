@@ -82,8 +82,10 @@
     <% rank = game.rank_of(player) %>
     <% winner = game.winner %>
     <% two_col = "landscape:max-lg:grid-cols-[250px_minmax(0,1fr)] landscape:max-lg:grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] lg:gap-y-0" %>
-    <div class="flex-1 min-h-0 grid grid-rows-[auto_minmax(0,1fr)_auto] gap-3 landscape:max-lg:gap-x-5 landscape:max-lg:gap-y-1.5 lg:gap-x-12 lg:px-6 lg:py-4 <%= two_col %>">
-      <div class="flex min-w-0 flex-col items-center gap-1.5 text-center landscape:max-lg:col-start-1 landscape:max-lg:row-start-1 landscape:max-lg:items-stretch landscape:max-lg:text-left lg:col-start-1 lg:row-start-2 lg:items-stretch lg:text-left">
+    <%# Portrait is a flex column whose 12px spacer above the Play again block shrinks to nothing before the list scrolls (SPEC §8, state 8):
+        the spacer's shrink factor dwarfs the list's, and the list only shrinks once the spacer is spent. %>
+    <div class="flex-1 min-h-0 grid grid-rows-[auto_minmax(0,1fr)_auto] gap-3 portrait:max-lg:flex portrait:max-lg:flex-col portrait:max-lg:gap-0 landscape:max-lg:gap-x-5 landscape:max-lg:gap-y-1.5 lg:gap-x-12 lg:px-6 lg:py-4 <%= two_col %>">
+      <div class="flex min-w-0 flex-col items-center gap-1.5 text-center portrait:max-lg:mb-3 landscape:max-lg:col-start-1 landscape:max-lg:row-start-1 landscape:max-lg:items-stretch landscape:max-lg:text-left lg:col-start-1 lg:row-start-2 lg:items-stretch lg:text-left">
         <div class="portrait:hidden flex h-8 items-center gap-2.5">
           <span class="size-3 shrink-0 rounded-full" style="background-color: <%= player.color %>;"></span>
           <span class="min-w-0 flex-1 truncate font-semibold lg:text-xl"><%= player.name %></span>
@@ -95,7 +97,8 @@
         <p data-winner-line class="text-[17px] font-semibold lg:text-[22px]"><span class="text-yellow-400 light:text-yellow-700">★</span> <% if winner %><% if winner == player %>You win<% else %><%= winner.name %><% if winner.bot? %> <%= render "players/bot_mark", inline: true, size: "size-4" %><% end %> wins<% end %> with <%= winner.score %><% else %>Tied for first at <%= game.standings.first&.score %><% end %></p>
       </div>
 
-      <%= render "players/controller/standings", game: game, player: player, class: "landscape:max-lg:col-start-2 landscape:max-lg:row-span-2 landscape:max-lg:row-start-1 lg:col-start-2 lg:row-span-4 lg:row-start-1" %>
+      <%= render "players/controller/standings", game: game, player: player, class: "landscape:max-lg:col-start-2 landscape:max-lg:row-span-2 landscape:max-lg:row-start-1 lg:col-start-2 lg:row-span-4 lg:row-start-1 portrait:max-lg:flex-auto" %>
+      <div aria-hidden="true" class="hidden h-3 portrait:max-lg:block portrait:max-lg:shrink-[100000]"></div>
 
       <div class="landscape:max-lg:col-start-1 landscape:max-lg:row-start-2 lg:col-start-1 lg:row-start-3 lg:mt-7">
         <% if game.start_voters.include?(player.id) %>
