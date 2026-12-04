@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  quick review 20261204-095504: no pending decisions, 0 hard standards breaches, one spec follow-up deferred on 126 (duplicated spec helpers). Next: file the deferred follow-up.
 - 2026-12-04  build 126: done, portrait game over gap above Play again shrinks before the list scrolls, specs for rows, link colors and hover look added. Next: review.
 - 2026-12-04  triage 126: ready, portrait game over measured (all 8 rows show at 375x667, 5px spare), SPEC state 8 and design system v15 corrected, the gap-gives-first rule and the color and hover specs briefed, 4 Decided lines. Next: build.
 - 2026-12-04  triage 125: done, SPEC Fit and design system v15 give the ended big screen's gaps as built (40px and 44px under 90rem of play area), 1920x1080 arithmetic redone, 5 Decided lines. Next: triage 126.
