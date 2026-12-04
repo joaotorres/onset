@@ -7,7 +7,7 @@ Priority: normal
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog: Once a game ends, a "Back to the main screen" link under Play again takes you to the main screen from the big screen and from every player's phone, and long names on the winners' podium are cut with an ellipsis.
+Changelog: Once a game ends, a "Back to the main screen" link takes you to the main screen from the big screen and from every player's phone, under Play again (under the "Ready" line once a player has voted). Long names on the winners' podium are cut with an ellipsis, and the big screen's ended spacing is a little tighter on wide windows.
 
 ## Request
 
@@ -105,3 +105,11 @@ Decided: priority normal, feature "Game lifecycle", no Security (the link sends 
 Decided: the wrapped-headline test name is "WILLIAM WOODWARD MMM" (measured at 1280x720: 744px of room, the headline 96px tall, two lines; "Maximilian Fairweath" is 608px, 48px, one line; all-capitals names such as "MAXIMILIANO WOLFGANG" measure 712px and stay on one line), because the design system's estimate was off. Instead of: the design's example name.
 
 Decided: on the ended big screen the gaps above the podium (40px) and above Play again (44px) tighten from 48 and 56px when the play area is under 90rem wide (a 1920x1080 window's is 1384px, 1280x1080's narrower), because a wrapped headline at 1920x1080 and at 1280x1080 overflowed the play area by 20px and 12px with the link; sizes and order are unchanged and the height steps still win under 1080px. Instead of: stepping a size down, or a smaller link gap.
+
+Deferred: SPEC §8 Big screen (Fit and Ended) and docs/design-system.md say the ended screen's spacing as built: the gaps above the podium and above Play again are 40px and 44px, not 48px and 56px, whenever the play area is under 90rem wide, which includes every 1920x1080 window (its play area is 1384px), and SPEC's "at 1920x1080 every size is as built" and the design system's 1920 height arithmetic (it assumes 48px and 56px) are corrected to match. Check every other place the two files give these gaps.
+
+Decided: the SPEC and design-system correction is left out of 123 and filed as a follow-up, because the build's change is already settled by its Decided line and only the records drifted. Instead of: reopening 123.
+
+Deferred: the player Game over at 375x667 with 8 players: measure whether all 8 standings rows stay visible with the link built in; where the list scrolls inside itself, take the slack from the 12px gap above the Play again block first, as SPEC state 8 says (the code has no rule that shrinks the gap, so the list scrolls straight away), and add specs for the visible rows, for the link's colors in both themes and for its hover look applying only on hover devices (big screen `hover:`, player screen `lg:hover:`), which no spec asserts today.
+
+Decided: the fit check and the missing assertions are left out of 123 and filed as a follow-up, because the link's size, underline, focus and no-page-scroll are built and asserted, and what is missing is a measurement and three assertions. Instead of: reopening 123.
