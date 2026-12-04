@@ -1,6 +1,6 @@
 # 124: SPEC §4 Game actions lead line true of each method
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

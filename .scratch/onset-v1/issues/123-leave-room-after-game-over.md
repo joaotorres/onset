@@ -1,6 +1,6 @@
 # 123: A way back to the main screen once the game ends
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

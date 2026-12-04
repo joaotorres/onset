@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-04  deploy deploy-20261204-1632: 123, 124, 125, 126, 127 deployed. Next: new requests.
 - 2026-12-04  build 127: done, game over and link look spec helpers in one home, bin/test-all and standardrb green, hover bite check failed as it should. Next: review.
 - 2026-12-04  triage 127: ready, spec-helper cleanup in spec/ only, four flaws scoped, three Decided lines, priority low. Next: build.
 - 2026-12-04  request 127: deferred from 126, game over and link look spec helpers in one home, behavioural. Next: triage.

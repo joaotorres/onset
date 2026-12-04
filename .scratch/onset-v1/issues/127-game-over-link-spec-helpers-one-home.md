@@ -1,6 +1,6 @@
 # 127: Game over and link look spec helpers in one home
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

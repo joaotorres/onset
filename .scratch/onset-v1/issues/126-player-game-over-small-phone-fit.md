@@ -1,6 +1,6 @@
 # 126: Player Game over fits 8 players on a small phone with the link
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

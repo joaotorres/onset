@@ -2,6 +2,14 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-04, deploy-20261204-1632
+
+- Once a game ends, a "Back to the main screen" link takes you to the main screen from the big screen and from every player's phone, under Play again (under the "Ready" line once a player has voted). Long names on the winners' podium are cut with an ellipsis, and the big screen's ended spacing is a little tighter on wide windows. (123)
+- On a short phone screen, the standings keep all 8 rows visible longer: the gap above Play again shrinks to nothing before the list starts to scroll. (126)
+- Behind the scenes: the spec's list of the Game actions now says which ones take the lock and return nil when ignored, and which three do neither. (124)
+- Behind the scenes: the spec and the design system now say the ended big screen's gaps as built, 40px above the podium and 44px above Play again on a 1920x1080 window. (125)
+- Behind the scenes: the game over and link look specs share one copy of their helpers, and the hover-rule check reads only the link's own classes. (127)
+
 ## 2026-12-03, deploy-20261203-2026
 
 - A new "Hide scores until the end" option when starting a game keeps every score off the screens until the game ends. (109)

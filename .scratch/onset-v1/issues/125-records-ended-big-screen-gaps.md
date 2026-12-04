@@ -1,6 +1,6 @@
 # 125: Records give the ended big screen's gaps as built
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low
