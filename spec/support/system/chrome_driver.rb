@@ -12,12 +12,38 @@ module ChromeDriverDefaults
     super do |chrome_options|
       # macOS scrollbars overlay and take no width; Linux Chrome's take 15 px.
       chrome_options.add_argument("--hide-scrollbars")
+      # Linux headless Chrome matches no (hover: hover), so hover looks inside it
+      # never showed on CI. Report a hover-capable pointer everywhere.
+      chrome_options.add_argument("--blink-settings=primaryHoverType=2,availableHoverTypes=2")
       capabilities&.call(chrome_options)
     end
-    page.driver.browser.execute_cdp(
+    browser = page.driver.browser
+    browser.execute_cdp(
       "Emulation.setEmulatedMedia",
       media: "", features: [{name: "prefers-color-scheme", value: "light"}]
     )
+    hide_scrollbar_gutter(browser)
+  end
+
+  # Chrome 158 on Linux keeps the gutter `scrollbar-gutter: stable` reserves
+  # despite --hide-scrollbars, so pages lay out 15px narrower than the window.
+  # No bar means no gutter: `scrollbar-width: none` on html, test browser only,
+  # before each new document's first paint. Registered once per browser, since
+  # Capybara reuses it across examples.
+  HIDE_SCROLLBAR_GUTTER_JS = <<~JS.freeze
+    (() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync("html { scrollbar-width: none; }");
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    })();
+  JS
+  GUTTER_HIDDEN = ObjectSpace::WeakMap.new
+
+  def hide_scrollbar_gutter(browser)
+    return if GUTTER_HIDDEN.key?(browser)
+
+    browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source: HIDE_SCROLLBAR_GUTTER_JS)
+    GUTTER_HIDDEN[browser] = true
   end
 end
 
