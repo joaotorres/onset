@@ -6,19 +6,17 @@ RSpec.describe "Big screen Back to the main screen link look", type: :system do
   include_context "ended fit"
   include_context "main screen link look"
 
-  def open_big_screen(scheme, hover = "hover")
+  def open_big_screen(scheme)
     resize(1280, 800)
-    emulate(scheme, hover)
+    emulate_color_scheme(scheme)
     visit_big_screen
     expect(page).to have_css("#main_screen_link")
   end
 
-  after { emulate("light", "hover") }
-
   it "is blue-400 in the dark theme and blue-700 in the light theme" do
     open_big_screen("dark")
     expect(link_look[0]).to eq(color("blue-400"))
-    emulate("light", "hover")
+    emulate_color_scheme("light")
     expect(link_look[0]).to eq(color("blue-700"))
   end
 
@@ -27,7 +25,7 @@ RSpec.describe "Big screen Back to the main screen link look", type: :system do
     expect(link_look).to eq([color("blue-400"), "2px"])
     point_at_link
     expect(link_look).to eq([color("blue-300"), "3px"])
-    emulate("light", "hover")
+    emulate_color_scheme("light")
     expect(link_look).to eq([color("blue-800"), "3px"])
     point_away
     expect(link_look).to eq([color("blue-700"), "2px"])
@@ -36,7 +34,7 @@ RSpec.describe "Big screen Back to the main screen link look", type: :system do
   # Chrome headless does not apply an emulated hover feature, so the rules are read from the stylesheet instead.
   it "puts every hover rule of the link inside @media (hover: hover)" do
     open_big_screen("dark")
-    %w[hover\\:text-blue-300 hover\\:decoration-3 hover\\:text-blue-800].each do |part|
+    %w[hover:text-blue-300 hover:decoration-3 light:hover:text-blue-800].each do |part|
       media = hover_rule_media(part)
       expect(media).not_to be_empty, part
       media.each { |queries| expect(queries).to include("(hover: hover)"), part }

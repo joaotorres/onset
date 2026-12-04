@@ -9,25 +9,25 @@ RSpec.shared_context "main screen link look" do
     page.evaluate_script("(() => { const s = getComputedStyle(document.querySelector('#main_screen_link')); return [s.color, s.textDecorationThickness]; })()")
   end
 
-  # One call sets both features: each setEmulatedMedia replaces the features the last one set.
-  def emulate(scheme, hover)
-    page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "", features: [
-      {name: "prefers-color-scheme", value: scheme}, {name: "hover", value: hover}, {name: "any-hover", value: hover}
-    ])
-  end
-
   def point_at_link = page.driver.browser.action.move_to(find("#main_screen_link").native).perform
 
   def point_away = page.driver.browser.action.move_to(find("body").native, 1, 1).perform
 
-  # Every hover rule of the link sits inside @media (hover: hover) rules, plus min-width 64rem for the player screen.
-  def hover_rule_media(selector_part)
+  # The @media conditions around the hover rules of one class the link carries (hover:text-blue-300): a rule whose
+  # selector starts with exactly that class and has :hover, so another element's rule or a longer class
+  # (lg:hover:...) never counts. Every hover rule of the link sits inside @media (hover: hover) rules, plus
+  # min-width 64rem for the player screen.
+  def hover_rule_media(css_class)
+    expect(page.evaluate_script("[...document.querySelector('#main_screen_link').classList]")).to include(css_class)
+    own = "." + css_class.gsub(/[^A-Za-z0-9_-]/) { |c| "\\#{c}" }
     page.evaluate_script(<<~JS)
       (() => {
         const found = []
+        const own = #{own.to_json}
+        const ownRule = text => text.startsWith(own) && !/^[\\w\\\\-]/.test(text.slice(own.length)) && text.includes(":hover")
         const walk = (rules, media) => {
           for (const rule of rules) {
-            if (rule.selectorText && rule.selectorText.includes(#{selector_part.to_json})) found.push(media)
+            if (rule.selectorText && ownRule(rule.selectorText)) found.push(media)
             if (rule.cssRules) walk(rule.cssRules, rule.media ? media.concat(rule.media.mediaText) : media)
           }
         }

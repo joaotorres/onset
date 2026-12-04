@@ -16,6 +16,32 @@ RSpec.shared_context "game over standings" do
     game.players.order(:id).zip([6, 7, 4, 3, 2, 3, 1, 0]).each { |p, s| p.update!(score: s) }
     game.update!(status: :ended, board: [], deck: [], discard: [])
   end
+
+  # The standings list's [scrollHeight, clientHeight, overflowY].
+  def list_scroll = page.evaluate_script("(() => { const l = document.querySelector('[data-standings]'); return [l.scrollHeight, l.clientHeight, getComputedStyle(l).overflowY]; })()")
+
+  def open_portrait_at(height)
+    resize(375, height)
+    visit game_controller_path(game.code)
+    expect(page).to have_css("[data-standings] li", count: 8)
+    expect(page).to have_css("#main_screen_link")
+  end
+
+  # The space between the standings list and the block under it.
+  def gap_above(block) = (rect(block)["top"] - rect("[data-standings]")["bottom"]).round(1)
+
+  # The link's height meets the matcher and its bottom is inside the window. Returns the link's rect.
+  def expect_link_in_window(height_matcher)
+    link = rect("#main_screen_link")
+    expect(link["height"]).to height_matcher
+    expect(link["bottom"]).to be <= page.evaluate_script("window.innerHeight")
+    link
+  end
+
+  def expect_link_whole
+    expect_no_page_scroll
+    expect_link_in_window(eq(44))
+  end
 end
 
 # One file per size, so each stays under the spec-file time limit.
@@ -41,11 +67,9 @@ RSpec.shared_examples "game over standings fit" do |width, height|
   # SPEC §8 Player screen, state 8: a 44px block directly under the button or the voted line, never clipped.
   def expect_link_under(above, width)
     expect(page).to have_link("Back to the main screen", href: "/")
-    link = rect("#main_screen_link")
-    expect(link["height"]).to be >= 44
+    link = expect_link_in_window(be >= 44)
     expect(link["top"]).to be_within(1).of(rect(above)["bottom"])
     expect(link["top"]).to be >= 0
-    expect(link["bottom"]).to be <= page.evaluate_script("window.innerHeight")
     expect(link["width"]).to be > 200
     list = rect("[data-standings]")
     expect(link["top"] >= list["bottom"] || link["left"] >= list["right"] || link["right"] <= list["left"]).to be(true)

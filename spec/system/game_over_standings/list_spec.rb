@@ -9,9 +9,9 @@ RSpec.describe "Player screen game over standings", type: :system do
     expect(page).to have_css("[data-standings] li", count: 8)
     scroll_height, inner_height = page_scroll
     expect(scroll_height).to eq(inner_height)
-    list = page.evaluate_script("(() => { const l = document.querySelector('[data-standings]'); return [l.scrollHeight, l.clientHeight, getComputedStyle(l).overflowY]; })()")
-    expect(list[0]).to be > list[1]
-    expect(list[2]).to eq("auto")
+    scroll, client, overflow = list_scroll
+    expect(scroll).to be > client
+    expect(overflow).to eq("auto")
   end
 
   it "truncates long names on one line" do

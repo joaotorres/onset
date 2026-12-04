@@ -12,26 +12,8 @@ RSpec.describe "Player screen game over standings, portrait", type: :system do
 
       before { game.update!(start_voters: [game.players.order(:id).first.id]) if voted }
 
-      def open_at(height)
-        resize(375, height)
-        visit game_controller_path(game.code)
-        expect(page).to have_css("[data-standings] li", count: 8)
-        expect(page).to have_css("#main_screen_link")
-      end
-
-      def list_scroll = page.evaluate_script("(() => { const l = document.querySelector('[data-standings]'); return [l.scrollHeight, l.clientHeight, getComputedStyle(l).overflowY]; })()")
-
-      def gap = (rect(block)["top"] - rect("[data-standings]")["bottom"]).round(1)
-
-      def expect_link_whole
-        expect_no_page_scroll
-        link = rect("#main_screen_link")
-        expect(link["height"]).to eq(44)
-        expect(link["bottom"]).to be <= page.evaluate_script("window.innerHeight")
-      end
-
       it "shows all 8 rows with the 12px gap at 375x667" do
-        open_at(667)
+        open_portrait_at(667)
         scroll, client = list_scroll
         expect(scroll).to be <= client
         list = rect("[data-standings]")
@@ -40,25 +22,25 @@ RSpec.describe "Player screen game over standings, portrait", type: :system do
           expect(row["top"]).to be >= list["top"]
           expect(row["bottom"]).to be <= list["bottom"]
         end
-        expect(gap).to eq(12)
+        expect(gap_above(block)).to eq(12)
         expect_link_whole
       end
 
       it "spends the gap before the list scrolls at 375x650" do
-        open_at(650)
+        open_portrait_at(650)
         scroll, client = list_scroll
         expect(scroll).to be <= client
-        expect(gap).to be < 12
-        expect(gap).to be >= 0
+        expect(gap_above(block)).to be < 12
+        expect(gap_above(block)).to be >= 0
         expect_link_whole
       end
 
       it "scrolls the list inside itself with no gap at 375x640" do
-        open_at(640)
+        open_portrait_at(640)
         scroll, client, overflow = list_scroll
         expect(scroll).to be > client
         expect(overflow).to eq("auto")
-        expect(gap).to eq(0)
+        expect(gap_above(block)).to eq(0)
         expect_link_whole
       end
     end

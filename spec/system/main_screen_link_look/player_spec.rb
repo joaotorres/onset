@@ -6,19 +6,17 @@ RSpec.describe "Player screen Back to the main screen link look", type: :system 
   include_context "game over standings"
   include_context "main screen link look"
 
-  def open_at(width, height, scheme, hover = "hover")
+  def open_at(width, height, scheme)
     resize(width, height)
-    emulate(scheme, hover)
+    emulate_color_scheme(scheme)
     visit game_controller_path(game.code)
     expect(page).to have_css("#main_screen_link")
   end
 
-  after { emulate("light", "hover") }
-
   it "is blue-300 in the dark theme and blue-700 in the light theme" do
     open_at(375, 667, "dark")
     expect(link_look[0]).to eq(color("blue-300"))
-    emulate("light", "hover")
+    emulate_color_scheme("light")
     expect(link_look[0]).to eq(color("blue-700"))
   end
 
@@ -27,7 +25,7 @@ RSpec.describe "Player screen Back to the main screen link look", type: :system 
     expect(link_look).to eq([color("blue-300"), "1px"])
     point_at_link
     expect(link_look).to eq([color("blue-200"), "2px"])
-    emulate("light", "hover")
+    emulate_color_scheme("light")
     expect(link_look).to eq([color("blue-800"), "2px"])
     point_away
     expect(link_look).to eq([color("blue-700"), "1px"])
@@ -36,7 +34,7 @@ RSpec.describe "Player screen Back to the main screen link look", type: :system 
   # Chrome headless does not apply an emulated hover feature, so the rules are read from the stylesheet instead.
   it "puts every hover rule of the link inside @media (hover: hover) and the lg min-width" do
     open_at(1024, 640, "dark")
-    %w[lg\\:hover\\:text-blue-200 lg\\:hover\\:decoration-2 lg\\:hover\\:text-blue-800].each do |part|
+    %w[lg:hover:text-blue-200 lg:hover:decoration-2 light:lg:hover:text-blue-800].each do |part|
       media = hover_rule_media(part)
       expect(media).not_to be_empty, part
       media.each do |queries|

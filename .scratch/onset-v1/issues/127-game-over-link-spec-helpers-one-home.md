@@ -1,13 +1,13 @@
 # 127: Game over and link look spec helpers in one home
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the game over and link look specs share one copy of their helpers, and the hover-rule check reads only the link's own classes.
 
 ## Request
 
@@ -58,5 +58,11 @@ Decided: scope covers every instance, the two files that write the list-scroll s
 Decided: the moved helpers get unambiguous names (`open_portrait_at(height)`, `gap_above(block)`), because `player_spec.rb` already defines an `open_at` with another signature and `gap` read a `let` only one file defines. Instead of: moving them under their old names.
 
 Decided: `hover_rule_media` is tightened by checking the link's own class list and matching the exact hover rule of that class, because a substring match let another element's `hover:text-blue-300` rule pass and `lg\:hover\:text-blue-300` contains `hover\:text-blue-300`. Instead of: scoping by stylesheet order or a selector that names the link's id (the hover rules are utility classes, not id rules).
+
+Decided: `hover_rule_media` takes the class as the link writes it (`hover:text-blue-300`) and matches a rule whose selector starts with that exact class, then not a class character, and has `:hover`; the two light-theme entries became `light:hover:text-blue-800` and `light:lg:hover:text-blue-800`, because the link carries those classes, not the bare ones, and their rules are wrapped in the light variant's `:where(...)`, so an exact `.class:hover` match finds none. Instead of: keeping the bare names, which the link's class list check rejects.
+
+Decided: `expect_link_in_window(height_matcher)` is the one helper both link checks call, because the height and bottom-in-window checks were the repeated part. Instead of: leaving two copies.
+
+Note: bin/test-all still names fit_portrait_spec.rb, player_spec.rb and others over 8 s; they were over before this ticket (same examples, same count), so splitting them is not part of it.
 
 Decided: Priority low, Feature "Game lifecycle" (the feature 126 belongs to), no Security, no Model line, because it is test-code housekeeping with no user-visible change. Instead of: normal.
