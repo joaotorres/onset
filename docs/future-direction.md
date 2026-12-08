@@ -16,15 +16,16 @@ file says what each item constrains now.
 
 ## Accounts (certain, v1.5)
 
-Optional persistent identity behind the in-game `Player`: Rails 8's built-in
-authentication with magic links, a "Claim profile" flow, and stats views over
-the `Claim` table (§14 Accounts).
+Taken by ticket 128 and specified in SPEC Accounts: login by an emailed code
+with a login link beside it (jt-playbook `AUTH.md`), on Rails 8's built-in
+authentication with the password parts removed, a "Claim profile" flow, and
+stats kept as a result per finished game. Magic links, the `passwordless` gem
+and Resend, which this item once planned, are dropped.
 
-So until then:
-- Guests only. `Player.user_id` stays nullable and unused; it is designed in now
+Still holds:
 - No Devise or any other auth gem
-- `Player` stays the in-game identity, so the game logic does not change when
-  `User` arrives
+- `Player` stays the in-game identity, so the game logic does not change for
+  `User`
 
 ## AI opponent (certain, v2)
 

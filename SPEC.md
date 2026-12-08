@@ -14,7 +14,9 @@ This document is the source of truth for the v1 MVP. It is intentionally tight; 
 
 **Stack.** Ruby on Rails 8, SQLite, Hotwire (Turbo + Stimulus), Action Cable with Solid Cable adapter, Solid Queue, Tailwind CSS, deployed with Kamal to a VPS.
 
-**Non-goals for v1.** No accounts, no solo/practice mode, no cross-room matchmaking, no native apps. The AI opponent, once v2, has its own section (AI opponent): bots the host adds to a waiting room.
+**Accounts are optional.** Playing never needs one. A player may log in by a code sent to their email so their finished games count toward their stats (Accounts); nothing in a room changes for them otherwise.
+
+**Non-goals for v1.** No solo/practice mode, no cross-room matchmaking, no native apps. The AI opponent, once v2, has its own section (AI opponent): bots the host adds to a waiting room.
 
 ---
 
@@ -114,6 +116,7 @@ The room.
 | `last_dealt` | json | Card ids dealt by the last replace, outlined on the big screen and every player screen for 3s (default `[]`) |
 | `last_activity_at` | datetime | unused; idle cleanup uses `updated_at` |
 | `ended_at` | datetime | nullable |
+| `started_at` | datetime | nullable; when the current game began: set by every change of status to `playing` (`start!`, the ready vote, `restart!`). Claims of the current game are those started at or after it, so a restarted room's stats count only its own game (Accounts, Stats). Nil for a room from before it, which then writes no results |
 
 **Validations**: `code` present, unique, matches `/\A[A-Z2-9]{6}\z/` (no `0/O/1/I` to avoid confusion).
 
@@ -132,7 +135,7 @@ A participant in a Game.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `game_id` | bigint | indexed |
-| `user_id` | bigint | **nullable**; reserved for v1.5 accounts. Designed in now. |
+| `user_id` | bigint | **nullable**; the `User` behind this player when they were logged in at join, or claimed it at login (Accounts, Claim profile). Nil for a guest and a bot. Unique per game where set: an index on `players (game_id, user_id)` for non-null `user_id`, so one account is one player in a room |
 | `session_token` | string | Random hex, stored in player's cookie. Unique per game. |
 | `name` | string | 1–20 chars, displayed |
 | `color` | string | Hex code, chosen at join: one of the 8 presets (`Player::PRESET_COLORS`), so a room holds at most 8 players. |
@@ -204,6 +207,18 @@ end
 
 The board and deck columns store integer ids; instantiate `Card` objects in the views as needed.
 
+### Account tables
+
+The tables behind Accounts (Accounts below says what each does). None is touched by the game logic, and none is deleted with a room.
+
+| Table | Fields | Notes |
+| --- | --- | --- |
+| `users` | `email_address` (string, not null, unique, stored trimmed and lowercased), `last_player_name` (string, nullable) | An account. `last_player_name` is the name of the User's latest Player, written at each join, to prefill the join page |
+| `sessions` | `user_id` (indexed), `ip_address`, `user_agent` | One per login, from Rails 8's authentication generator. Its `updated_at` marks its last use |
+| `login_codes` | `email_address`, `code_digest`, `link_token_digest` (unique), `return_to`, `tries` (default 0), `expires_at`, `used_at` (nullable), `replaced_at` (nullable) | A code and its login link, sent together. Only digests are stored |
+| `login_failures` | `key_digest` (unique), `failed_count` (default 0), `last_failed_at` | The guess limit across codes (jt-playbook `AUTH.md`): read under a row lock, never the cache |
+| `game_results` | `user_id` (indexed), `mode`, `hide_scores`, `deck_levels`, `player_count`, `bot_count`, `sets_found`, `won` (boolean), `tied` (boolean), `fastest_claim_ms` (integer, nullable), `finished_at` | One logged-in player's result in one finished game, written when the room ends (Accounts, Stats). It holds nothing about the other players |
+
 ---
 
 ## Shared: 5. Routes
@@ -221,7 +236,10 @@ Rails.application.routes.draw do
       post :ready
     end
     resources :players, only: [:new, :create] do
-      collection { get :join }
+      collection do
+        get :join
+        post :continue
+      end
     end
     resources :bots, only: [:create, :destroy]
     resource :controller, only: [:show], controller: "controllers"
@@ -236,6 +254,15 @@ Rails.application.routes.draw do
   get "clock" => "clocks#show"
   post "display_preferences" => "display_preferences#create"
 
+  get "login" => "logins#new"
+  post "login" => "logins#create"
+  get "login/code" => "login_codes#new", :as => :login_code
+  post "login/code" => "login_codes#create"
+  get "login/link/:token" => "login_links#show", :as => :login_link
+  post "login/link/:token" => "login_links#create"
+  post "logout" => "logins#destroy"
+  get "stats" => "stats#show"
+
   mount ActionCable.server => "/cable"
   get "up" => "rails/health#show", :as => :rails_health_check
 end
@@ -249,12 +276,13 @@ URL surface. Every action a player screen or the big screen sends (a POST, or th
 - `406`: any request, a page load included, from a browser older than `allow_browser versions: :modern` accepts (`ApplicationController`), which gets the static unsupported-browser page (§10, Themes) and changes nothing: such a browser never shows a screen to tap
 - `422`: a POST, PATCH or DELETE, a form's included, whose CSRF token is missing or no longer matches the session (Rails' forgery protection, on by default), which changes nothing: a page left open after the browser dropped its session cookie, or a script
 
-The landing's and join page's forms (`POST /games`, `POST /games/:code/players`) are pages, not screen actions: they redirect or render the page back with its error, as their rows and Rate limits say.
+The landing's and join page's forms (`POST /games`, `POST /games/:code/players`, `POST /games/:code/players/continue`) and the login forms (Accounts) are pages, not screen actions: they redirect or render the page back with its error, as their rows and Rate limits say.
 
 **Rate limits.** Each counts requests in a fixed one-minute window, in the app's cache store (Solid Cache in production), and a request over its limit answers `429 Too Many Requests` and changes nothing: no claim taken, no pick stored, nothing judged, no vote counted, no broadcast.
 
 - **Room creation** (`POST /games`): 10 a minute per IP, the landing back with "Too many new games. Try again in a minute."
-- **Joining** (`POST /games/:code/players`): 20 a minute per IP, the join page back with "Too many join attempts. Try again in a minute."
+- **Joining** (`POST /games/:code/players` and `POST /games/:code/players/continue`, one count): 20 a minute per IP, the join page back with "Too many join attempts. Try again in a minute."
+- **Login** (`POST /login`, `POST /login/code`, `POST /login/link/:token`): the per-email, known-browser and per-IP limits of jt-playbook `AUTH.md`, in 10-minute windows, not this minute's (Accounts, Codes and limits)
 - **A player's in-game actions** (ticket 60; the paths below are under `/games/:code`), each counted per player, by the `player_token` cookie, never by IP: the players at one table share one Wi-Fi address, so a count by IP would refuse a whole table for one fast player. A request with no player cookie, refused anyway (`403` or `404`), is counted by IP.
   - **Claims**: SET!, card picks and Submit (`POST /claims`, `PATCH /claims/:id`, `POST /claims/:id/submit`), one count across the three, **180 a minute**. Picks are sent one at a time (§11), so even a player tapping 8 times a second through a whole 15-second claim sends 120; normal play is about 5 a claim. A player picking fast is therefore never refused mid-claim, where a refused pick would leave the server judging older picks at expiry
   - **Ready** (`POST /ready`, I'm ready and Play again): 30 a minute
@@ -274,6 +302,7 @@ A refused in-game action shows nothing on the screen: the `429` has no body, so 
 | GET | `/games/:code` | Big screen, optional: any room can open it at any time |
 | GET | `/games/:code/players/join` | Join page, after starting a game, the QR scan or a code: name + color form |
 | POST | `/games/:code/players` | Create player, set cookie, redirect to the player screen. Refused, the join page back with the color error, unless the color is one of the 8 presets still free in the room (§4, The 8-player cap); a room with none free is full |
+| POST | `/games/:code/players/continue` | A logged-in browser whose User already has a Player in the room takes that Player: sets this browser's `player_token` to it and redirects to the player screen, in any status (Accounts, Claim profile). Anyone else gets the join page back |
 | GET | `/games/:code/controller` | Player screen |
 | POST | `/games/:code/ready` | A player votes to start; the game starts when every player (2+, at least one a person) has voted, a bot counting as voted (AI opponent). Once ended, a player votes to play again; the room restarts when every active player has voted |
 | POST | `/games/:code/bots` | The host (the browser holding `host_game`, `403` otherwise) adds a bot at `level` `easy`, `medium` or `hard` (AI opponent). Ignored, still `204`, unless the room is waiting, the level is one of the three and a color is free |
@@ -287,6 +316,14 @@ A refused in-game action shows nothing on the screen: the `429` has no body, so 
 | DELETE | `/games/:code/no_set` | Withdraw your vote (rare; no UI button v1) |
 | POST | `/games/:code/no_set/refuse` | Refuse the running call: cancel it and block No Set for `NO_SET_TIMEOUT` (§2). Once per board. Ignored from the caller, from a player who agreed and once this board's refusal is used (`can_refuse_no_set?`, §4) |
 | POST | `/display_preferences` | The settings menu's request after a pick (§8, Settings menu). JSON `{"theme": "device" \| "light" \| "dark", "card_colors": "classic" \| "colorblind"}`, the picks the page shows. Answers `204` with a `Set-Cookie` for each of the two cookies the request names an accepted value for: `theme` and `card_colors` as §10 gives them, a year long, deleted for `device` and `classic`. A key that is missing or holds any other value leaves that cookie as it is. Nothing is stored on the server. Every browser may send it, with no room or player needed: the cookies hold no identity (§17, Privacy). `422` for a missing or stale CSRF token, `429` over its limit (Rate limits above) |
+| GET | `/login` | The email step (Accounts, Screens). `?return_to=` a path on the app; a logged-in browser goes straight there |
+| POST | `/login` | Send a login code and link to the email, then the code step; the email step back with its error or wait |
+| GET | `/login/code` | The code step for the email in progress; the email step when there is none |
+| POST | `/login/code` | Check the code: log in and go to the return address, or the code step back with its message |
+| GET | `/login/link/:token` | The login link page, a **Log in** button. Signs nobody in |
+| POST | `/login/link/:token` | Log in with the link, then the return address; the link page back with its message when the link no longer works |
+| POST | `/logout` | End this browser's session, then `/` |
+| GET | `/stats` | The logged-in User's stats; `/login?return_to=/stats` for anyone else |
 | GET | `/clock` | The server's current time, JSON `{"now": <milliseconds since the epoch>}`, uncached. Screens measure their clock offset against it (§6 Server-side timers) |
 
 ---
@@ -508,14 +545,15 @@ QR codes: dark modules on a white tile. Inverted codes fail on some phone camera
 - **Picking a theme applies at once**, to the page it is picked on, with no reload. Other open tabs of the same browser take it on their next page load, and a page load is every page Onset shows: a reload, a link or a form inside Onset, and Back or Forward to a page shown before. Each takes the theme from the cookie as it is then, the browser bar's `theme-color` and the menu's marked choice included, never the one the tab or a page it showed before had
 - **The theme never reaches a broadcast.** Turbo Stream partials (§7) are rendered once for every screen in a room, so nothing in them depends on the viewer's theme: every themed color comes from CSS keyed on `<html>`, never from markup rendered per theme
 - **Same in both themes:** the cards (the `_card` partial is never restyled, its near-white face and border included; on light surfaces the design pass may give the card's wrapper an edge so it reads), the card palettes (which one shows is the card colors setting, Palette above, not the theme), the player colors, what each color means (the meaning table above; the light theme may use other shades of the same color for contrast), the QR tile (dark modules on white), the layouts, sizes and animations
-- **Every page the app renders** takes the theme: the landing, How to play, the join page, the big screen, the player screen and the byline footer, which uses the light logo colours in the light theme and the dark ones in the dark theme (§8, Byline footer)
+- **Every page the app renders** takes the theme: the landing, How to play, the join page, the form pages (Accounts), the big screen, the player screen and the byline footer, which uses the light logo colours in the light theme and the dark ones in the dark theme (§8, Byline footer)
 - **The static error pages** in `public/` (400, 404, 406 unsupported browser, 422, 500) are plain HTML files the layout never renders, so they carry the theme in their own inline CSS and script. They take Onset's own surfaces and text shades of each theme (the design pass draws them), not the generic Rails look they shipped with, which follows the device in colors of its own. With no `theme` cookie they follow the device through the media query, a device that states no preference getting dark, as on every other page. The cookie, when set, wins: a few lines of inline script in `<head>` read it before the first paint and set the theme on `<html>`, accepting only `light` or `dark`. With scripts off they follow the device. Their `color-scheme` and the browser bar's `theme-color` follow the theme they show, as on every other page. Their messages stay as they are, and they have no settings menu and no byline footer: they hold no Stimulus controllers. The large status code drawn behind the status name in each page's header graphic is a backdrop graphic, not text, so the 4.5:1 text rule (Visual system above) does not reach it and it stays as faint as the shipped look: the status name drawn over it, the page title and the graphic's accessible name, the page title's own words in brackets (such as "404 Not found"), carry the code
 
 ---
 
 ## Shared: 12. Background Jobs
 
-- **`CleanupIdleGamesJob`** — runs hourly via `recurring.yml`. Deletes Games with `updated_at < 24.hours.ago` (every gameplay action goes through `Game#update!`). Cascades to Players and Claims.
+- **`CleanupIdleGamesJob`** — runs hourly via `recurring.yml`. Deletes Games with `updated_at < 24.hours.ago` (every gameplay action goes through `Game#update!`). Cascades to Players and Claims, never to Users or their `game_results` (Accounts, Stats).
+- **`CleanupLoginRecordsJob`** — runs hourly via `recurring.yml` (Accounts). Deletes login codes past their `expires_at`, `login_failures` whose last failure is 24 hours old (they read as zero by then, `AUTH.md`) and sessions unused for a year.
 - **`ExpireClaimJob`** — enqueued with `wait: Game::CLAIM_TIMEOUT` when a claim is acquired. The fallback for a claim never submitted (§11): if it is still the room's current claim (§6 Key invariants), judge the picks it holds: `correct`, `wrong` or `expired` with fewer than three. Clear the lock, broadcast. A submitted claim is already resolved, so the job no-ops.
 - **`ExpireNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a No-Set is called. If still active, draw 3 cards, ending the game when they empty the deck (§2 Round flow, Game end), clear the call, broadcast.
 - **`UnblockNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a call is refused. Broadcasts so the No Set pill and the big screen band return to idle; the block itself is enforced by `no_set_refused_at` at call time.
@@ -536,13 +574,13 @@ The app deploys with Kamal to the Hostinger VPS shared with the other joaotorr.e
 
 - One `web` server, the VPS. kamal-proxy, already on the host, terminates SSL with a Let's Encrypt certificate and routes by hostname. Rails runs with `assume_ssl` and `force_ssl`, `/up` excluded from the redirect for the proxy health check.
 - Image on GitHub Container Registry as `joaotorres/onset`, built for amd64.
-- Env: `RAILS_MASTER_KEY` and `SENTRY_DSN` (secret), `APP_NAME: onset` and `SOLID_QUEUE_IN_PUMA: true` (clear). `APP_NAME` and `SENTRY_DSN` are for telemetry (§17).
+- Env: `RAILS_MASTER_KEY`, `SENTRY_DSN` and the four `MAILTRAP_SMTP_*` (secret), `APP_NAME: onset`, `SOLID_QUEUE_IN_PUMA: true` and `MAIL_FROM: Onset <no-reply-onset@mail.joaotorr.es>` (clear). `APP_NAME` and `SENTRY_DSN` are for telemetry (§17), the mail settings for the login email (Accounts, Mail).
 - Volume `onset_storage:/rails/storage` holds the four SQLite files.
 - No accessories.
 
 ### `.kamal/secrets`
 
-Reads the registry token and the Sentry DSN from the macOS Keychain (items `onset-registry-pat` and `onset-sentry-dsn`) and `RAILS_MASTER_KEY` from `config/master.key`. Nothing is stored in the file.
+Reads the registry token and the Sentry DSN from the macOS Keychain (items `onset-registry-pat` and `onset-sentry-dsn`), the mail settings from `onset-mailtrap-smtp-host`, `-port`, `-username` and `-password` (jt-playbook `MAIL.md`, Credentials), and `RAILS_MASTER_KEY` from `config/master.key`. Nothing is stored in the file.
 
 ### Notes
 
@@ -581,6 +619,11 @@ Every event goes through `window.jtTrack(name, props)`, which the gem defines in
 | `main_screen_opened` | `screen`: `big_screen` or `player`, the game over screen it was tapped on | The **Back to the main screen** link (Leaving after the game), on the tap, sent with `{ beacon: true }` since the page navigates away |
 | `theme_changed` | `theme`: `device`, `light` or `dark`, the option picked | The settings menu (§8), when the player picks a theme other than the one already chosen |
 | `card_colors_changed` | `card_colors`: `classic` or `colorblind`, the option picked | The settings menu (§8), when the player picks card colors other than the ones already chosen |
+| `login_code_requested` | none | `LoginsController#create` when a code is sent, sent from the code step (Accounts). Not for a request refused by a limit |
+| `logged_in` | `method`: `code` or `link`, `new_account` (boolean: the login created the User) | A login (Accounts), sent from the page it lands on |
+| `logged_out` | none | `POST /logout`, sent from the landing it lands on |
+
+No event carries the email, the User's id or anything else that names an account, and PostHog is never told who is logged in (no `identify`).
 
 **Server actions ride the flash.** `game_created` and `player_joined` happen in an action that redirects, so no page is there to send them. `track_event` (`TracksEvents`, included in `ApplicationController`) appends the event to `flash[:tracked_events]`. The next page's layout renders it into a hidden `track` controller element, which sends each event once on connect and then empties its value, so a Turbo restoration visit to the cached page does not send it again. Nothing calls PostHog from the server.
 
@@ -596,7 +639,7 @@ Every event goes through `window.jtTrack(name, props)`, which the gem defines in
 
 ### Privacy
 
-PostHog runs with memory persistence: it sets no cookies and keeps nothing in browser storage, so there is no consent banner. Onset's own browser state is unchanged by telemetry, apart from one `sessionStorage` entry per room for the `game-events` controller (`onset.game.<code>`: the last status this tab saw and when it saw play start), which never leaves the browser. The `theme` and `card_colors` cookies (§10, Themes and Palette) are Onset's own too: each a display preference the player sets, sent only to Onset, with no identity in it, so they need no consent either. The settings menu's request (§8, Settings menu, The year) tells Onset's server the two picks and nothing else, and the server stores nothing.
+PostHog runs with memory persistence: it sets no cookies and keeps nothing in browser storage, so there is no consent banner. Onset's own browser state is unchanged by telemetry, apart from one `sessionStorage` entry per room for the `game-events` controller (`onset.game.<code>`: the last status this tab saw and when it saw play start), which never leaves the browser. The `theme` and `card_colors` cookies (§10, Themes and Palette) are Onset's own too: each a display preference the player sets, sent only to Onset, with no identity in it, so they need no consent either. The settings menu's request (§8, Settings menu, The year) tells Onset's server the two picks and nothing else, and the server stores nothing. The login cookies (Accounts: the session and the known-browser cookie) are needed to log in and are sent only to Onset, so they need no consent either. A User's email is shown only to that User, on the login steps, the landing, the join page and their stats: never on a game screen, in a broadcast or in telemetry. The login link's path carries a secret token, so `/login/link/:token` is declared in `redact_paths` (`config/application.rb`, jt-telemetry README, Secrets in paths).
 
 ---
 
@@ -606,7 +649,7 @@ End of spec.
 
 Colors, type, animations and the two themes are in §10. Hook ids and Stimulus attributes that must survive markup changes are in §7. Every page the app renders carries the settings menu (Settings menu below), all but the static error pages (§10, Themes).
 
-**Width.** The game screens, the big screen and the player screen, use the whole window. A content page, today only How to play (`/how-to-play`, §5), holds its content in a centred 944px box (`mx-auto max-w-[944px]`) with the side gutter on an outer wrapper (`px-5 sm:px-8 lg:px-10`: 20px, 32px from 640px, 40px from 1024px), so the gutter never narrows the box; below 1024px wide the box is the window less the two gutters. This is the width standard shared by joaotorr.es's apps (jt-playbook `LAYOUT.md`), in which a content page takes the 672px reading width: How to play keeps 944px because its card diagrams need the room. Running prose on a content page (the intro under the headline, a section's intro line, the statement under What makes a Set) is capped at `max-w-[65ch]`, so its lines stay readable at any width; headings, the card diagrams and the panels that hold them use the whole box, and text inside a panel, already narrower than 65ch, takes no cap of its own. The byline footer sits in the same box (Byline footer below).
+**Width.** The game screens, the big screen and the player screen, use the whole window. A content page, today only How to play (`/how-to-play`, §5), holds its content in a centred 944px box (`mx-auto max-w-[944px]`) with the side gutter on an outer wrapper (`px-5 sm:px-8 lg:px-10`: 20px, 32px from 640px, 40px from 1024px), so the gutter never narrows the box; below 1024px wide the box is the window less the two gutters. This is the width standard shared by joaotorr.es's apps (jt-playbook `LAYOUT.md`), in which a content page takes the 672px reading width: How to play keeps 944px because its card diagrams need the room. Running prose on a content page (the intro under the headline, a section's intro line, the statement under What makes a Set) is capped at `max-w-[65ch]`, so its lines stay readable at any width; headings, the card diagrams and the panels that hold them use the whole box, and text inside a panel, already narrower than 65ch, takes no cap of its own. The byline footer sits in the same box (Byline footer below). A **form page**, one short task with a form (the login steps, the login link page and the stats page, Accounts), holds its content in a centred 448px box (`mx-auto max-w-md`), the form class of jt-playbook `LAYOUT.md`, inside the same gutter wrapper.
 
 ## 8. Landing (`/`)
 
@@ -616,6 +659,8 @@ One page for phones and desktops, split at `lg:` (1024px and up): the actions ca
 - **Hide scores until the end**: one checkbox under the toggle, unchecked by default, inside the same form (no JS): it submits `hide_scores` (`1` when checked). A room created with it hides every points number until the game ends (Hide scores). It works with both modes. A plain checkbox rather than a second toggle, since it is an on and off the words already explain; its look comes from the design pass.
 - **Show the deck as levels**: a second checkbox right under Hide scores, unchecked by default, in the same form (no JS): it submits `deck_levels` (`1` when checked). A room created with it shows the deck as beginning, middle or end where it showed the number of cards left (Deck levels). It works with both modes and with Hide scores, each of the three options on its own. A plain checkbox, as Hide scores is; its label and look come from the design pass.
 - **Have a room code?** field plus **Join**. `GET /join?code=` upcases the code and redirects to the room's join page, or back to the landing with "Room not found" under the field, which comes back empty with a red border.
+
+- **The account line** (Accounts, Where an account shows), under the actions card: "Log in to keep your stats", a link to `/login`, for a guest; "Logged in as EMAIL", **Your stats** and **Log out** for a logged-in browser. Quieter than every action above it; its look and place come from the design pass.
 
 On phones the join form comes first, since joining is what phones come here for.
 
@@ -639,6 +684,8 @@ Full screen, built for a TV at 2m, and must also fit a laptop down to 1280px wid
 ## 8. Join page (`/games/:code/players/join`)
 
 Portrait. "Joining room" with the code in large type, since the code is what people check. The creator sees the same page after **Start a game**. **Your name** (max 20). **Pick a color**: a 4×2 grid of swatches that select with a ring and a white ✓, no JS: the ring white in the dark theme and `gray-900` in the light theme. Taken colors are faded with the taker's initial. The first free color, in preset order, comes selected, so a player can join with a name alone. If the chosen color was taken between render and submit, a join at the same moment included (§4, The 8-player cap), the form comes back with the color error and the next free color after it selected (preset order, wrapping); any other re-render keeps the player's free choice. A name already in the room, matched case-insensitively and a join at the same moment included (§4, `Player` Validations), comes back with the name error under **Your name**. With every color taken the room is full: none is selected, the red base error box says "This room is full" and **Join** is disabled. The page does not update live as others join. **Join** sits at the bottom, under the thumb. In the browser that created the room (its `host_game` cookie matches), a **Use this screen as the big screen instead** text link sits under Join and opens the room's big screen `/games/:code` in the same tab; other browsers do not show it. Hosting stays with the browser, which gets the big screen's **Start game** and **Play again**, and on player screens everyone starts and plays again by the ready vote. Joining from the host browser records that player as `host_player_id` (§4) only so their player screen shows the add-bot control (AI opponent); it grants nothing else. Field errors show under their field; base errors (game already started) in a red box.
+
+Accounts change the page for a logged-in browser only as Accounts, Where an account shows and Claim profile, say: the account line under Join, the name prefilled from `User#last_player_name`, and, when the User already has a player in the room, **Continue as NAME** in place of the form.
 
 ## 8. Player screen (`/games/:code/controller`)
 
@@ -685,7 +732,7 @@ Stimulus: `card-selection` (picks sent to the server, tray, count, Submit), `cou
 
 A small muted footer, the same across all of joaotorr.es's apps, so its look and behaviour follow that shared design rather than this spec's palette. It must stay quiet and never compete with the Onset wordmark.
 
-- **Where**: after `main` on the landing, How to play and the join page, centred in the content-page box (Views & UX, Width: the gutter wrapper and the 944px box) on all three, so on How to play it lines up with the content; on the landing and the join page the centred line looks as it did. On the page's own ground, `gray-950` in the dark theme (§10, Themes). Nothing between it and `main`; below it 16px or the bottom safe area, whichever is bigger. It fits inside the first screen: the page is a viewport-tall column in which `main` grows and the footer comes last, so when the content fits the screen the footer sits at the bottom edge and the page does not scroll, and when the content is taller the footer follows it. The footer never overlaps content. The landing's centred content and the join page's Join button therefore sit above the footer, not at the bottom of the window. The big screen and the player screen have none: they are full-screen views with no page scroll. Static error pages and emails have none.
+- **Where**: after `main` on the landing, How to play, the join page and the form pages (the login steps, the login link page and stats, Accounts), centred in the content-page box (Views & UX, Width: the gutter wrapper and the 944px box) on all of them, so on How to play it lines up with the content; on the landing and the join page the centred line looks as it did. On the page's own ground, `gray-950` in the dark theme (§10, Themes). Nothing between it and `main`; below it 16px or the bottom safe area, whichever is bigger. It fits inside the first screen: the page is a viewport-tall column in which `main` grows and the footer comes last, so when the content fits the screen the footer sits at the bottom edge and the page does not scroll, and when the content is taller the footer follows it. The footer never overlaps content. The landing's centred content and the join page's Join button therefore sit above the footer, not at the bottom of the window. The big screen and the player screen have none: they are full-screen views with no page scroll. Static error pages and emails have none.
 - **What**: "by joaotorr.es", one link to https://joaotorr.es that opens in a new tab, so the player keeps their place. A hidden "(Opens in a new tab)" completes the accessible name; the coloured copies of the domain are hidden from screen readers so it is read once. English only, like the rest of the app.
 - **At rest**: `gray-400`, 14px, weight 500, the body font, with one continuous 1px red underline under the whole phrase. The link is 44px tall for touch.
 - **Hover (devices with hover) or keyboard focus**: "by" and the underline stay as they are. Over 1s the dot hops up and lands with a small bounce, turning gold, while "joaotorr" fades to a green to blue gradient and "es" to a red, gold, red stripe. It stays coloured until the next page load; hovering again replays the hop. Reduced motion: no hop, the colours still fade in. Keyboard focus adds a 2px `blue-500` outline.
@@ -693,7 +740,7 @@ A small muted footer, the same across all of joaotorr.es's apps, so its look and
 
 ## 8. Settings menu
 
-One menu for the choices a player makes about how Onset looks on their browser, on every page the app renders: the landing, How to play, the join page, the big screen and the player screen. It holds two options, each with the current choice marked:
+One menu for the choices a player makes about how Onset looks on their browser, on every page the app renders: the landing, How to play, the join page, the form pages (Accounts), the big screen and the player screen. It holds two options, each with the current choice marked:
 
 - **Theme** (§10, Themes): **Match device**, **Light** and **Dark**, Match device until the player picks
 - **Card colors** (§10, Palette): **Classic** and **Color-blind**, Classic until the player picks
@@ -815,20 +862,78 @@ Once a room has ended, its game over screens offer a way out besides Play again:
 - **How it opens**: in the same tab, with no confirmation, since the game is over and nothing is lost. This matches **Use this screen as the big screen instead** (§8 Join page), which also opens in the same tab. Opening a new tab would keep a finished room open behind it for no use.
 - **Telemetry**: `main_screen_opened` (§17, Custom events), with `screen` saying which game over screen it was on.
 
+## Accounts
+
+An optional persistent identity behind the in-game `Player` (§4): a **User**, one per email, who logs in with a code sent to that email. Playing never needs one. Guests play exactly as before, and nothing in a room changes for a logged-in player except that their finished games count toward their **stats**. `Player` stays the in-game identity and the game logic does not change. The tables are in §4, Account tables, the routes in §5. History: the v1.5 outline (§14) planned Rails' password scaffold with magic links through the `passwordless` gem and Resend. On 2026-12-08 the owner replaced it with the shared email code login, keeping "no auth gem" (ticket 128).
+
+### Login
+
+Follows jt-playbook `AUTH.md` without changes, the login link beside the code included. Onset builds that link first of the apps, so its build gets a security review.
+
+- **No passwords and no sign-up step.** One flow does both: an email, then a code. A right code, or a login link, for an email with no User creates the User silently, with nothing else asked: a User is an email and nothing more. The player's name stays on each `Player`. The screens never say whether an email has an account. Emails are compared trimmed and ignoring case.
+- **Built on Rails 8's authentication generator** (`bin/rails generate authentication`): its `Session` model, `Authentication` concern and `Current`, with the password parts removed (no `password_digest`, no password reset mailer). No auth gem.
+- **Sessions last 1 year from last use**: the session cookie (signed, httponly, SameSite Lax) and the `sessions` row are renewed on each page a logged-in browser loads, and a session unused for a year no longer logs anyone in. Decided by the owner, 2026-12-08 (ticket 128): `AUTH.md` leaves session lifetime to each app, and this matches dishapp and the known-browser cookie.
+- **The known-browser cookie** (`AUTH.md`, Lockout by someone who knows the email): encrypted, httponly, SameSite Lax, holding the email and a random browser id. It lasts 1 year from last use, is renewed on each page a logged-in browser loads, is set at every login and is kept at logout.
+
+### Codes and limits
+
+As `AUTH.md`, and as dishapp and media-shelf build it:
+
+- **A code** is 6 digits. Only its digest is stored. It lasts 10 minutes and takes 5 tries. A new code for an email replaces the one before, and that one's link with it
+- **Per email**: 3 codes sent in 10 minutes, and the guess limit across codes (`login_failures`, §4): no wait for the first 10 failures in a row, then 1, 5 and 30 minutes after the 10th, 11th and 12th, and 1 hour after the 13th and each one after. A login clears it, and it reads as zero once the last failure is 24 hours old. It counts every email typed, known or not. A known browser has counts of its own for its email, codes sent and failures alike, which only its own requests add to
+- **Per IP address**: 10 codes sent and 30 code tries in 10 minutes, for every browser
+- **Over a limit**, the screen says how long to wait, with the minutes left rounded up: "Try again in 8 minutes". It says so on the email step for codes sent, with the email kept, and on the code step for the waits after wrong codes and the per-IP try limit. It reads the same for any email. A try made during a wait is not checked and not counted: the code keeps its tries and the wait does not grow
+- **Every failed code gets one message**, "That code didn't work. Check it, or get a new one.", whether the code was wrong, replaced, expired or out of tries. The typed code is kept, so the code step reveals no more than the email step
+- **The login link** is exempt from the wrong-code waits, since it cannot be guessed. It is single-use, expires with its code, and a login by it clears the failure count as a code does
+
+### Screens
+
+Each is a form page (§8 Views & UX, Width), with the settings menu and the byline footer. Words are as below. Look and layout come from the design pass.
+
+- **Email step** (`/login`): "Log in to Onset", then "Keep your stats across games. Playing never needs an account." An email field and **Send code**. Errors go under the field: "Enter your email." when it is blank, "That doesn't look like an email." when it is malformed, and the wait when it is over a limit. A code sent opens the code step.
+- **The return address**: a path on Onset handed to `/login` as `?return_to=` by the link that opened it, stored with the code. Anything else (another host, `//`, a full URL) is ignored, and the return address is then `/`. A logged-in browser opening `/login` goes straight to it.
+- **Code step** (`/login/code`): "Check your email", then "We sent a code to EMAIL. It works for 10 minutes. You can also tap the link in the email." A code field (numeric, `autocomplete="one-time-code"`) and **Log in**, then a **Use a different email** link back to the email step with the email filled in. That is also how to get a new code, under the same limits, so there is no resend button and no cooldown to show. The email in progress is kept in the Rails session for 10 minutes. With none, the code step sends the visitor to the email step. A right code logs in and goes to the return address.
+- **Login link page** (`/login/link/:token`): "Log in to Onset", "as EMAIL", and a **Log in** button that posts to the same path. Opening the page signs nobody in, so a mail scanner that opens the link cannot use it up. The button signs in this browser and goes to the return address stored with the code. A link that has expired, been used, been replaced or never existed shows "This login link has expired or was already used." and a **Get a new code** link to `/login`, with no email, the same for every case.
+- **Stats** (`/stats`, Stats below).
+
+### The email
+
+Plain text, with no design pass and no byline footer (§8 Byline footer). From `Onset <no-reply-onset@mail.joaotorr.es>` (Mail below). The subject is "123456 is your Onset login code", so the code shows in the phone's notification. The body is the code, "It works for 10 minutes.", "Or log in on this device: LINK", and "If you didn't ask for this, you can ignore this email."
+
+### Where an account shows
+
+- **Landing**: the account line under the actions card (§8 Landing). For a guest, "Log in to keep your stats", which goes to `/login` and returns to `/`. Logged in, "Logged in as EMAIL", **Your stats** and **Log out**.
+- **Join page**: under Join, for a guest, "Log in to count this game in your stats", which goes to `/login` and returns to the join page. Logged in, "Playing as EMAIL. This game counts in your stats." The name field comes prefilled from `User#last_player_name` (§4) when the User has one, and the player may change it.
+- **Game screens** (the big screen, the player screen) and How to play show nothing of accounts. The email never shows to anyone but its User (§17 Privacy).
+- **Log out**: a button posting to `/logout`, in the landing's account line and on the stats page. It ends this browser's session, keeps the known-browser cookie and lands on `/`. A Player stays its User's after logout.
+
+### Claim profile
+
+- **Joining logged in**: the new Player gets the User's `user_id`, and the join writes the name to `User#last_player_name`.
+- **Joining again from another browser**: when the User already has a Player in the room, the join page shows "You're in this room as NAME" and **Continue as NAME** in place of the form. It posts to `/games/:code/players/continue`, which gives this browser that Player's `player_token` and opens its player screen, in any status: it adds no player, so the 8-player cap and the block on late joining do not apply. The first browser keeps playing as that Player too. A join that would give the User a second Player in a room is refused the same way: one account is one player in a room (§4, the unique index).
+- **At login**: the guest Player this browser's `player_token` cookie names (a person, with no `user_id`, in a room that still exists) becomes the User's, silently, unless the User already has a Player in that room. If that room has already ended, its result is written then (Stats). Only that one Player can be claimed: a browser holds one player cookie, and rooms are deleted a day after their last action (§12), so earlier guest games are gone.
+
+### Stats
+
+- **What is kept**: when a room ends (status `playing` to `ended`, §2 Game end), the same update writes one `game_results` row (§4) for each of its Players with a `user_id`. The row holds the room's mode and options, its player and bot counts, and the player's sets found, win or tie and fastest claim in that game, counted from the claims started since `Game#started_at`. Rooms are still deleted a day after their last action, and the rows stay with the User. They hold nothing about the other players. A room left before it ends writes nothing, and neither does a room with no `started_at`. Decided by the owner, 2026-12-08 (ticket 128), over keeping rooms with a logged-in player, which would have kept other players' names and claims indefinitely.
+- **What the page shows**: "Your stats" and the User's email, then four numbers over every finished game. **Games played** is the rows. **Sets found** is correct claims. **Win rate** is the games where the User was the sole winner (`Game#winner`) over games played, as a whole percent, so a tie for first is not a win. **Fastest claim** is the shortest time from SET! to a correct Set being judged (`Claim#started_at` to `resolved_at`), in seconds to one decimal, "2.4 s". Every finished room counts: with bots, Hide scores, First to 5 or Deck levels. The rows keep those as columns, so a later split by them loses nothing. With no finished game the numbers are replaced by "No finished games yet. Your stats start with your next game." There is no list of games. **Log out** sits at the foot.
+- **Who sees it**: only its User, at `/stats`. There is no public profile. A browser that is not logged in goes to `/login?return_to=/stats`. It is noindex (§8 Search engines), as every page but the two public ones.
+
+### Mail
+
+Follows jt-playbook `MAIL.md`, New app: `MAIL_FROM` in `config/deploy.yml`, delivery by ActionMailer SMTP with no provider gem, and the four `MAILTRAP_SMTP_*` from the Keychain through `.kamal/secrets` (§13). Production fails at boot without `MAIL_FROM`. The owner creates the Keychain items by hand (the Mailtrap token admin on `mail.joaotorr.es` only), so the build says when they are needed and never prints their values. After the first deploy that sends mail, one email to Gmail is checked for spf, dkim and dmarc passing with `d=mail.joaotorr.es`.
+
+### Telemetry
+
+`login_code_requested`, `logged_in` and `logged_out` (§17, Custom events), each from a server action that redirects, so they ride the flash. No event names the account.
+
 ---
 
 ## 14. Future Work (post-v1)
 
 ### Accounts (v1.5)
 
-The MVP `Player` model already includes a nullable `user_id`. To add accounts:
-
-1. `bin/rails generate authentication` (Rails 8 built-in) to scaffold `User`, sessions, password reset.
-2. Switch primary auth flow to **magic links** (use the `passwordless` gem or adapt the scaffold). Email delivery via Resend (free 100/day, 3000/month).
-3. Add a "Claim profile" flow: when an authenticated User joins a Game, find-or-create a Player and set `user_id`. Existing guest Players can be retroactively claimed via session token if cookies match.
-4. Add stats views: sets found, win rate, fastest claim. Backed by aggregations over the `Claim` table.
-
-The Game logic does not change. `Player` continues to be the in-game identity; `User` is the optional persistent identity behind it.
+Specified in Accounts above (ticket 128). History: this outline planned Rails' password scaffold with magic links through the `passwordless` gem and Resend, and stats aggregated straight from the `Claim` table. The login became the shared email code with a link beside it (jt-playbook `AUTH.md`). The stats became a result kept per game, since rooms and their claims are deleted a day after their last action.
 
 ### AI opponent (v2)
 

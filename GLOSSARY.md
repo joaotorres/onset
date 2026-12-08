@@ -18,6 +18,22 @@ _Avoid_: Board, TV, host screen
 A page people read rather than play on, held in the 944px content box with its prose capped at 65ch. Today only How to play.
 _Avoid_: Static page, info page
 
+**Form page**:
+A page for one short task with a form, held in a 448px box: the login steps, the login link page and stats.
+_Avoid_: Auth page, account page
+
+**Account**:
+A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
+_Avoid_: Profile, member, user (in copy)
+
+**Login code**:
+The 6-digit code Onset emails to log in, good for 10 minutes and 5 tries. The same email carries a login link, which logs in the browser that presses its Log in button.
+_Avoid_: Magic link, password, OTP
+
+**Stats**:
+A logged-in player's games played, sets found, win rate and fastest claim over every finished game, kept as one result per game so they outlive the room.
+_Avoid_: Profile, history, leaderboard
+
 **Hide scores**:
 A game option, chosen with the game's mode when a room is created, that keeps every points number off every screen until the game ends. Players still see each other and their colors, scoreboards run in join order meanwhile, and the final standings are the reveal.
 _Avoid_: Blind mode, secret scores (a room's mode is Standard or First to 5; Hide scores is a separate option)

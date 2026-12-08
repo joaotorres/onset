@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-08  triage 128: design gap settled, SPEC Accounts written from the owner's two answers and 17 Decided lines, account deletion deferred. Next: triage (split).
 - 2026-12-08  design-brief 128: spec gap, SPEC has only the §14 Accounts outline, nine screen questions in Comments. Next: triage (split and spec).
 - 2026-12-08  request 128: Accounts v1.5, email code login, claim profile and stats, visual, from jt-playbook handoff 0c24b7. Next: triage.
 - 2026-12-04  deploy deploy-20261204-1632: 123, 124, 125, 126, 127 deployed. Next: new requests.
