@@ -1,6 +1,6 @@
-# Onset design system, version 15
+# Onset design system, version 16
 
-The tokens, components and visual rules the views use, and the devices-first screens drawn for tickets 07, 08, 09 and 10, the No Set refusal drawn for ticket 21, the claim's Submit button drawn for ticket 37, the light theme, the settings menu and the two card palettes drawn for tickets 40 and 41, the static error pages drawn for ticket 42, the dark contrast shades drawn for ticket 46, the bots (the add-bot control and the bot mark) drawn for ticket 47, the remove control and the big screen's long-name pills drawn for tickets 48 and 73, the claiming screens in the caller's color, with the pick ring, drawn for tickets 104 and 105, the Hide scores option (the landing checkbox, the hidden-score mark, the "Scores hidden" note and the waiting line) drawn for ticket 109, and the Deck levels option (the landing's second checkbox, the deck level line with its three-step marker and the second waiting line) drawn for ticket 110, and the Back to the main screen link on the two game over screens drawn for ticket 123. Kind: visual tickets wait for an entry under `## Changelog` that covers them (loop-rules gate 2).
+The tokens, components and visual rules the views use, and the devices-first screens drawn for tickets 07, 08, 09 and 10, the No Set refusal drawn for ticket 21, the claim's Submit button drawn for ticket 37, the light theme, the settings menu and the two card palettes drawn for tickets 40 and 41, the static error pages drawn for ticket 42, the dark contrast shades drawn for ticket 46, the bots (the add-bot control and the bot mark) drawn for ticket 47, the remove control and the big screen's long-name pills drawn for tickets 48 and 73, the claiming screens in the caller's color, with the pick ring, drawn for tickets 104 and 105, the Hide scores option (the landing checkbox, the hidden-score mark, the "Scores hidden" note and the waiting line) drawn for ticket 109, and the Deck levels option (the landing's second checkbox, the deck level line with its three-step marker and the second waiting line) drawn for ticket 110, the Back to the main screen link on the two game over screens drawn for ticket 123, and accounts (the form pages for the login steps, the login link page and stats, and the account line on the landing and the join page) drawn for ticket 128. Kind: visual tickets wait for an entry under `## Changelog` that covers them (loop-rules gate 2).
 
 Boards for every screen and state are on the canvas named in `docs/design-handoff.md`. Where this file and a board differ, this file wins; tell the design tool in the next brief.
 
@@ -54,7 +54,7 @@ Pick ring gap (v12): the page color of the theme, `gray-950` dark, `gray-50` lig
 
 Byline logo colours (v3, `--wm-*`): light on `:root` green `#009C3B`, blue `#002776`, red `#C60B1E`, gold `#E08A00`; dark on `.byline-footer` in the dark theme: green `#22C35E`, blue `#5B8CFF`, red `#FF4F5E`, gold `#FFD21F`; under the light theme (`@variant light`) `.byline-footer` takes the light values again (SPEC §8 Byline footer, Logo colours).
 
-v2 adds no tokens: every new color is from the Tailwind default palette. v7 adds `muted`, the one color outside it. v8 adds none: the bot mark and the add-bot control use existing roles (secondary text, raised bordered, the disabled gray button, the focus outline, the band name colors). v10 adds none: the remove control uses secondary and primary text, the raised borderless surface and the focus outline. v12 adds the caller shades above, computed from the player's hex, and no palette value. v13 adds none: the hidden-score mark and the "Scores hidden" note take the text color of the row or screen they sit on, the checkbox the field border at rest, `blue-600` and the focus outline. v14 adds none: the deck level marker's lit steps take primary text, its unlit steps the field border at rest (`gray-500`), its words secondary and primary text, the second checkbox is the v13 one. v15 adds none: the Back to the main screen link takes the existing link role (`blue-300`, `blue-400`, `blue-700`); `blue-200` and `blue-800` of the same Tailwind family are named only for its hover look.
+v2 adds no tokens: every new color is from the Tailwind default palette. v7 adds `muted`, the one color outside it. v8 adds none: the bot mark and the add-bot control use existing roles (secondary text, raised bordered, the disabled gray button, the focus outline, the band name colors). v10 adds none: the remove control uses secondary and primary text, the raised borderless surface and the focus outline. v12 adds the caller shades above, computed from the player's hex, and no palette value. v13 adds none: the hidden-score mark and the "Scores hidden" note take the text color of the row or screen they sit on, the checkbox the field border at rest, `blue-600` and the focus outline. v14 adds none: the deck level marker's lit steps take primary text, its unlit steps the field border at rest (`gray-500`), its words secondary and primary text, the second checkbox is the v13 one. v15 adds none: the Back to the main screen link takes the existing link role (`blue-300`, `blue-400`, `blue-700`); `blue-200` and `blue-800` of the same Tailwind family are named only for its hover look. v16 adds none: the form pages, their fields, the account line and the stats block take the page, panel, text, field border, input fill, link, primary `blue-600`, base error box and focus outline roles of Shared: Themes (v6) and v7.
 
 ## Shared: Themes (v6)
 
@@ -71,7 +71,7 @@ Surfaces and borders
 | Raised, borderless (SET! while unavailable, Join with a room code) | `gray-800` | `gray-200` | `gray-800` text 11.85:1 |
 | Border, strong (toggle tracks, settings menu, QR sheet) | `gray-700` | `gray-300` | decorative |
 | Border, subtle (panel borders, header rule, dividers, settings button) | `gray-800` | `gray-200` | decorative |
-| Field border at rest (the landing's room code field, the join page's name field) | `gray-500` (v7, was `gray-700`): 3.67:1 against `gray-900`, 4.16:1 against `gray-950`, so 3:1 against fill and surround on the landing phone, the landing desktop actions card and the join page; `gray-600` is 2.34:1 on `gray-900` | `gray-500` | 4.84:1 on white, 4.63:1 on `gray-50` |
+| Field border at rest (the landing's room code field, the join page's name field, v16 the email and login code fields) | `gray-500` (v7, was `gray-700`): 3.67:1 against `gray-900`, 4.16:1 against `gray-950`, so 3:1 against fill and surround on the landing phone, the landing desktop actions card and the join page; `gray-600` is 2.34:1 on `gray-900` | `gray-500` | 4.84:1 on white, 4.63:1 on `gray-50` |
 | Field border with an error | `red-500` | `red-600` | 4.62:1 |
 | Input fill | `gray-950` (desktop), `gray-900` (phone) | white | ground |
 | Empty tray slot border (dashed) | `gray-700` | `gray-400` | decorative |
@@ -251,6 +251,18 @@ Leaving after the game (ticket 123; SPEC, Leaving after the game). Applies to th
 - The big screen's Ended state steps the link with the window's height, as the rest of the state does (Screens > Big screen)
 - The muted text on the dark player footer ("Room CODE", the settings icon) is the v7 `muted` `#7C8390`, as the v7 rule says; the older game over boards still draw `#6B7280` (4.17:1 on `gray-950`), and this file wins
 
+## Shared: Rules added in v16
+
+Accounts (ticket 128; SPEC, Accounts). Applies to the four form pages (the login email step, the code step, the login link page and stats) and to the account line on the landing and the join page. The game screens and How to play show nothing of accounts.
+
+- Every form page takes the one shell (Components > Form page shell): the same nav row, box, heading, sub-line and spacing on all four. Its settings button lives in the box's nav row, not at the window's corner as on the landing and the join page
+- Content is top-aligned under the nav row, never centred in `main`, so the heading and sub-line keep their place when an error appears: an error pushes only what is under its field. One error shows at a time, under its field
+- All four form pages fit the first screen at 375×667 and 1280×800, so the footer sits at the bottom edge with no scroll; the stats page with a long email may grow, and the footer follows (SPEC §8 Byline footer, Where)
+- The form page buttons have no submitting look: each form is a plain page submit
+- The account line stays quieter than every action above it: 14 to 15px text against the 52 to 60px buttons, never a fill or a border. On the landing and the join page a long email (up to 254 characters) stays on one line and ends in an ellipsis, the full email in the element's `title`; on the login steps, the login link page and stats it wraps anywhere (`overflow-wrap: anywhere`) and is never cut
+- The v15 link rule extended: a text action that is a button (Log out) takes the link role's look, never a gray, so no text control reads as a label (Components > Log out button)
+- Landing desktop: the account line hangs under the actions card outside the grid's centring, so the card and the brand column do not move. Landing phone and join page: the line adds height, and where the content then passes the window the page grows and the footer follows (Screens > Landing, Join page)
+
 ## Shared: Visual rules
 
 Quoted from `SPEC.md`.
@@ -429,10 +441,10 @@ ERB partials, no component library.
   - Keyboard focus: the focus outline, 2px `blue-500` at 2px offset, around the box (4.83:1 on `gray-900`, 5.48:1 on `gray-950`, 3.68:1 on white, 3.52:1 on `gray-50`); checked takes the same ring
   - The second row of the same kind under it is the Deck levels checkbox (v14, below). Boards `hide-landing-d-dark` (the three looks in both themes in a callout beside the frame) and `hide-landing-p-light`
 ### layouts/_byline_footer
-- `layouts/_byline_footer` (v3): "by joaotorr.es" after `main` on the landing, How to play and the join page, never on the big screen or player screen. `gray-400` 14px weight 500 with a 1px red underline; on hover or keyboard focus the dot hops and the domain fades into the logo colours (`--wm-*`), held until the next page load. Styles in `app/assets/tailwind/application.css` (`.byline`, `.wm-*`), fixed across joaotorr.es apps
+- `layouts/_byline_footer` (v3): "by joaotorr.es" after `main` on the landing, How to play, the join page and the form pages (v16), never on the big screen or player screen. `gray-400` 14px weight 500 with a 1px red underline; on hover or keyboard focus the dot hops and the domain fades into the logo colours (`--wm-*`), held until the next page load. Styles in `app/assets/tailwind/application.css` (`.byline`, `.wm-*`), fixed across joaotorr.es apps
 ### Settings button
 - Settings button (v6): an icon button, `aria-label="Settings"`, `aria-expanded` true while the menu is open, the Lucide gear icon (stroke 2). Closed: transparent, icon in secondary text. Open: the raised fill, icon in primary text. In the `layouts/_settings` partial, which each page's own view renders, outside every broadcast target. Two sizes:
-  - Pages (landing, join page, How to play) and the big screen: 44×44, radius 12, 1px subtle border, 20px icon. Big screen: 56×56, radius 16, 26px icon
+  - Pages (landing, join page, How to play, the form pages since v16) and the big screen: 44×44, radius 12, 1px subtle border, 20px icon. Big screen: 56×56, radius 16, 26px icon
   - Player screen: 40×28 (40×32 in the computer Waiting and Game over footers), radius 8, no border, 16px icon (18px on computer), icon in muted text. It sits in the "Room CODE" footer row, outside `#controller_status`, at the row's right end, and adds no height
   - Where it sits on each screen: Screens below
 ### Settings menu
@@ -560,6 +572,48 @@ ERB partials, no component library.
   - Hover, only where the device hovers (`@media (hover: hover)`): the color steps one stop and the underline thickens by 1px. Big screen dark `blue-400` to `blue-300` (11.17:1), light `blue-700` to `blue-800` (8.35:1), underline 2px to 3px. Computer player screen dark `blue-300` to `blue-200` (14.17:1), light `blue-700` to `blue-800` (8.35:1), underline 1px to 2px. Portrait and landscape have no hover look
   - Keyboard focus, everywhere: the focus outline, 2px `blue-500`, offset 2px, radius 8 (6 on the 24px big screen box): 5.48:1 on `gray-950`, 3.52:1 on `gray-50`
   - Boards `back-big-ended-1920-dark` (with a callout beside the frame of the link at rest, hovered and focused in both themes, with the ratios), `back-big-ended-720-light`, `back-over-p-dark`, `back-over-l-light`, `back-over-c-dark`
+### Form page shell
+- Form page shell (v16, ticket 128): the page of `/login`, `/login/code`, `/login/link/:token` and `/stats`, the form class of SPEC §8 Views & UX, Width. The gutter wrapper (`px-5 sm:px-8 lg:px-10`) around a centred 448px box (`mx-auto max-w-md`; 335px at 375 wide). `main` is the viewport-tall column, the byline footer after it
+  - Nav row, the first thing in the box, 44px tall: the "Onset" wordmark on the left as a link (display face, 28px, weight 800, -0.04em, primary text, no underline, a 44px tall target; where it leads is ticket 128's Design proposes, as How to play's nav row has the wordmark) and the settings button on the right (Components > Settings button, the 44×44 page size), so it sits at the box's top-right corner (Screens > Settings button placement)
+  - Content top-aligned: 40px under the nav row on phones, 96px from 1024px (Shared: Rules added in v16)
+  - Page heading: display face, 36px, weight 800, -0.02em, line-height 1.1, primary text, the same at every width
+  - Sub-line: 16px, line-height 1.5, body text (`gray-300` 13.66:1 dark, `gray-700` 9.86:1 light), 12px under the heading. An email inside it is weight 600 in primary text and wraps anywhere (`overflow-wrap: anywhere`)
+  - Form 32px under the sub-line. The field group (label, 8px, field, then the error line when there is one) has 24px to the button
+  - Primary button (Send code, Log in, Continue as NAME on the join page): the join page's Join, the full width of its box or column. 56px, radius 16, `blue-600`, white display text 22px weight 700 (5.17:1); keyboard focus shows the focus outline. No submitting look
+  - Text link block under a button (Use a different email): the player screen's Back to the main screen block (v15): the full width, 44px tall, text centred, no gap above, 16px weight 600 in the link role (`blue-300` 11.17:1 on `gray-950`, `blue-700` 6.41:1 on `gray-50`), 1px underline at a 4px offset, focus outline radius 8
+  - Inline text link (Get a new code): the same type, color and focus, left-aligned and as wide as its text, 44px tall, 8px under the base error box
+### Email field
+- Email field (v16, ticket 128): label "Email" (the words are ticket 128's Design proposes), 14px, weight 600, body text (13.66:1 dark, 9.86:1 light). One `type="email"` input, `autocomplete="email"`, 56px tall, radius 12, 16px side padding, 18px sans text, no placeholder
+  - Fill and text: the input fill, `gray-900` on the phone and `gray-950` from 1024px in dark, white in light; text in primary (16.98:1 on `gray-900`, 19.27:1 on `gray-950`, 17.74:1 on white)
+  - At rest: 2px `gray-500` in both themes, the field border at rest (dark 3.67:1 against the `gray-900` fill and 4.16:1 against the `gray-950` page and desktop fill; light 4.84:1 on the white fill, 4.63:1 on the `gray-50` page)
+  - Focused: the border stays and the focus outline is added, 2px `blue-500` at a 2px offset (5.48:1 on `gray-950`, 3.52:1 on `gray-50`)
+  - Error: the border turns `red-500` dark (5.35:1 on `gray-950`, 4.71:1 on `gray-900`) or `red-600` light (4.62:1). The message 8px under the field, 14px, weight 500, line-height 20px, `red-400` dark (7.28:1 on `gray-950`) or `red-700` light (about 6.2:1 on `gray-50`). The field takes `aria-invalid` and `aria-describedby` to the message. One error at a time: "Enter your email.", "That doesn't look like an email." or the wait ("Try again in 8 minutes", the email kept)
+  - Board `acct-login-email-p-dark` (the field focused and with each error in both themes in a callout)
+### Login code field
+- Login code field (v16, ticket 128): label "Login code" (ticket 128's Design proposes). One input, not six boxes, so it pastes, autofills from `autocomplete="one-time-code"` and clears like any other: `inputmode="numeric"`, `autocomplete="one-time-code"`, `maxlength="6"`, no placeholder
+  - The email field's box, fill, border, focus and error, with the room code field's text: display face, 24px, weight 700, letter-spacing 0.24em, tabular figures
+  - Errors: "That code didn't work. Check it, or get a new one." and the wait ("Try again in 5 minutes"), each with the typed code kept
+  - Board `acct-login-code-d-light` (the field focused, failed and waiting in both themes in a callout)
+### Log out button
+- Log out button (v16, ticket 128): a `<button>` in a form posting to `/logout`, drawn exactly as a link in the link role: weight 600, 1px underline at a 4px offset, no fill, no border, focus outline radius 8 (Shared: Rules added in v16)
+  - In the landing's account line: 15px, inline, 44px tall
+  - At the foot of stats: 16px, a full-width 44px block, 32px under the stats
+### Account line
+- Account line (v16, ticket 128): under the landing's actions card and under Join on the join page (SPEC, Accounts, Where an account shows). Never a fill or a border (Shared: Rules added in v16)
+  - Guest: one link in the link role, 15px, weight 600, 1px underline at a 4px offset, 44px tall, centred: "Log in to keep your stats" (landing), "Log in to count this game in your stats" (join page)
+  - Logged in, landing: two rows, 64px. Row 1 "Logged in as EMAIL", 14px secondary text (7.93:1 dark, 7.23:1 light, line-height 20px), the email in body text at weight 500. Row 2 Your stats (a link) and Log out (Components > Log out button), 15px weight 600, 44px tall, 24px apart, centred
+  - Logged in, join page: two 14px secondary lines, "Playing as EMAIL." (the email in body text, weight 500) and "This game counts in your stats.", centred, 40px
+  - A long email stays on one line, cut with an ellipsis at the line's width (`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`), the full email in the element's `title`; the line never wraps or grows
+  - Keyboard focus: the focus outline, radius 8
+  - Boards `acct-landing-d-dark` (the guest line at rest and focused, and a long email, in both themes in a callout), `acct-landing-p-light`, `acct-join-p-dark` (the guest line and the creating browser's foot in both themes in a callout), `acct-join-continue-p-light`
+### Stats block
+- Stats block (v16, ticket 128): a `<dl>`, a 2×2 grid at every width with 12px gaps; tiles 161px at 335 and 218px at 448. Order: Games played, Sets found, Win rate, Fastest claim
+  - Each tile the panel role (`gray-900` with a `gray-800` border dark, white with a `gray-200` border light), radius 16, padding 16px 18px 18px
+  - Label (`<dt>`) on top: 14px, weight 500, secondary text (6.99:1 on `gray-900`, 7.56:1 on white)
+  - Number (`<dd>`) 8px under it: display face, 40px, weight 700, primary text (16.98:1 dark, 17.74:1 light), tabular figures. In "2.4 s" the "s" is 22px, the same weight, 4px after the number
+  - Fastest claim with finished games but no correct Set: words in place of the number ("None yet" as drawn; the words are ticket 128's Design proposes), in body type (20px, weight 600, body text: about 12:1 on `gray-900`, 10.31:1 on white) in place of the number, so it never reads as a time
+  - Empty state: one panel of the same role in place of the grid, radius 16, padding 24, 16px body text, line-height 1.5: "No finished games yet. Your stats start with your next game."
+  - Boards `acct-stats-p-dark`, `acct-stats-empty-d-light` (the tiles at 448px with no correct Set yet, in both themes in a callout)
 ### Stimulus controllers
 - Stimulus: `card-selection` (picks sent to the server, tray, count, Submit and the freeze after it), `countdown` (rings and seconds), `settings` (v6: the settings button and menu, writes the `theme` and `card_colors` cookies)
 
@@ -572,6 +626,7 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 - Landing: top-right, phone 20px from the top and 16px from the right, desktop 28px and 32px
 - Join page: top-right, 16px and 16px
 - How to play: in the nav row, after the "Onset" wordmark, 12px gap
+- Form pages (v16): in the box's nav row, at its right end, so it sits at the box's top-right corner: 16px from the top and 20px from the right edge on the phone, 28px from the top from 1024px. The phone has no separate place for it
 - Player screen, portrait: in the "Room CODE" footer, 8px from the right edge, in every state; the menu opens 8px from the right and 46px from the bottom
 - Player screen, landscape: play, on the Room line at the foot of the scores column (that line becomes a 28px row); Waiting, on the Room line under the invite; Game over, on the Room line under Play again and the Back to the main screen link (v15)
 - Player screen, computer: play, at the right end of the Room footer under the deck line, on the board column's right edge; the menu opens with its right edge there, 46px from the bottom. Waiting and Game over: 40px from the right of the 32px footer; the menu opens 40px from the right and 48px from the bottom
@@ -583,7 +638,8 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 - Phone, top to bottom: wordmark and tagline, the join form, a divider, the mode toggle and Start a game, then the fanned cards and caption at the bottom
 - Room not found: "Room not found" in `red-400` under the code field, the field empty with a `red-500` border
 - Hide scores checkbox (v13, ticket 109): between the mode toggle and Start a game on both layouts (Components > Hide scores checkbox); phone order: the join form, the divider, the toggle, the checkbox, Start a game. Boards `hide-landing-d-dark` (1280×860, dark, unchecked, with a callout beside the frame of its three looks in both themes) and `hide-landing-p-light` (375×727, light, checked); both keep the byline footer and fit without scroll.
-- Landing, Deck levels checkbox (v14, ticket 110): the second row, a 44px row directly under Hide scores (Components > Deck levels checkbox); phone order: the join form, the divider, the toggle, both checkboxes, Start a game. Boards `deck-landing-d-light` (1280×860, light, Hide scores unchecked, Deck levels checked) and `deck-landing-p-dark` (375×727, dark, both checked, default state), both with the byline footer and no scroll. Each row costs 44px plus the 14px form gap on desktop (58px, 116px for both; the figure of 102px v13 gave was a miscount): the card is about 485px tall in 800px of main, so no desktop part moves. On the phone the second row costs 44px plus a 10px gap (54px): the content is 660px of 667px, 7px to spare. With "Room not found" showing it is 686px, 19px over: the page grows to 746px and the footer follows the content (SPEC §8 Byline footer, Where), which is the rule as written; only the fanned cards and the byline sit 19px lower (Open questions)
+- Landing, Deck levels checkbox (v14, ticket 110): the second row, a 44px row directly under Hide scores (Components > Deck levels checkbox); phone order: the join form, the divider, the toggle, both checkboxes, Start a game. Boards `deck-landing-d-light` (1280×860, light, Hide scores unchecked, Deck levels checked) and `deck-landing-p-dark` (375×727, dark, both checked, default state), both with the byline footer and no scroll. Each row costs 44px plus the 14px form gap on desktop (58px, 116px for both; the figure of 102px v13 gave was a miscount): the card is about 485px tall in 800px of main, so no desktop part moves. On the phone the second row costs 44px plus a 10px gap (54px): the content is 660px of 667px, 7px to spare. With "Room not found" showing it is 686px, 19px over: the page grows to 746px and the footer follows the content (SPEC §8 Byline footer, Where), which is the rule as written; only the fanned cards and the byline sit 19px lower (Open questions). Since v16 the account line makes the phone landing taller than the window in every state (next bullet)
+- Account line (v16, ticket 128; Components > Account line). Desktop: 448px wide and centred, hanging 16px under the actions card, absolutely positioned under it outside the grid's centring, so the card and the brand column do not move; logged in it ends about 724px down the 800px `main`. Phone: its own row in the column, right after Start a game's sub-line and before the fanned cards and caption, with the column's 20px gap. Guest: +64px, the content 724px of 667px, 57px over: the page is 784px tall and the footer follows the content, so the fanned cards cross the first screen's edge and the byline is below it. Logged in: +84px, 744px, 77px over, a page of 804px. With "Room not found" showing a further 26px (750px guest, 770px logged in, derived). Boards `acct-landing-d-dark` (1280×860, dark, logged in, both checkboxes unchecked) and `acct-landing-p-light` (375×784, light, guest, the whole page)
 
 ### Join page (ticket 08)
 
@@ -594,6 +650,30 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 - Join at the bottom (`blue-600`, 56px). For the creating browser, "Use this screen as the big screen instead" under it as a `blue-300` text link
 - Full room (every color taken, triage 08): "This room is full" in the base error box, no swatch selected, Join disabled as `gray-800` with `gray-500` text, as the big screen's disabled Start game. Wins over the join-full board, which shows no message
 - Light (v6): selected swatch a `gray-900` ring offset by `gray-50`; taken swatches blended over `gray-50` with the initial in `gray-700` (Shared: Themes (v6))
+- Account line (v16, ticket 128; Components > Account line): the last thing in the column's foot stack, 8px under the control above it. Join stays at the foot; the stack grows upward into the gap above the colors, which stays at least 32px at 667 with colors taken and the hint showing. Creating browser: Join, then "Use this screen as the big screen instead" 14px under it as built, then the account line 8px under the link, so the room action stays next to Join and the quietest line sits lowest. With the base error box and the account line the column runs about 40px past 667, so the page grows and the footer follows (derived). Board `acct-join-p-dark` (375×727, dark, logged in, not the creator, "Ada" prefilled, two colors taken, the muted hint)
+- Continue (v16, ticket 128): "You're in this room as NAME" (17px, weight 500, body text, NAME in weight 600 primary, centred) and **Continue as NAME** (the Join button's look) replace the whole form, at the foot of the column under the thumb where Join was, the sentence 16px above the button and the account line 8px under it; between them and the code the page is empty. Board `acct-join-continue-p-light` (375×727, light, logged in, already in the room)
+
+### Login, email step (ticket 128)
+
+- `/login`, the form page shell (Components > Form page shell): "Log in to Onset", the sub-line, the email field (Components > Email field), **Send code**. Board `acct-login-email-p-dark` (375×727, dark, default)
+- At 1280×860 the code step board's shell with this step's content (derived)
+
+### Login, code step (ticket 128)
+
+- `/login/code`: "Check your email", the sub-line with the email in primary weight 600, the login code field (Components > Login code field), **Log in**, then **Use a different email** as the text link block under the button. Board `acct-login-code-d-light` (1280×860, light, default)
+- At 375×727 the email step board's shell; the sub-line wraps to about four lines at 335px and the step still fits the first screen (derived)
+
+### Login link page (ticket 128)
+
+- `/login/link/:token`: "Log in to Onset", "as EMAIL" (the email in primary weight 600, wrapping anywhere) as the sub-line, then **Log in** 32px under it. No wait state
+- Expired, used, replaced or unknown, one look for every case: the heading stays, "This login link has expired or was already used." in the base error box 24px under it (`red-950`, `red-700` border, `red-200` text dark; `red-50`, `red-600` border, `red-800` text light; 15px weight 500), then **Get a new code** as the inline text link 8px under the box. No email, no Log in button
+- Board `acct-login-link-p-light` (375×727, light, default, the expired state in both themes in a callout)
+
+### Stats (ticket 128)
+
+- `/stats`: "Your stats" as the heading, the email 8px under it (16px, weight 500, body text, wrapping anywhere and never truncated: this is the page where the user reads it in full), the stats block 32px under the email (Components > Stats block), **Log out** 32px under the block (Components > Log out button)
+- No finished game: the empty panel in place of the grid. A long email pushes the grid and Log out down by its extra lines (derived)
+- Boards `acct-stats-p-dark` (375×727, dark, 23 games, 87 sets, 35%, 2.4 s) and `acct-stats-empty-d-light` (1280×860, light, no finished game)
 
 ### How to play (tickets 39, 40, 41)
 
@@ -725,6 +805,7 @@ None
 
 ## Changelog
 
+- v16, 2026-12-08: ticket 128, accounts: the form page shell for the four form pages (a nav row with the "Onset" wordmark and the settings button at the 448px box's top-right corner, top-aligned content 40px under it on phones and 96px from 1024px, a 36px display heading and a 16px body sub-line), the email field and the one-input login code field (56px, the `gray-500` border at rest, the focus outline, `red-500`/`red-600` with the message under the field on an error), the full-width `blue-600` primary button, the text link block and inline text link, Log out as a button drawn in the link role, the account line under the landing's actions card and under Join (a 15px link for a guest; the email in 14px secondary text with Your stats and Log out on the landing, two 14px lines on the join page; a long email cut with an ellipsis), Continue as NAME at the join page's foot, the login link page's expired state in the base error box, and the stats block (a 2×2 grid of panel tiles with 40px display numbers, the empty panel); the phone landing grows 64px (84px logged in) and its footer follows (Components > Form page shell, Email field, Login code field, Log out button, Account line, Stats block, layouts/_byline_footer, Settings button; Shared: Rules added in v16; Screens > Settings button placement, Landing, Join page, Login, email step, Login, code step, Login link page, Stats); nine boards, no token.
 - v15, 2026-12-04: ticket 126, the records corrected to the build, nothing new designed: the portrait game over's slack at 375×667 with 8 players is 5px as built, not 9px, so all 8 rows still show, and the 12px gap above the Play again block gives first (it shrinks to nothing before the list scrolls inside itself, from under about 650px of screen height) (Screens > Player screen, Game over, Fit with the link; Open questions).
 - v15, 2026-12-04: ticket 125, the records corrected to the build, nothing new designed: the ended big screen's gap above the podium and above Play again are 40px and 44px, not 48px and 56px, wherever the play area is under 90rem wide (every 1920×1080 window), and the 1920×1080 Ended fit arithmetic follows (680px before the link, 744px with it, 88px spare) (Screens > Big screen, Ended, Fit with the link).
 - v15, 2026-12-03: ticket 123, a way back to the main screen once the game ends: the Back to the main screen link under Play again (or the voted line) on the big screen's Ended state and on every player screen's Game over, a plain semibold underlined text link in the existing link role (`blue-400`/`blue-700` on the big screen, `blue-300`/`blue-700` on the player screen) with no icon or arrow, a 44px full-width tap target on the player screen and a 40px (24px under 1010px tall) click box on the big screen that steps with the window's height, a hover look only where the device hovers and the focus outline everywhere; Play again keeps its size, look and order and rises as the link is added; the Ended fit and the three Game over no-scroll rules with arithmetic (all 8 rows still show in portrait, 9px spare) (Components > Back to the main screen link, Shared: Rules added in v15, Screens > Big screen, Player screen, Game over); five boards, no token.

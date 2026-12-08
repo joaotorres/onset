@@ -72,3 +72,17 @@ Decided: deleting an account is left out of this ticket and filed as its own req
 Decided: the join page boards (`Join`, `JoinTh`, `l-join-*`) are left as drawn, not redrawn from the code, because what changed since (tickets 46, 54, 90) is the v7 colors the design system already gives and server logic, apart from the account line and Continue this brief adds; the brief says the code is the truth for the rest. Instead of: redrawing them first.
 
 Decided: the landing boards are left as drawn, the new account boards starting from `deck-landing-d-light` and `deck-landing-p-dark`, which match the code as built since tickets 109 and 110; the account line sits under the actions card, outside what changed. Instead of: redrawing the landing boards first.
+
+Design proposes: a way back from every form page (the login steps, the login link page, stats): the "Onset" wordmark at the left of a nav row at the top of the box, a link to `/`, as How to play's nav row has the wordmark, and no "← Back" link, because the page that sent the player there varies (the landing, the join page, the stats redirect) and the return address already covers finishing the task.
+
+Design proposes: the field labels "Email" on the email step and "Login code" on the code step, "Login code" being the glossary term.
+
+Design proposes: Fastest claim, for an account with finished games but no correct Set yet, reads "None yet" in place of a time, so it never reads as one.
+
+Design proposes: a wait on the code step ("Try again in N minutes") keeps the typed code in the field, as a failed code does, so the player can press Log in again once the wait ends. SPEC says only that a failed code keeps it.
+
+Design proposes: the email form takes `novalidate`, so a malformed email shows "That doesn't look like an email." under the field instead of the browser's own bubble.
+
+Design proposes: the code field does not submit on its sixth digit; the player presses Log in, so a mistyped code can be fixed first.
+
+Decided: design entry v16 changes existing rules in `docs/design-system.md` as the brief asked: the phone landing no longer fits the first screen (v14 gave 660px of 667px; with the account line it is 724px for a guest and 744px logged in, the page grows and the footer follows), Screens > Settings button placement gains the form pages' place in the nav row, the v15 link rule extends to Log out as a button drawn in the link role, and Components > layouts/_byline_footer and Settings button name the form pages, because the brief asked for the account line under the actions card and allowed the phone landing to grow (SPEC §8 Byline footer, Where). Instead of: asking before changing them.

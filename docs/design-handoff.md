@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v15, 2026-12-03 (return in `.scratch/onset-v1/design/20261203-123/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14) and the `back-*` boards (v15), which are self-contained. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v16, 2026-12-08 (return in `.scratch/onset-v1/design/20261208-128/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14), the `back-*` boards (v15) and the `acct-*` boards (v16), which are self-contained. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -40,20 +40,24 @@ Where the design tool's work lives and what it was last given.
 | Color-blind card colors, player screen and landing | 41 | cb-play-p-dark, -light, cb-play-p-claim2-dark, -light, cb-play-p-found-dark, -light, cb-play-c-dark, -light, cb-landing-p-dark, -light, cb-landing-d-dark, -light | built |
 | Color-blind card colors, big screen and How to play | 41 | cb-big-correct-dark, -light, cb-htp-d-dark, -light | built |
 | Static error pages, dark and light | 42 | err-404-p-dark, err-404-p-light, err-500-d-dark, err-500-d-light | built |
-| Bots: big screen waiting, claiming and ended | 47 | bot-big-waiting8-light, bot-big-botsonly-dark, bot-big-claiming-light, bot-big-ended-dark | exploring |
-| Bots: player screen waiting (host), play and game over | 47 | bot-waiting-p-alone-light, bot-waiting-p8-dark, bot-waiting-l7-dark, bot-waiting-c7-light, bot-play-p8-other-dark, bot-gameover-p-light | exploring |
-| Bots: big screen waiting, remove control and long-name pills | 48, 73 | bot-big-long800-light, bot-big-long720-dark, bot-big-one-light (a callout of a bot pill at 1920 beside the screen) | exploring |
-| Bots: player screen waiting (host), remove control | 48 | bot-remove-p8-dark, bot-remove-l7-light, bot-remove-c7-dark | exploring |
-| Claiming, big screen, caller's color and pick rings | 104, 105 | claim-big-dark, claim-big-bot-light | exploring |
-| Claiming, player screen, caller's color and pick rings | 104, 105 | claim-p8-dark, claim-l-light, claim-c-dark | exploring |
-| Claiming, caller colors sheet (the shade rule and the pick ring on the 8 colors) | 104, 105 | claim-colors-sheet | exploring |
-| Hide scores: landing, desktop and phone (the checkbox, its three looks in a callout) | 109 | hide-landing-d-dark, hide-landing-p-light | exploring |
-| Hide scores: big screen, waiting and Correct (the placeholder at every size on every fill in a callout) | 109 | hide-big-waiting-light, hide-big-correct-dark | exploring |
-| Hide scores: player screen, Waiting | 109 | hide-waiting-p8-dark | exploring |
-| Hide scores: player screen, play, portrait, landscape (found-set banner) and computer | 109 | hide-play-p8-light, hide-play-l-dark-found, hide-play-c-light | exploring |
-| Deck levels: landing, desktop and phone (the second checkbox) | 110 | deck-landing-d-light, deck-landing-p-dark | exploring |
-| Deck levels: big screen, playing (the deck line at all three levels in a callout) and waiting (two option lines) | 110 | deck-big-play-dark, deck-big-waiting-light | exploring |
-| Deck levels: player screen, Waiting (two lines) | 110 | deck-waiting-p8-light | exploring |
-| Deck levels: player screen, play, portrait (the line at all three levels and layouts in a callout), landscape and computer | 110 | deck-play-p8-dark, deck-play-l-light, deck-play-c-dark | exploring |
-| Leaving after the game: big screen, Ended at 1920 (the link at rest, hovered and focused in both themes in a callout) and at 1280×720 with a wrapped headline | 123 | back-big-ended-1920-dark, back-big-ended-720-light | exploring |
-| Leaving after the game: player screen, Game over, portrait, landscape (voted) and computer | 123 | back-over-p-dark, back-over-l-light, back-over-c-dark | exploring |
+| Bots: big screen waiting, claiming and ended | 47 (68, 69, 70) | bot-big-waiting8-light, bot-big-botsonly-dark, bot-big-claiming-light, bot-big-ended-dark | built |
+| Bots: player screen waiting (host), play and game over | 47 (68, 69, 70) | bot-waiting-p-alone-light, bot-waiting-p8-dark, bot-waiting-l7-dark, bot-waiting-c7-light, bot-play-p8-other-dark, bot-gameover-p-light | built |
+| Bots: big screen waiting, remove control and long-name pills | 48, 73 | bot-big-long800-light, bot-big-long720-dark, bot-big-one-light (a callout of a bot pill at 1920 beside the screen) | built |
+| Bots: player screen waiting (host), remove control | 48 | bot-remove-p8-dark, bot-remove-l7-light, bot-remove-c7-dark | built |
+| Claiming, big screen, caller's color and pick rings | 104, 105 | claim-big-dark, claim-big-bot-light | built |
+| Claiming, player screen, caller's color and pick rings | 104, 105 | claim-p8-dark, claim-l-light, claim-c-dark | built |
+| Claiming, caller colors sheet (the shade rule and the pick ring on the 8 colors) | 104, 105 | claim-colors-sheet | built |
+| Hide scores: landing, desktop and phone (the checkbox, its three looks in a callout) | 109 | hide-landing-d-dark, hide-landing-p-light | built |
+| Hide scores: big screen, waiting and Correct (the placeholder at every size on every fill in a callout) | 109 | hide-big-waiting-light, hide-big-correct-dark | built |
+| Hide scores: player screen, Waiting | 109 | hide-waiting-p8-dark | built |
+| Hide scores: player screen, play, portrait, landscape (found-set banner) and computer | 109 | hide-play-p8-light, hide-play-l-dark-found, hide-play-c-light | built |
+| Deck levels: landing, desktop and phone (the second checkbox) | 110 | deck-landing-d-light, deck-landing-p-dark | built |
+| Deck levels: big screen, playing (the deck line at all three levels in a callout) and waiting (two option lines) | 110 | deck-big-play-dark, deck-big-waiting-light | built |
+| Deck levels: player screen, Waiting (two lines) | 110 | deck-waiting-p8-light | built |
+| Deck levels: player screen, play, portrait (the line at all three levels and layouts in a callout), landscape and computer | 110 | deck-play-p8-dark, deck-play-l-light, deck-play-c-dark | built |
+| Leaving after the game: big screen, Ended at 1920 (the link at rest, hovered and focused in both themes in a callout) and at 1280×720 with a wrapped headline | 123 | back-big-ended-1920-dark, back-big-ended-720-light | built |
+| Leaving after the game: player screen, Game over, portrait, landscape (voted) and computer | 123 | back-over-p-dark, back-over-l-light, back-over-c-dark | built |
+| Accounts: login steps and the login link page (each field's states, the expired link, in both themes in callouts) | 128 | acct-login-email-p-dark, acct-login-code-d-light, acct-login-link-p-light | exploring |
+| Accounts: stats, with numbers and empty (the tiles at 448px with no correct Set yet in a callout) | 128 | acct-stats-p-dark, acct-stats-empty-d-light | exploring |
+| Accounts: landing account line, desktop logged in and phone guest (the guest line and a long email in a callout) | 128 | acct-landing-d-dark, acct-landing-p-light | exploring |
+| Accounts: join page account line and Continue as NAME (the guest line and the creating browser in a callout) | 128 | acct-join-p-dark, acct-join-continue-p-light | exploring |
