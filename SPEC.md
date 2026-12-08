@@ -135,7 +135,7 @@ A participant in a Game.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `game_id` | bigint | indexed |
-| `user_id` | bigint | **nullable**; the `User` behind this player when they were logged in at join, or claimed it at login (Accounts, Claim profile). Nil for a guest and a bot. Unique per game where set: an index on `players (game_id, user_id)` for non-null `user_id`, so one account is one player in a room |
+| `user_id` | bigint | **nullable**; the `User` behind this player when they were logged in at join, or claimed it at login (Accounts, Claim profile). Nil for a guest and a bot, and set to nil when its User deletes the account. Unique per game where set: an index on `players (game_id, user_id)` for non-null `user_id`, so one account is one player in a room |
 | `session_token` | string | Random hex, stored in player's cookie. Unique per game. |
 | `name` | string | 1–20 chars, displayed |
 | `color` | string | Hex code, chosen at join: one of the 8 presets (`Player::PRESET_COLORS`), so a room holds at most 8 players. |
@@ -209,7 +209,7 @@ The board and deck columns store integer ids; instantiate `Card` objects in the 
 
 ### Account tables
 
-The tables behind Accounts (Accounts below says what each does). None is touched by the game logic, and none is deleted with a room.
+The tables behind Accounts (Accounts below says what each does). None is touched by the game logic, and none is deleted with a room. Deleting an account deletes its `users`, `sessions`, `game_results` and `login_codes` rows and sets its Players' `user_id` to nil (Accounts, Deleting an account).
 
 | Table | Fields | Notes |
 | --- | --- | --- |
@@ -263,6 +263,8 @@ Rails.application.routes.draw do
   post "login/link/:token" => "login_links#create"
   post "logout" => "logins#destroy"
   get "stats" => "stats#show"
+  get "account/delete" => "accounts#delete", :as => :delete_account
+  delete "account" => "accounts#destroy"
 
   mount ActionCable.server => "/cable"
   get "up" => "rails/health#show", :as => :rails_health_check
@@ -325,6 +327,8 @@ A refused in-game action shows nothing on the screen: the `429` has no body, so 
 | POST | `/login/link/:token` | Log in with the link, then the return address; the link page back with its message when the link no longer works |
 | POST | `/logout` | End this browser's session, then `/` |
 | GET | `/stats` | The logged-in User's stats; `/login?return_to=/stats` for anyone else |
+| GET | `/account/delete` | The delete account confirm page (Accounts, Deleting an account); `/login?return_to=/account/delete` for anyone not logged in |
+| DELETE | `/account` | Delete the logged-in User, its sessions, stats and login codes, then `/`; `/login`, changing nothing, for anyone not logged in |
 | GET | `/clock` | The server's current time, JSON `{"now": <milliseconds since the epoch>}`, uncached. Screens measure their clock offset against it (§6 Server-side timers) |
 
 ---
@@ -623,6 +627,7 @@ Every event goes through `window.jtTrack(name, props)`, which the gem defines in
 | `login_code_requested` | none | `LoginsController#create` when a code is sent, sent from the code step (Accounts). Not for a request refused by a limit |
 | `logged_in` | `method`: `code` or `link`, `new_account` (boolean: the login created the User) | A login (Accounts), sent from the page it lands on |
 | `logged_out` | none | `POST /logout`, sent from the landing it lands on |
+| `account_deleted` | none | `DELETE /account` (Accounts, Deleting an account), sent from the landing it lands on |
 
 No event carries the email, the User's id or anything else that names an account, and PostHog is never told who is logged in (no `identify`).
 
@@ -640,7 +645,7 @@ No event carries the email, the User's id or anything else that names an account
 
 ### Privacy
 
-PostHog runs with memory persistence: it sets no cookies and keeps nothing in browser storage, so there is no consent banner. Onset's own browser state is unchanged by telemetry, apart from one `sessionStorage` entry per room for the `game-events` controller (`onset.game.<code>`: the last status this tab saw and when it saw play start), which never leaves the browser. The `theme` and `card_colors` cookies (§10, Themes and Palette) are Onset's own too: each a display preference the player sets, sent only to Onset, with no identity in it, so they need no consent either. The settings menu's request (§8, Settings menu, The year) tells Onset's server the two picks and nothing else, and the server stores nothing. The login cookies (Accounts: the session and the known-browser cookie) are needed to log in and are sent only to Onset, so they need no consent either. A User's email is shown only to that User, on the login steps, the landing, the join page and their stats: never on a game screen, in a broadcast or in telemetry. The login link's path carries a secret token, so `/login/link/:token` is declared in `redact_paths` (`config/application.rb`, jt-telemetry README, Secrets in paths).
+PostHog runs with memory persistence: it sets no cookies and keeps nothing in browser storage, so there is no consent banner. Onset's own browser state is unchanged by telemetry, apart from one `sessionStorage` entry per room for the `game-events` controller (`onset.game.<code>`: the last status this tab saw and when it saw play start), which never leaves the browser. The `theme` and `card_colors` cookies (§10, Themes and Palette) are Onset's own too: each a display preference the player sets, sent only to Onset, with no identity in it, so they need no consent either. The settings menu's request (§8, Settings menu, The year) tells Onset's server the two picks and nothing else, and the server stores nothing. The login cookies (Accounts: the session and the known-browser cookie) are needed to log in and are sent only to Onset, so they need no consent either. A User's email is shown only to that User, on the login steps, the landing, the join page and their stats: never on a game screen, in a broadcast or in telemetry. A User can delete their account, which deletes the email and the stats (Accounts, Deleting an account). The login link's path carries a secret token, so `/login/link/:token` is declared in `redact_paths` (`config/application.rb`, jt-telemetry README, Secrets in paths).
 
 ---
 
@@ -650,7 +655,7 @@ End of spec.
 
 Colors, type, animations and the two themes are in §10. Hook ids and Stimulus attributes that must survive markup changes are in §7. Every page the app renders carries the settings menu (Settings menu below), all but the static error pages (§10, Themes).
 
-**Width.** The game screens, the big screen and the player screen, use the whole window. A content page, today only How to play (`/how-to-play`, §5), holds its content in a centred 944px box (`mx-auto max-w-[944px]`) with the side gutter on an outer wrapper (`px-5 sm:px-8 lg:px-10`: 20px, 32px from 640px, 40px from 1024px), so the gutter never narrows the box; below 1024px wide the box is the window less the two gutters. This is the width standard shared by joaotorr.es's apps (jt-playbook `LAYOUT.md`), in which a content page takes the 672px reading width: How to play keeps 944px because its card diagrams need the room. Running prose on a content page (the intro under the headline, a section's intro line, the statement under What makes a Set) is capped at `max-w-[65ch]`, so its lines stay readable at any width; headings, the card diagrams and the panels that hold them use the whole box, and text inside a panel, already narrower than 65ch, takes no cap of its own. The byline footer sits in the same box (Byline footer below). A **form page**, one short task with a form (the login steps, the login link page and the stats page, Accounts), holds its content in a centred 448px box (`mx-auto max-w-md`), the form class of jt-playbook `LAYOUT.md`, inside the same gutter wrapper.
+**Width.** The game screens, the big screen and the player screen, use the whole window. A content page, today only How to play (`/how-to-play`, §5), holds its content in a centred 944px box (`mx-auto max-w-[944px]`) with the side gutter on an outer wrapper (`px-5 sm:px-8 lg:px-10`: 20px, 32px from 640px, 40px from 1024px), so the gutter never narrows the box; below 1024px wide the box is the window less the two gutters. This is the width standard shared by joaotorr.es's apps (jt-playbook `LAYOUT.md`), in which a content page takes the 672px reading width: How to play keeps 944px because its card diagrams need the room. Running prose on a content page (the intro under the headline, a section's intro line, the statement under What makes a Set) is capped at `max-w-[65ch]`, so its lines stay readable at any width; headings, the card diagrams and the panels that hold them use the whole box, and text inside a panel, already narrower than 65ch, takes no cap of its own. The byline footer sits in the same box (Byline footer below). A **form page**, one short task with a form (the login steps, the login link page, the stats page and the delete account page, Accounts), holds its content in a centred 448px box (`mx-auto max-w-md`), the form class of jt-playbook `LAYOUT.md`, inside the same gutter wrapper.
 
 ## 8. Landing (`/`)
 
@@ -733,7 +738,7 @@ Stimulus: `card-selection` (picks sent to the server, tray, count, Submit), `cou
 
 A small muted footer, the same across all of joaotorr.es's apps, so its look and behaviour follow that shared design rather than this spec's palette. It must stay quiet and never compete with the Onset wordmark.
 
-- **Where**: after `main` on the landing, How to play, the join page and the form pages (the login steps, the login link page and stats, Accounts), centred in the content-page box (Views & UX, Width: the gutter wrapper and the 944px box) on all of them, so on How to play it lines up with the content; on the landing and the join page the centred line looks as it did. On the page's own ground, `gray-950` in the dark theme (§10, Themes). Nothing between it and `main`; below it 16px or the bottom safe area, whichever is bigger. It fits inside the first screen: the page is a viewport-tall column in which `main` grows and the footer comes last, so when the content fits the screen the footer sits at the bottom edge and the page does not scroll, and when the content is taller the footer follows it. The footer never overlaps content. The landing's centred content and the join page's Join button therefore sit above the footer, not at the bottom of the window. The big screen and the player screen have none: they are full-screen views with no page scroll. Static error pages and emails have none.
+- **Where**: after `main` on the landing, How to play, the join page and the form pages (the login steps, the login link page, stats and the delete account page, Accounts), centred in the content-page box (Views & UX, Width: the gutter wrapper and the 944px box) on all of them, so on How to play it lines up with the content; on the landing and the join page the centred line looks as it did. On the page's own ground, `gray-950` in the dark theme (§10, Themes). Nothing between it and `main`; below it 16px or the bottom safe area, whichever is bigger. It fits inside the first screen: the page is a viewport-tall column in which `main` grows and the footer comes last, so when the content fits the screen the footer sits at the bottom edge and the page does not scroll, and when the content is taller the footer follows it. The footer never overlaps content. The landing's centred content and the join page's Join button therefore sit above the footer, not at the bottom of the window. The big screen and the player screen have none: they are full-screen views with no page scroll. Static error pages and emails have none.
 - **What**: "by joaotorr.es", one link to https://joaotorr.es that opens in a new tab, so the player keeps their place. A hidden "(Opens in a new tab)" completes the accessible name; the coloured copies of the domain are hidden from screen readers so it is read once. English only, like the rest of the app.
 - **At rest**: `gray-400`, 14px, weight 500, the body font, with one continuous 1px red underline under the whole phrase. The link is 44px tall for touch.
 - **Hover (devices with hover) or keyboard focus**: "by" and the underline stay as they are. Over 1s the dot hops up and lands with a small bounce, turning gold, while "joaotorr" fades to a green to blue gradient and "es" to a red, gold, red stripe. It stays coloured until the next page load; hovering again replays the hop. Reduced motion: no hop, the colours still fade in. Keyboard focus adds a 2px `blue-500` outline.
@@ -897,6 +902,7 @@ Each is a form page (§8 Views & UX, Width), with the settings menu and the byli
 - **Code step** (`/login/code`): "Check your email", then "We sent a code to EMAIL. It works for 10 minutes. You can also tap the link in the email." A code field labelled "Login code" (numeric, `autocomplete="one-time-code"`) and **Log in**, which the player presses: the field never submits itself on the sixth digit, so a mistyped code can be fixed first. A failed code and a wait both keep the typed code in the field, so the player can press Log in again once the wait ends. Then a **Use a different email** link back to the email step with the email filled in. That is also how to get a new code, under the same limits, so there is no resend button and no cooldown to show. The email in progress is kept in the Rails session for 10 minutes. With none, the code step sends the visitor to the email step. A right code logs in and goes to the return address.
 - **Login link page** (`/login/link/:token`): "Log in to Onset", "as EMAIL", and a **Log in** button that posts to the same path. Opening the page signs nobody in, so a mail scanner that opens the link cannot use it up. The button signs in this browser and goes to the return address stored with the code. A link that has expired, been used, been replaced or never existed shows "This login link has expired or was already used." and a **Get a new code** link to `/login`, with no email, the same for every case.
 - **Stats** (`/stats`, Stats below).
+- **Delete account** (`/account/delete`, Deleting an account below).
 
 ### The email
 
@@ -918,8 +924,19 @@ Plain text, with no design pass and no byline footer (§8 Byline footer). From `
 ### Stats
 
 - **What is kept**: when a room ends (status `playing` to `ended`, §2 Game end), the same update writes one `game_results` row (§4) for each of its Players with a `user_id`. The row holds the room's mode and options, its player and bot counts, and the player's sets found, win or tie and fastest claim in that game, counted from the claims started since `Game#started_at`. Rooms are still deleted a day after their last action, and the rows stay with the User. They hold nothing about the other players. A room left before it ends writes nothing, and neither does a room with no `started_at`. Decided by the owner, 2026-12-08 (ticket 128), over keeping rooms with a logged-in player, which would have kept other players' names and claims indefinitely.
-- **What the page shows**: "Your stats" and the User's email, then four numbers over every finished game. **Games played** is the rows. **Sets found** is correct claims. **Win rate** is the games where the User was the sole winner (`Game#winner`) over games played, as a whole percent, so a tie for first is not a win. **Fastest claim** is the shortest time from SET! to a correct Set being judged (`Claim#started_at` to `resolved_at`), in seconds to one decimal, "2.4 s"; with finished games but no correct Set yet it reads "None yet", so it never reads as a time. Every finished room counts: with bots, Hide scores, First to 5 or Deck levels. The rows keep those as columns, so a later split by them loses nothing. With no finished game the numbers are replaced by "No finished games yet. Your stats start with your next game." There is no list of games. **Log out** sits at the foot.
+- **What the page shows**: "Your stats" and the User's email, then four numbers over every finished game. **Games played** is the rows. **Sets found** is correct claims. **Win rate** is the games where the User was the sole winner (`Game#winner`) over games played, as a whole percent, so a tie for first is not a win. **Fastest claim** is the shortest time from SET! to a correct Set being judged (`Claim#started_at` to `resolved_at`), in seconds to one decimal, "2.4 s"; with finished games but no correct Set yet it reads "None yet", so it never reads as a time. Every finished room counts: with bots, Hide scores, First to 5 or Deck levels. The rows keep those as columns, so a later split by them loses nothing. With no finished game the numbers are replaced by "No finished games yet. Your stats start with your next game." There is no list of games. **Log out** sits at the foot, and under it a quieter **Delete account** link (Deleting an account below).
 - **Who sees it**: only its User, at `/stats`. There is no public profile. A browser that is not logged in goes to `/login?return_to=/stats`. It is noindex (§8 Search engines), as every page but the two public ones.
+
+### Deleting an account
+
+A User deletes their account, and their stats with it, from the stats page. It cannot be undone.
+
+- **The way there**: the **Delete account** link at the foot of the stats page opens `/account/delete`, a form page. A browser that is not logged in goes to `/login?return_to=/account/delete`.
+- **The confirm page**: "Delete your account?", then "This deletes the account for EMAIL and your stats for good. It can't be undone. Rooms you're playing in carry on, with you as a guest." A **Delete account** button, which sends `DELETE /account`, and a **Keep my account** link back to `/stats`. No code is asked: a browser logged in to the account is enough, as it is for every other account action, and all it can lose is a stats record. Decided by the owner, 2026-12-08 (ticket 129), over an emailed code to confirm.
+- **What it deletes**, in one transaction: the `users` row, every one of its `sessions` (so every browser logged in to it is logged out), its `game_results` and the `login_codes` for its email. Its Players stay in their rooms with `user_id` set to nil: a Player in a live room plays on as a guest, and its room writes no result for it when it ends. The `login_failures` and `login_requests` rows are kept until the cleanup deletes them (§12): they hold digests, never the email, and deleting them would reset the login limits for that email.
+- **This browser**: the session cookie and the known-browser cookie are deleted, since the known-browser cookie holds the email. Other browsers' known-browser cookies stay on those devices until they expire.
+- **After**: the browser lands on `/` with "Your account and your stats are deleted." The landing's account line shows the guest line. A later login with the same email creates a new account, with no stats.
+- **Not logged in**: `DELETE /account` from a browser with no session changes nothing and goes to `/login`.
 
 ### Mail
 
@@ -927,7 +944,7 @@ Follows jt-playbook `MAIL.md`, New app: `MAIL_FROM` in `config/deploy.yml`, deli
 
 ### Telemetry
 
-`login_code_requested`, `logged_in` and `logged_out` (§17, Custom events), each from a server action that redirects, so they ride the flash. No event names the account.
+`login_code_requested`, `logged_in`, `logged_out` and `account_deleted` (§17, Custom events), each from a server action that redirects, so they ride the flash. No event names the account.
 
 ---
 

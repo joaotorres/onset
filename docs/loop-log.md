@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-08  triage 129: still waits for the design pass; SPEC Accounts, Deleting an account written from the owner's answer (a confirm page, no code), eight Decided lines, Blocked by 134. Next: design brief.
 - 2026-12-08  triage 128: split into 130 to 134 (code login, known browsers and per-IP limits, login link, claim profile, stats), all ready-for-agent and Security: yes; login_requests added to SPEC §4. Next: build 130 after the owner's security review.
 - 2026-12-08  triage 128: design pass v16 checked, six Design proposes and the link's per-IP count written into SPEC Accounts, Split: yes. Next: split into children.
 - 2026-12-08  design-entry 128: v16, nine boards added, 6 Design proposes, no questions or conflicts, one Decided line. Next: triage 128.

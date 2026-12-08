@@ -19,7 +19,7 @@ A page people read rather than play on, held in the 944px content box with its p
 _Avoid_: Static page, info page
 
 **Form page**:
-A page for one short task with a form, held in a 448px box: the login steps, the login link page and stats.
+A page for one short task with a form, held in a 448px box: the login steps, the login link page, stats and the delete account page.
 _Avoid_: Auth page, account page
 
 **Account**:
