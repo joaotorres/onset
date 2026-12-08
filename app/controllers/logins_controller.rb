@@ -22,7 +22,7 @@ class LoginsController < ApplicationController
     return refuse("Enter your email.") if email.empty?
     return refuse("That doesn't look like an email.") unless email.length <= EMAIL_MAX && email.match?(EMAIL_FORMAT)
 
-    result = Login.request_code(email: email, return_to: @return_to)
+    result = Login.request_code(email: email, return_to: @return_to, ip: request.remote_ip, browser: known_browser_id_for(email))
     return refuse(wait_text(result.wait_minutes)) if result.status == :wait
 
     # Sent before the response, never queued: a queued mail would keep the code in the jobs table.

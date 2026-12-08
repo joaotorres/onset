@@ -1,6 +1,6 @@
 # 131: Known browsers and per-IP login limits
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 130
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Your own browser keeps logging in even when strangers type wrong codes for your email, and each IP address is limited to 10 codes sent and 30 code tries in 10 minutes.
 
 ## Request
 
@@ -55,3 +55,7 @@ Tests first: a model spec for the known browser's separate counts and the per-IP
 ## Comments
 
 Design: v16 (design-entry 128, 435da1e); this ticket adds no screen, only the wait message 130 already draws.
+
+Security: a known browser's code login also clears the email's shared failure count, since a right code proves the inbox. Decided: a known browser's right code clears the email's shared failures as well as its own, because only the inbox's owner can get a right code. Instead of: clearing its own count only, which would leave the owner's other browsers waiting after a stranger's guesses.
+
+Decided: every code try that is checked counts toward the per-IP 30, a right code's included, because "30 code tries" and the login link's Log in counts the same way (SPEC, Codes and limits). Instead of: counting only wrong tries.

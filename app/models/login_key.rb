@@ -4,6 +4,12 @@ module LoginKey
   # The count an email's codes sent and failed tries add to, whoever typed it.
   def self.email(email) = digest("email:#{email}")
 
+  # A known browser's own count for its email: only its own requests add to it, strangers' never do.
+  def self.browser(email, browser_id) = digest("browser:#{email}:#{browser_id}")
+
+  # Every browser at one address, whatever email it types.
+  def self.ip(address) = digest("ip:#{address}")
+
   def self.code(email, code) = digest("code:#{email}:#{code}")
 
   def self.digest(value) = OpenSSL::HMAC.hexdigest("SHA256", secret, value)

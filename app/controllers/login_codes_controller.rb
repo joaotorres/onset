@@ -13,7 +13,7 @@ class LoginCodesController < ApplicationController
 
   def create
     @code = params[:login_code].to_s.gsub(/\s/, "")
-    result = Login.try_code(email: login_email, code: @code)
+    result = Login.try_code(email: login_email, code: @code, ip: request.remote_ip, browser: known_browser_id_for(login_email))
 
     case result.status
     when :ok then log_in(result.return_to)

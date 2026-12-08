@@ -13,31 +13,49 @@ module Login
     def wait_minutes = (wait_seconds / 60.0).ceil
   end
 
-  # A new code for the email, replacing the one before, unless the email is over its limit. A refused request
-  # is not counted.
-  def self.request_code(email:, return_to:)
-    key = LoginKey.email(email)
+  CODES_PER_IP = 10
+  TRIES_PER_IP = 30
+
+  # A new code for the email, replacing the one before, unless the email, or the known browser's own count
+  # for it, or the IP address is over its limit. `browser` is the id of a known browser for this very email,
+  # else nil: it counts under a key of its own, and the email's shared count never holds it up. A refused
+  # request is not counted.
+  def self.request_code(email:, return_to:, ip:, browser:)
+    own = own_key(email, browser)
+    ip_key = LoginKey.ip(ip)
 
     LoginFailure.transaction do
-      LoginFailure.locked(key)
-      wait = LoginRequest.wait_left(key, LoginRequest::CODE_SENT, CODES_PER_EMAIL)
+      lock_all(own, ip_key)
+      wait = [
+        LoginRequest.wait_left(own, LoginRequest::CODE_SENT, CODES_PER_EMAIL),
+        LoginRequest.wait_left(ip_key, LoginRequest::CODE_SENT, CODES_PER_IP)
+      ].max
       next Result.new(status: :wait, wait_seconds: wait) if wait.positive?
 
-      LoginRequest.record(key, LoginRequest::CODE_SENT)
+      LoginRequest.record(own, LoginRequest::CODE_SENT)
+      LoginRequest.record(ip_key, LoginRequest::CODE_SENT)
       Result.new(status: :sent, code: LoginCode.issue(email, return_to: return_to))
     end
   end
 
-  # Checks a typed code. During a wait the try is not checked and not counted: the code keeps its tries and
-  # the wait does not grow. A login clears the failures in a row.
-  def self.try_code(email:, code:)
+  # Checks a typed code. During a wait, the email's, the known browser's or the address's, the try is not
+  # checked and not counted: the code keeps its tries and the wait does not grow. A login clears the failures
+  # in a row, the known browser's own and the email's shared ones alike: only the owner of the inbox gets there.
+  def self.try_code(email:, code:, ip:, browser:)
+    own = own_key(email, browser)
+    shared = LoginKey.email(email)
+    ip_key = LoginKey.ip(ip)
+
     LoginFailure.transaction do
-      failures = LoginFailure.locked(LoginKey.email(email))
-      wait = failures.wait_left
+      rows = lock_all(own, shared, ip_key)
+      failures = rows.fetch(own)
+      wait = [failures.wait_left, LoginRequest.wait_left(ip_key, LoginRequest::CODE_TRY, TRIES_PER_IP)].max
       next Result.new(status: :wait, wait_seconds: wait) if wait.positive?
 
+      LoginRequest.record(ip_key, LoginRequest::CODE_TRY)
       if (login_code = LoginCode.redeem(email, code.to_s))
         failures.cleared!
+        rows.fetch(shared).cleared!
         Result.new(status: :ok, return_to: login_code.return_to)
       else
         failures.failed!
@@ -45,4 +63,12 @@ module Login
       end
     end
   end
+
+  def self.own_key(email, browser) = browser ? LoginKey.browser(email, browser) : LoginKey.email(email)
+
+  # Locks the keys' rows in one fixed order, so two requests never wait on each other's second row.
+  def self.lock_all(*keys)
+    keys.uniq.sort.to_h { |key| [key, LoginFailure.locked(key)] }
+  end
+  private_class_method :own_key, :lock_all
 end

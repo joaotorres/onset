@@ -163,7 +163,7 @@ RSpec.describe "Login, code step", type: :request do
       expect(error).to eq("Try again in 1 minute")
       expect(field["value"]).to eq(code)
       expect(Session.count).to eq(0)
-      expect(LoginFailure.sole.failed_count).to eq(10)
+      expect(LoginFailure.find_by!(key_digest: LoginKey.email("ada@example.com")).failed_count).to eq(10)
       expect(LoginCode.order(:id).last.tries).to eq(0)
 
       travel 1.minute

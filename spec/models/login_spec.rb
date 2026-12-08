@@ -6,14 +6,18 @@ RSpec.describe Login do
 
   let(:email) { "ada@example.com" }
 
-  def send_code(to = email, return_to: "/") = described_class.request_code(email: to, return_to: return_to)
+  def send_code(to = email, return_to: "/", ip: "198.51.100.1", browser: nil)
+    described_class.request_code(email: to, return_to: return_to, ip: ip, browser: browser)
+  end
 
-  def try(code, to = email) = described_class.try_code(email: to, code: code)
+  def try(code, to = email, ip: "198.51.100.1", browser: nil)
+    described_class.try_code(email: to, code: code, ip: ip, browser: browser)
+  end
 
   def other_than(code) = (code == "000000") ? "000001" : "000000"
 
   # A failed try needs no live code: every failed try for an email counts.
-  def fail_times(count, to = email) = Array.new(count) { try("000000", to).status }
+  def fail_times(count, to = email, **who) = Array.new(count) { try("000000", to, **who).status }
 
   def failures(to = email) = LoginFailure.find_by!(key_digest: LoginKey.email(to))
 
@@ -113,8 +117,8 @@ RSpec.describe Login do
 
     it "keeps the email out of the counts' table" do
       send_code
-      expect(LoginRequest.sole.key_digest).to eq(LoginKey.email(email))
-      expect(LoginRequest.sole.key_digest).not_to include("ada")
+      expect(LoginRequest.pluck(:key_digest)).to include(LoginKey.email(email))
+      expect(LoginRequest.pluck(:key_digest).join).not_to include("ada")
     end
   end
 
@@ -176,6 +180,126 @@ RSpec.describe Login do
       expect(try("000000").status).to eq(:wait)
       expect(fail_times(10, "grace@example.com")).to all(eq(:invalid))
       expect(try("000000", "grace@example.com").wait_minutes).to eq(1)
+    end
+  end
+
+  describe "a known browser's own counts" do
+    before { freeze_time }
+
+    let(:browser) { "browser-1" }
+
+    it "still gets a code and logs in while the email's shared count waits after 13 wrong codes" do
+      fail_times(10, ip: "203.0.113.1")
+      [1.minute, 5.minutes, 30.minutes].each do |wait|
+        travel wait
+        expect(try("000000", ip: "203.0.113.2").status).to eq(:invalid)
+      end
+      expect(try("000000", ip: "203.0.113.3")).to have_attributes(status: :wait, wait_minutes: 60)
+      expect(try(send_code(ip: "203.0.113.4").code, ip: "203.0.113.4").status).to eq(:wait)
+
+      code = send_code(browser: browser).code
+      expect(try(code, browser: browser).status).to eq(:ok)
+    end
+
+    it "starts its own waits at the same numbers, without adding to the shared count" do
+      expect(fail_times(10, browser: browser)).to all(eq(:invalid))
+      expect(try("000000", browser: browser)).to have_attributes(status: :wait, wait_minutes: 1)
+      expect(failures.failed_count).to eq(0)
+      expect(try("000000").status).to eq(:invalid)
+    end
+
+    it "adds nothing to the shared count, and a stranger's failures never add to its own" do
+      fail_times(10, ip: "203.0.113.1")
+      expect(try("000000", browser: browser).status).to eq(:invalid)
+      expect(LoginFailure.find_by!(key_digest: LoginKey.browser(email, browser)).failed_count).to eq(1)
+    end
+
+    it "keeps its own 3 codes in 10 minutes, apart from the email's" do
+      3.times { send_code(ip: "203.0.113.1") }
+      expect(send_code(ip: "203.0.113.2").status).to eq(:wait)
+      expect(Array.new(3) { send_code(browser: browser).status }).to all(eq(:sent))
+      expect(send_code(browser: browser)).to have_attributes(status: :wait, wait_minutes: 10)
+      expect(send_code(ip: "203.0.113.3").status).to eq(:wait)
+    end
+
+    it "keeps one browser's counts from another's" do
+      fail_times(10, browser: browser)
+      expect(try("000000", browser: "browser-2").status).to eq(:invalid)
+    end
+
+    it "clears its failures, and the email's, at a login" do
+      fail_times(9, browser: browser)
+      fail_times(9, ip: "203.0.113.1")
+      expect(try(send_code(browser: browser).code, browser: browser).status).to eq(:ok)
+      expect(fail_times(10, browser: browser)).to all(eq(:invalid))
+      expect(failures.failed_count).to eq(0)
+    end
+  end
+
+  describe "per IP address" do
+    before { freeze_time }
+
+    it "refuses an eleventh code sent in 10 minutes across any emails, with the minutes left" do
+      10.times { |i| expect(send_code("user#{i}@example.com").status).to eq(:sent) }
+      travel 3.minutes
+      refused = send_code("another@example.com")
+      expect(refused).to have_attributes(status: :wait, wait_minutes: 7)
+      expect(LoginCode.count).to eq(10)
+    end
+
+    it "sends again once the first code is 10 minutes old" do
+      10.times { |i| send_code("user#{i}@example.com") }
+      travel 10.minutes + 1.second
+      expect(send_code("another@example.com").status).to eq(:sent)
+    end
+
+    it "counts each address on its own and every browser at one address together" do
+      10.times { |i| send_code("user#{i}@example.com") }
+      expect(send_code("a@example.com", browser: "b").status).to eq(:wait)
+      expect(send_code("a@example.com", ip: "203.0.113.5").status).to eq(:sent)
+    end
+
+    it "does not count a refused code sent" do
+      10.times { |i| send_code("user#{i}@example.com") }
+      5.times { send_code("a@example.com") }
+      travel 10.minutes + 1.second
+      expect(Array.new(10) { |i| send_code("n#{i}@example.com").status }).to all(eq(:sent))
+    end
+
+    it "refuses a thirty-first code try in 10 minutes without checking or counting it" do
+      code = send_code.code
+      29.times { |i| try("000000", "user#{i}@example.com") }
+      travel 4.minutes
+      expect(try("000000", "user30@example.com").status).to eq(:invalid)
+      expect(try(code)).to have_attributes(status: :wait, wait_minutes: 6)
+      expect(LoginCode.sole.tries).to eq(0)
+      expect(failures.failed_count).to eq(0)
+      expect(try(code, ip: "203.0.113.5").status).to eq(:ok)
+    end
+
+    it "checks again once the first try is 10 minutes old" do
+      30.times { |i| try("000000", "user#{i}@example.com") }
+      travel 10.minutes + 1.second
+      expect(try(send_code.code).status).to eq(:ok)
+    end
+
+    it "counts a right code's try too" do
+      code = send_code.code
+      expect(try(code).status).to eq(:ok)
+      expect(LoginRequest.where(kind: LoginRequest::CODE_TRY).count).to eq(1)
+    end
+
+    it "reads the same for an email with an account and one without" do
+      User.create!(email_address: email)
+      30.times { |i| try("000000", "user#{i}@example.com") }
+      expect(try("000000", email)).to have_attributes(status: :wait, wait_minutes: 10)
+      expect(try("000000", "nobody@example.com")).to have_attributes(status: :wait, wait_minutes: 10)
+    end
+
+    it "keeps the address out of the counts' table" do
+      send_code
+      expect(LoginRequest.pluck(:key_digest)).to all(match(/\A\h{64}\z/))
+      expect(LoginRequest.pluck(:key_digest)).not_to include("198.51.100.1")
     end
   end
 end

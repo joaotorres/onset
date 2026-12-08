@@ -4,6 +4,7 @@
 class LoginRequest < ApplicationRecord
   WINDOW = 10.minutes
   CODE_SENT = "code_sent".freeze
+  CODE_TRY = "code_try".freeze
 
   scope :outside_window, -> { where(created_at: ...WINDOW.ago) }
 

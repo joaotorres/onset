@@ -14,6 +14,25 @@ module Authentication
 
   def current_user = Current.user
 
+  # The known-browser cookie's value (SPEC, Accounts, Login): `{"email", "id"}`, or nil for none.
+  def known_browser
+    value = cookies.encrypted[:known_browser]
+    value if value.is_a?(Hash) && value["email"].present? && value["id"].present?
+  end
+
+  # The id of this browser when it is a known browser for the email, else nil: a cookie for another email
+  # earns nothing.
+  def known_browser_id_for(email)
+    known_browser&.then { |cookie| cookie["id"] if cookie["email"] == email }
+  end
+
+  # Set at every login and renewed on each page a logged-in browser loads, for a year from then. The id stays
+  # with the browser whatever the email, and is random on the first login.
+  def write_known_browser_cookie(email)
+    id = known_browser&.dig("id") || SecureRandom.hex(16)
+    cookies.encrypted[:known_browser] = {value: {"email" => email, "id" => id}, expires: Session::LIFETIME.from_now, httponly: true, same_site: :lax}
+  end
+
   def resume_session
     session_id = cookies.signed[:session_id]
     return unless session_id
@@ -28,6 +47,7 @@ module Authentication
   def renew_session
     Current.session.touch
     write_session_cookie
+    write_known_browser_cookie(Current.user.email_address)
   end
 
   # Logs the User in on this browser. As the generator has it, the Rails session is not reset, here or at
@@ -36,6 +56,7 @@ module Authentication
   def start_new_session_for(user)
     Current.session = user.sessions.create!(ip_address: request.remote_ip, user_agent: request.user_agent.to_s.first(255))
     write_session_cookie
+    write_known_browser_cookie(user.email_address)
   end
 
   def terminate_session
