@@ -1,0 +1,18 @@
+<%# DESIGN v16, Components > Form page shell: one short task with a form, in a centred 448px box inside the
+    gutter wrapper (SPEC §8 Views & UX, Width). The nav row holds the wordmark, the way back to the landing,
+    and the settings button at the box's top-right corner: 16px from the top on a phone, 28px from 1024px.
+    Content is top-aligned, 40px under the nav row and 96px from 1024px, so an error under a field never
+    moves the heading. Rendered as a layout: render layout: "layouts/form_page" do ... end %>
+<main class="grow bg-gray-950 text-gray-50 light:bg-gray-50 light:text-gray-900">
+  <div class="px-5 pt-4 pb-6 sm:px-8 lg:px-10 lg:pt-7">
+    <div class="mx-auto max-w-md">
+      <nav class="flex h-11 items-center justify-between">
+        <%= link_to "Onset", root_path, class: "inline-flex h-11 items-center rounded-lg font-display text-[28px] font-extrabold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+        <%= render "layouts/settings" %>
+      </nav>
+      <div class="mt-10 lg:mt-24">
+        <%= yield %>
+      </div>
+    </div>
+  </div>
+</main>

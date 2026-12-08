@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -53,6 +53,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
     t.index ["code"], name: "index_games_on_code", unique: true
   end
 
+  create_table "login_codes", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "code_digest", null: false
+    t.string "link_token_digest"
+    t.string "return_to"
+    t.integer "tries", default: 0, null: false
+    t.datetime "expires_at", null: false
+    t.datetime "used_at"
+    t.datetime "replaced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_login_codes_on_email_address"
+    t.index ["link_token_digest"], name: "index_login_codes_on_link_token_digest", unique: true
+  end
+
+  create_table "login_failures", force: :cascade do |t|
+    t.string "key_digest", null: false
+    t.integer "failed_count", default: 0, null: false
+    t.datetime "last_failed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key_digest"], name: "index_login_failures_on_key_digest", unique: true
+  end
+
+  create_table "login_requests", force: :cascade do |t|
+    t.string "key_digest", null: false
+    t.string "kind", null: false
+    t.datetime "created_at", null: false
+    t.index ["key_digest", "kind", "created_at"], name: "index_login_requests_on_key_digest_and_kind_and_created_at"
+  end
+
   create_table "players", force: :cascade do |t|
     t.integer "game_id", null: false
     t.bigint "user_id"
@@ -73,7 +104,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_100000) do
     t.index ["session_token"], name: "index_players_on_session_token", unique: true
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "last_player_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+  end
+
   add_foreign_key "claims", "games"
   add_foreign_key "claims", "players"
   add_foreign_key "players", "games"
+  add_foreign_key "sessions", "users"
 end

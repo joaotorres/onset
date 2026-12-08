@@ -33,6 +33,11 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - SENTRY_DSN
+    # Mailtrap over SMTP, for the login email (jt-playbook MAIL.md).
+    - MAILTRAP_SMTP_HOST
+    - MAILTRAP_SMTP_PORT
+    - MAILTRAP_SMTP_USERNAME
+    - MAILTRAP_SMTP_PASSWORD
   clear:
     # jt_telemetry: the PostHog app property and the Sentry app tag.
     APP_NAME: onset
@@ -40,6 +45,10 @@ env:
     # Solid Queue runs inside Puma, so this one container is the whole app:
     # HTML, WebSockets and jobs (SPEC.md, Architecture).
     SOLID_QUEUE_IN_PUMA: true
+
+    # The From address of every email, set whole. Production does not boot
+    # without it (config/mail_from.rb).
+    MAIL_FROM: Onset <no-reply-onset@mail.joaotorr.es>
 
 # Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
 # "bin/kamal logs -r job" will tail logs from the first server in the job section.

@@ -1,0 +1,15 @@
+<%# DESIGN v16, Components > Email field and Login code field: a label, 8px, a 56px field with a 2px border
+    (gray-500 at rest, red with an error) and, with an error, its message 8px under the field. One error at
+    a time. Focus keeps the border and adds the focus outline.
+    name:, label:, value:, error: (nil for none), input: the field's own attributes, look: its text classes. %>
+<% id = "#{name}_field" %>
+<% error_id = "#{name}_error" %>
+<div class="flex flex-col gap-2">
+  <%= label_tag id, label, class: "text-sm font-semibold text-gray-300 light:text-gray-700" %>
+  <%= text_field_tag name, value, id: id, **input,
+        aria: error ? {invalid: true, describedby: error_id} : {},
+        class: "h-14 w-full rounded-xl border-2 bg-gray-900 px-4 text-gray-50 lg:bg-gray-950 light:bg-white light:text-gray-900 lg:light:bg-white focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 #{look} #{error ? "border-red-500 light:border-red-600" : "border-gray-500"}" %>
+  <% if error %>
+    <p id="<%= error_id %>" class="text-sm font-medium leading-5 text-red-400 light:text-red-700"><%= error %></p>
+  <% end %>
+</div>

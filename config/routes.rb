@@ -25,5 +25,11 @@ Rails.application.routes.draw do
   mount ActionCable.server => "/cable"
   get "clock" => "clocks#show"
   post "display_preferences" => "display_preferences#create"
+
+  get "login" => "logins#new"
+  post "login" => "logins#create"
+  get "login/code" => "login_codes#new", :as => :login_code
+  post "login/code" => "login_codes#create"
+  post "logout" => "logins#destroy"
   get "up" => "rails/health#show", :as => :rails_health_check
 end

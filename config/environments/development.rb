@@ -30,8 +30,10 @@ Rails.application.configure do
   # Change to :null_store to avoid any caching.
   config.cache_store = :memory_store
 
-  # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
+  # Mail goes to the Mailtrap Sandbox when the shell exports its MAILTRAP_SMTP_* (jt-playbook MAIL.md), never
+  # the live domain. Without them nothing is sent: the login email, code included, is in this log.
+  config.action_mailer.delivery_method = ENV["MAILTRAP_SMTP_HOST"].present? ? :smtp : :test
+  config.action_mailer.raise_delivery_errors = true
 
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false

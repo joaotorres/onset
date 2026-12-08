@@ -1,4 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  # The whole From address, from MAIL_FROM (jt-playbook MAIL.md).
+  default from: -> { Rails.configuration.x.mail_from }
   layout "mailer"
 end

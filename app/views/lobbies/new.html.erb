@@ -7,7 +7,7 @@
       <p class="max-w-lg text-base text-gray-300 lg:text-2xl light:text-gray-700">Set, played live in the room. Everyone plays on their own screen, and a big screen is optional.</p>
     </header>
 
-    <section class="order-2 flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:rounded-3xl lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-9 lg:gap-7 lg:light:border-gray-200 lg:light:bg-white">
+    <section class="order-2 flex flex-col gap-6 lg:relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:rounded-3xl lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-9 lg:gap-7 lg:light:border-gray-200 lg:light:bg-white">
       <%= form_with url: games_path, method: :post, class: "order-3 flex flex-col gap-3 lg:order-1" do %>
         <fieldset>
           <legend class="sr-only">Game mode</legend>
@@ -58,6 +58,8 @@
           <p id="room_code_error" class="text-sm text-red-400 light:text-red-700"><%= flash[:alert] %></p>
         <% end %>
       <% end %>
+
+      <%= render "lobbies/account_line" %>
     </section>
 
     <figure class="order-3 lg:@container flex items-center gap-4 lg:col-start-1 lg:row-start-2 lg:flex-col lg:items-start lg:gap-5">

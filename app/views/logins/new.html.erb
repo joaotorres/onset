@@ -1,0 +1,13 @@
+<% content_for :title, "Log in · Onset" %>
+<%# SPEC, Accounts, Screens, Email step; DESIGN v16, Screens > Login, email step. novalidate: a malformed
+    email gets its message from the page, never the browser's own bubble. %>
+<%= render layout: "layouts/form_page" do %>
+  <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Log in to Onset</h1>
+  <p class="mt-3 leading-normal text-gray-300 light:text-gray-700">Keep your stats across games. Playing never needs an account.</p>
+  <%= form_with url: login_path, method: :post, html: {novalidate: true}, class: "mt-8 flex flex-col gap-6" do %>
+    <%= hidden_field_tag :return_to, @return_to, id: nil %>
+    <%= render "layouts/form_field", name: :email, label: "Email", value: @email, error: @error,
+          input: {type: "email", autocomplete: "email"}, look: "text-lg" %>
+    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Send code</button>
+  <% end %>
+<% end %>

@@ -1,0 +1,61 @@
+require "rails_helper"
+
+# SPEC, Accounts: log in with an emailed code from the landing's account line, then log out.
+RSpec.describe "Login", type: :system do
+  include_context "telemetry"
+
+  it "logs in from the landing's account line and logs out, each event sent once" do
+    record_events
+    visit root_path
+    click_link "Log in to keep your stats"
+    expect(page).to have_css("h1", text: "Log in to Onset")
+
+    fill_in "Email", with: "Ada@Example.com"
+    click_button "Send code"
+    expect(page).to have_css("h1", text: "Check your email")
+    expect(page).to have_content("We sent a code to ada@example.com.")
+    expect(tracked_names).to eq(%w[login_code_requested])
+
+    # Six digits typed: the field waits for Log in.
+    fill_in "Login code", with: emailed_code
+    expect(page).to have_css("h1", text: "Check your email")
+    expect(page).to have_current_path(login_code_path)
+    click_button "Log in"
+
+    expect(page).to have_content("Logged in as ada@example.com")
+    expect(page).to have_current_path(root_path)
+    expect(tracked.last).to eq(["logged_in", {"method" => "code", "new_account" => true}])
+
+    click_button "Log out"
+    expect(page).to have_link("Log in to keep your stats")
+    expect(page).to have_no_content("ada@example.com")
+    expect(page).to have_current_path(root_path)
+    expect(tracked.last).to eq(["logged_out", {}])
+    expect(tracked_names).to eq(%w[login_code_requested logged_in logged_out])
+    expect(tracked.to_json).not_to include("ada")
+  end
+
+  it "shows each error under its field without the browser's own bubble, keeping what was typed" do
+    visit login_path
+    click_button "Send code"
+    expect(page).to have_css("#email_error", text: "Enter your email.")
+
+    fill_in "Email", with: "ada.lovelace"
+    click_button "Send code"
+    expect(page).to have_css("#email_error", text: "That doesn't look like an email.")
+    expect(page).to have_field("Email", with: "ada.lovelace")
+
+    fill_in "Email", with: "ada@example.com"
+    click_button "Send code"
+    expect(page).to have_css("h1", text: "Check your email")
+    typed = wrong_code
+    fill_in "Login code", with: typed
+    click_button "Log in"
+    expect(page).to have_css("#login_code_error", text: "That code didn't work. Check it, or get a new one.")
+    expect(page).to have_field("Login code", with: typed)
+
+    click_link "Use a different email"
+    expect(page).to have_css("h1", text: "Log in to Onset")
+    expect(page).to have_field("Email", with: "ada@example.com")
+  end
+end

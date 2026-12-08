@@ -1,6 +1,6 @@
 # 130: Log in with an emailed code
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: You can log in to Onset with a code sent to your email, from the main screen, and log out again.
 
 ## Request
 
@@ -80,3 +80,27 @@ Tests first: a model spec for the code and its limits (expiry, 5 tries, replacem
 ## Comments
 
 Design: v16 (design-entry 128, 435da1e) covers this ticket's screens.
+
+Before deploying this build: four Keychain items must exist on the deploying Mac, `onset-mailtrap-smtp-host`, `onset-mailtrap-smtp-port`, `onset-mailtrap-smtp-username` and `onset-mailtrap-smtp-password` (the password is Onset's own Mailtrap token, admin on `mail.joaotorr.es` only). Without them the deploy stops before it builds. After the deploy, one login email to Gmail is checked for spf, dkim and dmarc passing with `d=mail.joaotorr.es`. Both are in `docs/deploy.md`, Mail.
+
+Decided: the code step's sub-line ends at "It works for 10 minutes." and leaves out "You can also tap the link in the email.", because this ticket's email carries no link yet and the sentence would send the player looking for one. Instead of: the whole SPEC sentence now.
+
+Deferred: On the login code step, add "You can also tap the link in the email." after "It works for 10 minutes.", as SPEC Accounts, Screens, Code step has it, once the login email carries the login link (ticket 132)
+
+Decided: the first wait starts after the 10th failed code in a row (1 minute, then 5, 30 and 60 minutes after the 11th, 12th and 13th), the standard (AUTH.md, Guess limit across codes) and SPEC Accounts, Codes and limits. Instead of: the acceptance criterion's wording, which can be read as the wait starting one failure later.
+
+Decided: logging in and logging out leave the Rails session in place and drop only the email in progress, as Rails' generator does, because the login lives in its own signed cookie and a reset would change the CSRF token under a player screen open in another tab, whose every tap would then be refused (422). Instead of: resetting the Rails session at login and logout, as dishapp does.
+
+Decided: the session cookie and its `sessions` row are renewed on GET requests only, because SPEC says each page a logged-in browser loads, and a tap in play then writes no session row. Instead of: renewing on every request.
+
+Decided: Use a different email links to `/login?back=1`, and the email step reads the email and its return address from the Rails session, because an email in a URL would reach the logs and telemetry's page views. Instead of: `/login?email=...`.
+
+Decided: the code field posts as `login_code`, added to the filtered log parameters, because `code` is not filtered today and filtering it would hide every room code in the logs. Instead of: a field named `code`.
+
+Decided: the migration adds, beyond the SPEC §4 columns, a plain index on `login_codes.email_address`, and gives `login_requests` a `created_at` with no `updated_at`, because every code try looks the code up by email and SPEC §4 lists `created_at` alone for the requests. Instead of: no index, and both timestamps.
+
+Decided: the hourly cleanup also deletes a `login_failures` row that holds no failure once it is a day old, written into SPEC §12, because every email typed gets a row and a login leaves a cleared one, which nothing else would ever delete. Instead of: only rows 24 hours past a failure.
+
+Decided: in development with no `MAILTRAP_SMTP_HOST` exported no mail is sent and the login email, code included, is read from the development log. Instead of: failing every local login without the Sandbox settings.
+
+Note: headless Chrome on this Mac opens no window under 500px wide, so the system specs that resize to 375px, the existing ones included, measure a 500px window. The new login layout spec computes its phone box from the window it got.

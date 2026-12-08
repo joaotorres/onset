@@ -18,6 +18,8 @@ require "rails/test_unit/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+require_relative "mail_from"
+
 module Onset
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
@@ -35,5 +37,22 @@ module Onset
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # The From address, set whole (jt-playbook MAIL.md): production does not boot without it.
+    config.x.mail_from = MailFrom.resolve(ENV, production: Rails.env.production?)
+
+    # Mailtrap over SMTP, no provider gem (jt-playbook MAIL.md), one block for development and production so
+    # they cannot drift. Production's values come from the deploy's secrets (.kamal/secrets), development's
+    # from the shell's Sandbox exports.
+    config.action_mailer.smtp_settings = {
+      address: ENV["MAILTRAP_SMTP_HOST"],
+      port: ENV.fetch("MAILTRAP_SMTP_PORT", 587).to_i,
+      user_name: ENV["MAILTRAP_SMTP_USERNAME"],
+      password: ENV["MAILTRAP_SMTP_PASSWORD"],
+      authentication: :plain,
+      enable_starttls_auto: true,
+      open_timeout: 5,
+      read_timeout: 10
+    }
   end
 end

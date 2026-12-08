@@ -69,6 +69,36 @@ from a second, such as a phone. New cards appearing on the first device's
 screen when the second claims a Set confirm Action Cable works through the
 proxy.
 
+## Mail, before the first deploy with login
+
+The login email (SPEC.md, Accounts) goes out through Mailtrap over SMTP, on
+the sending domain every joaotorr.es app shares
+(~/Projects/jt-playbook/MAIL.md). `config/deploy.yml` sets `MAIL_FROM`, and
+production does not boot without it. There is no DNS work: the domain is
+already verified.
+
+1. **Create Onset's own Mailtrap token**, admin on `mail.joaotorr.es` only,
+   and add its row to the Credentials table in MAIL.md.
+
+2. **Store the four mail settings in the Keychain, once.** `.kamal/secrets`
+   reads them at deploy time, as it reads the other two. A deploy without
+   them fails before it builds. Each command prompts for the value.
+
+   ```
+   security add-generic-password -a "$USER" -s onset-mailtrap-smtp-host -w
+   security add-generic-password -a "$USER" -s onset-mailtrap-smtp-port -w
+   security add-generic-password -a "$USER" -s onset-mailtrap-smtp-username -w
+   security add-generic-password -a "$USER" -s onset-mailtrap-smtp-password -w
+   ```
+
+   The host, port and username are the ones MAIL.md's Delivery table gives.
+   The password is the token from step 1.
+
+3. **Check one email, once, after that deploy.** Log in at
+   https://onset.joaotorr.es/login with a Gmail address, open the email's
+   Show original and check that spf, dkim and dmarc each pass, with
+   `d=mail.joaotorr.es`.
+
 ## Redeploying
 
 ```

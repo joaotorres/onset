@@ -9,6 +9,9 @@ class ApplicationController < ActionController::Base
   # covers pages a before_action renders too.
   before_action :keep_out_of_search_results
 
+  # After the noindex header, so it stays first. Every page and action is open to a guest (SPEC, Accounts).
+  include Authentication
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
