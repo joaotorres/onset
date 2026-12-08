@@ -217,6 +217,7 @@ The tables behind Accounts (Accounts below says what each does). None is touched
 | `sessions` | `user_id` (indexed), `ip_address`, `user_agent` | One per login, from Rails 8's authentication generator. Its `updated_at` marks its last use |
 | `login_codes` | `email_address`, `code_digest`, `link_token_digest` (unique), `return_to`, `tries` (default 0), `expires_at`, `used_at` (nullable), `replaced_at` (nullable) | A code and its login link, sent together. Only digests are stored |
 | `login_failures` | `key_digest` (unique), `failed_count` (default 0), `last_failed_at` | The guess limit across codes (jt-playbook `AUTH.md`): read under a row lock, never the cache |
+| `login_requests` | `key_digest`, `kind` (`code_sent` or `code_try`), `created_at`; indexed on `(key_digest, kind, created_at)` | One row per code sent and per code tried, keyed by a digest of the email, of the email and a known browser's id, or of the IP address: the 10-minute counts of Codes and limits, kept in the database as dishapp keeps them, never the cache, so a count cannot fail open |
 | `game_results` | `user_id` (indexed), `mode`, `hide_scores`, `deck_levels`, `player_count`, `bot_count`, `sets_found`, `won` (boolean), `tied` (boolean), `fastest_claim_ms` (integer, nullable), `finished_at` | One logged-in player's result in one finished game, written when the room ends (Accounts, Stats). It holds nothing about the other players |
 
 ---
@@ -282,7 +283,7 @@ The landing's and join page's forms (`POST /games`, `POST /games/:code/players`,
 
 - **Room creation** (`POST /games`): 10 a minute per IP, the landing back with "Too many new games. Try again in a minute."
 - **Joining** (`POST /games/:code/players` and `POST /games/:code/players/continue`, one count): 20 a minute per IP, the join page back with "Too many join attempts. Try again in a minute."
-- **Login** (`POST /login`, `POST /login/code`, `POST /login/link/:token`): the per-email, known-browser and per-IP limits of jt-playbook `AUTH.md`, in 10-minute windows, not this minute's (Accounts, Codes and limits)
+- **Login** (`POST /login`, `POST /login/code`, `POST /login/link/:token`): the per-email, known-browser and per-IP limits of jt-playbook `AUTH.md`, in 10-minute windows, not this minute's, counted in the database (`login_requests` and `login_failures`, §4), not the cache store (Accounts, Codes and limits). Over a limit, the page comes back with its wait, not a `429`
 - **A player's in-game actions** (ticket 60; the paths below are under `/games/:code`), each counted per player, by the `player_token` cookie, never by IP: the players at one table share one Wi-Fi address, so a count by IP would refuse a whole table for one fast player. A request with no player cookie, refused anyway (`403` or `404`), is counted by IP.
   - **Claims**: SET!, card picks and Submit (`POST /claims`, `PATCH /claims/:id`, `POST /claims/:id/submit`), one count across the three, **180 a minute**. Picks are sent one at a time (§11), so even a player tapping 8 times a second through a whole 15-second claim sends 120; normal play is about 5 a claim. A player picking fast is therefore never refused mid-claim, where a refused pick would leave the server judging older picks at expiry
   - **Ready** (`POST /ready`, I'm ready and Play again): 30 a minute
@@ -553,7 +554,7 @@ QR codes: dark modules on a white tile. Inverted codes fail on some phone camera
 ## Shared: 12. Background Jobs
 
 - **`CleanupIdleGamesJob`** — runs hourly via `recurring.yml`. Deletes Games with `updated_at < 24.hours.ago` (every gameplay action goes through `Game#update!`). Cascades to Players and Claims, never to Users or their `game_results` (Accounts, Stats).
-- **`CleanupLoginRecordsJob`** — runs hourly via `recurring.yml` (Accounts). Deletes login codes past their `expires_at`, `login_failures` whose last failure is 24 hours old (they read as zero by then, `AUTH.md`) and sessions unused for a year.
+- **`CleanupLoginRecordsJob`** — runs hourly via `recurring.yml` (Accounts). Deletes login codes past their `expires_at`, `login_requests` older than 10 minutes, `login_failures` whose last failure is 24 hours old (they read as zero by then, `AUTH.md`) and sessions unused for a year.
 - **`ExpireClaimJob`** — enqueued with `wait: Game::CLAIM_TIMEOUT` when a claim is acquired. The fallback for a claim never submitted (§11): if it is still the room's current claim (§6 Key invariants), judge the picks it holds: `correct`, `wrong` or `expired` with fewer than three. Clear the lock, broadcast. A submitted claim is already resolved, so the job no-ops.
 - **`ExpireNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a No-Set is called. If still active, draw 3 cards, ending the game when they empty the deck (§2 Round flow, Game end), clear the call, broadcast.
 - **`UnblockNoSetJob`** — enqueued with `wait: Game::NO_SET_TIMEOUT` when a call is refused. Broadcasts so the No Set pill and the big screen band return to idle; the block itself is enforced by `no_set_refused_at` at call time.

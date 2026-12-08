@@ -1,6 +1,6 @@
 # 128: Accounts v1.5: email code login, claim profile and stats
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
 Priority: normal
@@ -100,3 +100,7 @@ Decided: §17's note that `Game` has no `started_at` column now names `Game#star
 Decided: the request's split is five tickets, in build order: log in with an emailed code, with the per-email limits (the email and code steps, the email, sessions, log out, the landing account line, mail); known browsers and the per-IP limits; the login link; claim profile on the join page and at login; and stats. Each runs end to end on its own, and the per-email guess limit comes with the first, so no deployable state lets a code be guessed without waits. Instead of: one ticket, or the login and its limits apart.
 
 Decided: the security review the request asks for is an acceptance criterion of the login link's ticket (the `security-review` skill on its diff, findings fixed or filed), and every child carries `Security: yes`, so the owner reviews each before it builds. Instead of: leaving the review to the deploy's review alone.
+
+Decided: additive schema, one more table: `login_requests` (key_digest, kind, created_at, index on key_digest, kind and created_at), one row per code sent or tried, keyed by email, email and known browser, or IP, written into SPEC §4 Account tables, §5 Rate limits and §12, because the per-email, known-browser and per-IP 10-minute counts need a store that cannot fail open, as dishapp keeps them. Instead of: counts in the cache store, which fails open.
+
+Split into 130, 131, 132, 133, 134.
