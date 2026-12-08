@@ -68,3 +68,7 @@ Decided: /login/link/:token is declared in redact_paths, because its path carrie
 Deferred: Let a logged-in player delete their account and its stats from the stats page. Filed as 129.
 
 Decided: deleting an account is left out of this ticket and filed as its own request, because the request does not ask for it and it touches every account table. Instead of: building it here.
+
+Decided: the join page boards (`Join`, `JoinTh`, `l-join-*`) are left as drawn, not redrawn from the code, because what changed since (tickets 46, 54, 90) is the v7 colors the design system already gives and server logic, apart from the account line and Continue this brief adds; the brief says the code is the truth for the rest. Instead of: redrawing them first.
+
+Decided: the landing boards are left as drawn, the new account boards starting from `deck-landing-d-light` and `deck-landing-p-dark`, which match the code as built since tickets 109 and 110; the account line sits under the actions card, outside what changed. Instead of: redrawing the landing boards first.
