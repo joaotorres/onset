@@ -3,11 +3,13 @@
 Status: needs-triage
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Accounts
 Model:
+Security: yes
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -86,3 +88,15 @@ Design proposes: the email form takes `novalidate`, so a malformed email shows "
 Design proposes: the code field does not submit on its sixth digit; the player presses Log in, so a mistyped code can be fixed first.
 
 Decided: design entry v16 changes existing rules in `docs/design-system.md` as the brief asked: the phone landing no longer fits the first screen (v14 gave 660px of 667px; with the account line it is 724px for a guest and 744px logged in, the page grows and the footer follows), Screens > Settings button placement gains the form pages' place in the nav row, the v15 link rule extends to Log out as a button drawn in the link role, and Components > layouts/_byline_footer and Settings button name the form pages, because the brief asked for the account line under the actions card and allowed the phone landing to grow (SPEC §8 Byline footer, Where). Instead of: asking before changing them.
+
+Design checked: design entry v16 (435da1e, design-entry 128), committed after this ticket was filed, covers every screen it needs: the form page shell, the email and code steps, the login link page, stats, and the landing and join page account lines with Continue as NAME. Gate 2 passes.
+
+Decided: the six Design proposes are taken as drawn and written into SPEC Accounts (Screens, Stats): the "Onset" wordmark in each form page's nav row links to `/` with no Back link, the labels "Email" and "Login code", "None yet" for Fastest claim with no correct Set, a wait keeps the typed code, the email form takes `novalidate`, and the code field never submits itself on the sixth digit, because each fills a gap SPEC left open without changing what it says, and the wordmark link matches How to play. Instead of: a Back link, or the browser's own email bubble.
+
+Decided: the login link's Log in counts toward the per-IP try limit while staying exempt from the wrong-code waits, written into SPEC Accounts, Codes and limits, because §5 Rate limits already lists `POST /login/link/:token` under the login limits and a script trying tokens should be bounded. Instead of: exempting the link from every limit.
+
+Decided: §17's note that `Game` has no `started_at` column now names `Game#started_at` and says the `duration_seconds` event does not read it yet, because §4 adds that column for stats and the old sentence contradicted it. Instead of: leaving the stale sentence.
+
+Decided: the request's split is five tickets, in build order: log in with an emailed code, with the per-email limits (the email and code steps, the email, sessions, log out, the landing account line, mail); known browsers and the per-IP limits; the login link; claim profile on the join page and at login; and stats. Each runs end to end on its own, and the per-email guess limit comes with the first, so no deployable state lets a code be guessed without waits. Instead of: one ticket, or the login and its limits apart.
+
+Decided: the security review the request asks for is an acceptance criterion of the login link's ticket (the `security-review` skill on its diff, findings fixed or filed), and every child carries `Security: yes`, so the owner reviews each before it builds. Instead of: leaving the review to the deploy's review alone.

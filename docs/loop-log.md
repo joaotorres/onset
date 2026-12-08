@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-08  triage 128: design pass v16 checked, six Design proposes and the link's per-IP count written into SPEC Accounts, Split: yes. Next: split into children.
 - 2026-12-08  design-entry 128: v16, nine boards added, 6 Design proposes, no questions or conflicts, one Decided line. Next: triage 128.
 - 2026-12-08  design-brief 128: brief 20261208-128 against v15, nine boards (login steps, stats, landing and join page account lines); 129 held for it, over the 6-board round. Next: draw.
 - 2026-12-08  request 129: delete your account and its stats, deferred from 128, visual. Next: design brief.
