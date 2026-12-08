@@ -65,6 +65,6 @@ Decided: telemetry events login_code_requested, logged_in (method code or link, 
 
 Decided: /login/link/:token is declared in redact_paths, because its path carries a secret (CLAUDE.md shared conventions). Instead of: relying on the token being single-use.
 
-Deferred: Let a logged-in player delete their account and its stats from the stats page
+Deferred: Let a logged-in player delete their account and its stats from the stats page. Filed as 129.
 
 Decided: deleting an account is left out of this ticket and filed as its own request, because the request does not ask for it and it touches every account table. Instead of: building it here.
