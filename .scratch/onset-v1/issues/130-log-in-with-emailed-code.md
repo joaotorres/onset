@@ -85,7 +85,7 @@ Before deploying this build: four Keychain items must exist on the deploying Mac
 
 Decided: the code step's sub-line ends at "It works for 10 minutes." and leaves out "You can also tap the link in the email.", because this ticket's email carries no link yet and the sentence would send the player looking for one. Instead of: the whole SPEC sentence now.
 
-Deferred: On the login code step, add "You can also tap the link in the email." after "It works for 10 minutes.", as SPEC Accounts, Screens, Code step has it, once the login email carries the login link (ticket 132)
+Deferred: On the login code step, add "You can also tap the link in the email." after "It works for 10 minutes.", as SPEC Accounts, Screens, Code step has it, once the login email carries the login link (ticket 132). Filed as 135.
 
 Decided: the first wait starts after the 10th failed code in a row (1 minute, then 5, 30 and 60 minutes after the 11th, 12th and 13th), the standard (AUTH.md, Guess limit across codes) and SPEC Accounts, Codes and limits. Instead of: the acceptance criterion's wording, which can be read as the wait starting one failure later.
 

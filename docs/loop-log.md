@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-08  request 135: code step mentions the login link, deferred from 130, behavioural. Next: triage.
 - 2026-12-08  build 130: done, login by emailed code with its per-email limits, sessions, log out, the landing's account line and mail config, bin/test-all and standardrb green, nine Decided lines, one Deferred (the code step's link sentence), four Keychain items needed before deploy. Next: file the deferred follow-up, then build 131.
 - 2026-12-08  triage 129: still waits for the design pass; SPEC Accounts, Deleting an account written from the owner's answer (a confirm page, no code), eight Decided lines, Blocked by 134. Next: design brief.
 - 2026-12-08  triage 128: split into 130 to 134 (code login, known browsers and per-IP limits, login link, claim profile, stats), all ready-for-agent and Security: yes; login_requests added to SPEC §4. Next: build 130 after the owner's security review.
