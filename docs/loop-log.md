@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  log: context cap, chain run handed to a headless bin/auto --unattended after review 20261209-182212. Next: headless run.
 - 2026-12-09  request 145: account name and preferred colors asked at first login, prefilled on join, visual. Next: triage, then design brief.
 - 2026-12-09  quick review: 20261209-182212, no ticket built, a27a85d's HEAD session renewal fits SPEC but is untested, no pending decisions, one minor follow-up on 130, suite green. Next: file the held follow-up.
 - 2026-12-09  request 144: your stats page gets a way back and the width of the other screens, visual. Next: design brief.
