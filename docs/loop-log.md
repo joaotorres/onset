@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  triage 137: ready, SPEC §17 Privacy and §13 name the log redaction and the accepted kamal-proxy gap, six Decided lines. Next: build.
 - 2026-12-09  request 140: login spec helpers in one home, deferred from 133 (review 20261208-221001), behavioural, held. Next: held for spare allowance.
 - 2026-12-09  request 139: account build tidy-ups, deferred from 133 (review 20261208-221001), behavioural, held. Next: held for spare allowance.
 - 2026-12-09  request 138: continue as name hides join-only refusals, deferred from 133 (review 20261208-221001), behavioural. Next: triage.
