@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  triage 143: ready, no spec change, both settings menu segmented controls sized to their labels per DESIGN v17, four Decided lines. Next: build.
 - 2026-12-09  triage 129: ready, SPEC §10's red row takes Delete account and Deleting an account takes the notice's role and the cleared login in progress, blocked by 144, five Decided lines. Next: build after 144.
 - 2026-12-09  design-entry 129, 143, 144, 145: v17, six boards added and SettingsMenu changed, three Design proposes, one conflict (red Delete account button against SPEC §10) settled by the owner for triage to write. Next: triage 129, 143, 144, 145.
 - 2026-12-09  design-brief 129, 143, 144, 145: brief 20261209-129-143-144-145 against v16, six boards (stats at 1280 and 375, name and colors, delete confirm, the landing's deleted notice, the SettingsMenu component), 129's held line removed. Next: draw.
