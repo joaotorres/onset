@@ -2,6 +2,8 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  request 144: your stats page gets a way back and the width of the other screens, visual. Next: design brief.
+- 2026-12-09  request 143: settings menu theme options get side space, visual. Next: design brief.
 - 2026-12-09  deploy deploy-20261209-1805: 130, 131, 132, 133, 134, 135, 137, 138 deployed. Next: new requests.
 - 2026-12-09  request 142: spec claim profile says messages, not refusals, deferred from 138 (review 20261208-225330), behavioural, held. Next: held for spare allowance.
 - 2026-12-09  request 141: login link log filter tightened, deferred from 137 (review 20261208-225330), behavioural, held. Next: held for spare allowance.
