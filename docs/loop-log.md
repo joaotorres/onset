@@ -2,6 +2,11 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  request 140: login spec helpers in one home, deferred from 133 (review 20261208-221001), behavioural, held. Next: held for spare allowance.
+- 2026-12-09  request 139: account build tidy-ups, deferred from 133 (review 20261208-221001), behavioural, held. Next: held for spare allowance.
+- 2026-12-09  request 138: continue as name hides join-only refusals, deferred from 133 (review 20261208-221001), behavioural. Next: triage.
+- 2026-12-09  request 137: login link token kept out of the logs, deferred from 132 (review 20261208-221001), behavioural. Next: triage.
+- 2026-12-09  request 136: session renews on page loads only, deferred from 130 (review 20261208-221001), behavioural, held. Next: held for spare allowance.
 - 2026-12-08  quick review 20261208-221001: no pending decisions, Deferred on 132 (login token in the request log) and 133 (room full above Continue), three minor on 133 and 130. Next: file and build the follow-ups.
 - 2026-12-08  copy pass: 3 fixed, 0 flagged, Changelog lines of 131, 132 and 133; screen text is SPEC's wording. Next: quick review.
 - 2026-12-09  build 135: done, code step sub-line gains "You can also tap the link in the email.". Next: review.
