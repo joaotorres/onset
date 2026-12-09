@@ -15,11 +15,11 @@ An optional shared display of a game, such as a TV or laptop the whole table can
 _Avoid_: Board, TV, host screen
 
 **Content page**:
-A page people read rather than play on, held in the 944px content box with its prose capped at 65ch. Today only How to play.
+A page people read rather than play on, held in the 944px content box with its prose capped at 65ch. Today How to play and the stats page.
 _Avoid_: Static page, info page
 
 **Form page**:
-A page for one short task with a form, held in a 448px box: the login steps, the login link page, stats and the delete account page.
+A page for one short task with a form, held in a 448px box: the login steps, the login link page and the delete account page.
 _Avoid_: Auth page, account page
 
 **Account**:
