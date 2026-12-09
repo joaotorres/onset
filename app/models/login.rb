@@ -6,8 +6,8 @@ module Login
   CODES_PER_EMAIL = 3
 
   # :sent with the code to mail, :ok with the return address stored with the code, :invalid, or :wait.
-  Result = Data.define(:status, :code, :return_to, :wait_seconds) do
-    def initialize(status:, code: nil, return_to: nil, wait_seconds: 0) = super
+  Result = Data.define(:status, :code, :link_token, :return_to, :email, :wait_seconds) do
+    def initialize(status:, code: nil, link_token: nil, return_to: nil, email: nil, wait_seconds: 0) = super
 
     # Rounded up, so "Try again in 1 minute" never shows with time still to wait.
     def wait_minutes = (wait_seconds / 60.0).ceil
@@ -34,7 +34,36 @@ module Login
 
       LoginRequest.record(own, LoginRequest::CODE_SENT)
       LoginRequest.record(ip_key, LoginRequest::CODE_SENT)
-      Result.new(status: :sent, code: LoginCode.issue(email, return_to: return_to))
+      issued = LoginCode.issue(email, return_to: return_to)
+      Result.new(status: :sent, code: issued.code, link_token: issued.link_token)
+    end
+  end
+
+  # Presses of a login link's Log in. Only the address's try limit applies: the link is exempt from the
+  # wrong-code waits, since it cannot be guessed, and every press counts as a try for the address, a token no
+  # code carries included, so a script trying tokens is bounded. The block gets the code's email and returns the id
+  # of this browser when it is a known browser for it, else nil. :ok carries the email and return address, and
+  # clears the failures in a row as a login by code does; :invalid is any link that no longer works.
+  def self.try_link(token:, ip:)
+    ip_key = LoginKey.ip(ip)
+    row = LoginCode.for_link(token)
+    keys = [ip_key]
+    if row
+      browser = yield(row.email_address)
+      keys += [own_key(row.email_address, browser), LoginKey.email(row.email_address)]
+    end
+
+    LoginFailure.transaction do
+      rows = lock_all(*keys)
+      wait = LoginRequest.wait_left(ip_key, LoginRequest::CODE_TRY, TRIES_PER_IP)
+      next Result.new(status: :wait, wait_seconds: wait) if wait.positive?
+
+      LoginRequest.record(ip_key, LoginRequest::CODE_TRY)
+      login_code = LoginCode.redeem_link(token)
+      next Result.new(status: :invalid) unless login_code
+
+      keys.drop(1).each { |key| rows.fetch(key).cleared! }
+      Result.new(status: :ok, email: login_code.email_address, return_to: login_code.return_to)
     end
   end
 

@@ -41,6 +41,10 @@ module Onset
     # The From address, set whole (jt-playbook MAIL.md): production does not boot without it.
     config.x.mail_from = MailFrom.resolve(ENV, production: Rails.env.production?)
 
+    # The login link's path carries a secret token: telemetry gets `/login/link/:token` (jt-telemetry README,
+    # Secrets in paths; SPEC §17, Privacy).
+    config.jt_telemetry.redact_paths = ["/login/link/:token"]
+
     # Mailtrap over SMTP, no provider gem (jt-playbook MAIL.md), one block for development and production so
     # they cannot drift. Production's values come from the deploy's secrets (.kamal/secrets), development's
     # from the shell's Sandbox exports.

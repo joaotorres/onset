@@ -7,6 +7,11 @@ module LoginSteps
   # The code of the last login email, read from its subject as a player would.
   def emailed_code = login_emails.last.subject[/\A\d{6}/]
 
+  # The login link line of the last login email: the whole URL, and its path as a request takes it.
+  def emailed_link = login_emails.last.body.to_s[%r{^Or log in on this device: (\S+)$}, 1]
+
+  def emailed_link_path = URI(emailed_link).path
+
   # A 6-digit code that is not the one given.
   def wrong_code(code = emailed_code) = (code == "000000") ? "000001" : "000000"
 end

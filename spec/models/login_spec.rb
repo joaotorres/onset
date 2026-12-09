@@ -28,7 +28,16 @@ RSpec.describe Login do
       row = LoginCode.sole
       expect(row.attributes.values.map(&:to_s)).not_to include(code)
       expect(row.code_digest).to be_present
-      expect(row.link_token_digest).to be_nil
+      expect(row.link_token_digest).to be_present
+    end
+
+    it "carries a long random link token, kept only as a digest and replaced with the code" do
+      result = send_code
+      expect(result.link_token.length).to be >= 40
+      expect(LoginCode.sole.link_token_digest).to eq(LoginKey.link(result.link_token))
+      expect(LoginCode.sole.attributes.values.map(&:to_s)).not_to include(result.link_token)
+      expect(send_code.link_token).not_to eq(result.link_token)
+      expect(LoginCode.for_link(result.link_token)).to be_nil
     end
 
     it "logs in once, handing back its return address" do

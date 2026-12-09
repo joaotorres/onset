@@ -30,6 +30,8 @@ Rails.application.routes.draw do
   post "login" => "logins#create"
   get "login/code" => "login_codes#new", :as => :login_code
   post "login/code" => "login_codes#create"
+  get "login/link/:token" => "login_links#show", :as => :login_link
+  post "login/link/:token" => "login_links#create"
   post "logout" => "logins#destroy"
   get "up" => "rails/health#show", :as => :rails_health_check
 end

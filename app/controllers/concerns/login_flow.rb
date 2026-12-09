@@ -31,6 +31,19 @@ module LoginFlow
 
   def login_return_to = login_in_progress&.dig("return_to")
 
+  # The code or the link was right: the email's account, made now and silently when it has none, is logged in
+  # on this browser, and the email in progress ends. `method` is "code" or "link", for `logged_in`.
+  def log_in(email, return_to, method:)
+    user = User.find_by(email_address: email)
+    new_account = user.nil?
+    user ||= User.create_or_find_by!(email_address: email)
+
+    start_new_session_for(user)
+    session.delete(:login)
+    track_event "logged_in", method: method, new_account: new_account
+    redirect_to ReturnAddress.safe(return_to), status: :see_other
+  end
+
   # The same words for any email and any limit (SPEC, Accounts, Codes and limits, Over a limit).
   def wait_text(minutes) = "Try again in #{helpers.pluralize(minutes, "minute")}"
 end

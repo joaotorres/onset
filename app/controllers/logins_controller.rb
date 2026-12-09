@@ -26,7 +26,7 @@ class LoginsController < ApplicationController
     return refuse(wait_text(result.wait_minutes)) if result.status == :wait
 
     # Sent before the response, never queued: a queued mail would keep the code in the jobs table.
-    LoginMailer.code(email, result.code).deliver_now
+    LoginMailer.code(email, result.code, result.link_token).deliver_now
     hold_login_email(email, @return_to)
     track_event "login_code_requested"
     redirect_to login_code_path, status: :see_other

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  build 132: done, login link in the email with its page, single use, exempt from wrong-code waits, `redact_paths` declared, security review by hand noted. Next: review.
 - 2026-12-08  build 131: done, known-browser cookie with its own login counts and per-IP limits for codes sent and tries. Next: review.
 - 2026-12-08  triage 135: ready, no spec change, Blocked by 132, four Decided lines. Next: build after 132.
 - 2026-12-08  request 135: code step mentions the login link, deferred from 130, behavioural. Next: triage.

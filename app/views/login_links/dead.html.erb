@@ -1,0 +1,9 @@
+<% content_for :title, "Log in · Onset" %>
+<%# DESIGN v16, Screens > Login link page, expired state: one look for a link that expired, was used, was
+    replaced or never existed. No email and no Log in button, so the page tells a stranger nothing. %>
+<%= render layout: "layouts/form_page" do %>
+  <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Log in to Onset</h1>
+  <div role="alert" class="mt-6 rounded-xl border border-red-700 bg-red-950 px-3.5 py-3 text-[0.9375rem] font-medium text-red-200 light:border-red-600 light:bg-red-50 light:text-red-800">This login link has expired or was already used.</div>
+  <%= link_to "Get a new code", login_path,
+        class: "mt-2 inline-flex h-11 items-center rounded-lg font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+<% end %>

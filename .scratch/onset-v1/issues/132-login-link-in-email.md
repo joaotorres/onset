@@ -1,6 +1,6 @@
 # 132: Log in by the link in the login email
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 131
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: The login email carries a link that logs in the browser that opens it and presses Log in.
 
 ## Request
 
@@ -61,3 +61,13 @@ Tests first: a request spec for GET signing nobody in, POST logging in once, the
 ## Comments
 
 Design: v16 (design-entry 128, 435da1e) covers the login link page and its expired state.
+
+Decided: a dead link answers 410 on GET and POST alike, because the ticket asks for one status for every case and 410 says "gone" without separating the cases. Instead of: 404 or 422.
+
+Decided: the per-IP try limit shows as the wait in the base error box above Log in, on the link page with status 422 and the link kept usable, because the ticket says the POST "comes back with the wait" and the design drew no wait state (SPEC Screens and design-system updated, derived). Instead of: the dead-link page, which would burn a valid link's meaning.
+
+Decided: the link page sends `Referrer-Policy: no-referrer` and `Cache-Control: no-store`, because the token is in its address and the byline footer links off-site. Instead of: relying on the browser default.
+
+Decided: the link is exempt from the code's 5 tries as well as the wrong-code waits, because a 256-bit token cannot be guessed; every press still counts toward the per-IP try limit, unknown tokens included. Instead of: counting it against the code's tries.
+
+Security review (build diff): the `security-review` skill could not run, since its diff command needs `origin/HEAD` and this repo has no remote. I reviewed the diff by hand instead. Token is 256 random bits, kept only as an HMAC digest under a unique index. GET consumes nothing, so a mail scanner cannot use the link up. POST is CSRF-protected and its single use is one conditional UPDATE under the failure-row locks, so two presses cannot both win. Every dead case renders one page and one status with no email. The mailed URL comes from the configured host, never the request's Host header. The return address goes through `ReturnAddress.safe`. Telemetry gets `/login/link/:token` through `redact_paths`. Finding left, not fixed: Rails' request log line still prints the path with the token, which is a single-use link good for 10 minutes and stored nowhere but those logs; the param is filtered but the path is not. No change made, as it is not a user-noticeable request.

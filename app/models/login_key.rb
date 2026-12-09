@@ -12,6 +12,10 @@ module LoginKey
 
   def self.code(email, code) = digest("code:#{email}:#{code}")
 
+  # The login link's token, as `login_codes.link_token_digest` keeps it. Unlike a 6-digit code, the token is 256
+  # random bits, so no email goes into its digest: a link is found by its token alone.
+  def self.link(token) = digest("link:#{token}")
+
   def self.digest(value) = OpenSSL::HMAC.hexdigest("SHA256", secret, value)
 
   def self.secret = @secret ||= Rails.application.key_generator.generate_key("login keys", 32)

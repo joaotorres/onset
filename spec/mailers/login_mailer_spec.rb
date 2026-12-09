@@ -1,8 +1,8 @@
 require "rails_helper"
 
-# SPEC, Accounts, The email. The "Or log in on this device" line comes with the login link.
+# SPEC, Accounts, The email.
 RSpec.describe LoginMailer do
-  subject(:mail) { described_class.code("ada@example.com", "042917") }
+  subject(:mail) { described_class.code("ada@example.com", "042917", "tok_en-123") }
 
   it "puts the code first in the subject" do
     expect(mail.subject).to eq("042917 is your Onset login code")
@@ -22,6 +22,7 @@ RSpec.describe LoginMailer do
     expect(mail.body.to_s.lines.map(&:strip).reject(&:empty?)).to eq([
       "042917",
       "It works for 10 minutes.",
+      "Or log in on this device: http://example.com/login/link/tok_en-123",
       "If you didn't ask for this, you can ignore this email."
     ])
   end

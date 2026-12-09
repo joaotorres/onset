@@ -665,7 +665,7 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 
 ### Login link page (ticket 128)
 
-- `/login/link/:token`: "Log in to Onset", "as EMAIL" (the email in primary weight 600, wrapping anywhere) as the sub-line, then **Log in** 32px under it. No wait state
+- `/login/link/:token`: "Log in to Onset", "as EMAIL" (the email in primary weight 600, wrapping anywhere) as the sub-line, then **Log in** 32px under it. Over the per-IP try limit (built in ticket 132, derived): the wait ("Try again in 6 minutes") in the same base error box, 24px under the sub-line, above the button, which stays
 - Expired, used, replaced or unknown, one look for every case: the heading stays, "This login link has expired or was already used." in the base error box 24px under it (`red-950`, `red-700` border, `red-200` text dark; `red-50`, `red-600` border, `red-800` text light; 15px weight 500), then **Get a new code** as the inline text link 8px under the box. No email, no Log in button
 - Board `acct-login-link-p-light` (375×727, light, default, the expired state in both themes in a callout)
 
