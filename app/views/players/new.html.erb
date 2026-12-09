@@ -6,6 +6,8 @@
 
     <% base_errors = [flash[:alert], *@player.errors.full_messages_for(:base), *@player.errors.full_messages_for(:session_token)].compact %>
     <% base_errors << "This room is full" if full? %>
+    <%# SPEC, Accounts, Claim profile: over Continue only the join rate limit's wait shows, the rest refuse a new join. %>
+    <% base_errors = base_errors.select { |message| message == PlayersController::RATE_LIMIT_MESSAGE } if existing_player %>
     <% if base_errors.uniq.any? %>
       <div role="alert" class="mt-6 rounded-xl border border-red-700 bg-red-950 px-3.5 py-3 text-[0.9375rem] font-medium text-red-200 light:border-red-600 light:bg-red-50 light:text-red-800"><%= base_errors.uniq.to_sentence %></div>
     <% end %>

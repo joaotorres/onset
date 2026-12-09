@@ -125,6 +125,36 @@ RSpec.describe "Claim profile", type: :request do
       expect(response).to redirect_to(game_controller_path(game.code))
     end
 
+    it "shows no join refusal over Continue in a full room" do
+      (1...8).each { |i| create_player(game, name: "P#{i}") }
+      second_browser
+      join_page
+      expect(continue_button).to be_present
+      expect(response.body).not_to include("This room is full")
+      expect(doc.at_css("[role=alert]")).to be_nil
+    end
+
+    it "shows no started-game alert over Continue" do
+      # The race: a late join is refused with the alert, then the User's other browser joins before the page loads.
+      reset!
+      log_in("bob@example.com")
+      game.update_columns(status: Game.statuses.fetch("playing"))
+      post game_players_path(game.code), params: {player: {name: "Late", color: presets[1]}}
+      expect(flash[:alert]).to eq("This game has already started.")
+      create_player(game, name: "Bob", color: presets[1], user_id: User.find_by!(email_address: "bob@example.com").id)
+      follow_redirect!
+      expect(continue_button).to be_present
+      expect(doc.at_css("[role=alert]")).to be_nil
+    end
+
+    it "keeps a full room's message for a guest" do
+      (1...8).each { |i| create_player(game, name: "P#{i}") }
+      reset!
+      join_page
+      expect(doc.at_css("[role=alert]").text).to include("This room is full")
+      expect(doc.at_css("input[type=submit][value=Join]")["disabled"]).to be_present
+    end
+
     it "gives the join page back to a guest, changing nothing" do
       reset!
       expect { post continue_game_players_path(game.code) }.not_to change(Player, :count)
@@ -150,6 +180,15 @@ RSpec.describe "Claim profile", type: :request do
         post continue_game_players_path(game.code)
         expect(response).to have_http_status(:too_many_requests)
         expect(response.body).to include("Try again in a minute.")
+      end
+
+      it "shows only the rate limit's message over Continue in a full room" do
+        (1...8).each { |i| create_player(game, name: "P#{i}") }
+        second_browser
+        21.times { post continue_game_players_path(game.code) }
+        expect(response).to have_http_status(:too_many_requests)
+        expect(continue_button).to be_present
+        expect(doc.at_css("[role=alert]").text.squish).to eq("Too many join attempts. Try again in a minute.")
       end
     end
   end

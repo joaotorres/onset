@@ -1,13 +1,13 @@
 # 138: Continue as NAME hides join-only refusals
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accounts
 Model:
 Effort:
-Changelog:
+Changelog: A room's join page no longer shows "This room is full" or other join refusals above Continue, which still works.
 
 ## Request
 

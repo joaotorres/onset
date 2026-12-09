@@ -2,10 +2,11 @@ class PlayersController < ApplicationController
   before_action :set_game
   before_action :set_color_owners, :set_free_colors, only: [:new, :join, :create, :continue]
   helper_method :full?, :existing_player
+  RATE_LIMIT_MESSAGE = "Too many join attempts. Try again in a minute."
   # SPEC §5, Rate limits: Continue counts with joins, one limit.
   rate_limit to: 20, within: 1.minute, only: [:create, :continue], with: -> {
     @player = fresh_player
-    flash.now[:alert] = "Too many join attempts. Try again in a minute."
+    flash.now[:alert] = RATE_LIMIT_MESSAGE
     render :new, status: :too_many_requests
   }
 
