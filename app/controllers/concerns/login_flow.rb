@@ -39,6 +39,7 @@ module LoginFlow
     user ||= User.create_or_find_by!(email_address: email)
 
     start_new_session_for(user)
+    Player.claim_for(user, cookies.encrypted[:player_token])
     session.delete(:login)
     track_event "logged_in", method: method, new_account: new_account
     redirect_to ReturnAddress.safe(return_to), status: :see_other

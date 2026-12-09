@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -100,6 +100,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_090000) do
     t.integer "bot_timer", default: 0, null: false
     t.index "game_id, LOWER(name)", name: "index_players_on_game_id_and_lower_name", unique: true
     t.index ["game_id", "color"], name: "index_players_on_game_id_and_color", unique: true
+    t.index ["game_id", "user_id"], name: "index_players_on_game_id_and_user_id", unique: true, where: "user_id IS NOT NULL"
     t.index ["game_id"], name: "index_players_on_game_id"
     t.index ["session_token"], name: "index_players_on_session_token", unique: true
   end

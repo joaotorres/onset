@@ -1,36 +1,53 @@
 class PlayersController < ApplicationController
   before_action :set_game
-  before_action :set_color_owners, :set_free_colors, only: [:new, :join, :create]
-  helper_method :full?
-  rate_limit to: 20, within: 1.minute, only: :create, with: -> {
-    @player = Player.new(color: first_free_color)
+  before_action :set_color_owners, :set_free_colors, only: [:new, :join, :create, :continue]
+  helper_method :full?, :existing_player
+  # SPEC §5, Rate limits: Continue counts with joins, one limit.
+  rate_limit to: 20, within: 1.minute, only: [:create, :continue], with: -> {
+    @player = fresh_player
     flash.now[:alert] = "Too many join attempts. Try again in a minute."
     render :new, status: :too_many_requests
   }
 
   def join
-    @player = Player.new(color: first_free_color)
+    @player = fresh_player
     render :new
   end
 
   def new
-    @player = Player.new(color: first_free_color)
+    @player = fresh_player
+  end
+
+  # SPEC, Accounts, Claim profile: this browser takes the Player its User already has in the room, in any
+  # status. It adds no player, so the cap and the late-join block do not apply. Anyone else gets the join page.
+  def continue
+    player = existing_player
+    return refuse_with_join_page unless player
+
+    cookies.encrypted[:player_token] = {value: player.session_token, httponly: true, same_site: :lax}
+    redirect_to game_controller_path(@game.code), status: :see_other
   end
 
   def create
+    return refuse_with_join_page if existing_player
+
     unless @game.waiting?
       redirect_to join_game_players_path(@game.code), alert: "This game has already started." and return
     end
 
     @player = @game.players.build(player_params)
+    @player.user_id = current_user&.id
     if save_player
-      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
+      current_user&.update!(last_player_name: @player.name)      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
       # sees the add-bot row; the bots route still checks the cookie.
       @game.update!(host_player_id: @player.id) if host?(@game)
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
       track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels)
       redirect_to game_controller_path(@game.code)
     else
+      # The User's own join from another browser may have committed a moment ago (the unique user index).
+      return refuse_with_join_page if existing_player
+
       # Another join may have committed since the before_action loaded them.
       set_color_owners
       set_free_colors
@@ -40,6 +57,21 @@ class PlayersController < ApplicationController
   end
 
   private
+
+  # The name comes prefilled from the logged-in User's last one (SPEC, Accounts, Where an account shows).
+  def fresh_player = Player.new(color: first_free_color, name: current_user&.last_player_name)
+
+  # The Player the logged-in User already has in this room: one account is one player in a room (SPEC §4).
+  # Never memoized: a join at the same moment can add it.
+  def existing_player
+    @game.players.find_by(user_id: current_user.id) if current_user
+  end
+
+  # The join page back, which shows Continue when the User is in the room, and changes nothing.
+  def refuse_with_join_page
+    @player = fresh_player
+    render :new, status: :unprocessable_content
+  end
 
   # A join that loses the race at the (game_id, color) or (game_id, lower(name))
   # index: the winner is committed now, so the validations name what is taken.

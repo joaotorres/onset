@@ -10,6 +10,16 @@
       <div role="alert" class="mt-6 rounded-xl border border-red-700 bg-red-950 px-3.5 py-3 text-[0.9375rem] font-medium text-red-200 light:border-red-600 light:bg-red-50 light:text-red-800"><%= base_errors.uniq.to_sentence %></div>
     <% end %>
 
+    <% if existing_player %>
+      <%# SPEC, Accounts, Claim profile; DESIGN v16, Screens > Join page, Continue: in place of the whole form, at the foot. %>
+      <div class="mt-10 flex-1 flex flex-col">
+        <div class="mt-auto flex flex-col">
+          <p class="text-center text-[1.0625rem] font-medium">You're in this room as <span class="font-semibold text-white light:text-gray-900"><%= existing_player.name %></span></p>
+          <%= button_to "Continue as #{existing_player.name}", continue_game_players_path(@game.code), class: "mt-4 h-14 w-full cursor-pointer rounded-2xl bg-blue-600 px-4 text-white hover:bg-blue-500 active:scale-95 transition font-display text-[1.375rem] font-bold truncate", form: {class: "contents"} %>
+          <%= render "players/account_line", class: "mt-2" %>
+        </div>
+      </div>
+    <% else %>
     <%= form_with model: [@game, @player], url: game_players_path(@game.code), class: "mt-10 flex-1 flex flex-col gap-8" do |f| %>
       <% name_errors = @player.errors.full_messages_for(:name) %>
       <div>
@@ -62,7 +72,9 @@
         <% if host?(@game) %>
           <%= link_to "Use this screen as the big screen instead", game_path(@game.code), class: "self-center px-1 py-1.5 text-[0.9375rem] text-blue-300 underline underline-offset-3 hover:text-blue-200 light:text-blue-700 light:hover:text-blue-800" %>
         <% end %>
+        <%= render "players/account_line", class: "-mt-1.5" %>
       </div>
+    <% end %>
     <% end %>
   </div>
 </main>

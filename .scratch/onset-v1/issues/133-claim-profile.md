@@ -1,6 +1,6 @@
 # 133: Claim profile: join logged in, Continue as NAME, claim at login
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 130
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Log in on the join page to count a game in your stats, continue as your player from a second browser, and logging in keeps the player you already joined with.
 
 ## Request
 
@@ -58,3 +58,11 @@ Tests first: a request spec for the logged-in join, the second-Player refusal, C
 ## Comments
 
 Design: v16 (design-entry 128, 435da1e) covers the join page account lines and the Continue page.
+
+Decided: the join page answers 422 when a join or a Continue is refused (a second Player for the User, Continue from a guest or a User with no Player there), because a Turbo form needs a non-2xx render to show it. Instead of: 200.
+
+Decided: no `jtTrack` event for Continue, because neither the ticket nor SPEC §17 lists one. Instead of: inventing a `player_continued` event.
+
+Decided: the migration adds only the partial unique index `index_players_on_game_id_and_user_id` on `players (game_id, user_id)` where `user_id IS NOT NULL`, because the ticket's scope names it and SPEC §4 specifies it; no table or column added.
+
+Security note: the claim at login (`Player.claim_for`) takes only the guest person Player named by this browser's encrypted `player_token`, never a bot or another User's Player, and skips callbacks so no broadcast carries anything.

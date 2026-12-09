@@ -129,7 +129,7 @@ RSpec.describe "Sessions", type: :request do
 
     it "shows nothing of the account" do
       log_in
-      [how_to_play_path, game_path(game.code), join_game_players_path(game.code)].each do |path|
+      [how_to_play_path, game_path(game.code)].each do |path|
         get path
         expect(response).to have_http_status(:ok)
         expect(response.body).not_to include("ada@example.com"), path

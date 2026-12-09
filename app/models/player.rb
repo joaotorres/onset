@@ -35,6 +35,20 @@ class Player < ApplicationRecord
     end
   end
 
+  # SPEC, Accounts, Claim profile (At login): the guest Player a browser's `player_token` names, a person with
+  # no user_id, becomes the User's, silently, unless the User already has a Player in that room. Only that one
+  # Player. Skips callbacks: nothing on any screen changes.
+  def self.claim_for(user, session_token)
+    return if session_token.blank?
+
+    guest = where(session_token: session_token, user_id: nil, bot_level: nil).take
+    return unless guest && !where(game_id: guest.game_id, user_id: user.id).exists?
+
+    guest.update_column(:user_id, user.id)
+  rescue ActiveRecord::RecordNotUnique
+    nil # the User joined that room from another browser a moment ago
+  end
+
   def bot? = bot_level.present?
 
   # A bot is never active, so every vote that counts active players counts people only (SPEC §2 Edge cases).

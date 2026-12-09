@@ -10,7 +10,10 @@ Rails.application.routes.draw do
       post :ready
     end
     resources :players, only: [:new, :create] do
-      collection { get :join }
+      collection do
+        get :join
+        post :continue
+      end
     end
     resources :bots, only: [:create, :destroy]
     resource :controller, only: [:show], controller: "controllers"
