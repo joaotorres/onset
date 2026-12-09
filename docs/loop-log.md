@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  build 137: done, login link token filtered from Rails request lines and Thruster log off, tests and standardrb green, security reviewed by hand. Next: build 138.
 - 2026-12-09  triage 138: ready, SPEC Claim profile and Join page say the box over Continue shows only the join rate limit's wait, three Decided lines. Next: build.
 - 2026-12-09  triage 137: ready, SPEC §17 Privacy and §13 name the log redaction and the accepted kamal-proxy gap, six Decided lines. Next: build.
 - 2026-12-09  request 140: login spec helpers in one home, deferred from 133 (review 20261208-221001), behavioural, held. Next: held for spare allowance.

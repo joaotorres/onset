@@ -1,6 +1,6 @@
 # 137: Login link token kept out of the logs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Behind the scenes: your login link's secret no longer appears in the server's logs.
 
 ## Request
 
@@ -74,3 +74,5 @@ Decided: kamal-proxy's request log keeps the token, recorded as a known gap in S
 Decided: SPEC §17 Privacy and §13 name the log redaction and `LOG_REQUESTS`, because the triage answer adds a known gap the spec should hold. Instead of: no spec change.
 
 Decided: Priority high, Model fable, Security yes, because the build touches a login token's handling. Instead of: normal priority and the default model.
+
+Security review: the `security-review` skill could not run (no `origin/HEAD`), so the diff was reviewed by hand. The filter prepends to `ActionDispatch::Request#filtered_path` only, anchored at the path start, touches no controller, route or token code; Rails' "Started" lines for GET and POST, live and dead tokens, now read `/login/link/[FILTERED]`, and `LOG_REQUESTS: false` turns off Thruster's raw-path log. The kamal-proxy gap stays as accepted.

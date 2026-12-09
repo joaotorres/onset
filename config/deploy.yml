@@ -46,6 +46,11 @@ env:
     # HTML, WebSockets and jobs (SPEC.md, Architecture).
     SOLID_QUEUE_IN_PUMA: true
 
+    # Thruster logs each request with its raw path and cannot filter it, so the
+    # login link's token would reach the logs. Rails' own request log, which
+    # redacts it (config/initializers/login_link_path_filter.rb), is the one.
+    LOG_REQUESTS: false
+
     # The From address of every email, set whole. Production does not boot
     # without it (config/mail_from.rb).
     MAIL_FROM: Onset <no-reply-onset@mail.joaotorr.es>
