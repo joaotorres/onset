@@ -1,6 +1,6 @@
 # 138: Continue as NAME hides join-only refusals
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

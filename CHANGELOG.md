@@ -2,6 +2,17 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-09, deploy-20261209-1805
+
+- You can log in to Onset with a code sent to your email, from the main screen, and log out again. (130)
+- Your own browser keeps logging in even when strangers type wrong codes for your email. Each IP address is limited to 10 codes sent and 30 code tries in 10 minutes. (131)
+- The login email has a link too: open it and press Log in to log in on that browser. (132)
+- On the join page you can log in to count the game in your stats or continue as your player from a second browser, and logging in keeps the player you already joined with. (133)
+- Logged in, you can see your games played, sets found, win rate and fastest claim on your stats page. (134)
+- The login code screen now tells you that you can also tap the link in the email. (135)
+- A room's join page no longer shows "This room is full" or other messages that only stop a new join above Continue as NAME, which still works. (138)
+- Behind the scenes: your login link's secret no longer appears in the server's logs. (137)
+
 ## 2026-12-04, deploy-20261204-1632
 
 - Once a game ends, a "Back to the main screen" link takes you to the main screen from the big screen and from every player's phone, under Play again (under the "Ready" line once a player has voted). Long names on the winners' podium are cut with an ellipsis, and the big screen's ended spacing is a little tighter on wide windows. (123)

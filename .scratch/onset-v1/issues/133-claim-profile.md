@@ -1,6 +1,6 @@
 # 133: Claim profile: join logged in, Continue as NAME, claim at login
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 130
 Priority: normal

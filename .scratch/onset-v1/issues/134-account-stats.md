@@ -1,6 +1,6 @@
 # 134: Your stats: games played, sets found, win rate, fastest claim
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 133
 Priority: normal

@@ -1,6 +1,6 @@
 # 135: Code step mentions the login link
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 132
 Priority: low

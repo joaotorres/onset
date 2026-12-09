@@ -1,6 +1,6 @@
 # 130: Log in with an emailed code
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

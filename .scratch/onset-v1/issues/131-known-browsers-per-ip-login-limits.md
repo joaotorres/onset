@@ -1,6 +1,6 @@
 # 131: Known browsers and per-IP login limits
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 130
 Priority: normal

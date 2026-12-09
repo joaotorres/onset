@@ -1,6 +1,6 @@
 # 132: Log in by the link in the login email
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 131
 Priority: normal

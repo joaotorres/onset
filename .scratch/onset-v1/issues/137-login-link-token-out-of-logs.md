@@ -1,6 +1,6 @@
 # 137: Login link token kept out of the logs
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high
