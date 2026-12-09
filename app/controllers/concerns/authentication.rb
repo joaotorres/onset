@@ -40,7 +40,7 @@ module Authentication
     Current.session = Session.active.find_by(id: session_id)
     return cookies.delete(:session_id) unless Current.session
 
-    renew_session if request.get?
+    renew_session if request.get? || request.head?
   end
 
   # A page load, never a game action: a tap in play writes no session row.
