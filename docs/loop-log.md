@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  triage 144: ready, no further spec change, the stats page a 944px content page with How to play's nav row and Back to `/` per DESIGN v17, five Decided lines. Next: build.
 - 2026-12-09  triage 143: ready, no spec change, both settings menu segmented controls sized to their labels per DESIGN v17, four Decided lines. Next: build.
 - 2026-12-09  triage 129: ready, SPEC §10's red row takes Delete account and Deleting an account takes the notice's role and the cleared login in progress, blocked by 144, five Decided lines. Next: build after 144.
 - 2026-12-09  design-entry 129, 143, 144, 145: v17, six boards added and SettingsMenu changed, three Design proposes, one conflict (red Delete account button against SPEC §10) settled by the owner for triage to write. Next: triage 129, 143, 144, 145.
