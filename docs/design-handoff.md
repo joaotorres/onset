@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v16, 2026-12-08 (return in `.scratch/onset-v1/design/20261208-128/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14), the `back-*` boards (v15) and the `acct-*` boards (v16), which are self-contained. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v17, 2026-12-09 (return in `.scratch/onset-v1/design/20261209-129-143-144-145/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14), the `back-*` boards (v15), the `acct-*` boards (v16) and the `me-*` boards (v17), which are self-contained, but `me-settings-theme`, which imports SettingsMenu. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Where the design tool's work lives and what it was last given.
 | Player screen, play, claiming with Submit, every layout | 37 | play-p8-, play-p3-, play-l- and play-c- each with -claim0, -claiming, -claim2, -claim3, -submitted (PlayPortrait, PlayLandscape, PlayComputer states claiming0, claiming2, claiming3, submitted) | built |
 | Foundations: light theme sheet, card colors sheet | 40, 41 | LightSheet, CardColorsSheet | built |
 | Foundations: dark contrast sheet | 46 | DarkSheet | built |
-| Settings menu, landing and join page | 40, 41 | SettingsMenu, s-landing-p-dark, -p-dark-open, -p-light-open, s-landing-d-dark, -d-dark-open, -d-light-open, s-join-dark-open, s-join-light-open | built |
+| Settings menu, landing and join page | 40, 41 | SettingsMenu (changed for 143, below), s-landing-p-dark, -p-dark-open, -p-light-open, s-landing-d-dark, -d-dark-open, -d-light-open, s-join-dark-open, s-join-light-open | built |
 | Settings menu, player screen | 40, 41 | s-waiting-p-dark-open, s-waiting-p-light-open, s-play-p-dark, -p-dark-open, -p-light-open, -p-picked-light, -p-picked-cb, s-gameover-p-dark, s-play-l-dark, s-play-c-dark, -c-dark-open, -c-light-open | built |
 | Settings menu, big screen | 40, 41 | s-big-dark, s-big-dark-open, s-big-light-open | built |
 | Landing and join page, light | 40, 41 | l-landing-p, l-landing-p-notfound, LandingTh, l-landing-d-quick, JoinTh, l-join-creator, -taken, -started, -full | built |
@@ -57,7 +57,12 @@ Where the design tool's work lives and what it was last given.
 | Deck levels: player screen, play, portrait (the line at all three levels and layouts in a callout), landscape and computer | 110 | deck-play-p8-dark, deck-play-l-light, deck-play-c-dark | built |
 | Leaving after the game: big screen, Ended at 1920 (the link at rest, hovered and focused in both themes in a callout) and at 1280×720 with a wrapped headline | 123 | back-big-ended-1920-dark, back-big-ended-720-light | built |
 | Leaving after the game: player screen, Game over, portrait, landscape (voted) and computer | 123 | back-over-p-dark, back-over-l-light, back-over-c-dark | built |
-| Accounts: login steps and the login link page (each field's states, the expired link, in both themes in callouts) | 128 | acct-login-email-p-dark, acct-login-code-d-light, acct-login-link-p-light | exploring |
-| Accounts: stats, with numbers and empty (the tiles at 448px with no correct Set yet in a callout) | 128 | acct-stats-p-dark, acct-stats-empty-d-light | exploring |
-| Accounts: landing account line, desktop logged in and phone guest (the guest line and a long email in a callout) | 128 | acct-landing-d-dark, acct-landing-p-light | exploring |
-| Accounts: join page account line and Continue as NAME (the guest line and the creating browser in a callout) | 128 | acct-join-p-dark, acct-join-continue-p-light | exploring |
+| Accounts: login steps and the login link page (each field's states, the expired link, in both themes in callouts) | 128 (130, 132) | acct-login-email-p-dark, acct-login-code-d-light, acct-login-link-p-light | built |
+| Accounts: stats as the 448px form page, with numbers and empty (the tiles at 448px with no correct Set yet in a callout); superseded by the me-stats boards | 128 (134) | acct-stats-p-dark, acct-stats-empty-d-light | built |
+| Accounts: landing account line, desktop logged in and phone guest (the guest line and a long email in a callout) | 128 (130) | acct-landing-d-dark, acct-landing-p-light | built |
+| Accounts: join page account line and Continue as NAME (the guest line and the creating browser in a callout) | 128 (133) | acct-join-p-dark, acct-join-continue-p-light | built |
+| Account pages: stats as a content page, desktop with numbers and three color dots, phone empty with no name (Back, the links and Log out focused, a long email and one dot in callouts) | 144, 145, 129 | me-stats-d-dark, me-stats-p-light | exploring |
+| Account pages: name and colors, phone (three marked, empty, the name error, the base error box and swatch focus in both themes in a callout) | 145 | me-name-p-dark | exploring |
+| Account pages: delete account confirm, phone (dark and both controls focused in a callout) | 129 | me-delete-p-light | exploring |
+| Account pages: landing after deleting, phone, whole page (the light notice and its desktop place in a callout) | 129 | me-landing-deleted-p-dark | exploring |
+| Settings menu: segments sized to their labels (the SettingsMenu component changed in place; each Theme option and focus in both themes, and the menu at 375 and 320 wide) | 143 | SettingsMenu, me-settings-theme | exploring |

@@ -46,3 +46,9 @@ Decided: a guest Player claimed at this login fills the step's name and its colo
 Decided: a `name_and_colors_saved` event (`first_time`, `color_count`, never the name or colors) riding the flash, no rate limit of its own, a not-logged-in GET to `/login?return_to=/account/edit` and PATCH to `/login` changing nothing, as Delete account does. Instead of: no event, or a limit of its own.
 
 Decided: briefed in 20261209-129-143-144-145 with no join page board, because the prefilled name and the preferred color's selected swatch are drawn as the join page draws them today; the stats boards `acct-stats-p-dark` and `acct-stats-empty-d-light` are left as drawn (built by ticket 134 as drawn) and the new `me-stats-*` boards carry the name and color dots. Instead of: a join page board, or redrawing the stats boards first.
+
+Design proposes: with three colors marked, the unmarked swatches take `aria-disabled="true"`, so a screen reader announces them as unavailable, and the hint already says why; they look the same as at rest and do nothing when tapped.
+
+Design proposes: each swatch is a checkbox whose accessible name carries its preference while marked ("Color 4, preference 1"), the `color-preferences` controller updating the names as the numbers move up; unmarked it reads "Color 4", as the join page and the stats page's dots name the colors.
+
+Decided: design entry v17 changes v16's "all four form pages fit the first screen" as the request asked: the name and colors page is the one form page that may pass 375×667 (684px, a 17px scroll, Save still on the first screen), because SPEC's heading, sub-line and hint wrap to two lines each at 335px. Instead of: shortening the hint or the heading, SPEC's words.
