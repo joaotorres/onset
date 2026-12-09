@@ -121,4 +121,4 @@ Decided: Priority normal, Feature Accounts, Model fable and Security yes, becaus
 
 Decided: the join page's own swatches, which have no accessible name today, are left for a request of their own, because this ticket draws no join page board and names only the new swatches and dots. Instead of: renaming them here.
 
-Deferred: name the join page's color swatches for screen readers, "Color 1" to "Color 8" by preset order as the name and colors page names them, and a taken one "Color N, taken by NAME"
+Deferred: name the join page's color swatches for screen readers, "Color 1" to "Color 8" by preset order as the name and colors page names them, and a taken one "Color N, taken by NAME". Filed as 147.
