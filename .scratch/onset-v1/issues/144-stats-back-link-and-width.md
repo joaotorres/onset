@@ -36,3 +36,5 @@ Decided: the stats page becomes a content page in How to play's 944px box, becau
 Decided: the delete account page (129) stays a 448px form page, because it is one short confirm task. Instead of: moving it with stats.
 
 Decided: Back sends no event, because it is plain navigation and How to play's Back sends none. Instead of: a new `stats_back` event in §17.
+
+Decided: briefed in 20261209-129-143-144-145; the stats boards `acct-stats-p-dark` and `acct-stats-empty-d-light` are left as drawn, not redrawn from the code, because ticket 134 built them as drawn (the view matches DESIGN v16, Screens > Stats) and the brief draws the page anew on new `me-stats-*` boards, the code being the truth for the built page. Instead of: redrawing them first, which would ask about their `exploring` mark.

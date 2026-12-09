@@ -44,3 +44,5 @@ Decided: changing them later is the stats page's name, color dots and **Change n
 Decided: a guest Player claimed at this login fills the step's name and its color comes marked first, because that is the name and color the player just chose. Instead of: an empty form.
 
 Decided: a `name_and_colors_saved` event (`first_time`, `color_count`, never the name or colors) riding the flash, no rate limit of its own, a not-logged-in GET to `/login?return_to=/account/edit` and PATCH to `/login` changing nothing, as Delete account does. Instead of: no event, or a limit of its own.
+
+Decided: briefed in 20261209-129-143-144-145 with no join page board, because the prefilled name and the preferred color's selected swatch are drawn as the join page draws them today; the stats boards `acct-stats-p-dark` and `acct-stats-empty-d-light` are left as drawn (built by ticket 134 as drawn) and the new `me-stats-*` boards carry the name and color dots. Instead of: a join page board, or redrawing the stats boards first.

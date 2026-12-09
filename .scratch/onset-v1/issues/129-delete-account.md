@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261208-128
 Blocked by: 134
 Priority: normal
 Feature: Accounts
@@ -38,3 +37,7 @@ Decided: no migration, because deletion only removes rows and nulls `players.use
 Decided: Blocked by 134, which builds the stats page this link sits on, and so 130 and 133 before it. Model: fable and Security: yes, because the build deletes sessions and cookies and decides who can delete an account. Instead of: no model or security flag.
 
 Design waits: no design pass covers this ticket yet. Checked `docs/design-system.md` through 435da1e (design-entry 128: v16), which draws the stats page with Log out at its foot but no Delete account link and no confirm page. The next design round needs both: the quieter link under Log out, and the confirm page with its danger button and Keep my account link.
+
+Decided: briefed in 20261209-129-143-144-145 with 143, 144 and 145, the held line removed since brief 20261208-128 has returned, on six boards: the stats page at 1280 and 375, the name and colors page, the delete confirm page, the landing's deleted notice and the SettingsMenu component, with the desktop name and colors and delete pages derived from the form page shell. Instead of: a board per page per width, over the 6-board round.
+
+Decided: the stats boards `acct-stats-p-dark` and `acct-stats-empty-d-light` are left as drawn, not redrawn from the code, because ticket 134 built them as drawn (the view matches DESIGN v16, Screens > Stats) and this brief draws the page anew on new `me-stats-*` boards; the brief says the code is the truth for the built page. Instead of: redrawing them first, which would ask about their `exploring` mark.
