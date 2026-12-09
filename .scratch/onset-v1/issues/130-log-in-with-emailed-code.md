@@ -104,3 +104,7 @@ Decided: the hourly cleanup also deletes a `login_failures` row that holds no fa
 Decided: in development with no `MAILTRAP_SMTP_HOST` exported no mail is sent and the login email, code included, is read from the development log. Instead of: failing every local login without the Sandbox settings.
 
 Note: headless Chrome on this Mac opens no window under 500px wide, so the system specs that resize to 375px, the existing ones included, measure a 500px window. The new login layout spec computes its phone box from the window it got.
+
+Deferred (minor): a logged-in browser renews its session on every GET, not only on each page it loads as SPEC Accounts, Login says: `resume_session` in `app/controllers/concerns/authentication.rb` checks `request.get?`, so the `/clock` fetches each page makes (and any other GET a page fetches behind the scenes) each write the `sessions` row and both cookies again. Renewal runs on page loads only, and a spec shows a background GET writes nothing.
+
+Decided: left out of 130 and filed as a follow-up by quick review 20261208-221001, because the session lasts as SPEC says and only the extra writes are wrong. Instead of: reopening 130.

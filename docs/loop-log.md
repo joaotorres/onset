@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-08  quick review 20261208-221001: no pending decisions, Deferred on 132 (login token in the request log) and 133 (room full above Continue), three minor on 133 and 130. Next: file and build the follow-ups.
 - 2026-12-08  copy pass: 3 fixed, 0 flagged, Changelog lines of 131, 132 and 133; screen text is SPEC's wording. Next: quick review.
 - 2026-12-09  build 135: done, code step sub-line gains "You can also tap the link in the email.". Next: review.
 - 2026-12-09  build 134: done, game_results written when a room ends and at login into an ended room, /stats with the four numbers and empty panel, Your stats link on the landing. Next: review.
