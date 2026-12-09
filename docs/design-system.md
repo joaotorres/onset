@@ -645,7 +645,7 @@ ERB partials, no component library.
 ### Name line
 - Name line (v17, ticket 145, stats): 24px under the email, `flex-wrap`, at least 28px tall
   - The name: 20px, line-height 28px, weight 700, primary text. With no name, "No name yet": 20px, weight 600, secondary text (`gray-400` 7.94:1 on `gray-950`, `gray-600` 7.23:1 on `gray-50`)
-  - The preferred colors after it, 12px on: 14px dots (the player color, full), 6px apart, in their order, an `<ol aria-label="Preferred colors">`, each dot `role="img"` named as the join page names its swatches ("Color 6"). No colors: no dots and no gap
+  - The preferred colors after it, 12px on: 14px dots (the player color, full), 6px apart, in their order, an `<ol aria-label="Preferred colors">`, each dot `role="img"` named by its place in the preset order as the name and colors page names its swatches ("Color 6"). No colors: no dots and no gap
   - It wraps, so a 20-character name and three dots fit at 335px
   - Boards `me-stats-d-dark` (Ada, three dots), `me-stats-p-light` ("No name yet"; a name with one dot in a callout)
 ### Delete account link
@@ -654,9 +654,9 @@ ERB partials, no component library.
 ### Preference swatch grid
 - Preference swatch grid (v17, ticket 145, the name and colors page): the fieldset "Preferred colors", `aria-describedby` to its hint
   - Legend "Preferred colors": 14px, weight 600, body text. The hint 4px under it: "Tap up to 3, in order. In a room you get the first one still free.", 14px, line-height 20px, muted text (`muted` `#7C8390` dark, `gray-500` light, both on the page). The grid 12px under the hint
-  - The join page's 4×2 grid: 56px tall swatches, radius 12, 12px gaps, each preset at full color (the same under both card colors settings). Each swatch is a visually hidden checkbox (`preferred_colors[]`) in its label
+  - The join page's 4×2 grid: 56px tall swatches, radius 12, 12px gaps, each preset at full color (the same under both card colors settings). Each swatch is a visually hidden checkbox in its label, named "Color 1" to "Color 8" by its place in the preset order and, while marked, "Color 4, preference 1" (SPEC Accounts, Name and colors). The checkbox sends nothing: the `color-preferences` controller's hidden `preferred_colors[]` fields carry the tap order
   - Marked: the join page's selected ring (3px page-colored gap, then a 3px ring: white dark, `gray-900` light) and, in place of the ✓, its number 1, 2 or 3 centred in a 24px round badge (Shared: Themes (v6), Preference swatch, marked), display face 14px weight 700. The badge keeps the number legible on every preset, which a white ✓ with a shadow is not on yellow
-  - Unmarked: the preset alone. With three marked, the unmarked ones look exactly as at rest (Shared: Rules added in v17)
+  - Unmarked: the preset alone. With three marked, the unmarked ones look exactly as at rest (Shared: Rules added in v17) and take `aria-disabled="true"`
   - Keyboard focus: the focus outline, 2px `blue-500` at 2px offset, on any swatch; on a marked one it lies inside the ring
   - Board `me-name-p-dark` (one marked; three marked, none marked and focus on an unmarked and a marked swatch, in both themes, in a callout)
 ### Landing notice

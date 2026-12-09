@@ -1,11 +1,12 @@
 # 145: Account name and preferred colors
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
-Blocked by:
-Priority:
-Feature:
-Model:
+Blocked by: 144
+Priority: normal
+Feature: Accounts
+Model: fable
+Security: yes
 Effort:
 Changelog:
 
@@ -18,6 +19,59 @@ Seen on the join page while logged in (screenshot `/Users/joaotorres/Screenshots
 The colors are an order of preference: when another player in the room already has the first, the second is picked, then the third, then the first free color as today.
 
 This reverses ticket 128's decision that a first login creates the account silently with no sign-up step (SPEC Accounts). Accounts made before this ship have no name or colors yet; how they get them is for triage. The name and colors are presumably changeable later, from the stats page or elsewhere; also for triage.
+
+## Spec references
+
+- SPEC Accounts, Name and colors (all of it: what is kept, when it is asked, the page, changing them later, who sees it)
+- SPEC Accounts, Login (first bullet: a login whose User has no name goes to the page first)
+- SPEC Accounts, Where an account shows (Join page); Claim profile (Joining logged in, At login); Stats (What the page shows); Telemetry
+- SPEC §4 Account tables (`users.preferred_colors`, `last_player_name` as the account's name); §5 Routes (`GET /account/edit`, `PATCH /account`, the login POSTs)
+- SPEC §8 Join page (the second paragraph: the selected color from the preferred colors, the race re-render); §8 Views & UX, Width (a form page); §8 Byline footer, Where
+- SPEC §17 Custom events (`name_and_colors_saved`)
+- DESIGN v17: Screens > Name and colors, Stats; Components > Form page shell (Save, the base error box above a form, the inline text link), Your name field, Preference swatch grid, Name line, Stimulus controllers; Shared: Themes (v6), Preference swatch, marked; Shared: Rules added in v17. Boards `me-name-p-dark`, `me-stats-d-dark`, `me-stats-p-light`
+
+## Scope
+
+- **Migration**: one additive migration, `users.preferred_colors` (json, not null, default `[]`). `User` validates it: an array of 0 to 3 distinct members of `Player::PRESET_COLORS`; the account's name (`last_player_name`) under a Player's name rules (present, at most 20) when saved from the page
+- **Login**: the shared log-in step of the login flow (code and link alike) sends a User whose `last_player_name` is blank to `/account/edit?return_to=<the login's return address>` instead of the return address; a User with a name goes straight on as today. The `logged_in` event still rides the flash to whichever page comes next
+- **The page**: a new accounts controller (ticket 129 adds `GET /account/delete` and `DELETE /account` to the same one; whichever builds first creates it), `edit` and `update`, a form page in the form page shell. Not logged in: `GET` goes to `/login?return_to=/account/edit`, `PATCH` changes nothing and goes to `/login`. The return address goes through `ReturnAddress.safe`; none given, or one on `/account/edit` itself, reads as `/stats`
+- **Prefill**: the name from `last_player_name` and the marks from `preferred_colors`. While the User has no name, the Player the browser's `player_token` cookie names, when it is this User's, fills the name and its color comes marked 1 (the guest claimed at this login)
+- **The swatches**: a `color-preferences` Stimulus controller over the 8 swatches as SPEC and DESIGN draw them: tap order, numbers 1 to 3, take out and move up, nothing with 3 marked, the accessible names and `aria-disabled` as SPEC Accounts, Name and colors says, and the hidden `preferred_colors[]` fields in tap order. The checkboxes carry no form name. The server renders the hidden fields for the stored order, so a Save with no change keeps it; a Save with none marked stores `[]`
+- **Save**: stores the name and the colors, tracks `name_and_colors_saved` (`first_time`: the User had no name before this save; `color_count`), and redirects to the return address. A name error re-renders with the join page's name messages under the field; colors that are not 0 to 3 different player colors re-render with "Pick up to 3 different colors." in the base error box and save nothing, the name included
+- **Join page**: the color a logged-in User's fresh join form selects is the first of their preferred colors still free in the room, else the first free in preset order. The race re-render (the posted color taken) selects the first preferred color still free, else today's next free after the posted one. A posted color still free is kept, as today. A join still writes the name to `last_player_name` and never touches `preferred_colors`
+- **Stats page**: under the email, the name line (the name or "No name yet", then the preferred colors as dots in order, `<ol aria-label="Preferred colors">`, each dot `role="img"` named "Color N"), and **Change name and colors** right under it, linking to `/account/edit`, as DESIGN v17 Screens > Stats places them in ticket 144's content page
+- **Must not touch**: the login limits, codes, the known-browser cookie or the session lifetime; the join page's look (no join page board was drawn: the prefilled name and the selected swatch look as today); the game screens
+
+## Acceptance criteria
+
+1. A first login by code, and one by link, for a new email lands on `/account/edit` carrying the return address; Save with a name goes on to that return address
+2. A login for a User who already has a `last_player_name` goes straight to the return address, as today
+3. A User with no name who leaves the page by the wordmark stays logged in, the join page works with an empty name and the first free color, and the next login opens the page again
+4. `GET /account/edit` and the stats page's **Change name and colors** open the page prefilled with the stored name and marks; Save then goes to `/stats`
+5. A login that claims a guest Player opens the page with that Player's name filled and its color marked 1
+6. Tapping swatches marks them 1, 2, 3 in tap order; tapping a marked one takes it out and the later ones move up; with 3 marked an unmarked tap does nothing and the unmarked swatches carry `aria-disabled="true"`; each swatch's accessible name is "Color N", and "Color N, preference P" while marked (system spec)
+7. Save stores `preferred_colors` in the tap order sent, and `[]` when none are marked
+8. A blank name comes back with the join page's blank-name message under the field, nothing saved; a `PATCH` with 4 colors, a repeat or a non-preset hex comes back with "Pick up to 3 different colors." in the base error box, nothing saved
+9. Not logged in: `GET /account/edit` goes to `/login?return_to=/account/edit`; `PATCH /account` changes nothing and goes to `/login`. A `return_to` off the site, or on `/account/edit`, sends Save to `/` or `/stats` respectively, never off the site
+10. A logged-in User with preferred colors `[c3, c1]` gets `c3` selected on the join page when it is free, `c1` when only `c3` is taken, and the first free preset when both are taken; a join whose posted color was taken meanwhile comes back with the first preferred color still free selected
+11. A join from a logged-in browser leaves `preferred_colors` unchanged and still writes `last_player_name`
+12. The stats page shows the name (or "No name yet"), the preferred colors as named dots in order, and the Change name and colors link
+13. `name_and_colors_saved` fires once per successful Save with `first_time` and `color_count`, and never carries the name or the colors
+14. The page matches DESIGN v17 Screens > Name and colors in both themes at 375 and 1280 wide; at 375×667 Save is on the first screen
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first: a model spec for `User#preferred_colors` validation; request specs for the login redirect (code and link, with and without a name), `GET`/`PATCH` on the page (logged in, logged out, bad colors, return addresses) and the join page's selected color and race re-render; a system spec for the `color-preferences` controller's taps, numbers, names and `aria-disabled`, and the first login flow end to end.
+
+## Out of scope
+
+- The delete account page and `DELETE /account` (ticket 129)
+- The stats page's content page layout, Back link and width (ticket 144, built first)
+- Naming the join page's own swatches for screen readers (Deferred below)
+- A Skip link, an email change, or any other account setting on the page
+- Changing a name or colors from anywhere but this page; a join never sets preferred colors
 
 ## Comments
 
@@ -52,3 +106,19 @@ Design proposes: with three colors marked, the unmarked swatches take `aria-disa
 Design proposes: each swatch is a checkbox whose accessible name carries its preference while marked ("Color 4, preference 1"), the `color-preferences` controller updating the names as the numbers move up; unmarked it reads "Color 4", as the join page and the stats page's dots name the colors.
 
 Decided: design entry v17 changes v16's "all four form pages fit the first screen" as the request asked: the name and colors page is the one form page that may pass 375×667 (684px, a 17px scroll, Save still on the first screen), because SPEC's heading, sub-line and hint wrap to two lines each at 335px. Instead of: shortening the hint or the heading, SPEC's words.
+
+Decided: both design proposals taken into SPEC Accounts, Name and colors, The page: each swatch a checkbox named "Color 1" to "Color 8" by preset order, "Color 4, preference 1" while marked, and with 3 marked the unmarked ones `aria-disabled="true"`, because a screen reader user should hear the order and why a tap does nothing. Instead of: unnamed swatches, or disabling them outright, which would drop them from the tab order.
+
+Decided: the checkboxes carry no form name and only the controller's hidden `preferred_colors[]` fields are sent, written into SPEC and DESIGN (Preference swatch grid said the checkbox was `preferred_colors[]`), because named checkboxes would post in grid order, not tap order. Instead of: naming the checkboxes and sorting on the server.
+
+Decided: a return address that is `/account/edit` itself reads as `/stats`, written into SPEC Accounts, Name and colors, because a not-logged-in visit to the page logs in with that return address and Save would otherwise come back to the page. Instead of: following it back to the page.
+
+Decided: the claimed guest prefill comes from the Player the browser's `player_token` cookie names when it is this User's, and only while the User has no name, because that is the Player the login just claimed and it survives a reload. Instead of: carrying it in the flash.
+
+Decided: Blocked by 144, because the name line and the link sit in 144's content page stats layout; 129 shares the accounts controller in either order. Instead of: building on the 448px stats page.
+
+Decided: Priority normal, Feature Accounts, Model fable and Security yes, because the build changes where every login goes next and adds a page and a PATCH only the logged-in User may use, with a return address to keep on the site. Instead of: no model or security flag.
+
+Decided: the join page's own swatches, which have no accessible name today, are left for a request of their own, because this ticket draws no join page board and names only the new swatches and dots. Instead of: renaming them here.
+
+Deferred: name the join page's color swatches for screen readers, "Color 1" to "Color 8" by preset order as the name and colors page names them, and a taken one "Color N, taken by NAME"
