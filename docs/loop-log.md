@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  request 145: account name and preferred colors asked at first login, prefilled on join, visual. Next: triage, then design brief.
 - 2026-12-09  request 144: your stats page gets a way back and the width of the other screens, visual. Next: design brief.
 - 2026-12-09  request 143: settings menu theme options get side space, visual. Next: design brief.
 - 2026-12-09  deploy deploy-20261209-1805: 130, 131, 132, 133, 134, 135, 137, 138 deployed. Next: new requests.
