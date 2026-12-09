@@ -19,12 +19,16 @@ A page people read rather than play on, held in the 944px content box with its p
 _Avoid_: Static page, info page
 
 **Form page**:
-A page for one short task with a form, held in a 448px box: the login steps, the login link page and the delete account page.
+A page for one short task with a form, held in a 448px box: the login steps, the login link page, the name and colors page and the delete account page.
 _Avoid_: Auth page, account page
 
 **Account**:
-A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
+A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats, with a name and preferred colors that fill in the join page. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
 _Avoid_: Profile, member, user (in copy)
+
+**Preferred colors**:
+Up to three player colors an account holds, in order. On the join page the first one still free in the room comes selected, then the next. Set on the name and colors page, never by a join.
+_Avoid_: Favourite colors, default color
 
 **Login code**:
 The 6-digit code Onset emails to log in, good for 10 minutes and 5 tries. The same email carries a login link, which logs in the browser that presses its Log in button.

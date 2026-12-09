@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  triage 145: design gap settled, SPEC adds the name and colors page after a nameless login, preferred colors on the join page and a change link on the stats page, ten Decided lines, still needs-triage. Next: design pass for 145 with 144, 129, 143.
 - 2026-12-09  triage 144: design gap settled, SPEC makes the stats page a 944px content page with a ← Back link to `/`, seven Decided lines, still needs-triage. Next: design pass for 144 with 129, 143.
 - 2026-12-09  design-brief 144, 145: spec gap, no brief for the round (129, 143 waiting with it): SPEC rules out 144's back link and wider stats page, and has no sign-up step for 145's name and colors. Next: triage 144, 145, then a brief for 129, 143.
 - 2026-12-09  quick review: 20261209-182854, no ticket built and no code changed, only 145 and 146 filed, no pending decisions, no follow-ups. Next: triage 145.
