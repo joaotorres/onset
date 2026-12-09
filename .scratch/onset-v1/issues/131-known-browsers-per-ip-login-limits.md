@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog: Your own browser keeps logging in even when strangers type wrong codes for your email, and each IP address is limited to 10 codes sent and 30 code tries in 10 minutes.
+Changelog: Your own browser keeps logging in even when strangers type wrong codes for your email. Each IP address is limited to 10 codes sent and 30 code tries in 10 minutes.
 
 ## Request
 

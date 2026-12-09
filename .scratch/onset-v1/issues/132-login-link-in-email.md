@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog: The login email carries a link that logs in the browser that opens it and presses Log in.
+Changelog: The login email has a link too: open it and press Log in to log in on that browser.
 
 ## Request
 

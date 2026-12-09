@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog: Log in on the join page to count a game in your stats, continue as your player from a second browser, and logging in keeps the player you already joined with.
+Changelog: On the join page you can log in to count the game in your stats or continue as your player from a second browser, and logging in keeps the player you already joined with.
 
 ## Request
 
