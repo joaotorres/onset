@@ -2,6 +2,7 @@
 # each Player. Emails are compared trimmed and ignoring case.
 class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
+  has_many :game_results, dependent: :delete_all
 
   normalizes :email_address, with: ->(email) { normalize_email(email) }
 

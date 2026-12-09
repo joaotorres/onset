@@ -29,6 +29,8 @@ class Game < ApplicationRecord
   validates :code, presence: true, uniqueness: true, format: {with: CODE_FORMAT}
 
   before_validation :generate_code, on: :create
+  # SPEC, Accounts, Stats: the update that ends the room writes each logged-in player's result with it.
+  after_update :write_results, if: :just_ended?
   after_update_commit :broadcast_game_state
   # Bot timers (SPEC, AI opponent > How a bot plays): the room starts or restarts, the board changes
   # or a claim resolves. Each bot's number rises inside the change's transaction, so an earlier
@@ -44,7 +46,7 @@ class Game < ApplicationRecord
       return nil unless waiting?
 
       shuffled = (0..80).to_a.shuffle
-      update!(status: :playing, board: shuffled.first(12), deck: shuffled.drop(12), discard: [], start_voters: [], last_dealt: [], **CLEAR_REFUSAL)
+      update!(status: :playing, started_at: Time.current, board: shuffled.first(12), deck: shuffled.drop(12), discard: [], start_voters: [], last_dealt: [], **CLEAR_REFUSAL)
     end
   end
 
@@ -57,6 +59,7 @@ class Game < ApplicationRecord
       players.each { |p| p.update!(score: 0, locked_until: nil) }
       update!(
         status: :playing,
+        started_at: Time.current,
         board: shuffled.first(12),
         deck: shuffled.drop(12),
         discard: [],
@@ -373,6 +376,14 @@ class Game < ApplicationRecord
   end
 
   private
+
+  def just_ended?
+    saved_change_to_status? && ended? && status_before_last_save == "playing"
+  end
+
+  def write_results
+    GameResult.write_for(self)
+  end
 
   def bot_timers_due_change?
     saved_change_to_status? || saved_change_to_board? ||

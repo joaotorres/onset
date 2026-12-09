@@ -1,6 +1,6 @@
 # 134: Your stats: games played, sets found, win rate, fastest claim
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 133
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: Logged in, you can see your games played, sets found, win rate and fastest claim on your stats page.
 
 ## Request
 
@@ -61,3 +61,7 @@ Tests first: a model spec for the result written at game end (sole win, tie, a r
 ## Comments
 
 Design: v16 (design-entry 128, 435da1e) covers the stats page, its empty state and the landing's Your stats link.
+
+Decided: `game_results.user_id` has a foreign key to `users` and `User has_many :game_results, dependent: :delete_all`, because a row without its User would break the stats page and 129's delete needs the rows gone with the account. Instead of: a bare indexed column. The migration is additive: `games.started_at`, and table `game_results` with the SPEC §4 columns, `mode` a string, `hide_scores`, `deck_levels`, `won`, `tied` booleans defaulting false, and timestamps.
+
+Decided: no `jtTrack` event for the Your stats link or the stats page, because §17 lists none for them. Instead of: a `stats_viewed` event.

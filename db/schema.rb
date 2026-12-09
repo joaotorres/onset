@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -23,6 +23,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
     t.boolean "penalized", default: false, null: false
     t.index ["game_id"], name: "index_claims_on_game_id"
     t.index ["player_id"], name: "index_claims_on_player_id"
+  end
+
+  create_table "game_results", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "mode", null: false
+    t.boolean "hide_scores", default: false, null: false
+    t.boolean "deck_levels", default: false, null: false
+    t.integer "player_count", null: false
+    t.integer "bot_count", default: 0, null: false
+    t.integer "sets_found", default: 0, null: false
+    t.boolean "won", default: false, null: false
+    t.boolean "tied", default: false, null: false
+    t.integer "fastest_claim_ms"
+    t.datetime "finished_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_game_results_on_user_id"
   end
 
   create_table "games", force: :cascade do |t|
@@ -50,6 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
     t.datetime "no_set_refused_at"
     t.boolean "hide_scores", default: false, null: false
     t.boolean "deck_levels", default: false, null: false
+    t.datetime "started_at"
     t.index ["code"], name: "index_games_on_code", unique: true
   end
 
@@ -124,6 +142,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_090000) do
 
   add_foreign_key "claims", "games"
   add_foreign_key "claims", "players"
+  add_foreign_key "game_results", "users"
   add_foreign_key "players", "games"
   add_foreign_key "sessions", "users"
 end

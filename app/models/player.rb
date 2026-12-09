@@ -45,6 +45,7 @@ class Player < ApplicationRecord
     return unless guest && !where(game_id: guest.game_id, user_id: user.id).exists?
 
     guest.update_column(:user_id, user.id)
+    GameResult.write_for(guest.game, [guest])
   rescue ActiveRecord::RecordNotUnique
     nil # the User joined that room from another browser a moment ago
   end

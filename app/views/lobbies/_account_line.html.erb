@@ -8,6 +8,7 @@
   <% if current_user %>
     <p title="<%= current_user.email_address %>" class="max-w-full truncate text-sm leading-5 text-gray-400 light:text-gray-600">Logged in as <span class="font-medium text-gray-300 light:text-gray-700"><%= current_user.email_address %></span></p>
     <div class="flex gap-6">
+      <%= link_to "Your stats", stats_path, class: "inline-flex #{link_look}" %>
       <%= button_to "Log out", logout_path, method: :post, class: "inline-flex #{link_look}" %>
     </div>
   <% else %>
