@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  quick review: 20261208-225330, 137 and 138 meet their criteria, no pending decisions, 138's Changelog reworded, two minor follow-ups on 137 and 138. Next: file the held follow-ups.
 - 2026-12-09  build 138: done, join page over Continue shows only the rate limit's message, tests and standardrb green. Next: review.
 - 2026-12-09  build 137: done, login link token filtered from Rails request lines and Thruster log off, tests and standardrb green, security reviewed by hand. Next: build 138.
 - 2026-12-09  triage 138: ready, SPEC Claim profile and Join page say the box over Continue shows only the join rate limit's wait, three Decided lines. Next: build.
