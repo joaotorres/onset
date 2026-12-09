@@ -535,8 +535,8 @@ Each color means one thing everywhere:
 | blue-600 | SET! and primary actions |
 | violet-600 | quick game |
 | yellow-400 | a claim in progress (scoreboard entries, the claimer's own claim bar on their player screen). The call's announcement to everyone else, the big screen's Claiming panel and the other players' status panel and SET! ring, shows in the caller's player color instead (below) |
-| purple | No Set. It used to be red; red now only means wrong or locked |
-| red | wrong claim, timeout, lockout |
+| purple | No Set. It used to be red; red now only means wrong, locked or Delete account |
+| red | wrong claim, timeout, lockout, and Delete account, the one destructive action (the confirm page's filled button, Accounts, Deleting an account; decided by the owner, 2026-12-09, ticket 129) |
 | green | ready, correct, start, play again (`green-700` for white text; `green-600` is only about 3.3:1) |
 
 Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip, podium bars, the ring on a card another player has picked while their claim runs (§11) and the call's announcement, the big screen's Claiming panel and the other players' status panel and SET! ring (§8). The claimer's own "Your SET!" bar stays yellow: it is their own state, not an announcement to others.
@@ -951,8 +951,8 @@ A User deletes their account, and their stats with it, from the stats page. It c
 - **The way there**: the **Delete account** link at the foot of the stats page opens `/account/delete`, a form page. A browser that is not logged in goes to `/login?return_to=/account/delete`.
 - **The confirm page**: "Delete your account?", then "This deletes the account for EMAIL and your stats for good. It can't be undone. Rooms you're playing in carry on, with you as a guest." A **Delete account** button, which sends `DELETE /account`, and a **Keep my account** link back to `/stats`. No code is asked: a browser logged in to the account is enough, as it is for every other account action, and all it can lose is a stats record. Decided by the owner, 2026-12-08 (ticket 129), over an emailed code to confirm.
 - **What it deletes**, in one transaction: the `users` row, every one of its `sessions` (so every browser logged in to it is logged out), its `game_results` and the `login_codes` for its email. Its Players stay in their rooms with `user_id` set to nil: a Player in a live room plays on as a guest, and its room writes no result for it when it ends. The `login_failures` and `login_requests` rows are kept until the cleanup deletes them (§12): they hold digests, never the email, and deleting them would reset the login limits for that email.
-- **This browser**: the session cookie and the known-browser cookie are deleted, since the known-browser cookie holds the email. Other browsers' known-browser cookies stay on those devices until they expire.
-- **After**: the browser lands on `/` with "Your account and your stats are deleted." The landing's account line shows the guest line. A later login with the same email creates a new account, with no stats.
+- **This browser**: the session cookie and the known-browser cookie are deleted, since the known-browser cookie holds the email, and so is a login in progress in the Rails session (the email the code step holds), as logout clears it. Other browsers' known-browser cookies stay on those devices until they expire.
+- **After**: the browser lands on `/` with "Your account and your stats are deleted." in a notice, news and not an error, so never red or green: `role="status"`, so a screen reader reads it on arrival, with no close button, shown on that one page load only, as the flash is. The landing's account line shows the guest line. A later login with the same email creates a new account, with no stats.
 - **Not logged in**: `DELETE /account` from a browser with no session changes nothing and goes to `/login`.
 
 ### Mail

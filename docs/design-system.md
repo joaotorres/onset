@@ -351,8 +351,8 @@ Each color means one thing everywhere:
 | blue-600 | SET! and primary actions |
 | violet-600 | quick game |
 | yellow-400 | a claim in progress (scoreboard entries, the claimer's own claim bar on their player screen). The call's announcement to everyone else, the big screen's Claiming panel and the other players' status panel and SET! ring, shows in the caller's player color instead (below) |
-| purple | No Set. It used to be red; red now only means wrong or locked |
-| red | wrong claim, timeout, lockout |
+| purple | No Set. It used to be red; red now only means wrong, locked or Delete account |
+| red | wrong claim, timeout, lockout, and Delete account, the one destructive action (the confirm page's filled button, Accounts, Deleting an account; decided by the owner, 2026-12-09, ticket 129) |
 | green | ready, correct, start, play again (`green-700` for white text; `green-600` is only about 3.3:1) |
 
 Player colors are the 8 presets in `Player::PRESET_COLORS`, deliberately apart from both card palettes (Palette above). They show as dots, the player screen's top border strip, podium bars, the ring on a card another player has picked while their claim runs (§11) and the call's announcement, the big screen's Claiming panel and the other players' status panel and SET! ring (§8). The claimer's own "Your SET!" bar stays yellow: it is their own state, not an announcement to others.
@@ -848,7 +848,7 @@ None
 
 ## Open questions
 
-- Answered by the owner on 2026-12-09 (ticket 129): the Delete account button stays filled `red-600`, and red gains the meaning "Delete account, the one destructive action". SPEC §10's red row still reads "wrong claim, timeout, lockout" until triage 129 writes it; the quote in Shared: Visual rules follows SPEC then. Not taken: the primary blue (no new meaning, but an ordinary go-ahead look on a page that cannot be undone) and an outlined red button (a second button style for one page)
+- Answered by the owner on 2026-12-09 (ticket 129): the Delete account button stays filled `red-600`, and red gains the meaning "Delete account, the one destructive action". SPEC §10's red row took it at triage 129, and the quote in Shared: Visual rules with it. Not taken: the primary blue (no new meaning, but an ordinary go-ahead look on a page that cannot be undone) and an outlined red button (a second button style for one page)
 - The landing notice on desktop (v17, ticket 129) hangs 16px above the actions card and needs 62px clear above it. The pass did not measure the built card's top at 1280×800, so the build checks the notice clears the window's top there; if it does not, the notice takes the account line's side, under the card, before the account line
 - Which 20-character names wrap the big screen headline at 1280px wide (v15, ticket 123)? Not measured, since no render runs on the canvas. By estimate a name of capitals such as "MAXIMILIANO WOLFGANG" is about 660px at 48px extra bold, plus " wins" about 110px, against 744px of play area (1280 − 80 − 40 − 416), so it wraps; a mixed-case name of the same length is about 490px and does not. `back-big-ended-720-light` forces the wrap, so it shows the tight case either way. The build checks which 20-character names wrap before writing the fit tests for them
 - A podium name wider than 224px (v15, ticket 123): the board truncates it with an ellipsis on one line (Screens > Big screen, Ended, a long podium name). If the build wraps it instead, the 1280×720 wrapped case loses 36px of its 38px spare and the 20px link no longer fits without a further step-down. SPEC could say which

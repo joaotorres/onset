@@ -1,8 +1,8 @@
 # 129: Delete your account and its stats
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
-Blocked by: 134
+Blocked by: 134, 144
 Priority: normal
 Feature: Accounts
 Model: fable
@@ -13,6 +13,57 @@ Changelog:
 ## Request
 
 Deferred from 128. Let a logged-in player delete their account and its stats from the stats page
+
+## Spec references
+
+- SPEC Accounts, Deleting an account (the way there, the confirm page, what it deletes, this browser, after, not logged in)
+- SPEC Accounts, Screens (Delete account), Stats (What the page shows: Log out, then Delete account), Telemetry
+- SPEC Shared: 4. Data Model, Account tables and `Player#user_id`
+- SPEC Shared: 5. Routes (`GET /account/delete`, `DELETE /account`)
+- SPEC Shared: 10. Cards and visual system, Visual system (the red row)
+- SPEC Shared: 17. Telemetry, Custom events (`account_deleted`) and Privacy
+- SPEC Shared: 8. Views & UX, Width (the delete account page is a form page)
+- DESIGN `docs/design-system.md` v17: Shared: Rules added in v17, Shared: Themes (v6) Notice row; Components > Form page shell (Destructive button, Text link block under a button), Delete account link, Landing notice; Screens > Delete account, Stats, Landing (Notice after deleting); Open questions (the desktop notice's clearance)
+
+## Scope
+
+- Routes: `GET /account/delete` (`accounts#delete`, `delete_account_path`) and `DELETE /account` (`accounts#destroy`), in the controller ticket 145 also uses for `edit` and `update` if it is built first, else a new `AccountsController` that 145 extends
+- The confirm page: a form page in the form page shell, as the login steps and the name and colors page use it, with the destructive variant of the shell's primary button
+- Deletion: one model method on `User` (or a small object beside it) that, in one transaction, deletes the user, every session, every `game_results` row, every `login_codes` row for its email, and sets `user_id` to nil on every Player that had it. Nothing in any room changes on screen, so the Players are updated without broadcasting
+- The controller then clears this browser's session cookie, known-browser cookie and `session[:login]`, tracks `account_deleted` and redirects to `/` with the notice
+- The stats page: the Delete account link right under Log out
+- The landing: the notice, on phone and desktop, from the flash
+- Must not touch: the game logic, broadcasts, `login_failures` and `login_requests`, the login flow, the stats page's layout beyond the link (ticket 144's), the name and colors page (ticket 145's)
+
+## Acceptance criteria
+
+- The stats page shows a **Delete account** link to `/account/delete` right under **Log out**, 14px in the link role, as wide as its text, left-aligned, 44px tall (DESIGN Components > Delete account link)
+- `GET /account/delete` logged in renders "Delete your account?", the sub-line "This deletes the account for EMAIL and your stats for good. It can't be undone. Rooms you're playing in carry on, with you as a guest." with the email in weight 600 wrapping anywhere, a **Delete account** button that sends `DELETE /account`, and a **Keep my account** link to `/stats` right under it (DESIGN Screens > Delete account). Not logged in, it redirects to `/login?return_to=/account/delete`
+- The Delete account button is filled `red-600` with white display text 22px weight 700, the same in both themes, with the primary button's focus outline (DESIGN Components > Form page shell, Destructive button). It is the one filled button on the page. The page carries the settings menu and the byline footer and fits 375×667 without scrolling
+- `DELETE /account` logged in, in one transaction: the `users` row, all its `sessions` (a second browser logged in to it is logged out on its next request), its `game_results`, and the `login_codes` whose email is its email are gone; every Player with its `user_id` now has `user_id` nil and stays in its room with its name, color and score
+- `login_failures` and `login_requests` rows for that email are unchanged
+- After deleting, this browser's `session_id` and `known_browser` cookies are deleted and `session[:login]` is cleared; the browser lands on `/` (303) whose account line shows the guest line
+- The landing then shows "Your account and your stats are deleted." in the Notice panel (panel fill, subtle border, radius 12, 12px 16px padding, 15px weight 500, values text color; never red or green), `role="status"`, no close button. Phone: its own row right under the tagline. Desktop: 448px wide, hanging 16px above the actions card, absolutely positioned so the card and the brand column do not move; if at 1280×800 it does not clear the window's top, it takes the account line's side instead, under the card, before the account line (DESIGN Open questions). Reloading the landing shows no notice
+- A room in play with the deleted User's Player plays on: when it ends it writes no `game_results` row for that Player
+- `DELETE /account` with no session changes nothing and redirects to `/login`
+- `account_deleted` with no properties rides the flash and is sent from the landing; nothing it sends names the account
+- A later login with the same email creates a new User with no stats
+- The red row of SPEC §10 is already written; no other button turns red
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first: a model spec for the deletion (rows deleted, Players nulled, login limit rows kept, other users' rows untouched); a request spec for both routes logged in and not (cookies and `session[:login]` cleared, redirects, the tracked event in the flash); a system spec that goes stats, Delete account, the confirm page, Delete account, the landing notice, and that a reload drops it.
+
+## Out of scope
+
+- An emailed code or typed confirmation before deleting (decided against by the owner)
+- A rate limit on the delete routes
+- Deleting or anonymising Players, Claims or rooms; any soft delete or migration
+- Reaching other browsers' known-browser cookies
+- The stats page's Back link and 944px box (ticket 144), the name and colors page and its link (ticket 145)
+- A notice component for any other message
 
 ## Comments
 
@@ -47,3 +98,13 @@ Design conflicts with SPEC §10 Visual system, the color table's red row ("wrong
 Design proposes: the landing notice "Your account and your stats are deleted." is `role="status"`, so a screen reader reads it on arrival, has no close button, and shows on that one page load only, as the flash does.
 
 Decided: design entry v17 changes existing rules in `docs/design-system.md` as the request and the brief asked: the Delete account button is a destructive variant of the form page shell's primary button in `red-600` (red's meaning extended, the owner's answer 1, not blue or an outlined red), Log out at the foot of stats is as wide as its text and left-aligned with the 14px Delete account link under it (was a full-width centred block), and a new Notice panel role for news after a redirect, never red or green, because SPEC asks for a quieter Delete account link, a confirm page with a danger button and the landing message. Instead of: asking again for each rule.
+
+Decided: the design conflict settled as the owner answered: SPEC §10's red row now reads "wrong claim, timeout, lockout, and Delete account, the one destructive action", the purple row's "red now only means" and DESIGN's quote of both rows follow, and DESIGN's open question says it is written. Instead of: leaving SPEC and DESIGN apart.
+
+Decided: the design proposal is taken into SPEC Accounts, Deleting an account, After: the notice is `role="status"`, has no close button and shows on that one page load only, as the flash does, because a screen reader should hear the result of the only irreversible action and the flash already lasts one load. Instead of: a dismissible notice that persists.
+
+Decided: deleting also clears `session[:login]` (the email a code step in progress holds), written into SPEC, because the spec's intent is that this browser keeps no trace of the email and logout already clears it. Instead of: leaving it to expire in 10 minutes.
+
+Decided: Blocked by 144 added (134 is deployed), because 144 makes stats the content page and moves Log out to the left-aligned text-width foot that the Delete account link sits under; the controller is shared with 145 in either order. Instead of: building 129 on the 448px stats page and restyling Log out here.
+
+Decided: Players are nulled without broadcasting, because no game screen shows anything of accounts. Instead of: saving each Player through callbacks, which would redraw every screen in its room.
