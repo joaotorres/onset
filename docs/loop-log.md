@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-09  build 135: done, code step sub-line gains "You can also tap the link in the email.". Next: review.
 - 2026-12-09  build 134: done, game_results written when a room ends and at login into an ended room, /stats with the four numbers and empty panel, Your stats link on the landing. Next: review.
 - 2026-12-09  build 133: done, joining logged in sets the Player's user and the name, account line and Continue as NAME on the join page, guest Player claimed at login. Next: review.
 - 2026-12-09  build 132: done, login link in the email with its page, single use, exempt from wrong-code waits, `redact_paths` declared, security review by hand noted. Next: review.

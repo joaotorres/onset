@@ -1,13 +1,13 @@
 # 135: Code step mentions the login link
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 132
 Priority: low
 Feature: Accounts
 Model:
 Effort:
-Changelog:
+Changelog: The login code screen now tells you that you can also tap the link in the email.
 
 ## Request
 

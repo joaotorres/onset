@@ -3,7 +3,7 @@
     and no script on it: the player presses Log in, so a mistyped code can be fixed first. %>
 <%= render layout: "layouts/form_page" do %>
   <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Check your email</h1>
-  <p class="mt-3 leading-normal text-gray-300 light:text-gray-700">We sent a code to <span class="font-semibold text-gray-50 [overflow-wrap:anywhere] light:text-gray-900"><%= login_email %></span>. It works for <%= LoginCode::EXPIRES_IN.in_minutes.to_i %> minutes.</p>
+  <p class="mt-3 leading-normal text-gray-300 light:text-gray-700">We sent a code to <span class="font-semibold text-gray-50 [overflow-wrap:anywhere] light:text-gray-900"><%= login_email %></span>. It works for <%= LoginCode::EXPIRES_IN.in_minutes.to_i %> minutes. You can also tap the link in the email.</p>
   <%= form_with url: login_code_path, method: :post, class: "mt-8 flex flex-col gap-6" do %>
     <%= render "layouts/form_field", name: :login_code, label: "Login code", value: @code, error: @error,
           input: {type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 6},

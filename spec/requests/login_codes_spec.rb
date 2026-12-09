@@ -27,7 +27,7 @@ RSpec.describe "Login, code step", type: :request do
       get login_code_path
       expect(response).to have_http_status(:ok)
       expect(doc.at_css("h1").text).to eq("Check your email")
-      expect(doc.at_css("main").text.squish).to include("We sent a code to ada@example.com. It works for 10 minutes.")
+      expect(doc.at_css("main").text.squish).to include("We sent a code to ada@example.com. It works for 10 minutes. You can also tap the link in the email.")
       expect(doc.at_css("label[for=#{field["id"]}]").text.strip).to eq("Login code")
       expect(field.to_h).to include("inputmode" => "numeric", "autocomplete" => "one-time-code", "maxlength" => "6")
       expect(field["placeholder"]).to be_nil
