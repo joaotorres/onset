@@ -59,4 +59,4 @@ Decided: Priority normal, because Continue still works and only a misleading mes
 
 Decided: no DESIGN change and no design pass, because the change only leaves an existing box out (Kind behavioural, section 4). Instead of: a design entry for the Continue state's errors.
 
-Deferred (minor): SPEC Accounts, Claim profile, "Joining again from another browser", says the page showing Continue "shows none of the refusals that only stop a new join", but GLOSSARY.md's **Refusal** is the "There's a Set" answer to a No Set call, the only sense SPEC used before. Reword it to "none of the messages that only stop a new join", so "refusal" as a noun means only the No Set answer in SPEC.
+Deferred (minor): SPEC Accounts, Claim profile, "Joining again from another browser", says the page showing Continue "shows none of the refusals that only stop a new join", but GLOSSARY.md's **Refusal** is the "There's a Set" answer to a No Set call, the only sense SPEC used before. Reword it to "none of the messages that only stop a new join", so "refusal" as a noun means only the No Set answer in SPEC. Filed as 142.
