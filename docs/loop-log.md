@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 153: ready, specs only for 48's uncovered remove-control criteria plus the host screen's add-bot focus, blocked by 154, eight Decided lines. Next: triage 154.
 - 2026-12-10  context cap: the chat is over 200k after filing 153-165; the rest of the run goes to a headless bin/auto --unattended. Next: triage and build headless; 165 waits for a design round in a fresh chat.
 - 2026-12-10  request 165: log in / log out at the top next to the settings button, visual. Next: design pass.
 - 2026-12-10  request 153-164: filed from the Deferred paragraphs of deep review 20261202-205336 (tickets 48, 62, 70, 90, 106, 112, 115, 116), all behavioural. Next: triage.
