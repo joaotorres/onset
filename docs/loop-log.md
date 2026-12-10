@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 166: ready, no spec change, blocked by 154, one `join_as` helper beside 154's room set-up helpers replacing about 20 join form copies in system specs and support, seven Decided lines. Next: triage 167.
 - 2026-12-10  request 167: filed from 161's Deferred, one script helper each for the inside-the-play-area and no-page-overflow checks, behavioural. Next: triage 166.
 - 2026-12-10  request 166: filed from 154's Deferred, one home for the system specs' guest join flow, behavioural. Next: file 161's Deferred.
 - 2026-12-10  triage 164: done, the design system's SPEC §10 quote (the `card_colors` cookie's year, the selected card, the big screen grid, Themes' every page) and its `settings` controller line match SPEC again with a v17 changelog entry, records only, seven Decided lines. Next: triage 165.
