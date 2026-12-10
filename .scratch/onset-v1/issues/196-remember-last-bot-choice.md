@@ -71,4 +71,4 @@ Decided: Blocked by 195 and 197, because ticket 194 was split and 197 builds the
 
 Decided: the spec that waiting screen bot changes leave the saved choice alone covers adding and removing a bot only, because the level change is ticket 198's and not built yet, and it never writes the User. Instead of: waiting on 198 to test it.
 
-Deferred (minor): Test that changing a waiting bot's level (`PATCH /games/:code/bots/:id`) leaves a logged-in User's saved `bot_level` unchanged, beside the add and remove cases in `spec/requests/games/create_spec.rb`, now that ticket 198 built the level change; the code already leaves it alone. From quick review 20261210-183841.
+Deferred (minor): Test that changing a waiting bot's level (`PATCH /games/:code/bots/:id`) leaves a logged-in User's saved `bot_level` unchanged, beside the add and remove cases in `spec/requests/games/create_spec.rb`, now that ticket 198 built the level change; the code already leaves it alone. From quick review 20261210-183841. Filed as 201.
