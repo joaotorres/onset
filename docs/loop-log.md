@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-entry 199: v21, the level meter in place of the word on the host's roster, 4px and 8px part gaps, three name-wait boards, one Design proposes, one Design question, three Decided lines. Next: triage 199.
 - 2026-12-10  design-brief 199: brief 20261210-199 against v20, three host Waiting boards for a bot's name beside its level control, one Decided line. Next: draw.
 - 2026-12-10  request 199: filed Deferred from 194, bot name room on the host roster, needs-triage. Next: triage.
 - 2026-12-10  triage 194: split into 197 (landing A bot choice) and 198 (level control, Security yes), design question settled as drawn with a Deferred for the bot name's room, 196 now blocked by 195 and 197, seven Decided lines. Next: file the Deferred, then build.
