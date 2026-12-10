@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 164: done, the design system's SPEC §10 quote (the `card_colors` cookie's year, the selected card, the big screen grid, Themes' every page) and its `settings` controller line match SPEC again with a v17 changelog entry, records only, seven Decided lines. Next: triage 165.
 - 2026-12-10  triage 163: ready, no spec change, both named halves already built by 119 and 120, so scoped to the login cookie request specs' copies of the Set-Cookie parse moving into the SetCookie module, five Decided lines. Next: triage 164.
 - 2026-12-10  triage 162: ready, SPEC 4 `Player` methods name the `Player.bots` scope and `Player.raise_bot_timers`, the one raise `Game` and `BotMoveJob` both call, four Decided lines. Next: triage 163.
 - 2026-12-10  triage 161: ready, no spec change, every height-step threshold in the play area fit helper read by name through `HeightSteps.step` and each link and QR rule asserted once, one Deferred, eight Decided lines. Next: triage 162.
