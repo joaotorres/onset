@@ -81,7 +81,7 @@ RSpec.describe "Login layout", type: :system do
       expect(line["top"]).to be >= rect("form[action='#{games_path}']")["bottom"]
       expect(rect("figure")["top"]).to be >= line["bottom"]
       expect(line["height"]).to be_within(0.5).of(44)
-      expect(page.evaluate_script("document.documentElement.scrollWidth - window.innerWidth")).to eq(0)
+      expect(horizontal_scroll).to eq(0)
     end
   end
 end

@@ -33,7 +33,7 @@ RSpec.describe "Claim profile", type: :system do
     expect(rect("#join_account_line")["height"]).to be_within(0.5).of(40)
     expect(rect("#join_account_line p")["height"]).to be_within(0.5).of(20)
     expect(page).to have_css("#join_account_line p[title='#{long_email}']")
-    expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(page.evaluate_script("window.innerWidth"))
+    expect(horizontal_scroll).to eq(0)
     expect(rect("input[type=submit]")["bottom"]).to be < rect("#join_account_line")["top"]
   end
 

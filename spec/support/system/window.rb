@@ -1,3 +1,15 @@
+# The page's scroll numbers: [scrollHeight, innerHeight, scrollWidth, innerWidth].
+PAGE_SCROLL_JS = "() => [document.documentElement.scrollHeight, window.innerHeight, document.documentElement.scrollWidth, window.innerWidth]".freeze
+
+# How far the page and main overflow: [height, width, main's height], all 0 when nothing does.
+OVERFLOW_JS = <<~JS.freeze
+  () => {
+    const [height, innerHeight, width, innerWidth] = (#{PAGE_SCROLL_JS})()
+    const m = document.querySelector("main")
+    return [height - innerHeight, width - innerWidth, m.scrollHeight - m.clientHeight]
+  }
+JS
+
 # Headless Chrome with a window the spec can resize, put back to the default after.
 RSpec.shared_context "resizable window" do
   before { driven_by :selenium, using: :headless_chrome }
@@ -16,17 +28,14 @@ RSpec.shared_context "resizable window" do
   end
 
   # The page itself, and main inside it (h-dvh, overflow hidden), must not overflow.
-  def overflow
-    page.evaluate_script(<<~JS)
-      (() => {
-        const d = document.documentElement, m = document.querySelector("main")
-        return [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
-      })()
-    JS
-  end
+  def overflow = page.evaluate_script("(#{OVERFLOW_JS})()")
 
-  def page_scroll
-    page.evaluate_script("[document.documentElement.scrollHeight, window.innerHeight, document.documentElement.scrollWidth, window.innerWidth]")
+  def page_scroll = page.evaluate_script("(#{PAGE_SCROLL_JS})()")
+
+  # Sideways scroll only: pixels the page is wider than the window.
+  def horizontal_scroll
+    _, _, scroll_width, inner_width = page_scroll
+    scroll_width - inner_width
   end
 
   def expect_no_page_scroll

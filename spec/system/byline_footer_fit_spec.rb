@@ -10,7 +10,7 @@ RSpec.describe "Byline footer fit", type: :system do
     page.evaluate_script("(() => { const r = document.querySelector(#{selector.to_json}).getBoundingClientRect(); return {top: r.top + scrollY, bottom: r.bottom + scrollY, height: r.height}; })()")
   end
 
-  def scroll_height = page.evaluate_script("document.documentElement.scrollHeight")
+  def scroll_height = page_scroll.first
 
   def inner_height = page.evaluate_script("window.innerHeight")
 

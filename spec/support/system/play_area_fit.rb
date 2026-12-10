@@ -11,17 +11,10 @@ RSpec.shared_context "play area fit" do
     JS
   end
 
+  def inside_board_misfits(selectors) = page.evaluate_script("(#{INSIDE_BOARD_JS})(#{selectors.to_json})")
+
   def expect_inside_board(*selectors)
-    board = rect("#board")
-    expect(board["bottom"]).to be <= rect("#announcement")["top"]
-    selectors.each do |selector|
-      list = rects_of(selector)
-      expect(list).not_to be_empty, "no #{selector}"
-      list.each do |r|
-        expect(r["top"]).to be >= board["top"] - 0.5, "#{selector} top #{r["top"]} above board #{board["top"]}"
-        expect(r["bottom"]).to be <= board["bottom"] + 0.5, "#{selector} bottom #{r["bottom"]} below board #{board["bottom"]}"
-      end
-    end
+    expect(inside_board_misfits(selectors)).to eq([])
   end
 
   def font_px(selector) = page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).fontSize")
@@ -30,6 +23,28 @@ RSpec.shared_context "play area fit" do
 end
 
 FIT_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024]].freeze
+
+# Given a list of selectors, what sits outside #board's box (SPEC §8 Big screen, Fit): the board ending under the
+# band's top, a selector matching nothing, and each match's top or bottom more than 0.5px outside the board's.
+INSIDE_BOARD_JS = <<~JS.freeze
+  selectors => {
+    const board = document.querySelector("#board").getBoundingClientRect()
+    const band = document.querySelector("#announcement").getBoundingClientRect()
+    const out = []
+    if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
+    for (const s of selectors) {
+      const list = [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
+      if (!list.length) out.push(`no ${s}`)
+      list.forEach(r => {
+        if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
+      })
+    }
+    return out
+  }
+JS
+
+WAITING_INSIDE_BOARD = ["[data-qr-tile]", "[data-join-here]", "[data-hero-text] > p", "#board li", "#start_button"].freeze
+ENDED_INSIDE_BOARD = ["#board > p", "#board h2", "#board .w-56", "#board form", "#main_screen_link"].freeze
 
 # Twenty characters each, the most a name may have (SPEC §4 `Player`).
 LONG_NAMES = ["Bartholomew Nakamura", "Alexandria Pemberton", "Konstantin Rasmussen", "Maximilian Fairweath",
@@ -100,18 +115,7 @@ RSpec.shared_context "waiting fit" do
   def waiting_misfits
     page.evaluate_script(<<~JS)
       (() => {
-        const box = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
-        const board = document.querySelector("#board").getBoundingClientRect()
-        const band = document.querySelector("#announcement").getBoundingClientRect()
-        const out = []
-        if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
-        for (const s of ["[data-qr-tile]", "[data-join-here]", "[data-hero-text] > p", "#board li", "#start_button"]) {
-          const list = box(s)
-          if (!list.length) out.push(`no ${s}`)
-          list.forEach(r => {
-            if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
-          })
-        }
+        const out = (#{INSIDE_BOARD_JS})(#{WAITING_INSIDE_BOARD.to_json})
         document.querySelectorAll("#board li").forEach(li => {
           const pill = li.getBoundingClientRect()
           li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-remove-bot-button]").forEach(part => {
@@ -188,7 +192,7 @@ RSpec.shared_context "waiting fit" do
 
   def expect_waiting_fits
     expect(page).to have_css("#start_button button")
-    expect_inside_board("[data-qr-tile]", "[data-join-here]", "[data-hero-text] > p", "#board li", "#start_button")
+    expect_inside_board(*WAITING_INSIDE_BOARD)
     expect_pill_parts_whole
     expect_join_link_under_qr
     expect_settings_in_corner
@@ -220,7 +224,7 @@ RSpec.shared_context "ended fit" do
 
   def expect_ended_fits(winner = "Alexandria Pemberton")
     expect(page).to have_button("Play again")
-    expect_inside_board("#board > p", "#board h2", "#board .w-56", "#board form", "#main_screen_link")
+    expect_inside_board(*ENDED_INSIDE_BOARD)
     expect(rect("#main_screen_link")["top"]).to be >= rect("#board form")["bottom"]
     headline = page.evaluate_script("(() => { const h = document.querySelector('#board h2'); return [h.scrollWidth, h.clientWidth, getComputedStyle(h).textOverflow, h.textContent]; })()")
     expect(headline[0]).to be <= headline[1]
@@ -229,25 +233,8 @@ RSpec.shared_context "ended fit" do
     expect_settings_in_corner
   end
 
-  # "Game over", the headline, the podium and Play again inside #board, in one script for the sweep.
-  def ended_misfits
-    page.evaluate_script(<<~JS)
-      (() => {
-        const board = document.querySelector("#board").getBoundingClientRect()
-        const band = document.querySelector("#announcement").getBoundingClientRect()
-        const out = []
-        if (board.bottom > band.top) out.push(`board ends ${board.bottom} under the band ${band.top}`)
-        for (const s of ["#board > p", "#board h2", "#board .w-56", "#board form", "#main_screen_link"]) {
-          const list = [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect())
-          if (!list.length) out.push(`no ${s}`)
-          list.forEach(r => {
-            if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
-          })
-        }
-        return out
-      })()
-    JS
-  end
+  # "Game over", the headline, the podium and Play again inside #board.
+  def ended_misfits = inside_board_misfits(ENDED_INSIDE_BOARD)
 end
 
 PLAYING_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024], [1280, 1080], [1920, 1080]].freeze
@@ -281,8 +268,7 @@ RSpec.shared_context "playing fit" do
           if (c.height > 240.5) out.push(`height ${c.height} > 240`)
           if (Math.abs(c.height - cards[0].height) > 0.5) out.push("sizes differ")
         })
-        const d = document.documentElement, m = document.querySelector("main")
-        const over = [d.scrollHeight - window.innerHeight, d.scrollWidth - window.innerWidth, m.scrollHeight - m.clientHeight]
+        const over = (#{OVERFLOW_JS})()
         if (over.some(n => n !== 0)) out.push(`overflow ${over}`)
         return out
       })()

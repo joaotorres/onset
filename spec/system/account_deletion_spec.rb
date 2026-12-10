@@ -18,7 +18,8 @@ RSpec.describe "Account deletion", type: :system do
     expect(page).to have_current_path(delete_account_path)
     expect(page).to have_css("h1", text: "Delete your account?")
     expect(page).to have_content("This deletes the account for ada@example.com and your stats for good.")
-    expect(page.evaluate_script("document.documentElement.scrollHeight <= window.innerHeight")).to be(true)
+    scroll_height, inner_height, = page_scroll
+    expect(scroll_height).to be <= inner_height
 
     button = "form[action='/account'] button"
     expect(css(button, "background-color")).to match(/\Aoklch\(0\.577|\Argb\(220, 38, 38\)/)

@@ -1,13 +1,13 @@
 # 167: One script helper each for the inside-the-play-area and no-page-overflow checks
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 161
 Priority: low
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the inside-the-play-area and no-page-overflow spec checks each live in one script.
 
 ## Request
 

@@ -13,10 +13,6 @@ RSpec.describe "Landing layout", type: :system do
     page.evaluate_script("(() => { const c = document.querySelector('figure div > div'); return [c.offsetWidth, c.offsetHeight]; })()")
   end
 
-  def horizontal_scroll
-    page.evaluate_script("document.documentElement.scrollWidth - window.innerWidth")
-  end
-
   def visit_at(width)
     resize(width, 900)
     visit root_path
