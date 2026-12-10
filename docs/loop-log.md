@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  context cap: the chat is over 200k after filing 153-165; the rest of the run goes to a headless bin/auto --unattended. Next: triage and build headless; 165 waits for a design round in a fresh chat.
 - 2026-12-10  request 165: log in / log out at the top next to the settings button, visual. Next: design pass.
 - 2026-12-10  request 153-164: filed from the Deferred paragraphs of deep review 20261202-205336 (tickets 48, 62, 70, 90, 106, 112, 115, 116), all behavioural. Next: triage.
 - 2026-12-10  review land 20261202-205336: the deep review that conflicted on 2026-12-02 (tickets 48, 70) and waited unlanded on its branch merged by hand; its pending decision was already settled, its Deferred paragraphs now wait for filing. Next: file and triage them.
