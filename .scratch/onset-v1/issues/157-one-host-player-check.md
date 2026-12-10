@@ -1,13 +1,13 @@
 # 157: One host-player check in the views
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: one host-player check, named shows_bot_controls?, in the views.
 
 ## Request
 

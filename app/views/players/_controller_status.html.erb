@@ -59,8 +59,8 @@
           </p>
         <% end %>
         <%= render "players/controller/roster", game: game, player: player %>
-        <%# Only the host's own screen, found through host_player_id (SPEC, AI opponent > Adding a bot). %>
-        <%= render "players/controller/add_bot", game: game if game.host_player_id == player.id %>
+        <%# Only the host's own screen, found through shows_bot_controls? (SPEC, AI opponent > Adding a bot). %>
+        <%= render "players/controller/add_bot", game: game if player.shows_bot_controls? %>
         <%= link_to "New to Set? How to play →", how_to_play_path(game: game.code), id: "how_to_play_link", class: "-my-1.5 inline-flex min-h-8 items-center self-start text-sm font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800" %>
         <div class="portrait:order-last portrait:mt-auto landscape:mt-auto">
           <% if total < 2 %>

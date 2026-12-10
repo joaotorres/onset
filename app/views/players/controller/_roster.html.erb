@@ -1,6 +1,6 @@
 <%# Waiting roster: two columns, dot, name, "you", the bot mark on a bot and a ✓ once ready (a bot's from the start).
-    The host's own screen also gets a remove control on each bot, found through host_player_id as the add-bot row is. %>
-<% remove = game.host_player_id == player.id %>
+    The host's own screen also gets a remove control on each bot, found through shows_bot_controls? as the add-bot row is. %>
+<% remove = player.shows_bot_controls? %>
 <ul data-roster class="grid grid-cols-2 gap-x-3.5 gap-y-1.5 landscape:max-lg:gap-x-3 landscape:max-lg:gap-y-1 lg:gap-x-6 lg:gap-y-2">
   <% game.players.each do |p| %>
     <li class="flex h-7 min-w-0 items-center gap-2 landscape:max-lg:h-[26px] landscape:max-lg:gap-[7px] lg:h-9 lg:gap-2.5">

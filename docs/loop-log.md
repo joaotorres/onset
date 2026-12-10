@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 157: done, Player#host? renamed shows_bot_controls? and both views call it, 1637 examples pass. Next: build 166.
 - 2026-12-10  build 156: done, preload, join_page, game_result, redraw! and focused_id each defined once in spec/support, 1637 examples pass. Next: build 166.
 - 2026-12-10  build 153: done, specs for the remove control's big screen fit, look in both themes and focus controller branches, plus the host's add-bot Enter focus, all passing as built with no app change, 1637 examples pass. Next: build 166.
 - 2026-12-10  build 154: done, host_joins and host_big_screen in one support module replacing the inline copies, 1623 examples pass. Next: build 166.

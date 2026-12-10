@@ -134,18 +134,18 @@ RSpec.describe Player do
     end
   end
 
-  describe "#host?" do
+  describe "#shows_bot_controls?" do
     it "returns true when the player is the game's host" do
       player = create_player(game, name: "Alice")
       game.update!(host_player_id: player.id)
-      expect(player.host?).to be true
+      expect(player.shows_bot_controls?).to be true
     end
 
     it "returns false when the player is not the host" do
       player = create_player(game, name: "Alice")
       other = create_player(game, name: "Bob")
       game.update!(host_player_id: other.id)
-      expect(player.host?).to be false
+      expect(player.shows_bot_controls?).to be false
     end
   end
 

@@ -72,7 +72,8 @@ class Player < ApplicationRecord
     BotMoveJob.set(wait: bot_random.rand(BOT_DELAYS.fetch(bot_level)).seconds).perform_later(self, number)
   end
 
-  def host? = game.host_player_id == id
+  # Only picks the player screen that shows the bot controls; not ApplicationController#host?(game), the cookie check.
+  def shows_bot_controls? = game.host_player_id == id
 
   def locked? = locked_until.present? && locked_until > Time.current
 
