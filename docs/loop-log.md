@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 196: done, `POST /games` stores the landing's bot choice as `bot_level` (or `none`) in a logged-in User's last game options and the landing checks it, one Decided line. Next: next ready ticket.
 - 2026-12-10  build 197: done, the landing's A bot choice and `POST /games` `bot_level` adding one bot that skips the creator's preferred colors, `game_created` `bot_level`, two Decided lines. Next: next ready ticket.
 - 2026-12-10  build 195: done, `users.last_game_options` written by a logged-in `POST /games` and setting the landing's toggle and two checkboxes, no Decided lines. Next: next ready ticket.
 - 2026-12-10  build 193: done, the join page's GET joins a User with a name and a preferred color straight in, the settings menu's Name and colors link, three Decided lines. Next: review.

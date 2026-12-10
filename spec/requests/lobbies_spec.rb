@@ -119,6 +119,59 @@ RSpec.describe "Lobbies", type: :request do
         end
       end
 
+      # SPEC, AI opponent > Adding a bot from the landing, Remembered.
+      describe "the bot choice" do
+        def bot_choice = doc.at_css("form[action='#{games_path}']").css("input[name=bot_level][checked]").map { |r| r["id"] }
+
+        it "comes set to the saved level, No bot for none" do
+          user
+          log_in("ada@example.com")
+          {"easy" => "bot_level_easy", "medium" => "bot_level_medium", "hard" => "bot_level_hard", "none" => "bot_level_none"}.each do |saved, id|
+            user.update!(last_game_options: {"mode" => "quick", "bot_level" => saved})
+            get root_path
+            expect(bot_choice).to eq([id])
+          end
+        end
+
+        it "is No bot for a guest, a User with none saved, options from before the bot choice and unexpected values" do
+          user.update!(last_game_options: {"bot_level" => "hard"})
+          get root_path
+          expect(bot_choice).to eq(["bot_level_none"])
+
+          log_in("ada@example.com")
+          [{}, {"mode" => "quick", "hide_scores" => true, "deck_levels" => true}, {"bot_level" => "bogus"}, {"bot_level" => true}].each do |stored|
+            user.update!(last_game_options: stored)
+            get root_path
+            expect(bot_choice).to eq(["bot_level_none"])
+          end
+        end
+
+        it "is No bot after logout and the saved level again after the next login" do
+          user.update!(last_game_options: {"bot_level" => "medium"})
+          log_in("ada@example.com")
+          post logout_path
+          get root_path
+          expect(bot_choice).to eq(["bot_level_none"])
+
+          log_in("ada@example.com")
+          get root_path
+          expect(bot_choice).to eq(["bot_level_medium"])
+        end
+
+        context "when a create is rate limited" do
+          include_context "rate limits"
+
+          it "sets the re-rendered landing's bot choice the same way" do
+            user.update!(last_game_options: {"bot_level" => "easy"})
+            log_in("ada@example.com")
+            10.times { post games_path, params: {bot_level: "hard"} }
+            post games_path
+            expect(response).to have_http_status(:too_many_requests)
+            expect(bot_choice).to eq(["bot_level_hard"])
+          end
+        end
+      end
+
       it "is changed by no join, Play again or name and colors save" do
         saved = {"mode" => "quick", "hide_scores" => true, "deck_levels" => true}
         user.update!(last_game_options: saved)

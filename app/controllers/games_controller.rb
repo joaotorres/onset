@@ -13,8 +13,9 @@ class GamesController < ApplicationController
     # SPEC, AI opponent > Adding a bot from the landing: one bot, skipping the creator's preferred colors.
     bot = game.add_bot!(params[:bot_level], skip_colors: current_user&.preferred_colors || [])
     cookies.encrypted[:host_game] = {value: game.code, httponly: true, same_site: :lax}
-    current_user&.remember_game_options!(game)
-    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, bot_level: bot&.bot_level || "none")
+    bot_level = bot&.bot_level || "none"
+    current_user&.remember_game_options!(game, bot_level:)
+    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, bot_level:)
     redirect_to join_game_players_path(game.code)
   end
 

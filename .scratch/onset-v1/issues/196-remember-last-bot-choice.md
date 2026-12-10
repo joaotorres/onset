@@ -1,13 +1,13 @@
 # 196: Remember a logged in player's last bot choice on Start a game
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 195, 197
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: When you're logged in, Start a game remembers whether you last played with a bot, and at which level.
 
 ## Request
 
@@ -68,3 +68,5 @@ Decided: Priority normal, because the owner asked for the bot choice in ticket 1
 Decided: Blocked by 194 and 195, because the bot choice and the `last_game_options` column it extends are built there. Instead of: building it alongside either.
 
 Decided: Blocked by 195 and 197, because ticket 194 was split and 197 builds the landing's bot choice, while 194 stays `split` and would never unblock it. Instead of: keeping 194, or waiting on 198 too.
+
+Decided: the spec that waiting screen bot changes leave the saved choice alone covers adding and removing a bot only, because the level change is ticket 198's and not built yet, and it never writes the User. Instead of: waiting on 198 to test it.

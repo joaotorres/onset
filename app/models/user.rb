@@ -20,18 +20,21 @@ class User < ApplicationRecord
   def self.normalize_email(email) = email.to_s.strip.downcase
 
   # The landing's form as this User last started a room (SPEC, Accounts, Last game options), read leniently:
-  # a mode other than "quick" is Standard and anything but `true` is off, so an empty or odd value reads as
-  # the defaults.
-  DEFAULT_GAME_OPTIONS = {mode: "standard", hide_scores: false, deck_levels: false}.freeze
+  # a mode other than "quick" is Standard, anything but `true` is off and a bot level other than the three is
+  # No bot ("none"), so an empty or odd value reads as the defaults.
+  DEFAULT_GAME_OPTIONS = {mode: "standard", hide_scores: false, deck_levels: false, bot_level: "none"}.freeze
 
   def game_options
     stored = last_game_options.is_a?(Hash) ? last_game_options : {}
-    {mode: (stored["mode"] == "quick") ? "quick" : "standard", hide_scores: stored["hide_scores"] == true, deck_levels: stored["deck_levels"] == true}
+    {mode: (stored["mode"] == "quick") ? "quick" : "standard", hide_scores: stored["hide_scores"] == true, deck_levels: stored["deck_levels"] == true,
+     bot_level: Player.bot_levels.key?(stored["bot_level"]) ? stored["bot_level"] : "none"}
   end
 
-  # Written by each create from a logged-in browser, all three every time, so an option turned off is kept off.
-  def remember_game_options!(game)
-    update_column(:last_game_options, {"mode" => game.mode, "hide_scores" => game.hide_scores, "deck_levels" => game.deck_levels})
+  # Written by each create from a logged-in browser, all four every time, so an option turned off is kept off
+  # and No bot is kept as "none". bot_level is the landing's bot choice: the level of the bot the room was
+  # started with, or "none".
+  def remember_game_options!(game, bot_level:)
+    update_column(:last_game_options, {"mode" => game.mode, "hide_scores" => game.hide_scores, "deck_levels" => game.deck_levels, "bot_level" => bot_level})
   end
 
   # The name and colors page's save (SPEC, Accounts, Name and colors): both or neither. Colors that are not

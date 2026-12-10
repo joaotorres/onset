@@ -32,24 +32,33 @@ RSpec.describe User do
     it "defaults to an empty hash, read as the landing's defaults" do
       user = User.create!(email_address: "bob@example.com")
       expect(user.reload.read_attribute(:last_game_options)).to eq({})
-      expect(user.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false)
+      expect(user.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false, bot_level: "none")
     end
 
     it "reads unexpected values leniently as the defaults" do
-      [{"mode" => "bogus", "hide_scores" => "1", "deck_levels" => 1}, {"mode" => nil}, "junk", nil].each do |stored|
+      [{"mode" => "bogus", "hide_scores" => "1", "deck_levels" => 1, "bot_level" => "bogus"}, {"mode" => nil, "bot_level" => true}, "junk", nil].each do |stored|
         ada.last_game_options = stored
-        expect(ada.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false)
+        expect(ada.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false, bot_level: "none")
       end
     end
 
-    it "remembers all three options of a created room, off ones too" do
-      ada.save!
-      ada.remember_game_options!(Game.create!(mode: :quick, hide_scores: true, deck_levels: true))
-      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => true)
-      expect(ada.game_options).to eq(mode: "quick", hide_scores: true, deck_levels: true)
+    it "reads a saved bot level, and options saved before the bot choice as No bot" do
+      %w[easy medium hard none].each do |level|
+        ada.last_game_options = {"mode" => "quick", "bot_level" => level}
+        expect(ada.game_options[:bot_level]).to eq(level)
+      end
+      ada.last_game_options = {"mode" => "quick", "hide_scores" => true, "deck_levels" => true}
+      expect(ada.game_options).to eq(mode: "quick", hide_scores: true, deck_levels: true, bot_level: "none")
+    end
 
-      ada.remember_game_options!(Game.create!)
-      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "standard", "hide_scores" => false, "deck_levels" => false)
+    it "remembers all three options of a created room and its bot level, off ones and No bot too" do
+      ada.save!
+      ada.remember_game_options!(Game.create!(mode: :quick, hide_scores: true, deck_levels: true), bot_level: "hard")
+      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => true, "bot_level" => "hard")
+      expect(ada.game_options).to eq(mode: "quick", hide_scores: true, deck_levels: true, bot_level: "hard")
+
+      ada.remember_game_options!(Game.create!, bot_level: "none")
+      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "standard", "hide_scores" => false, "deck_levels" => false, "bot_level" => "none")
     end
   end
 
