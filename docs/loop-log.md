@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 153-164: filed from the Deferred paragraphs of deep review 20261202-205336 (tickets 48, 62, 70, 90, 106, 112, 115, 116), all behavioural. Next: triage.
 - 2026-12-10  review land 20261202-205336: the deep review that conflicted on 2026-12-02 (tickets 48, 70) and waited unlanded on its branch merged by hand; its pending decision was already settled, its Deferred paragraphs now wait for filing. Next: file and triage them.
 - 2026-12-10  review decision: a re-login after deleting an account may claim this browser's guest Player of a room ended within a day; SPEC Deleting an account says so (owner's answer 1 to review 20261209-232210). Next: none.
 - 2026-12-10  request 152: filed from 148's minor Deferred paragraph (review 20261209-232210), behavioural, held. Next: end of run.

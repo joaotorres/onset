@@ -90,6 +90,6 @@ Deferred: Behind the scenes: `PlayersController#color_for_rerender` still walks 
 
 Decided: the leftover preset walk is a Deferred follow-up from the quick review 20261202-204819, because the criterion is plain and the fix changes nothing a user sees. Instead of: a pending decision.
 
-Deferred: Behind the scenes: `spec/models/game_spec.rb:68` still defines `let(:presets)`, which shadows the shared `presets` helper in `spec/support/presets.rb` that ticket 102 and this ticket's one-home rule left for every spec to use, against CLAUDE.md Testing, "never as a second copy". Delete the `let`, use the support helper, and check no other spec under `spec/` defines `presets` or lists `Player::PRESET_COLORS` again. No behaviour change.
+Deferred: Behind the scenes: `spec/models/game_spec.rb:68` still defines `let(:presets)`, which shadows the shared `presets` helper in `spec/support/presets.rb` that ticket 102 and this ticket's one-home rule left for every spec to use, against CLAUDE.md Testing, "never as a second copy". Delete the `let`, use the support helper, and check no other spec under `spec/` defines `presets` or lists `Player::PRESET_COLORS` again. No behaviour change. Filed as 159.
 
 Decided: the shadowing `presets` let is a Deferred follow-up from the deep review 20261202-205336, because it is a plain fix with no user-visible change. Instead of: a pending decision.
