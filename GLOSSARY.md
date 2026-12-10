@@ -106,6 +106,10 @@ _Avoid_: Call, turn
 **Current claim**:
 The claim a room is running: the room is playing, the claim is pending, its player holds the claim lock and it is the room's newest claim. Only the current claim takes picks, a submit (a bot's too) or its expiry; a claim left pending by an earlier game is never judged, scores nothing and costs nothing.
 
+**Found Set**:
+A correct claim's three cards, which stay on the board bordered green for 5 seconds, the board frozen, before the deal replaces them, so the whole room sees the Set.
+_Avoid_: Found-set banner, flash
+
 **Lockout**:
 The time after a wrong or timed-out claim during which that player cannot claim again: 3 seconds for a player who lost a point by it, 15 for one at 0, who had none to lose.
 _Avoid_: Penalty, cooldown
