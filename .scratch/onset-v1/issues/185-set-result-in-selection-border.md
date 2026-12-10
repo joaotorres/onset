@@ -1,13 +1,14 @@
 # 185: Show a claim's picks and its result as the selection's border, not an overlay
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Claiming a SET
 Model:
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -50,3 +51,13 @@ Decided: design system v19 retires the v12 pick ring in the claimer's color, the
 Decided: design system v19 takes the light theme's border shades `yellow-700`, `green-700` and `red-600` (dark `yellow-400`, `green-500`, `red-500`), because `yellow-400` or `-500` on `gray-50` is 1.5 to 2.0:1 and SPEC §10 Themes lets the light theme take other shades of a meaning color for contrast. Instead of: one shade for both themes.
 
 Decided: the canvas and the return agree: six boards added in row 20 at y 64270 (`result-big-correct-light`, `result-big-timeup-dark`, `result-p8-found-dark`, `result-p-mine-light`, `result-l-other-light`, `result-c-wrong-dark`), none changed, moved or removed; the superseded boards stay on the canvas and lose to these in the design system, because removing boards is not this entry's job and older boards are kept as history throughout the canvas. Instead of: deleting the superseded boards.
+
+Design pass checked: design system v19 (commit 32c2489, `design-entry 185: v19`) covers this request; gate 2 passes.
+
+Decided: the big screen's Time's up sub line names the picks the claim held, "2 cards picked, not 3", "1 card picked, not 3" or "No cards picked", then " · locked out for N seconds" (SPEC §8 Big screen, Announcement band; design system Shared: Rules added in v19), because the board now borders those picks red and the line should say what the border marks, while the 15 seconds are already implied by "Time's up!". Instead of: keeping "The 15 seconds ran out · locked out for N seconds".
+
+Decided: the phone Locked out boards (`play-p3-wrong`, `play-p3-timeup`, `play-p8-wrong`, `play-p8-timeup`, `play-l-wrong`, `play-l-timeup`, `l-play-p-wrong`, `l-play-l-wrong`) are retired, not redrawn: `result-c-wrong-dark` and its callout are the truth for the Locked out state in every layout, the panel's place and size in portrait and landscape being the built status slot's (design system Open questions), because the panel's words and colors are one partial across layouts and redrawing eight boards decides nothing new. Instead of: redrawing them in phone layouts in the next brief that touches lockout.
+
+Decided: split into three tickets, published without a review of the breakdown, because the round state machine change (a found Set held on a frozen board, the deal, the game end and the bots' timers moved to `ClearClaimFlashJob`), the border on the big screen and three player layouts, and the Set found panel in three layouts would not fit one fresh session; each child ships a whole visible behaviour: 186 the claim border (yellow picks everywhere, red on a wrong claim or a time's up, `Game::RESULT_TIME` 5 s, the Wrong / Time's up band without cards), 187 the found Set held 5 s on a frozen board, bordered green, then dealt, 188 the Set found panel in place of the found-set banner and the Correct band without cards. Instead of: one ticket, or a server ticket and a views ticket.
+
+Split into 186, 187, 188.
