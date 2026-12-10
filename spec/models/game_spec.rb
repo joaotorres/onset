@@ -65,7 +65,6 @@ RSpec.describe Game do
 
   describe "#free_colors and #full?" do
     let(:game) { Game.create! }
-    let(:presets) { Player::PRESET_COLORS }
 
     it "is all 8 presets in preset order for an empty room" do
       expect(game.free_colors).to eq(presets)

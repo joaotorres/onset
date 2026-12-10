@@ -1,13 +1,13 @@
 # 159: Game spec uses the shared presets helper
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the specs read the one shared presets helper instead of five copies of it.
 
 ## Request
 

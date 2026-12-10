@@ -2,7 +2,6 @@ require "rails_helper"
 
 # SPEC §4, Account tables; Accounts, Name and colors (What is kept).
 RSpec.describe User do
-  let(:presets) { Player::PRESET_COLORS }
   let(:ada) { User.new(email_address: "ada@example.com") }
 
   describe "#preferred_colors" do

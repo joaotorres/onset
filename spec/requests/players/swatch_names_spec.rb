@@ -3,7 +3,6 @@ require "rails_helper"
 # SPEC.md §8 Join page, first paragraph: the swatches' screen reader names.
 RSpec.describe "The join page's color swatch names" do
   let(:game) { Game.create! }
-  let(:presets) { Player::PRESET_COLORS }
 
   def page = Nokogiri::HTML(response.body)
 

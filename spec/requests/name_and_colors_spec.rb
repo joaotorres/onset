@@ -2,7 +2,6 @@ require "rails_helper"
 
 # SPEC, Accounts, Name and colors, Login, Claim profile (At login) and Stats; §5 Routes; §17 Custom events.
 RSpec.describe "Name and colors", type: :request do
-  let(:presets) { Player::PRESET_COLORS }
   let(:game) { Game.create! }
 
   def hidden_colors = doc.css("input[type=hidden][name='preferred_colors[]']").map { |input| input["value"] }

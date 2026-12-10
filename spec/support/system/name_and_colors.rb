@@ -4,8 +4,6 @@ RSpec.shared_context "name and colors page" do
   include_context "telemetry"
   include_context "resizable window"
 
-  let(:presets) { Player::PRESET_COLORS }
-
   # Swatch N, by its place in the preset order (1 to 8): the label around its visually hidden checkbox.
   def swatch(number) = find("fieldset input[type=checkbox][aria-label^='Color #{number}']", visible: :all).find(:xpath, "..")
 
