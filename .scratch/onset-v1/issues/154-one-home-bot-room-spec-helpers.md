@@ -66,7 +66,7 @@ Decided: the telemetry and settings menu closing specs keep their inline steps, 
 
 Decided: the guest join flow is left for a request of its own, because it is a different flow with about 20 copies and several variants (session, swatch, waits), and folding it in would double this ticket. Instead of: one ticket for every join.
 
-Deferred: Behind the scenes: one home for the system specs' guest join flow, a second player visiting the join page, filling in a name, optionally picking a swatch and clicking Join, then waiting for "You're in". It is copied about 20 times under `spec/system/` and `spec/support/system/`, among them `realtime_sync.rb`'s `join`, the telemetry spec's `join`, and the phone joins in the add bot and host player screen specs. Move it to one helper in `spec/support/system/` beside ticket 154's room set-up helpers and use it everywhere. No behaviour change.
+Deferred: Behind the scenes: one home for the system specs' guest join flow, a second player visiting the join page, filling in a name, optionally picking a swatch and clicking Join, then waiting for "You're in". It is copied about 20 times under `spec/system/` and `spec/support/system/`, among them `realtime_sync.rb`'s `join`, the telemetry spec's `join`, and the phone joins in the add bot and host player screen specs. Move it to one helper in `spec/support/system/` beside ticket 154's room set-up helpers and use it everywhere. No behaviour change. Filed as 166.
 
 Decided: Priority low, because nothing is broken for a user. Instead of: normal.
 
