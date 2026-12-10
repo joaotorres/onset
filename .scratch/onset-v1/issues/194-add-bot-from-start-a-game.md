@@ -1,13 +1,15 @@
 # 194: Add a bot player from the Start a game screen
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: AI opponent
 Model:
+Security: yes
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -50,3 +52,19 @@ Decided: design-brief 20261210-193-194 leaves bot-big-long720-dark, bot-big-long
 Decided: design-entry v20 changes the v13 and v14 landing phone order (A bot after the toggle), retires v18's "the phone landing is back to 660px of 667px" (now 748px, an 815px page that scrolls, Start a game on the first screen), adds the level control to v10's bot part order and `flex: none` set (Components > Remove control, Place), and narrows the host roster's part gap from 8px (portrait) and 7px (landscape) to 6px, because the Request asks to add a bot from Start a game and to change a bot's level while waiting. Instead of: keeping the phone landing within 667px or the old part order.
 
 Design question: on the host's phone and computer rosters a bot's name truncates to one to three letters beside the level control (about 40px in portrait, 28px beside Medium, 40px to 55px on computer), so the host tells bots apart by color and level word. Two fixes, neither drawn, each changing an existing rule: put the bot mark inside the level control (about 20px back to the name), or drop the ✓ on bot rows, since a bot is always ready (about 17px back). Drawn as the rules stand (docs/design-system.md, Open questions).
+
+Decided: the design question is settled by building the host's roster as v20 draws it, a bot's name truncating beside the level control and the host telling bots apart by color and level word, because both fixes change an older rule (v10's part order, or SPEC's ✓ on every ready player) and need a design pass of their own, and a small ticket undoes it. Instead of: holding this ticket for another design pass.
+
+Deferred: Give a bot's name more room beside its level control on the host's player screen roster (portrait, landscape and computer), where it truncates to one to three letters, for example by putting the bot mark inside the level control or dropping the ✓ on bot rows.
+
+Decided: file the bot name room on the host's roster as its own request, because it changes older design rules the request did not ask about. Instead of: folding it into this ticket.
+
+Decided: gate 2 passes on design-entry v20 (6b03ed6), newer than the request (67db4fb), covering the A bot choice and the level control; no Design proposes or conflicts, and the one Design question is settled above. Instead of: waiting for another design pass.
+
+Decided: split into 197 (the landing's A bot choice, `POST /games` `bot_level`, the bot's color, `game_created` `bot_level`, the landing layout) and 198 (the level control: `PATCH /games/:code/bots/:id`, `Game#change_bot_level!`, the control on the big screen pill and the host's roster, `bot_level_changed`, fit and focus specs), independent of each other, published without waiting for approval, because the two halves touch separate screens and each carries its own layout and fit specs, more than one fresh session holds. Instead of: one ticket.
+
+Decided: of the children, Security yes on 198 alone, for its new host-only action behind the `host_game` cookie; 197 only adds a bot in the request that already grants the cookie, so it changes nobody's access. Model empty on both, as visual tickets. Instead of: Security on both, or Model fable.
+
+Decided: ticket 196 is now blocked by 195 and 197 instead of 194, because a `split` parent never counts as done. Instead of: leaving it blocked forever.
+
+Split into 197, 198.

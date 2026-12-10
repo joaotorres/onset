@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Kind: behavioural
-Blocked by: 194, 195
+Blocked by: 195, 197
 Priority: normal
 Feature: Game options
 Model:
@@ -66,3 +66,5 @@ Decided: a missing or unexpected `bot_level` reads as No bot, so options saved b
 Decided: Priority normal, because the owner asked for the bot choice in ticket 195's request, so this follow-up is the user's own request, not a low one. Instead of: low, as a Deferred from ticket.
 
 Decided: Blocked by 194 and 195, because the bot choice and the `last_game_options` column it extends are built there. Instead of: building it alongside either.
+
+Decided: Blocked by 195 and 197, because ticket 194 was split and 197 builds the landing's bot choice, while 194 stays `split` and would never unblock it. Instead of: keeping 194, or waiting on 198 too.
