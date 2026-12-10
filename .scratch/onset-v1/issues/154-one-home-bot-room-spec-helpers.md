@@ -73,3 +73,5 @@ Decided: Priority low, because nothing is broken for a user. Instead of: normal.
 Decided: Feature AI opponent, ticket 48's, which this is deferred from. Instead of: a new feature name for spec tidying.
 
 Decided: the helpers live in `spec/support/system/host_room.rb` (module `HostRoom`); the content width spec keeps its own path assertion after `host_joins`, since it checks that page. Instead of: dropping it. Note: `bin/test-all` names `host_player_screen_spec.rb` over 8 s (10 s); the move only removed a local helper from it, so the size is unchanged.
+
+Deferred (minor): `spec/support/system/host_room.rb` and `spec/support/requests/host_room.rb` both define `module HostRoom`, so Ruby reopens one module and each spec type includes the other's helpers: request specs get `host_joins`, `host_big_screen` and `join_as`, system specs get `host_room`, and `spec/requests/players/claim_profile_spec.rb`'s local `join_as` shadows the system one. Give each spec type's module its own name and fix the system file's header comment to match.

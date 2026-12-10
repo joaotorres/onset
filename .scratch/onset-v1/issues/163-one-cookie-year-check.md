@@ -67,3 +67,5 @@ Decided: `Security:` left empty, because the change only renames how two specs r
 Decided: Priority low, because it is a test-code tidy-up with no user-visible change. Instead of: normal.
 
 Decided: Feature Themes, the feature of 116, which it was deferred from, as 119 and 120 have it. Instead of: Accounts.
+
+Deferred (minor): `SetCookie` in `spec/support/requests/set_cookie.rb` gets a `cookie_pair(name)` for a Set-Cookie line's name=value part, used by `expect_year_long_cookie` and by `expect_deleted` in `spec/requests/display_preferences_spec.rb`, which also reads `path=/` through `cookie_attrs` instead of its own split.

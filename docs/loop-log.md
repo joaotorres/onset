@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  review 20261210-014408: deep, 16 tickets, no pending decisions, 12 minor follow-ups on 148, 153, 154, 156, 158, 163, 166, 168. Next: file them as held tickets.
 - 2026-12-10  quick review 20261210-013616: 168 meets its criteria, no findings, no pending decisions. Next: held tickets 169 to 171 wait for spare allowance.
 - 2026-12-10  build 168: done, both remove-bot examples now fail with the control or guard removed. Next: review.
 - 2026-12-10  triage 168: ready, specs only, four Decided lines. Next: build.

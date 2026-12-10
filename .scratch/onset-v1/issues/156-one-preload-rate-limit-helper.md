@@ -69,3 +69,5 @@ Decided: Feature Rate limits, ticket 62's, which this is deferred from. Instead 
 Decided: `focused_id` (same body in the remove bot and remove bot focus system specs) moves with `redraw!` into `spec/support/system/page_helpers.rb`, because 101's check finds it copied and no other ticket covers it. Instead of: leaving a second copy.
 
 Built: `panel`, `lock_email` and `classes` are also defined in two files but with different bodies (a CSS selector vs a text node lookup, different lock set-ups, different class collection), so they stay apart like the kept-apart list. `bin/test-all` still names 7 system spec files over 8 s, none one this ticket changed.
+
+Deferred (minor): Use the shared helpers where their bodies are still inlined: `game_result` in `spec/requests/account_deletion_spec.rb` and `spec/system/stats_layout_spec.rb` (include `GameResults` for system specs too, with keyword options for the extra columns the stats spec sets), and `focused_id` in `spec/system/settings_menu/closing_spec.rb`. Grep `spec/` for any other inline `GameResult.create!` or `document.activeElement.id` read of the same shape.
