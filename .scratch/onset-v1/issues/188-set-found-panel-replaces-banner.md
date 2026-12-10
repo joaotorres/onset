@@ -7,7 +7,7 @@ Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog: A found Set no longer covers the board: a green "found a Set" panel replaces the banner above SET!, and the big screen's panel drops its cards.
+Changelog: The found-set banner no longer covers the board: a green "found a Set" panel shows above SET! instead, and the big screen's "found a Set" panel no longer shows the cards.
 
 ## Request
 
@@ -56,3 +56,5 @@ Tests first: request specs for the panel's words (finder, other player, bot, Hid
 - Redrawing or retiring canvas boards
 
 ## Comments
+
+Deferred (minor): Keep the found panels' fade on the showing's clock when a screen redraws. Any room update during a found Set's 5 seconds (`UnlockBroadcastJob` ending another player's lockout, `ClearLastDealtJob` after a recent deal) re-renders the player screen's Set found panel and the big screen's Correct panel, which restarts their `.found-set-flash` animation, so the panel is cut off at full opacity when the showing ends instead of fading. Start the fade from the claim's `resolved_at` (for example a negative `animation-delay` the server renders) on both panels, and on any other element that uses `.found-set-flash`.
