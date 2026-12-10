@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  quick review 20261210-000111: 153-167 meet their criteria, no pending decisions, one Deferred on 153 and three minor on 153, 155, 166, Changelog fixed on 157, 162, 164. Next: auto files the follow-ups.
 - 2026-12-10  build 167: done, INSIDE_BOARD_JS and PAGE_SCROLL_JS/OVERFLOW_JS each hold their check once, selector lists and horizontal_scroll shared, 1643 examples pass. Next: auto.
 - 2026-12-10  build 166: done, join_as(name, swatch:, code:) lives once in HostRoom and every guest join copy under spec/ calls it, 1643 examples pass. Next: auto.
 - 2026-12-10  build 163: done, cookie_attrs and cookie_expiry live once in SetCookie, three request specs use them, 1643 examples pass. Next: build 166.

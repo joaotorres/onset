@@ -64,3 +64,5 @@ Decided: the Avoid list is "Kick, delete button, close button", because the cont
 Decided: no conflict with open tickets or spec changes since the last deploy, because 139 and 160 edit other glossary entries (Account, Stats, Lockout) and 157 renames the host player check in code only. Instead of: blocking on any of them.
 
 Decided: Priority low, Feature AI opponent (ticket 48's), Model and Security empty, because no user notices a records fix and describing the host's controls changes no rule of who can do what. Instead of: normal.
+
+Deferred (minor): SPEC lines that lag the glossary and Claim profile: §4 `host_player_id` ("which player screen shows the bot control") and the Join page ("only so their player screen shows the add-bot control") name the add-bot control alone, where the Host entry and AI opponent say the host's player screen shows the add-bot control and the remove controls; and Delete account, After ("claims that browser's guest Player in a room ended within the last day") is narrower than Claim profile, which claims the guest Player in any room that still exists, a live room included. Make each say what the code and the other section say.

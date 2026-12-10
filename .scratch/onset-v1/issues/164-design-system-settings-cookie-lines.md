@@ -7,7 +7,7 @@ Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog: Behind the scenes: the design system's notes on the settings menu and the display cookies say again what SPEC says since ticket 116, the yearly renewal and the background request after a pick included.
+Changelog: Behind the scenes: the design system's notes on the display cookies, the settings menu, the selected card, the big screen grid and the themed pages match SPEC again.
 
 ## Request
 

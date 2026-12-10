@@ -7,7 +7,7 @@ Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog: Behind the scenes: a bot's draw is raised and enqueued from one place.
+Changelog: Behind the scenes: a bot's timer is raised in one place, which the game and the bot's own move both use.
 
 ## Request
 

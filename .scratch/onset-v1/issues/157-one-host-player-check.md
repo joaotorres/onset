@@ -7,7 +7,7 @@ Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog: Behind the scenes: one host-player check, named shows_bot_controls?, in the views.
+Changelog: Behind the scenes: one method decides which player screen shows the bot controls.
 
 ## Request
 
