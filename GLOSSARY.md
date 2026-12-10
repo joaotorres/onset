@@ -23,7 +23,7 @@ A page for one short task with a form, held in a 448px box: the login steps, the
 _Avoid_: Auth page, account page
 
 **Account**:
-A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats, with a name and preferred colors that fill in the join page. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
+A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats, with a name and preferred colors that fill in the join page, and the game options of the last room it started, which fill in the landing. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
 _Avoid_: Profile, member, user (in copy)
 
 **Account links**:
