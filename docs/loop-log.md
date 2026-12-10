@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 203: filed minor Deferred from 198, other players' roster gap, held. Next: waits for spare allowance.
 - 2026-12-10  request 202: filed minor Deferred from 197, spec No bot wording, held. Next: waits for spare allowance.
 - 2026-12-10  request 201: filed minor Deferred from 196, level change spec, held. Next: waits for spare allowance.
 - 2026-12-10  request 200: filed minor Deferred from 193, one take helper, glossary link, held. Next: waits for spare allowance.
