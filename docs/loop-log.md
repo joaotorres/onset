@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-brief 185: brief 20261210-185 against design system v18, six boards (result border yellow/green/red, green Set found panel, band panels without cards). Next: draw.
 - 2026-12-10  triage 185: design gap settled in SPEC and GLOSSARY, eight Decided lines (yellow pick border everywhere, green found Set held 5s on a frozen board then dealt, red border 5s with play open, banner gone, band panels lose their cards), still needs-triage. Next: design pass.
 - 2026-12-10  design-brief 185: spec gap, six questions (the selecting color against SPEC §10 and §11, where the result border shows, the correct Set's deal, wrong and time's up, the length, what replaces the overlay). Next: triage settles the gap.
 - 2026-12-10  request 185: filed, a claim's picks and result shown as the selection's border instead of the overlay, visual. Next: design pass.
