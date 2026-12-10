@@ -12,6 +12,11 @@ RSpec.describe "Tailwind height variants" do
     expect(HeightSteps.steps).to eq([1080, 1010, 1000, 900, 820, 800, 768])
   end
 
+  it "looks a step up by its variant name, and raises on a name the stylesheet does not declare" do
+    expect(HeightSteps.step("h-under-900")).to eq(900)
+    expect { HeightSteps.step("h-under-901") }.to raise_error(KeyError)
+  end
+
   it "sweeps both sides of every step, so the h-under-1000 edge is checked" do
     expect(HeightSteps.sweep).to include(999, 1000, 767, 768, 1079, 1080)
   end

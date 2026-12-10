@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 161: done, play area fit helpers read the height steps from HeightSteps.step and assert the join link and QR rules once, 1642 examples pass. Next: build 166.
 - 2026-12-10  build 159: done, the five let(:presets) copies in specs removed so every spec reads the shared helper, 1641 examples pass. Next: build 166.
 - 2026-12-10  build 158: done, the add-bot buttons render from one players/_add_bot_buttons partial on both screens, 1641 examples pass. Next: build 166.
 - 2026-12-10  build 157: done, Player#host? renamed shows_bot_controls? and both views call it, 1637 examples pass. Next: build 166.

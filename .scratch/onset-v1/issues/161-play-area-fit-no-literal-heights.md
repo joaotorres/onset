@@ -1,13 +1,13 @@
 # 161: Play area fit helper reads the height steps from one place
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the big screen fit specs read the height steps from the stylesheet and check the join link and QR rules in one place.
 
 ## Request
 
