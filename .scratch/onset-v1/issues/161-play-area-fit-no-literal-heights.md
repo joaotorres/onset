@@ -66,7 +66,7 @@ Decided: Priority low and Feature Page layout (112's), because this tidies test 
 
 Decided: no `Blocked by:` on 153, though it edits the `pills` helper in the same file, because the two touch different methods. Instead of: serialising them.
 
-Deferred: Behind the scenes: the inside-the-play-area check is written three times in `spec/support/system/play_area_fit.rb` (`expect_inside_board` in Ruby, and the loops in `waiting_misfits` and `ended_misfits` in JavaScript), and the no-page-overflow check twice (`card_misfits` there and `spec/support/system/window.rb`). Give each one script helper the others call. No behaviour change.
+Deferred: Behind the scenes: the inside-the-play-area check is written three times in `spec/support/system/play_area_fit.rb` (`expect_inside_board` in Ruby, and the loops in `waiting_misfits` and `ended_misfits` in JavaScript), and the no-page-overflow check twice (`card_misfits` there and `spec/support/system/window.rb`). Give each one script helper the others call. No behaviour change. Filed as 167.
 
 Decided: the repeated inside-the-board and overflow checks are a Deferred follow-up, because they are a repeated rule rather than a height step or a cap, and folding them in doubles this ticket. Instead of: widening this ticket to them.
 
