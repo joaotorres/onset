@@ -6,8 +6,10 @@
   <div class="mx-auto max-w-[944px]">
     <nav class="flex items-center justify-between">
       <%= link_to "← Back", @back_path, class: "inline-flex min-h-11 items-center text-sm font-semibold text-gray-300 hover:text-white light:text-gray-700 light:hover:text-gray-900" %>
+      <%# DESIGN v18, Components > Content page nav row: the wordmark does not fit beside the links below 360px wide. %>
       <div class="flex items-center gap-3">
-        <%= link_to "Onset", root_path, class: "font-display text-xl font-extrabold tracking-tight" %>
+        <%= link_to "Onset", root_path, class: "max-[360px]:hidden font-display text-xl font-extrabold tracking-tight" %>
+        <%= render "layouts/account_links", return_to: @return_to %>
         <%= render "layouts/settings" %>
       </div>
     </nav>

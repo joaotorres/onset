@@ -50,7 +50,7 @@ RSpec.describe "Claim profile", type: :system do
       expect(page).to have_content("You're in this room as Ada")
       expect(page).to have_no_field("Your name")
       sentence = rect("main p.text-center + form, main p.font-medium")
-      button = rect("main form button")
+      button = rect("main form[action$='/continue'] button")
       expect(button["height"]).to be_within(0.5).of(56)
       expect(button["top"] - sentence["bottom"]).to be_within(0.5).of(16)
       expect(rect("#join_account_line")["top"] - button["bottom"]).to be_within(0.5).of(8)

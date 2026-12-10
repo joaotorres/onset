@@ -50,7 +50,7 @@ RSpec.describe "Name and colors", type: :request do
     it "leaves the User logged in when the page is left, and the next login opens it again" do
       log_in("ada@example.com")
       get root_path
-      expect(doc.text).to include("Logged in as ada@example.com")
+      expect(doc.css("#account_links a, #account_links button").map(&:text)).to eq(["Your stats", "Log out"])
 
       reset!
       log_in("ada@example.com")
@@ -88,7 +88,7 @@ RSpec.describe "Name and colors", type: :request do
         expect(doc.at_css("h1 + p").text).to eq("They fill in the join page, so joining a room takes one tap.")
         expect(doc.at_css("form fieldset legend").text).to eq("Preferred colors")
         expect(doc.at_css("form fieldset").text).to include("Tap up to 3, in order. In a room you get the first one still free.")
-        expect(doc.at_css("button[type=submit]").text).to eq("Save")
+        expect(doc.at_css("form[action='/account'] button[type=submit]").text).to eq("Save")
       end
 
       it "prefills the name and the marks, and goes back to the stats on Save" do

@@ -45,12 +45,14 @@ module LoginSystemSteps
     fill_in "Login code", with: emailed_code
     click_button "Log in"
     # A new account is asked for its name first (SPEC, Accounts, Name and colors): give one and go on.
-    expect(page).to have_content(/Logged in as|Your name and colors/)
+    # Logged in shows Log out in the account links at the top of the landing and of the name page alike.
+    expect(page).to have_css("#account_links button", text: "Log out")
     if page.has_css?("h1", text: "Your name and colors", wait: 0)
       fill_in "Your name", with: "Ada"
       click_button "Save"
+      expect(page).to have_no_css("h1", text: "Your name and colors")
     end
-    expect(page).to have_content("Logged in as")
+    expect(page).to have_css("#account_links button", text: "Log out")
   end
 end
 

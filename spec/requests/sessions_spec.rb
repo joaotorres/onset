@@ -6,9 +6,9 @@ RSpec.describe "Sessions", type: :request do
 
   def signed_session_id = ActionDispatch::Cookies::CookieJar.build(request, cookies.to_hash).signed[:session_id]
 
-  def account_line = doc.at_css("#account_line")
+  def account_links = doc.at_css("#account_links")
 
-  def guest_link = doc.at_css("#account_line a[href='#{login_path(return_to: root_path)}']")
+  def guest_link = doc.at_css("#account_links a[href='#{login_path(return_to: root_path)}']")
 
   describe "the session cookie" do
     it "is signed, httponly and SameSite Lax, a year long" do
@@ -46,7 +46,7 @@ RSpec.describe "Sessions", type: :request do
       log_in
       Session.sole.update_columns(updated_at: 1.year.ago + 1.hour)
       get root_path
-      expect(account_line.text).to include("Logged in as ada@example.com")
+      expect(account_links.text).to include("Log out")
     end
 
     it "no longer logs in a session unused for a year" do
@@ -59,14 +59,14 @@ RSpec.describe "Sessions", type: :request do
   end
 
   describe "POST /logout" do
-    it "ends the session and lands on /, where the account line is the guest link" do
+    it "ends the session and lands on /, where the account links are the guest link" do
       log_in
       post logout_path
       expect(response).to redirect_to("/")
       expect(Session.count).to eq(0)
       expect(User.count).to eq(1)
       follow_redirect!
-      expect(guest_link.text.strip).to eq("Log in to keep your stats")
+      expect(guest_link.text.strip).to eq("Log in")
       expect(doc.text).not_to include("ada@example.com")
     end
 
@@ -96,39 +96,35 @@ RSpec.describe "Sessions", type: :request do
     end
   end
 
-  describe "the landing's account line" do
-    it "is the guest link, under the actions card, for a guest" do
+  describe "the landing's account links" do
+    it "are the guest link, at the top, for a guest" do
       get root_path
-      expect(guest_link.text.strip).to eq("Log in to keep your stats")
-      expect(account_line.css("form, button")).to be_empty
-      expect(doc.at_css("section #account_line")).to be_present
+      expect(guest_link.text.strip).to eq("Log in")
+      expect(account_links.css("form, button")).to be_empty
+      expect(doc.at_css("section #account_links")).to be_nil
+      expect(doc.at_css("#account_line")).to be_nil
     end
 
-    it "shows the email on one line, cut with an ellipsis, the whole of it in the title, and Log out" do
+    it "show Your stats and Log out and never the email, however long" do
       email = "#{"ada.augusta.king.lovelace" * 8}@correspondence.example.co.uk"
       log_in(email)
       get root_path
-      line = account_line.at_css("p")
-      expect(line.text.squish).to eq("Logged in as #{email}")
-      expect(line["title"]).to eq(email)
-      expect(line["class"].split).to include("truncate")
-      button = account_line.at_css("form[action='#{logout_path}'][method=post] button[type=submit]")
+      expect(response.body).not_to include(email)
+      button = account_links.at_css("form[action='#{logout_path}'][method=post] button[type=submit]")
       expect(button.text.strip).to eq("Log out")
       expect(guest_link).to be_nil
     end
   end
 
-  describe "everywhere else" do
+  describe "the game screens" do
     let(:game) { Game.create! }
 
-    it "shows nothing of the account" do
+    it "show nothing of the account" do
       log_in
-      [how_to_play_path, game_path(game.code)].each do |path|
-        get path
-        expect(response).to have_http_status(:ok)
-        expect(response.body).not_to include("ada@example.com"), path
-        expect(doc.at_css("#account_line")).to be_nil, path
-      end
+      get game_path(game.code)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("ada@example.com")
+      expect(doc.at_css("#account_links")).to be_nil
     end
   end
 end

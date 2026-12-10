@@ -17,5 +17,7 @@ class LobbiesController < ApplicationController
     code = params[:game].to_s
     @player_screen_path = game_controller_path(code) if code.match?(Game::CODE_FORMAT)
     @back_path = @player_screen_path || root_path
+    # the account links' Log in returns to this page, with the room code only when the visit has a valid one
+    @return_to = @player_screen_path ? how_to_play_path(game: code) : how_to_play_path
   end
 end

@@ -14,7 +14,16 @@ JS
 RSpec.shared_context "resizable window" do
   before { driven_by :selenium, using: :headless_chrome }
   # Later specs expect the default window size.
-  after { page.driver.browser.manage.window.resize_to(1400, 1400) }
+  after do
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
+
+  # The viewport at exactly width x height, under the 500px that headless Chrome will not open a window at.
+  # `resize` cannot reach a phone's 375, 360 or 320: this does, and media queries answer to it.
+  def emulate_viewport(width, height)
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: width, height: height, deviceScaleFactor: 1, mobile: false)
+  end
 
   def resize(width, height)
     page.driver.browser.manage.window.resize_to(width, height)

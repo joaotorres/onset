@@ -4,6 +4,8 @@
   <%= link_to "← Back", back_path, class: "inline-flex h-11 items-center rounded-lg text-sm font-semibold text-gray-300 hover:text-gray-50 light:text-gray-700 light:hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
   <div class="flex items-center gap-3">
     <%= link_to "Onset", root_path, class: "inline-flex h-11 items-center rounded-lg font-display text-xl font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+    <%# DESIGN v18: stats is the only page of this row; it carries Log out alone, Your stats being the page. %>
+    <%= render "layouts/account_links", return_to: stats_path, show_stats: false %>
     <%= render "layouts/settings" %>
   </div>
 </nav>

@@ -1,6 +1,6 @@
 require "rails_helper"
 
-# DESIGN v17: Components > Content page nav row, Stats block, Log out button; Screens > Stats.
+# DESIGN v17, v18: Components > Content page nav row, Stats block, Account links; Screens > Stats.
 RSpec.describe "Stats layout", type: :system do
   include_context "resizable window"
 
@@ -39,8 +39,13 @@ RSpec.describe "Stats layout", type: :system do
         expect(css("main nav a", "color")).to eq((theme == "dark") ? "oklch(0.872 0.01 258.338)" : "oklch(0.373 0.034 259.733)")
         wordmark = rect("main nav div a")
         settings = rect("main nav button[aria-label=Settings]")
+        logout = rect("#account_links button")
         expect(settings).to include("width" => be_within(0.5).of(44), "height" => be_within(0.5).of(44), "right" => be_within(0.5).of(nav["right"]))
-        expect(settings["left"] - wordmark["right"]).to be_within(0.5).of(12)
+        # DESIGN v18: the wordmark, Log out (alone on stats), then the settings button, 12px between each
+        expect(logout["left"] - wordmark["right"]).to be_within(0.5).of(12)
+        expect(settings["left"] - logout["right"]).to be_within(0.5).of(12)
+        expect(logout["height"]).to be_within(0.5).of(44)
+        expect(css("#account_links button", "font-size")).to eq("14px")
         expect(css("main nav div a", "font-size")).to eq("20px")
         expect(css("main nav div a", "font-weight")).to eq("800")
 
@@ -71,12 +76,13 @@ RSpec.describe "Stats layout", type: :system do
           expect(tiles.map { |t| t[1] }.uniq.size).to eq(2)
         end
 
-        logout = rect("form[action='/logout'] button")
-        expect(logout["left"]).to be_within(0.5).of(nav["left"])
-        expect(logout["width"]).to be < box
-        expect(logout["height"]).to be_within(0.5).of(44)
-        expect(css("form[action='/logout'] button", "font-size")).to eq("16px")
-        expect(logout["top"] - rect("dl")["bottom"]).to be_within(0.5).of(32)
+        # Delete account is the foot's one control, 32px under the block, left-aligned (DESIGN v18)
+        expect(page).to have_no_css("main form[action='/logout']:not(nav form)")
+        delete = rect("a[href='/account/delete']")
+        expect(delete["left"]).to be_within(0.5).of(nav["left"])
+        expect(delete["height"]).to be_within(0.5).of(44)
+        expect(css("a[href='/account/delete']", "font-size")).to eq("14px")
+        expect(delete["top"] - rect("dl")["bottom"]).to be_within(0.5).of(32)
 
         if width == 1280
           expect_no_page_scroll

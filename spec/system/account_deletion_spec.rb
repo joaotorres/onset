@@ -31,7 +31,7 @@ RSpec.describe "Account deletion", type: :system do
     click_button "Delete account"
     expect(page).to have_current_path(root_path)
     expect(page).to have_css("[role=status]", text: "Your account and your stats are deleted.")
-    expect(page).to have_link("Log in to keep your stats")
+    expect(page).to have_link("Log in")
     expect(tracked_names).to include("account_deleted")
     expect(tracked.last).to eq(["account_deleted", {}])
     expect(User.count).to eq(0)
@@ -57,7 +57,11 @@ RSpec.describe "Account deletion", type: :system do
     notice = rect("[role=status]")
     card = rect("main section")
     expect(notice["top"]).to be >= 0
+    # DESIGN v18, Open questions: the notice clears the 72px top row, the links and the settings button
+    expect(notice["top"]).to be >= rect("#account_links")["bottom"]
     expect(notice["width"]).to be_within(1).of(448)
-    expect(notice["top"] + notice["height"]).to be <= card["top"] + 1 if notice["top"] < card["top"]
+    # Under the card, 16px below it, since above it the notice ran under the 72px top row (DESIGN v18, Open questions)
+    expect(notice["top"] - card["bottom"]).to be_within(1).of(16)
+    expect(notice["top"] + notice["height"]).to be <= 800
   end
 end

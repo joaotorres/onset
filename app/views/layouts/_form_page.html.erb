@@ -7,8 +7,13 @@
   <div class="px-5 pt-4 pb-6 sm:px-8 lg:px-10 lg:pt-7">
     <div class="mx-auto max-w-md">
       <nav class="flex h-11 items-center justify-between">
-        <%= link_to "Onset", root_path, class: "inline-flex h-11 items-center rounded-lg font-display text-[28px] font-extrabold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
-        <%= render "layouts/settings" %>
+        <%= link_to "Onset", root_path, class: "inline-flex h-11 items-center rounded-lg font-display text-[28px] max-[360px]:text-[24px] font-extrabold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+        <%# DESIGN v18, Components > Form page shell: the account links (local account_links: true, the name and colors and
+            delete account pages only) sit before the settings button, 12px apart. %>
+        <div class="flex items-center gap-3">
+          <%= render "layouts/account_links", return_to: nil if local_assigns[:account_links] %>
+          <%= render "layouts/settings" %>
+        </div>
       </nav>
       <div class="mt-10 lg:mt-24">
         <%= yield %>

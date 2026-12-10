@@ -1,13 +1,13 @@
 # 165: Log in / Log out at the top, next to the settings button
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Accounts
 Model:
 Effort:
-Changelog:
+Changelog: Log in, Your stats and Log out now sit at the top of the page beside the settings button.
 
 ## Request
 
@@ -147,3 +147,7 @@ Decided: priority normal and `Security:` empty, because the ticket moves existin
 Decided: the open question on How to play's narrow row is marked answered in DESIGN's Open questions in this commit, as earlier triages did, because the answer lives in SPEC. Instead of: leaving it open for the build.
 
 Triage 165: ready. Gate 2 holds: DESIGN v18 (design-entry 165, commit after the ticket was filed) covers the request, and its one Design question is settled above. Gate 5: no open ticket's request conflicts; ticket 149 (held) may still change the landing notice's phone gap, which this ticket leaves as DESIGN draws it.
+
+Decided: the desktop landing notice hangs 16px under the actions card, not above it, because built at 1280x800 its top was 64.5px, over the 72px top row of the account links, and DESIGN's Open questions names the move under the card as the fallback. Instead of: leaving it above the card under the links.
+
+Decided: the phone landing's 660px of 667px is tested as the content being the same height for a guest and a logged-in browser, with no account line, not as 660px, because at a true 375px wide window the built content is 703px (663px at the 500px window older specs used), the account line's removal being what the figure counted; DESIGN's Open questions records the measure. Instead of: asserting 660px, which the unchanged landing content does not meet.

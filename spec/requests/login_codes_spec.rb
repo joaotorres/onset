@@ -68,7 +68,7 @@ RSpec.describe "Login, code step", type: :request do
       log_in
       expect(response).to redirect_to("/")
       follow_redirect!
-      expect(doc.text).to include("Logged in as ada@example.com")
+      expect(doc.css("#account_links a, #account_links button").map(&:text)).to eq(["Your stats", "Log out"])
     end
 
     it "logs in the account an email already has" do

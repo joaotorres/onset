@@ -36,7 +36,7 @@ RSpec.describe "Byline footer fit", type: :system do
         expect(page).to have_css("h1", text: "Onset")
         expect_fits_screen
         main = page_rect("body > main")
-        content = page_rect("body > main > :not([data-controller=settings])")
+        content = page_rect("body > main > :not([data-controller=settings]):not(#account_links)")
         expect((content["top"] + content["bottom"]) / 2).to be_within(1).of((main["top"] + main["bottom"]) / 2)
       end
 

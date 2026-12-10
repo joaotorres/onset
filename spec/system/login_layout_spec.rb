@@ -1,6 +1,6 @@
 require "rails_helper"
 
-# DESIGN v16: Components > Form page shell, Email field, Login code field, Account line; Screens > Landing.
+# DESIGN v16: Components > Form page shell, Email field, Login code field; Screens > Landing.
 RSpec.describe "Login layout", type: :system do
   include_context "resizable window"
 
@@ -54,34 +54,15 @@ RSpec.describe "Login layout", type: :system do
     expect(rect("main form button")["top"]).to be_within(0.5).of(button + 28)
   end
 
-  describe "the landing's account line" do
-    it "hangs 16px under the actions card on a desktop, the card where it was, a long email cut on one line" do
-      resize(1280, 800)
-      visit root_path
-      card = rect("section")
-      line = rect("#account_line")
-      expect(line["top"] - card["bottom"]).to be_within(0.5).of(16)
-      expect(line).to include("width" => be_within(0.5).of(448), "left" => be_within(0.5).of(card["left"]), "height" => be_within(0.5).of(44))
-      expect(css("#account_line a", "font-size")).to eq("15px")
-
-      log_in_as("#{"ada.augusta.king.lovelace." * 4}notes@correspondence.example.co.uk")
-      expect(rect("section")).to eq(card)
-      expect(rect("#account_line")["height"]).to be_within(0.5).of(64)
-      expect(rect("#account_line p")["height"]).to be_within(0.5).of(20)
-      expect(rect("#account_line p")["width"]).to be <= 448
-      expect(page.evaluate_script("(() => { const p = document.querySelector('#account_line p'); return p.scrollWidth > p.clientWidth })()")).to be(true)
-      expect(rect("#account_line button")["height"]).to be_within(0.5).of(44)
-      expect_no_page_scroll
-    end
-
-    it "is a row of its own on a phone, after Start a game's sub-line and before the fanned cards" do
-      resize(375, 667)
-      visit root_path
-      line = rect("#account_line")
-      expect(line["top"]).to be >= rect("form[action='#{games_path}']")["bottom"]
-      expect(rect("figure")["top"]).to be >= line["bottom"]
-      expect(line["height"]).to be_within(0.5).of(44)
-      expect(horizontal_scroll).to eq(0)
-    end
+  # Ticket 165 moved the landing's account line to the top (account_links_layout_spec). The card does not
+  # move for a login, and a long email is never shown at the top.
+  it "keeps the desktop actions card where it was for a logged-in browser with a long email" do
+    resize(1280, 800)
+    visit root_path
+    card = rect("section")
+    log_in_as("#{"ada.augusta.king.lovelace." * 4}notes@correspondence.example.co.uk")
+    expect(rect("section")).to eq(card)
+    expect(page).to have_no_css("#account_line")
+    expect_no_page_scroll
   end
 end

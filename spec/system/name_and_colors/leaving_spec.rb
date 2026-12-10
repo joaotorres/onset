@@ -8,9 +8,9 @@ RSpec.describe "Name and colors, leaving the page", type: :system do
     first_login
     click_link "Onset", match: :first
     expect(page).to have_current_path(root_path)
-    expect(page).to have_content("Logged in as ada@example.com")
+    expect(page).to have_css("#account_links", text: "Your stats")
     click_button "Log out"
-    expect(page).to have_link("Log in to keep your stats")
+    expect(page).to have_link("Log in")
 
     first_login
   end

@@ -9,9 +9,9 @@ RSpec.describe "Name and colors, fit", type: :system do
     first_login
     %w[dark light].each do |theme|
       page.execute_script("document.documentElement.dataset.theme = #{theme.to_json}")
-      expect(rect("main button[type=submit]")["bottom"]).to be <= 667
+      expect(rect("form[action='/account'] button[type=submit]")["bottom"]).to be <= 667
     end
-    expect(rect("main button[type=submit]")).to include("height" => be_within(0.5).of(56))
+    expect(rect("form[action='/account'] button[type=submit]")).to include("height" => be_within(0.5).of(56))
     expect(rect("form fieldset label")).to include("height" => be_within(0.5).of(56))
   end
 end

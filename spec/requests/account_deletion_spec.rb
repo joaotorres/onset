@@ -78,8 +78,8 @@ RSpec.describe "Account deletion", type: :request do
         expect(cookie_deleted?("session_id")).to be(true)
         expect(cookie_deleted?("known_browser")).to be(true)
         follow_redirect!
-        expect(doc.at_css("#account_line a").text).to eq("Log in to keep your stats")
-        expect(doc.at_css("#account_line").text).not_to include("ada@example.com")
+        expect(doc.at_css("#account_links a").text).to eq("Log in")
+        expect(doc.text).not_to include("ada@example.com")
       end
 
       it "clears a login in progress held in the Rails session" do
@@ -133,13 +133,14 @@ RSpec.describe "Account deletion", type: :request do
   end
 
   describe "the stats page" do
-    it "shows Delete account under Log out" do
+    it "shows Delete account alone at the foot, Log out being at the top" do
       log_in
       get stats_path
       link = doc.css("main a").find { |a| a.text == "Delete account" }
       expect(link["href"]).to eq("/account/delete")
-      logout = doc.at_css("form[action='#{logout_path}']")
-      expect(logout.next_element["href"]).to eq(link["href"])
+      expect(doc.css("form[action='#{logout_path}']").size).to eq(1)
+      expect(doc.at_css("nav form[action='#{logout_path}']")).to be_present
+      expect(link.parent.element_children.last).to eq(link)
     end
   end
 end

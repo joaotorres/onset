@@ -1,0 +1,14 @@
+<%# SPEC, Accounts, Where an account shows; DESIGN v18, Components > Account links. The text actions at the top of a
+    page, beside the settings button, rendered by the landing, the join page, How to play, stats, the name and colors
+    page and the delete account page and nowhere else. Link role, 14px, weight 600, 44px tall, 12px apart.
+    Locals: return_to (the page's own GET address, a guest's Log in returns there), show_stats (false on stats,
+    where Your stats is the page itself), class (the placement the page gives it). %>
+<% link_look = "inline-flex h-11 cursor-pointer items-center rounded-lg text-sm font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+<div id="account_links" class="flex items-center gap-3 <%= local_assigns[:class] %>">
+  <% if current_user %>
+    <%= link_to "Your stats", stats_path, class: link_look if local_assigns.fetch(:show_stats, true) %>
+    <%= button_to "Log out", logout_path, method: :post, form_class: "flex", class: link_look %>
+  <% else %>
+    <%= link_to "Log in", login_path(return_to: return_to), class: link_look %>
+  <% end %>
+</div>

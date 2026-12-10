@@ -79,9 +79,9 @@ RSpec.describe "Stats", type: :request do
       expect(numbers).to eq("Games played" => "1", "Sets found" => "1", "Win rate" => "0%", "Fastest claim" => "5.0 s")
     end
 
-    it "adds Your stats beside Log out in the landing's account line" do
+    it "adds Your stats beside Log out in the landing's account links" do
       get root_path
-      link = doc.at_css("#account_line a")
+      link = doc.at_css("#account_links a")
       expect(link.text).to eq("Your stats")
       expect(link["href"]).to eq("/stats")
     end
@@ -89,6 +89,6 @@ RSpec.describe "Stats", type: :request do
 
   it "shows a guest's landing no Your stats link" do
     get root_path
-    expect(doc.css("#account_line a").map(&:text)).to eq(["Log in to keep your stats"])
+    expect(doc.css("#account_links a").map(&:text)).to eq(["Log in"])
   end
 end

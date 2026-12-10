@@ -1,13 +1,13 @@
 require "rails_helper"
 
-# SPEC, Accounts: log in with an emailed code from the landing's account line, then log out.
+# SPEC, Accounts: log in with an emailed code from the account links at the top, then log out.
 RSpec.describe "Login", type: :system do
   include_context "telemetry"
 
-  it "logs in from the landing's account line and logs out, each event sent once" do
+  it "logs in from the landing's account links and logs out, each event sent once" do
     record_events
     visit root_path
-    click_link "Log in to keep your stats"
+    click_link "Log in"
     expect(page).to have_css("h1", text: "Log in to Onset")
 
     fill_in "Email", with: "Ada@Example.com"
@@ -28,17 +28,34 @@ RSpec.describe "Login", type: :system do
     fill_in "Your name", with: "Ada"
     click_button "Save"
 
-    expect(page).to have_content("Logged in as ada@example.com")
+    expect(page).to have_css("#account_links", text: "Your stats")
     expect(page).to have_current_path(root_path)
     expect(tracked.last).to eq(["name_and_colors_saved", {"first_time" => true, "color_count" => 0}])
 
     click_button "Log out"
-    expect(page).to have_link("Log in to keep your stats")
+    expect(page).to have_link("Log in")
     expect(page).to have_no_content("ada@example.com")
     expect(page).to have_current_path(root_path)
     expect(tracked.last).to eq(["logged_out", {}])
     expect(tracked_names).to eq(%w[login_code_requested logged_in name_and_colors_saved logged_out])
     expect(tracked.to_json).not_to include("ada")
+  end
+
+  it "brings the browser back to How to play in a room after logging in from the top Log in" do
+    game = Game.create!
+    visit how_to_play_path(game: game.code)
+    click_link "Log in"
+    fill_in "Email", with: "ada@example.com"
+    click_button "Send code"
+    expect(page).to have_css("h1", text: "Check your email")
+    fill_in "Login code", with: emailed_code
+    click_button "Log in"
+    expect(page).to have_css("h1", text: "Your name and colors")
+    fill_in "Your name", with: "Ada"
+    click_button "Save"
+    expect(page).to have_css("#account_links button", text: "Log out")
+    expect(page).to have_current_path(how_to_play_path(game: game.code))
+    expect(page).to have_link("← Back", href: game_controller_path(game.code))
   end
 
   it "shows each error under its field without the browser's own bubble, keeping what was typed" do

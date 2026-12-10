@@ -3,7 +3,7 @@
     (Base error box above a form), Your name field, Preference swatch grid. Each swatch is a visually hidden
     checkbox that sends nothing: the color-preferences controller keeps the hidden preferred_colors[] fields in
     tap order, and the server renders them for the stored order, so a Save with no change keeps it. %>
-<%= render layout: "layouts/form_page" do %>
+<%= render layout: "layouts/form_page", locals: {account_links: true} do %>
   <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Your name and colors</h1>
   <p class="mt-3 leading-normal text-gray-300 light:text-gray-700">They fill in the join page, so joining a room takes one tap.</p>
   <% if @colors_error %>
