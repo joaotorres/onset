@@ -58,3 +58,7 @@ Decided: the landing's account line and the Log out at the foot of stats go, the
 Decided: the top Log in's return address is the page it was pressed on, path and query, as the join page's line returns to the join page today, through the existing return address check. Instead of: always `/`.
 
 Decided: the stats page's Back still always goes to `/`, though Your stats now opens it from any page, because the landing is the home every page returns to and a plain link needs no history. Instead of: Back to the page that opened stats.
+
+Decided: the brief draws six new `top-` boards from the code as built (landing phone and desktop, join page, How to play, stats, name and colors with the delete account page's row in a callout), and leaves every existing board of those screens as drawn (`acct-landing-*`, `acct-join-*`, `me-stats-*`, `me-name-p-dark`, `me-delete-p-light`, `me-landing-deleted-p-dark`, the How to play and landing boards), because tickets 128, 129, 133, 144 and 145 changed these screens after their boards and new boards keep the older drawings as history, as v16 and v17 did. Instead of: redrawing those boards in place, which for the `me-*` boards the handoff doc still marks `exploring` would need asking first.
+
+Decided: the brief holds to six boards with the other states, both themes, focus and the desktop width in callouts, and draws desktop as a board only for the landing, because the top rows are tightest at 375 and the round cap is 6 boards. Instead of: a phone and a desktop board per screen.
