@@ -23,6 +23,17 @@ module ChromeDriverDefaults
       media: "", features: [{name: "prefers-color-scheme", value: "light"}]
     )
     hide_scrollbar_gutter(browser)
+    restore_window(browser, screen_size)
+  end
+
+  # Capybara reuses the browser across examples, and `screen_size` only sizes
+  # it when it opens: a spec that resized or emulated a phone viewport without
+  # putting it back left the next file in that process at 500px wide. Every
+  # example starts from the fixed size, whatever ran before it.
+  def restore_window(browser, screen_size)
+    browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+    size = browser.manage.window.size
+    browser.manage.window.resize_to(*screen_size) unless [size.width, size.height] == screen_size.to_a
   end
 
   # Chrome 158 on Linux keeps the gutter `scrollbar-gutter: stable` reserves
