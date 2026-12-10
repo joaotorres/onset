@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 170: filed minor Deferred from 155, SPEC host-control and claim lines, held. Next: waits for spare allowance.
 - 2026-12-10  request 169: filed minor Deferred from 153, one pill-parts-whole check, held. Next: waits for spare allowance.
 - 2026-12-10  request 168: filed Deferred from 153, remove-bot specs that can fail, behavioural. Next: triage.
 - 2026-12-10  quick review 20261210-000111: 153-167 meet their criteria, no pending decisions, one Deferred on 153 and three minor on 153, 155, 166, Changelog fixed on 157, 162, 164. Next: auto files the follow-ups.
