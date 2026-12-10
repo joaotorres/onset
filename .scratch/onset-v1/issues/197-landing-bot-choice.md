@@ -1,6 +1,6 @@
 # 197: Start a game with a bot from the landing's A bot choice
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,7 +8,7 @@ Feature: AI opponent
 Model:
 Security:
 Effort:
-Changelog:
+Changelog: You can start a game with a bot already in the room, at Easy, Medium or Hard, from the landing's new A bot choice.
 
 ## Request
 
@@ -61,3 +61,7 @@ Write first: request specs in `spec/requests/lobbies_spec.rb` or a new `spec/req
 ## Comments
 
 Decided: `Game#add_bot!` takes an optional list of colors to skip, the landing's call passing the creating User's preferred colors, because one add path keeps the name, lock and race handling in one place. Instead of: a second add method for the landing.
+
+Decided: No bot is a radio with an empty `bot_level` value, which the server reads as no bot, because DESIGN v20 (Components > A bot choice) says "empty for No bot" and the radio must stay in the group. Instead of: a No bot radio with no name, sending no `bot_level` at all.
+
+Decided: the phone layout spec checks Start a game's sub-line ends inside 667px and the page scrolls down only, not the "about 791px" height, because the page built measures 909px (the figure with its How to play link is 148px, taller than the design's count) while the sub-line still ends at 649px. Instead of: asserting the 791px estimate.

@@ -54,6 +54,33 @@ RSpec.describe "Landing layout", type: :system do
     expect(wordmark_right).to be <= rect("section")["left"]
   end
 
+  # DESIGN v20, Screens > Landing, A bot: the choice sits under the mode toggle and before Hide scores.
+  def expect_bot_choice_in_place
+    bot = rect("form[action='/games'] fieldset:nth-of-type(2)")
+    expect(page.evaluate_script("document.querySelector(\"form[action='/games'] fieldset:nth-of-type(2) legend\").textContent.trim()")).to eq("A bot")
+    expect(bot["top"]).to be >= rect("form[action='/games'] fieldset")["bottom"]
+    expect(bot["bottom"]).to be <= rect("label:has(#hide_scores)")["top"]
+    expect(bot["height"]).to be_within(1).of(78)
+  end
+
+  it "fits the desktop at 1280x860 with the A bot choice, with no scroll" do
+    resize(1280, 860)
+    visit root_path
+    expect_bot_choice_in_place
+    expect_no_page_scroll
+  end
+
+  it "keeps Start a game and its sub-line on the first phone screen at 375x667, scrolling only down" do
+    emulate_viewport(375, 667)
+    visit root_path
+    expect_bot_choice_in_place
+    expect(rect("form[action='/games'] p")["bottom"]).to be <= 667
+    # Taller than the window since v20: the fanned cards, their caption and the footer fall below it.
+    scroll_height, = page_scroll
+    expect(scroll_height).to be > 667
+    expect(horizontal_scroll).to eq(0)
+  end
+
   it "keeps the phone layout at 375px" do
     visit_at(375)
     expect(card_size.last).to be_within(1).of(80)

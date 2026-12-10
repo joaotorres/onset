@@ -81,13 +81,17 @@ class Game < ApplicationRecord
   # The host adds a bot (SPEC, AI opponent > Adding a bot): only while waiting, checked under the
   # lock as starting is, at one of the three levels and with a preset color free. Nil when ignored,
   # a lost race for the color or the name at its index included: a join takes no game lock.
-  def add_bot!(level)
+  # `skip_colors`: the landing's bot passes its creator's preferred colors, so the bot takes the first
+  # free preset not among them, the first free one when every free one is skipped (SPEC, AI opponent >
+  # Adding a bot from the landing).
+  def add_bot!(level, skip_colors: [])
     return nil unless level.is_a?(String) && Player.bot_levels.key?(level)
 
     with_lock do
       return nil unless waiting?
 
-      color = free_colors.first
+      free = free_colors
+      color = (free - skip_colors).first || free.first
       return nil unless color
 
       names = players.reload.map(&:name)

@@ -35,6 +35,19 @@
             </label>
           </div>
         </fieldset>
+        <%# A bot (DESIGN v20, Components > A bot choice): the mode toggle's track with four segments and a shown legend,
+            native radios, no JS. No bot submits an empty bot_level, which adds none (SPEC, AI opponent > Adding a bot from the landing). %>
+        <fieldset>
+          <legend class="pb-1.5 text-sm font-semibold leading-[18px]">A bot</legend>
+          <div class="grid grid-cols-4 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
+            <% [["", "No bot"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]].each do |value, label| %>
+              <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white">
+                <%= radio_button_tag :bot_level, value, value.empty?, id: "bot_level_#{value.presence || "none"}", class: "sr-only" %>
+                <%= label %>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
         <%# Hide scores (DESIGN v13, Components > Hide scores checkbox): a native checkbox, so the form works with no JavaScript. %>
         <label class="flex h-11 cursor-pointer items-center gap-3 px-1 font-medium">
           <span class="relative grid size-6 shrink-0 place-items-center">

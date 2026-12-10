@@ -31,6 +31,17 @@ RSpec.describe "Bots" do
       expect(bot).to have_attributes(name: "Easy bot", bot_level: "easy", color: presets[1], score: 0)
     end
 
+    # The landing's bot skips its creator's preferred colors (SPEC, AI opponent > Adding a bot from the landing).
+    it "skips the colors it is given, taking the first free preset not among them" do
+      create_player(game, name: "Alice", color: presets[1], last_seen_at: Time.current)
+      bot = game.add_bot!("medium", skip_colors: [presets[0], presets[2]])
+      expect(bot.color).to eq(presets[3])
+    end
+
+    it "skips no color by default" do
+      expect(game.add_bot!("easy").color).to eq(presets[0])
+    end
+
     it "numbers a second bot of the same level, each level apart" do
       names = %w[easy easy medium easy hard].map { |level| game.add_bot!(level).name }
       expect(names).to eq(["Easy bot", "Easy bot 2", "Medium bot", "Easy bot 3", "Hard bot"])
