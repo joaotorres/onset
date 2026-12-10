@@ -1,13 +1,13 @@
 # 156: One preload helper for the rate limit specs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Rate limits
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the rate limit, join page, game result and redraw spec helpers each live in one shared place.
 
 ## Request
 
@@ -65,3 +65,7 @@ Decided: `pick`, `error`, `field` and the other same-named helpers with differen
 Decided: Priority low, because nothing is broken for a user. Instead of: normal.
 
 Decided: Feature Rate limits, ticket 62's, which this is deferred from. Instead of: a new feature name for spec tidying.
+
+Decided: `focused_id` (same body in the remove bot and remove bot focus system specs) moves with `redraw!` into `spec/support/system/page_helpers.rb`, because 101's check finds it copied and no other ticket covers it. Instead of: leaving a second copy.
+
+Built: `panel`, `lock_email` and `classes` are also defined in two files but with different bodies (a CSS selector vs a text node lookup, different lock set-ups, different class collection), so they stay apart like the kept-apart list. `bin/test-all` still names 7 system spec files over 8 s, none one this ticket changed.

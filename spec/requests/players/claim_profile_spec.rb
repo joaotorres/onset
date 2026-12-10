@@ -10,8 +10,6 @@ RSpec.describe "Claim profile", type: :request do
     post game_players_path(code), params: {player: {name: name, color: color}}
   end
 
-  def join_page(code = game.code) = get(join_game_players_path(code))
-
   def continue_button = doc.at_css("form[action='#{continue_game_players_path(game.code)}'] button, form[action='#{continue_game_players_path(game.code)}'] input[type=submit]")
 
   def continue_words = doc.at_css("main").text.squish

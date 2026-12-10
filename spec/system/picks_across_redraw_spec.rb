@@ -45,12 +45,6 @@ RSpec.describe "Picks across a redraw", type: :system do
     expect(page.evaluate_script("window.__done")).to eq(count)
   end
 
-  def redraw!(game)
-    page.execute_script("document.getElementById('controller_status').dataset.beforeRedraw = 'yes'")
-    game.update!(flash_claim_id: nil)
-    expect(page).to have_no_css("#controller_status[data-before-redraw]")
-  end
-
   def expect_picks(ids, board)
     ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'].ring-4") }
     (board - ids).each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='false']") }

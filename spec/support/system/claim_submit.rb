@@ -65,12 +65,6 @@ RSpec.shared_context "claim submit" do
     page.execute_script("window.__heldSubmits.splice(0).forEach(r => r())")
   end
 
-  def redraw!
-    page.execute_script("document.getElementById('controller_status').dataset.beforeRedraw = 'yes'")
-    game.update!(flash_claim_id: nil)
-    expect(page).to have_no_css("#controller_status[data-before-redraw]")
-  end
-
   def sent = page.evaluate_script("window.__sent")
 end
 

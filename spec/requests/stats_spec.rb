@@ -4,10 +4,6 @@ require "rails_helper"
 RSpec.describe "Stats", type: :request do
   let!(:ada) { User.create!(email_address: "ada@example.com", last_player_name: "Ada") }
 
-  def result(user, **attrs)
-    GameResult.create!({user: user, mode: "standard", player_count: 2, finished_at: Time.current}.merge(attrs))
-  end
-
   def numbers = doc.css("dl > div").to_h { |tile| [tile.at_css("dt").text.strip, tile.at_css("dd").text.squish] }
 
   describe "logged out" do
@@ -47,23 +43,23 @@ RSpec.describe "Stats", type: :request do
     end
 
     it "shows the four numbers over every row" do
-      result(ada, sets_found: 4, won: true, fastest_claim_ms: 3000)
-      result(ada, sets_found: 3, tied: true, fastest_claim_ms: 2400)
-      result(ada, sets_found: 2)
+      game_result(ada, sets_found: 4, won: true, fastest_claim_ms: 3000)
+      game_result(ada, sets_found: 3, tied: true, fastest_claim_ms: 2400)
+      game_result(ada, sets_found: 2)
       get stats_path
       expect(numbers).to eq("Games played" => "3", "Sets found" => "9", "Win rate" => "33%", "Fastest claim" => "2.4 s")
     end
 
     it "rounds the win rate to a whole percent" do
-      result(ada, won: true)
-      result(ada)
-      result(ada)
+      game_result(ada, won: true)
+      game_result(ada)
+      game_result(ada)
       get stats_path
       expect(numbers["Win rate"]).to eq("33%")
     end
 
     it "says None yet for the fastest claim with games but no correct Set" do
-      result(ada)
+      game_result(ada)
       get stats_path
       expect(numbers).to include("Games played" => "1", "Sets found" => "0", "Win rate" => "0%", "Fastest claim" => "None yet")
     end
@@ -77,8 +73,8 @@ RSpec.describe "Stats", type: :request do
 
     it "shows only the logged-in User's own rows" do
       bob = User.create!(email_address: "bob@example.com")
-      result(bob, sets_found: 7, won: true, fastest_claim_ms: 1000)
-      result(ada, sets_found: 1, fastest_claim_ms: 5000)
+      game_result(bob, sets_found: 7, won: true, fastest_claim_ms: 1000)
+      game_result(ada, sets_found: 1, fastest_claim_ms: 5000)
       get stats_path
       expect(numbers).to eq("Games played" => "1", "Sets found" => "1", "Win rate" => "0%", "Fastest claim" => "5.0 s")
     end

@@ -28,11 +28,6 @@ RSpec.describe "In-game rate limits" do
     game.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: [])
   end
 
-  # Counts n requests already made in this minute under the key a limit uses.
-  def preload(scope, name, by, n)
-    store.increment(["rate-limit", scope, name, by].compact.join(":"), n, expires_in: 1.minute)
-  end
-
   describe "claims" do
     before { play! }
 

@@ -12,10 +12,6 @@ RSpec.describe "Bot rate limits" do
   let(:host) { open_session }
   let!(:game) { host_room(host) }
 
-  def preload(scope, name, by, n)
-    store.increment(["rate-limit", scope, name, by].compact.join(":"), n, expires_in: 1.minute)
-  end
-
   def add_bot(session = host, code = game.code)
     session.post game_bots_path(code), params: {level: "easy"}
   end

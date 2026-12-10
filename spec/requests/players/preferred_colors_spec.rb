@@ -8,8 +8,6 @@ RSpec.describe "Join page with preferred colors", type: :request do
 
   def take(*hexes) = hexes.each_with_index { |hex, i| game.players.create!(name: "Other #{hex}#{i}", color: hex) }
 
-  def join_page = get(join_game_players_path(game.code))
-
   before { log_in("ada@example.com") }
 
   describe "the color a fresh form selects" do

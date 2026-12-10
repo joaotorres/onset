@@ -4,8 +4,6 @@ require "rails_helper"
 RSpec.describe "Removing a bot", type: :system do
   include_context "settings menu"
 
-  def focused_id = page.evaluate_script("document.activeElement.id")
-
   it "takes the pill off the big screen and a second screen, and the count follows" do
     game = host_big_screen
     alice = game.players.create!(name: "Alice", color: Player::PRESET_COLORS.last)

@@ -6,15 +6,13 @@ RSpec.describe User, "#delete_account!" do
   let!(:ada) { User.create!(email_address: "ada@example.com") }
   let!(:bob) { User.create!(email_address: "bob@example.com") }
 
-  def result(user) = GameResult.create!(user: user, mode: "standard", player_count: 2, finished_at: Time.current)
-
   def code_for(email) = LoginCode.issue(email, return_to: "/")
 
   before do
     2.times { ada.sessions.create!(ip_address: "1.2.3.4", user_agent: "x") }
     bob.sessions.create!(ip_address: "1.2.3.4", user_agent: "x")
-    result(ada)
-    result(bob)
+    game_result(ada)
+    game_result(bob)
     code_for("ada@example.com")
     code_for("bob@example.com")
   end

@@ -10,6 +10,8 @@ RSpec.shared_context "players" do
     expect(response).to have_http_status(:ok)
   end
 
+  def join_page(code = game.code) = get(join_game_players_path(code))
+
   def agree_button = shown_status.css("button").find { |b| b.text.strip == "I agree, no Set" }
 
   def color_radios = Nokogiri::HTML(response.body).css("input[type=radio][name='player[color]']")

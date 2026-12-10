@@ -7,8 +7,6 @@ RSpec.describe "The remove control's focus move", type: :system do
   include_context "big screen theme"
   include_context "keyboard focus"
 
-  def focused_id = page.evaluate_script("document.activeElement.id")
-
   def press(bot)
     find("#remove_bot_#{bot.id}").send_keys(:enter)
     expect(page).to have_css("#remove_bot_#{bot.id}")
