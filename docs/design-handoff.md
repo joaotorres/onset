@@ -5,8 +5,8 @@ Where the design tool's work lives and what it was last given.
 ## Design links
 
 - Canvas: https://claude.ai/artifact/123TNq7nwcKGoXDaroSGcM (private, created 2026-10-12)
-- Handed off: docs/design-system.md v19, 2026-12-10 (return in `.scratch/onset-v1/design/20261210-185/return.md`)
-- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14), the `back-*` boards (v15), the `acct-*` boards (v16), the `me-*` boards (v17), the `top-*` boards (v18) and the `result-*` boards (v19), which are self-contained, but `me-settings-theme`, which imports SettingsMenu. Board files are `project/<name>.dc.html`
+- Handed off: docs/design-system.md v20, 2026-12-10 (return in `.scratch/onset-v1/design/20261210-193-194/return.md`)
+- Components (each also a board): Main (landing), Join, Waiting, PlayPortrait, PlayLandscape, PlayComputer, PlayPortraitRefusal, PlayLandscapeRefusal, PlayComputerRefusal, GameOver, BigScreen. Themed components (v6, props for theme, palette, state and menu; each a board at light and Classic): LandingTh, JoinTh, HowToPlayTh, WaitingTh, PlayPortraitTh, PlayLandscapeTh, PlayComputerTh, GameOverTh, BigScreenTh, and SettingsMenu. Every other board imports one of them with a state, but the `bot-*` boards (v8), the `claim-*` boards (v12), the `hide-*` boards (v13), the `deck-*` boards (v14), the `back-*` boards (v15), the `acct-*` boards (v16), the `me-*` boards (v17), the `top-*` boards (v18), the `result-*` boards (v19) and the `auto-*` and `lvl-*` boards (v20), which are self-contained, but `me-settings-theme`, which imports SettingsMenu. Board files are `project/<name>.dc.html`
 
 | Screen | Tickets | Boards | State |
 |---|---|---|---|
@@ -71,9 +71,13 @@ Where the design tool's work lives and what it was last given.
 | Account links at the top: How to play, phone (the guest row, focus and the desktop rows in a callout) | 165 | top-htp-p-light | built |
 | Account links at the top: stats, phone (Log out in the nav row, Delete account alone at the foot; the desktop row and foot in a callout) | 165 | top-stats-p-dark | built |
 | Account links at the top: name and colors, phone (the delete account page's top and the 448px row in a callout) | 165 | top-name-p-light | built |
-| A claim's result on the cards: big screen, found Set, light (the Correct band with no cards; the claim border's reference sheet in a callout: the three borders at four sizes, both themes and palettes, the arrival stack, the light edge, focus and the ratios) | 185 | result-big-correct-light | exploring |
-| A claim's result on the cards: big screen 1280×800, time's up, dark, Color-blind, 15 cards | 185 | result-big-timeup-dark | exploring |
-| A claim's result on the cards: player screen, portrait, found Set, dark (the Set found panel at three sizes, both themes, the finder's and Hide scores variants and a locked viewer's SET! in a callout) | 185 | result-p8-found-dark | exploring |
-| A claim's picks on the cards: player screen, portrait, own claim, light (yellow border, no scale, the arrival stack) | 185 | result-p-mine-light | exploring |
-| A claim's picks on the cards: player screen, landscape, someone else claiming, light, Color-blind | 185 | result-l-other-light | exploring |
-| A claim's result on the cards: player screen, computer, own wrong claim, dark (another player's wrong claim and the dark Time's up in a callout) | 185 | result-c-wrong-dark | exploring |
+| A claim's result on the cards: big screen, found Set, light (the Correct band with no cards; the claim border's reference sheet in a callout: the three borders at four sizes, both themes and palettes, the arrival stack, the light edge, focus and the ratios) | 185 | result-big-correct-light | built |
+| A claim's result on the cards: big screen 1280×800, time's up, dark, Color-blind, 15 cards | 185 | result-big-timeup-dark | built |
+| A claim's result on the cards: player screen, portrait, found Set, dark (the Set found panel at three sizes, both themes, the finder's and Hide scores variants and a locked viewer's SET! in a callout) | 185 | result-p8-found-dark | built |
+| A claim's picks on the cards: player screen, portrait, own claim, light (yellow border, no scale, the arrival stack) | 185 | result-p-mine-light | built |
+| A claim's picks on the cards: player screen, landscape, someone else claiming, light, Color-blind | 185 | result-l-other-light | built |
+| A claim's result on the cards: player screen, computer, own wrong claim, dark (another player's wrong claim and the dark Time's up in a callout) | 185 | result-c-wrong-dark | built |
+| Settings menu: Name and colors link, landing phone, dark, logged in, menu open (the link at rest and focused in both themes and the join page's menu in light in a callout) | 193 | auto-menu-p-dark | exploring |
+| A bot from the landing: desktop, light, guest, Easy (No bot, Medium, Hard and focus in both themes in a callout), and phone, dark, logged in, the whole 815px page | 194 | lvl-landing-d-light, lvl-landing-p-dark | exploring |
+| Level control: big screen 1280×720, dark, waiting, 8 long names with 3 bots (the control's looks in both themes and a 1920 pill in a callout) | 194 | lvl-big-720-dark | exploring |
+| Level control: host's player screen, Waiting, portrait dark and landscape light (the computer row's looks in a callout) | 194 | lvl-wait-p8-dark, lvl-wait-l7-light | exploring |
