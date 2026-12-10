@@ -26,6 +26,10 @@ _Avoid_: Auth page, account page
 A player's optional persistent identity: an email that logs in with a login code, so their finished games count toward their stats, with a name and preferred colors that fill in the join page. Code name `User`. Playing never needs one; in a room the player is still a `Player`.
 _Avoid_: Profile, member, user (in copy)
 
+**Account links**:
+The links at the top of a page, beside the settings button: Log in for a guest, Your stats and Log out for a logged-in browser. On every page but the game screens and the login pages.
+_Avoid_: Account line (the join page's line under Join), user menu
+
 **Preferred colors**:
 Up to three player colors an account holds, in order. On the join page the first one still free in the room comes selected, then the next. Set on the name and colors page, never by a join.
 _Avoid_: Favourite colors, default color

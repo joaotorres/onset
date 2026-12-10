@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 165: design gap settled, account links at the top in SPEC and GLOSSARY, five Decided lines, still needs-triage. Next: design pass.
 - 2026-12-10  design-brief 165: spec gap, SPEC places the account controls where the request moves them from; four questions in its Comments. Next: triage.
 - 2026-12-10  request 183: filed minor Deferred from 168, bin/test-all stops on a failed build, held. Next: waits for spare allowance.
 - 2026-12-10  request 182: filed minor Deferred from 166, one start_with helper, held. Next: waits for spare allowance.

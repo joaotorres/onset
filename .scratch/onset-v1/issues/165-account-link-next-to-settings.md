@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -47,3 +46,15 @@ Design gap: SPEC places the account controls where the request moves them from (
 **9.** The page it was pressed on, as the join page's line returns to the join page today (recommended): logging in from How to play or a join page brings the player back there
 
 **10.** Always `/`, as the landing's line does today
+
+Gap settled in SPEC (Accounts, Where an account shows; §8 Landing; §8 Settings menu; Accounts, Stats; Deleting an account, After) and GLOSSARY (Account links). Next: the design pass.
+
+Decided: the account links sit at the top beside the settings button on the landing, the join page, How to play, stats, name and colors and delete account, not on the login steps, the login link page or the game screens, because the request asks for the top "as most websites do" and the login pages would only link to themselves. Instead of: only the landing and stats.
+
+Decided: logged in, the top shows Your stats and Log out with no email, and on the stats page Log out alone, because the two fit a 375px row beside the settings button and the email shows in full on stats. Instead of: Log out alone, or the email as a link to stats.
+
+Decided: the landing's account line and the Log out at the foot of stats go, the join page keeps its line under Join, and Delete account stays at the foot of stats, because the request moves the link and the join page's line says whether this game counts. Instead of: dropping the join page's line too, or keeping all three beside the top links.
+
+Decided: the top Log in's return address is the page it was pressed on, path and query, as the join page's line returns to the join page today, through the existing return address check. Instead of: always `/`.
+
+Decided: the stats page's Back still always goes to `/`, though Your stats now opens it from any page, because the landing is the home every page returns to and a plain link needs no history. Instead of: Back to the page that opened stats.
