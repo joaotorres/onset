@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 147: done, join page swatches named "Color N" or "Color N, taken by NAME" for screen readers, Verification passed. Next: review.
 - 2026-12-10  build 145: done, name and preferred colors page after a first login, preferred color picked on the join page, name line on stats, Verification passed. Next: review.
 - 2026-12-10  build 129: done, delete account confirm page, deletion in one transaction and the landing notice, Verification passed. Next: build 145.
 - 2026-12-10  build 144: done, stats page on the 944px content layout with a Back link, Verification passed. Next: build 145.

@@ -1,13 +1,13 @@
 # 147: Name the join page's color swatches for screen readers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers now announce the join page's colors as "Color 1" to "Color 8", and a taken one as "Color 3, taken by Alex".
 
 ## Request
 

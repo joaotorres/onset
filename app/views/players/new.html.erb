@@ -46,12 +46,12 @@
             <% if owner %>
               <%# The preset blended 30% over the page, not faded, so the initial stays readable %>
               <label class="h-14 grid place-items-center cursor-not-allowed rounded-xl bg-[color-mix(in_srgb,var(--swatch)_30%,var(--color-gray-950))] light:bg-[color-mix(in_srgb,var(--swatch)_30%,var(--color-gray-50))]" style="--swatch: <%= hex %>;" title="Taken by <%= owner.name %>">
-                <%= f.radio_button :color, hex, id: "color_#{i}", disabled: true, class: "sr-only" %>
+                <%= f.radio_button :color, hex, id: "color_#{i}", disabled: true, class: "sr-only", aria: {label: "Color #{i + 1}, taken by #{owner.name}"} %>
                 <span class="font-display text-xl font-bold text-gray-300 light:text-gray-700"><%= owner.name.first.upcase %></span>
               </label>
             <% else %>
               <label class="group h-14 grid place-items-center cursor-pointer rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50" style="background-color: <%= hex %>;">
-                <%= f.radio_button :color, hex, id: "color_#{i}", class: "sr-only" %>
+                <%= f.radio_button :color, hex, id: "color_#{i}", class: "sr-only", aria: {label: "Color #{i + 1}"} %>
                 <span class="hidden text-2xl font-bold text-white group-has-checked:block">✓</span>
               </label>
             <% end %>
