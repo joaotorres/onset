@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  quick review 20261210-024940: 165 meets its criteria, Changelog corrected, one minor follow-up on 165 (stale docs wording), one minor test-helper copy covered by held 150, no pending decisions. Next: file the follow-up.
 - 2026-12-10  copy pass 20261210-024940: 0 fixed, 0 flagged, the account links' labels and 165's Changelog read clean. Next: quick review.
 - 2026-12-10  build 165: done, account links at the top of six pages, landing account line and stats foot Log out retired, desktop notice moved under the card, two Decided lines. Next: build the next ready ticket.
 - 2026-12-10  triage 165: ready, How to play's wordmark dropped below 360px settled in SPEC, five Decided lines. Next: build.

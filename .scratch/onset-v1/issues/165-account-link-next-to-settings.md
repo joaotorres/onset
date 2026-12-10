@@ -7,7 +7,7 @@ Priority: normal
 Feature: Accounts
 Model:
 Effort:
-Changelog: Log in, Your stats and Log out now sit at the top of the page beside the settings button.
+Changelog: Log in, or Your stats and Log out once you are logged in, now sit at the top of the landing, join, How to play, stats, name and colors and delete account pages, beside the settings button.
 
 ## Request
 
@@ -151,3 +151,5 @@ Triage 165: ready. Gate 2 holds: DESIGN v18 (design-entry 165, commit after the 
 Decided: the desktop landing notice hangs 16px under the actions card, not above it, because built at 1280x800 its top was 64.5px, over the 72px top row of the account links, and DESIGN's Open questions names the move under the card as the fallback. Instead of: leaving it above the card under the links.
 
 Decided: the phone landing's 660px of 667px is tested as the content being the same height for a guest and a logged-in browser, with no account line, not as 660px, because at a true 375px wide window the built content is 703px (663px at the 500px window older specs used), the account line's removal being what the figure counted; DESIGN's Open questions records the measure. Instead of: asserting 660px, which the unchanged landing content does not meet.
+
+Deferred (minor): Bring the docs in line with what 165 built. docs/design-system.md still says the phone landing is 660px of 667px (line 290), where the build measured 703px at a true 375px window, with the landing equal in height for a guest and a logged-in browser; line 718 still says the desktop notice hangs 16px above the actions card where v18 puts it under, and the Open question on the landing notice on desktop (line 882) reads as unanswered beside its answer (line 881); and ticket 165's own acceptance criterion and test list say 660px. GLOSSARY.md's Account links entry says "On every page but the game screens and the login pages": name the six pages SPEC (Accounts, Where an account shows) lists instead.
