@@ -9,8 +9,7 @@ RSpec.describe "Display preferences", type: :request do
     parts = cookie_line(name).split(/;\s*/)
     expect(parts.first).to eq("#{name}=")
     expect(parts.map(&:downcase)).to include("path=/")
-    expires = parts.find { |p| p.downcase.start_with?("expires=") }
-    expect(Time.httpdate(expires.split("=", 2).last)).to be <= Time.current
+    expect(cookie_expiry(name)).to be <= Time.current
   end
 
   it "sets both cookies a year long and answers 204" do

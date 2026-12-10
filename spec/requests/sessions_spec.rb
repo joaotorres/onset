@@ -4,12 +4,6 @@ require "rails_helper"
 RSpec.describe "Sessions", type: :request do
   include ActiveSupport::Testing::TimeHelpers
 
-  def session_cookie_attrs = cookie_line("session_id").split(/;\s*/).drop(1).map(&:downcase)
-
-  def session_cookie_expiry
-    Time.httpdate(cookie_line("session_id").split(/;\s*/).find { |part| part.downcase.start_with?("expires=") }.split("=", 2).last)
-  end
-
   def signed_session_id = ActionDispatch::Cookies::CookieJar.build(request, cookies.to_hash).signed[:session_id]
 
   def account_line = doc.at_css("#account_line")
@@ -19,8 +13,8 @@ RSpec.describe "Sessions", type: :request do
   describe "the session cookie" do
     it "is signed, httponly and SameSite Lax, a year long" do
       log_in
-      expect(session_cookie_attrs).to include("httponly", "samesite=lax", "path=/")
-      expect(session_cookie_expiry).to be_within(1.minute).of(1.year.from_now)
+      expect(cookie_attrs("session_id")).to include("httponly", "samesite=lax", "path=/")
+      expect(cookie_expiry("session_id")).to be_within(1.minute).of(1.year.from_now)
       expect(cookies[:session_id]).not_to eq(Session.sole.id.to_s)
       expect(signed_session_id).to eq(Session.sole.id)
     end
@@ -44,7 +38,7 @@ RSpec.describe "Sessions", type: :request do
       log_in
       travel 30.days
       get how_to_play_path
-      expect(session_cookie_expiry).to be_within(1.minute).of(1.year.from_now)
+      expect(cookie_expiry("session_id")).to be_within(1.minute).of(1.year.from_now)
       expect(Session.sole.updated_at).to be_within(1.minute).of(Time.current)
     end
 

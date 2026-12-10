@@ -1,13 +1,13 @@
 # 163: One year-ahead cookie check in the system specs
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the login and display cookie specs read Set-Cookie attributes and expiry from one shared helper.
 
 ## Request
 

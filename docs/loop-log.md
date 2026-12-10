@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 163: done, cookie_attrs and cookie_expiry live once in SetCookie, three request specs use them, 1643 examples pass. Next: build 166.
 - 2026-12-10  build 162: done, the bot draw raise lives in Player.raise_bot_timers and Player.bots, comments fixed, 1643 examples pass. Next: build 166.
 - 2026-12-10  build 161: done, play area fit helpers read the height steps from HeightSteps.step and assert the join link and QR rules once, 1642 examples pass. Next: build 166.
 - 2026-12-10  build 159: done, the five let(:presets) copies in specs removed so every spec reads the shared helper, 1641 examples pass. Next: build 166.

@@ -6,12 +6,6 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
 
   let(:own_ip) { "127.0.0.1" }
 
-  def cookie_attrs = cookie_line("known_browser").split(/;\s*/).drop(1).map(&:downcase)
-
-  def cookie_expiry
-    Time.httpdate(cookie_line("known_browser").split(/;\s*/).find { |part| part.downcase.start_with?("expires=") }.split("=", 2).last)
-  end
-
   def known_browser = ActionDispatch::Cookies::CookieJar.build(request, cookies.to_hash).encrypted[:known_browser]
 
   def error = doc.at_css("#login_code_error, #email_error")&.text&.strip
@@ -29,8 +23,8 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
   describe "the known-browser cookie" do
     it "is set at login, encrypted, httponly and SameSite Lax, a year long, holding the email and a browser id" do
       log_in
-      expect(cookie_attrs).to include("httponly", "samesite=lax", "path=/")
-      expect(cookie_expiry).to be_within(1.minute).of(1.year.from_now)
+      expect(cookie_attrs("known_browser")).to include("httponly", "samesite=lax", "path=/")
+      expect(cookie_expiry("known_browser")).to be_within(1.minute).of(1.year.from_now)
       expect(cookies[:known_browser]).not_to include("ada@example.com")
       expect(known_browser).to include("email" => "ada@example.com")
       expect(known_browser["id"]).to match(/\A\h{32,}\z/)
@@ -57,7 +51,7 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
       id = known_browser["id"]
       travel 30.days
       get how_to_play_path
-      expect(cookie_expiry).to be_within(1.minute).of(1.year.from_now)
+      expect(cookie_expiry("known_browser")).to be_within(1.minute).of(1.year.from_now)
       expect(known_browser["id"]).to eq(id)
     end
 
@@ -66,7 +60,7 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
       cookies.delete(:known_browser)
       get root_path
       expect(known_browser).to include("email" => "ada@example.com")
-      expect(cookie_attrs).to include("httponly", "samesite=lax")
+      expect(cookie_attrs("known_browser")).to include("httponly", "samesite=lax")
     end
 
     it "is not set for a guest's page" do
