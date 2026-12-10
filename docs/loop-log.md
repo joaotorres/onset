@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 193: filed skip the join form when name and colors are saved; edit them from Settings, visual. Next: design pass.
 - 2026-12-10  deploy deploy-20261210-1338: 186, 187, 188, 189 deployed. Next: new requests.
 - 2026-12-10  request 192: filed minor Deferred from 189, 189 test gaps and comment, held. Next: waits for spare allowance.
 - 2026-12-10  quick review 20261210-122101: 189 meets its ticket, no standards breach, no pending decisions, one minor follow-up on 189. Next: auto files it.
