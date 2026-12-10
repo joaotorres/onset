@@ -37,6 +37,16 @@ class Player < ApplicationRecord
     end
   end
 
+  scope :bots, -> { where.not(bot_level: nil) }
+
+  # The raise half of a bot's draw, the one place bot_timer is written (SPEC §4 `bot_timer`): raises
+  # the bots in this relation by one, in one update with no callbacks, and returns [bot, number]
+  # pairs, each with its new number, for `enqueue_bot_move`. A person's count stays 0.
+  def self.raise_bot_timers
+    bots.update_all("bot_timer = bot_timer + 1")
+    bots.map { |bot| [bot, bot.bot_timer] }
+  end
+
   # SPEC, Accounts, Claim profile (At login): the guest Player a browser's `player_token` names, a person with
   # no user_id, becomes the User's, silently, unless the User already has a Player in that room. Only that one
   # Player. Skips callbacks: nothing on any screen changes.
@@ -66,8 +76,7 @@ class Player < ApplicationRecord
   # show nothing new (SPEC §7).
   def seen! = update_column(:last_seen_at, Time.current)
 
-  # The job half of a bot's draw: the game raised bot_timer to this number inside the change's
-  # transaction (Game#raise_bot_timers), so the earlier job no longer matches (SPEC §4 `bot_timer`).
+  # The job half of a bot's draw: `Player.raise_bot_timers` raised bot_timer to this number, so the earlier job no longer matches (SPEC §4 `bot_timer`).
   def enqueue_bot_move(number)
     BotMoveJob.set(wait: bot_random.rand(BOT_DELAYS.fetch(bot_level)).seconds).perform_later(self, number)
   end

@@ -1,13 +1,13 @@
 # 162: One home for the bot's draw
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: a bot's draw is raised and enqueued from one place.
 
 ## Request
 

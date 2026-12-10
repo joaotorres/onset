@@ -1,6 +1,7 @@
-# A bot's timer ran out (SPEC §12, AI opponent > How a bot plays): if it is still the bot's latest
-# draw and the room is playing, the bot calls SET! on a random Set on the board, through the same
-# lock a person's SET! takes. A call that meets a running claim loses and is logged as any lost SET!.
+# A bot's timer ran out (SPEC §12, AI opponent > How a bot plays, When it runs out): it acts only
+# for the bot's latest draw while the room plays and no claim runs, calling SET! on a random Set on
+# the board through the same lock a person's SET! takes. Meeting another bot's claim, it draws a new
+# delay for itself; meeting a person's, it does nothing, since that claim's end draws for every bot.
 class BotMoveJob < ApplicationJob
   SUBMIT_AFTER = 2.seconds
 
@@ -29,7 +30,6 @@ class BotMoveJob < ApplicationJob
   def redraw_after_bot_claim(bot, game)
     return unless game.claiming_player&.bot?
 
-    Player.where(id: bot.id).update_all("bot_timer = bot_timer + 1")
-    bot.enqueue_bot_move(bot.reload.bot_timer)
+    Player.where(id: bot.id).raise_bot_timers.each { |drawn, number| drawn.enqueue_bot_move(number) }
   end
 end

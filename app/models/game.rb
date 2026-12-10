@@ -102,7 +102,7 @@ class Game < ApplicationRecord
     with_lock do
       return nil unless waiting?
 
-      bot = players.where.not(bot_level: nil).find_by(id: id)
+      bot = players.bots.find_by(id: id)
       return nil unless bot
 
       bot.destroy!
@@ -396,17 +396,15 @@ class Game < ApplicationRecord
   def raise_bot_timers
     return @bot_moves_due = nil unless playing?
 
-    bots = players.where.not(bot_level: nil)
-    bots = bots.where(id: claim_player_id_before_last_save) if bot_set_found?
-    bots.update_all("bot_timer = bot_timer + 1")
-    @bot_moves_due = bots.to_a.map { |bot| [bot, bot.bot_timer] }
+    drawing = bot_set_found? ? players.where(id: claim_player_id_before_last_save) : players
+    @bot_moves_due = drawing.raise_bot_timers
   end
 
   # A bot's own Set (SPEC, AI opponent > How a bot plays, Its timer): the board changed as a bot's
   # claim cleared. Only that bot draws again; a start, a restart or anything a person does draws for all.
   def bot_set_found?
     saved_change_to_board? && !saved_change_to_status? && saved_change_to_claim_player_id? &&
-      claim_player_id.nil? && players.where.not(bot_level: nil).exists?(claim_player_id_before_last_save)
+      claim_player_id.nil? && players.bots.exists?(claim_player_id_before_last_save)
   end
 
   def enqueue_bot_moves

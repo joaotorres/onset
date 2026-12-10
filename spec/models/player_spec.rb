@@ -4,6 +4,20 @@ RSpec.describe Player do
   let(:game) { Game.create! }
   let(:valid_attrs) { {game: game, name: "Alice", color: "#E74C3C"} }
 
+  # SPEC.md, Shared: 4. Data Model, `Player` Methods: `Player.bots`, `Player.raise_bot_timers`.
+  describe ".raise_bot_timers" do
+    it "raises a bot's timer by one, leaves a person's at 0, and returns only the bot with its new number" do
+      person = create_player(game, name: "Alice")
+      bot = game.add_bot!("easy")
+
+      pairs = game.players.raise_bot_timers
+
+      expect(pairs).to eq([[bot, 1]])
+      expect([person.reload.bot_timer, bot.reload.bot_timer]).to eq([0, 1])
+      expect(game.players.raise_bot_timers).to eq([[bot, 2]])
+    end
+  end
+
   describe "session token generation" do
     it "generates a session token on create" do
       player = create_player(game, name: "Alice")
