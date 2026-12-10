@@ -36,19 +36,20 @@ RSpec.describe "Changing a bot's level", type: :system do
     game = host_joins
     bot = game.add_bot!("easy")
     control = "#bot-level-#{bot.id}"
-    expect(page).to have_css(control, text: "Easy")
+    # The roster's control shows the level meter (DESIGN v21): one, two or three filled bars.
+    expect(page).to have_css("#{control} [data-level-bar=filled]", count: 1)
 
     find(control).send_keys(:enter)
-    expect(page).to have_css(control, text: "Medium")
+    expect(page).to have_css("#{control} [data-level-bar=filled]", count: 2)
     expect(page).to have_css("[data-roster] li", text: "Medium bot")
     expect(focused_id).to eq("bot-level-#{bot.id}")
 
     find(control).send_keys(:enter)
-    expect(page).to have_css(control, text: "Hard")
+    expect(page).to have_css("#{control} [data-level-bar=filled]", count: 3)
     expect(focused_id).to eq("bot-level-#{bot.id}")
 
     find(control).send_keys(:enter)
-    expect(page).to have_css(control, text: "Easy")
+    expect(page).to have_css("#{control} [data-level-bar=filled]", count: 1)
     expect(page).to have_css("[data-roster] li", text: "Easy bot")
     expect(focused_id).to eq("bot-level-#{bot.id}")
     expect(page).to have_css("#{control}[aria-label='Change Easy bot to Medium']")
@@ -60,7 +61,7 @@ RSpec.describe "Changing a bot's level", type: :system do
     expect(page).to have_css("[id^=bot-level-]")
     width, height = page.evaluate_script("(el => [el.offsetWidth, el.offsetHeight])(document.querySelector('[id^=bot-level-]'))")
     expect(width).to be >= 24
-    expect(height).to be >= 22
+    expect(height).to be >= 24
   end
 
   it "is gone once the game starts" do

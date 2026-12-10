@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 199: done, the host's roster shows each bot's level as the v21 level meter (a `meter:` local on the one level control partial), 4px and 8px part gaps on the host's roster and the remove control's -4px left margin, "Easy bot" and "Hard bot" whole in portrait, no Decided lines. Next: next ready ticket.
 - 2026-12-10  build 198: done, `PATCH /games/:code/bots/:id` and `Game#change_bot_level!` cycle a waiting bot's level and name from a level control on its big-screen pill and the host's roster row, `bot_level_changed`, bot rooms take the smaller pills on windows 1080px tall but under 1440px wide, three Decided lines. Next: build 199.
 - 2026-12-10  build 196: done, `POST /games` stores the landing's bot choice as `bot_level` (or `none`) in a logged-in User's last game options and the landing checks it, one Decided line. Next: next ready ticket.
 - 2026-12-10  build 197: done, the landing's A bot choice and `POST /games` `bot_level` adding one bot that skips the creator's preferred colors, `game_created` `bot_level`, two Decided lines. Next: next ready ticket.

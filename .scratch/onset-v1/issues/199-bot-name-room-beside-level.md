@@ -1,13 +1,13 @@
 # 199: Give a bot's name more room beside its level control
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 198
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: On the host's phone and computer, a bot's level shows as a small three-bar meter, so names like "Easy bot" now fit beside it.
 
 ## Request
 

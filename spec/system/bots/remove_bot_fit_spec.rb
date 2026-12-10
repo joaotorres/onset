@@ -1,7 +1,8 @@
 require "rails_helper"
 
-# SPEC.md, §8 Player screen (no page scroll); DESIGN v10, Components > Remove control: 8 players with 3 bots
-# and the add-bot control on the host's own screen, each remove control at least 24x24 px.
+# SPEC.md, §8 Player screen (no page scroll); DESIGN v10, Components > Remove control; v21, Level control, Roster variant:
+# 8 players with 3 bots and the add-bot control on the host's own screen, each remove control at least 24x24 px, every
+# bot row's parts whole, and in portrait "Easy bot" and "Hard bot" untruncated beside the level meter.
 RSpec.describe "The host's player screen with remove controls", type: :system do
   include_context "settings menu"
   include_context "resizable window"
@@ -10,7 +11,7 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
     it "leaves no page scroll at #{w}x#{h}, 8 players with 3 bots" do
       resize(w, h)
       game = host_joins
-      3.times { game.add_bot!("medium") }
+      %w[easy medium hard].each { |level| game.add_bot!(level) }
       4.times { |i| game.players.create!(name: "Player #{i}", color: game.free_colors.first) }
       expect(page).to have_css("[data-roster] li", count: 8)
       expect(page).to have_css("[id^=remove_bot_]", count: 3)
@@ -18,18 +19,36 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
       expect_no_page_scroll
       sizes = page.evaluate_script("[...document.querySelectorAll('[id^=remove_bot_]')].map((el) => Math.min(el.offsetWidth, el.offsetHeight))")
       expect(sizes).to all(be >= 24)
-      # The level control shows whole inside its row, before the remove control (DESIGN v20, Level control).
+      # Every part of a bot's row shows whole inside it: the dot, the bot mark, the ✓, the meter and the remove
+      # control; the level control sits before the remove control (DESIGN v20, v21, Level control).
       misfits = page.evaluate_script(<<~JS)
         [...document.querySelectorAll("[id^=bot-level-]")].flatMap(el => {
-          const r = el.getBoundingClientRect(), row = el.closest("li").getBoundingClientRect()
-          const remove = el.closest("li").querySelector("[id^=remove_bot_]").getBoundingClientRect()
+          const li = el.closest("li"), row = li.getBoundingClientRect()
+          const remove = li.querySelector("[id^=remove_bot_]").getBoundingClientRect()
           const out = []
-          if (el.scrollWidth > el.clientWidth || r.width < 24) out.push(`${el.id} cut at ${r.width}px`)
-          if (r.left < row.left - 0.5 || r.right > remove.left + 0.5) out.push(`${el.id} ${r.left}..${r.right} outside ${row.left}..${remove.left}`)
+          const r = el.getBoundingClientRect()
+          if (r.right > remove.left + 0.5) out.push(`${el.id} ${r.right} past the remove control at ${remove.left}`)
+          const parts = [li.firstElementChild, li.querySelector("[data-bot-mark]"), li.querySelector("[aria-label=ready]"), el, li.querySelector("[id^=remove_bot_]")]
+          parts.forEach((part, i) => {
+            if (!part) return out.push(`${el.id} part ${i} missing`)
+            const p = part.getBoundingClientRect()
+            if (p.width <= 0 || part.scrollWidth > part.clientWidth + 0.5) out.push(`${el.id} part ${i} cut at ${p.width}px`)
+            // The remove control's negative right margin sets its glyph, not its box, on the row's edge (DESIGN v10).
+            const overhang = -Math.min(0, parseFloat(getComputedStyle(part.form || part).marginRight))
+            if (p.left < row.left - 0.5 || p.right > row.right + overhang + 0.5) out.push(`${el.id} part ${i} ${p.left}..${p.right} outside ${row.left}..${row.right}`)
+          })
           return out
         })
       JS
       expect(misfits).to eq([])
+      next unless w == 375
+
+      names = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[data-roster] li")].map(li => li.children[1])
+          .filter(name => ["Easy bot", "Hard bot"].includes(name.textContent))
+          .map(name => [name.textContent, name.scrollWidth <= name.clientWidth])
+      JS
+      expect(names).to eq([["Easy bot", true], ["Hard bot", true]])
     end
   end
 end
