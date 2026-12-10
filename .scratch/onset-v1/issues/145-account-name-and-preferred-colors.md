@@ -131,4 +131,4 @@ Decided: the stats layout spec no longer expects the 375x667 page to fit without
 
 Decided: `log_in_as` in the shared system login steps fills a name and presses Save when a new account lands on the name page, and the duplicate in claim_profile_spec is dropped, because every system spec that logs in as a new email now meets that page. Instead of: a copy in each spec.
 
-Deferred (minor): The name and colors page's check that Save never returns to the page compares the return address with "/account/edit" exactly, so a crafted return_to such as "/account/edit/" (which Rails routes to the same page) sends Save back to the page. Compare the routed path instead, ignoring a trailing slash and the query, so every address that opens the page reads as /stats.
+Deferred (minor): The name and colors page's check that Save never returns to the page compares the return address with "/account/edit" exactly, so a crafted return_to such as "/account/edit/" (which Rails routes to the same page) sends Save back to the page. Compare the routed path instead, ignoring a trailing slash and the query, so every address that opens the page reads as /stats. Filed as 151.
