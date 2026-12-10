@@ -68,4 +68,4 @@ Decided: Priority low, because it is a test-code tidy-up with no user-visible ch
 
 Decided: Feature Themes, the feature of 116, which it was deferred from, as 119 and 120 have it. Instead of: Accounts.
 
-Deferred (minor): `SetCookie` in `spec/support/requests/set_cookie.rb` gets a `cookie_pair(name)` for a Set-Cookie line's name=value part, used by `expect_year_long_cookie` and by `expect_deleted` in `spec/requests/display_preferences_spec.rb`, which also reads `path=/` through `cookie_attrs` instead of its own split.
+Deferred (minor): `SetCookie` in `spec/support/requests/set_cookie.rb` gets a `cookie_pair(name)` for a Set-Cookie line's name=value part, used by `expect_year_long_cookie` and by `expect_deleted` in `spec/requests/display_preferences_spec.rb`, which also reads `path=/` through `cookie_attrs` instead of its own split. Filed as 181.
