@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-brief 193, 194: spec gap, SPEC never skips the join form and keeps the settings menu per-browser display only (193, seven questions); POST /games takes no bots and no action changes a bot's level (194, six questions). Next: triage.
 - 2026-12-10  request 195: filed remember last game creation settings, behavioural. Next: triage.
 - 2026-12-10  request 194: filed add a bot from Start a game, visual. Next: design pass.
 - 2026-12-10  request 193: filed skip the join form when name and colors are saved; edit them from Settings, visual. Next: design pass.
