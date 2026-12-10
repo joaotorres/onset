@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -16,3 +17,33 @@ Move the log in / log out link to the top of the page, next to the settings butt
 Today the landing shows it in the account line under the actions card ("Log in to keep your stats" for a guest; "Logged in as EMAIL", Your stats and Log out when logged in), and the stats page has Log out at its foot.
 
 ## Comments
+
+Design gap: SPEC places the account controls where the request moves them from (§8 Landing, the account line under the actions card; Accounts, Where an account shows: the landing's line, the join page's line under Join, Log out on the stats page, and "Game screens (the big screen, the player screen) and How to play show nothing of accounts"; Accounts, Stats: "**Log out** sits at the foot"). No sentence says which pages carry a link at the top, what it shows when logged in, what happens to the old places, or where a top Log in returns to, so no screen can be briefed. Four questions for triage:
+
+**Which pages.** Which pages get the account link at the top, beside the settings button?
+
+**1.** Every page with the page-size settings button but the login steps and the login link page: the landing, the join page, How to play, stats, name and colors and delete account (recommended): one header on every page, as the request's "as most websites do" asks; the login pages would only link to themselves. SPEC's "How to play shows nothing of accounts" changes
+
+**2.** Only the landing and stats, where the controls are today: smaller change, but a player on How to play or the join page sees no way to log in or out at the top
+
+**What it shows logged in.** A guest sees a Log in link; what does a logged-in browser see at the top?
+
+**3.** "Your stats" and "Log out", no email (recommended): the two actions the landing's line has today, short enough for a 375px top row beside the settings button; the email stays on stats, where it shows in full
+
+**4.** "Log out" alone; Your stats and "Logged in as EMAIL" stay under the landing's actions card
+
+**5.** The email as a link to stats, then Log out: says who is logged in, but a 254-character email has to be cut on a phone
+
+**The old places.** What happens to the landing's account line, the join page's line and Log out at the foot of stats?
+
+**6.** The landing's line and the stats foot's Log out go, the top being the one place; the join page keeps its line, since it says whether this game counts ("Log in to count this game in your stats", "Playing as EMAIL. This game counts in your stats."); Delete account stays at the foot of stats (recommended)
+
+**7.** All three go, the join page's line too: the join page then no longer says the game will count
+
+**8.** All three stay and the top is added: two Log in or Log out controls on one page
+
+**Where Log in returns.** The top Log in link opens `/login` with which return address?
+
+**9.** The page it was pressed on, as the join page's line returns to the join page today (recommended): logging in from How to play or a join page brings the player back there
+
+**10.** Always `/`, as the landing's line does today
