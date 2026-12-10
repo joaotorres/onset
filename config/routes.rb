@@ -15,7 +15,7 @@ Rails.application.routes.draw do
         post :continue
       end
     end
-    resources :bots, only: [:create, :destroy]
+    resources :bots, only: [:create, :update, :destroy]
     resource :controller, only: [:show], controller: "controllers"
     resources :claims, only: [:create, :update] do
       member { post :submit }

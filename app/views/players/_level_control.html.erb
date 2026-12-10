@@ -1,0 +1,16 @@
+<%# The level control on a bot's pill or roster row (DESIGN v20, Components > Level control; SPEC, AI opponent > Changing a bot's level).
+    The bot's level as a word, between the ✓ and the remove control. The tap sends the PATCH with the level it moves to
+    (Easy to Medium to Hard to Easy), never "the next one", so a second tap from a page not yet redrawn changes nothing;
+    the 204 changes nothing and the broadcast shows the new level. The id is named for the bot, so the focus stays on it
+    through the redraw (SPEC §7). The caller gives the size set for its place in the design table: margin (on the form,
+    the flex item) and box (height, text size, side padding, radius and the hover look, which differs between the big
+    screen and the player screen). %>
+<% levels = Player.bot_levels.keys %>
+<% to = levels[(levels.index(bot.bot_level) + 1) % levels.size] %>
+<%= button_to game_bot_path(game.code, bot), method: :patch, params: {level: to}, form_class: "flex-none #{margin}", id: "bot-level-#{bot.id}",
+      class: "flex cursor-pointer items-center justify-center whitespace-nowrap border border-gray-700 font-semibold leading-none text-gray-300 light:border-gray-300 light:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{box}",
+      aria: {label: "Change #{bot.name} to #{to.capitalize}"},
+      data: {action: "click->level-control#track", level_control_from_param: bot.bot_level, level_control_to_param: to, level_control: true},
+      form: {data: {controller: "level-control"}} do %>
+  <%= bot.bot_level.capitalize %>
+<% end %>

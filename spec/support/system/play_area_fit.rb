@@ -79,11 +79,11 @@ RSpec.shared_context "waiting fit" do
         const ul = li.parentElement
         const gap = parseFloat(getComputedStyle(ul).columnGap)
         return {
-          box: box(li),
+          box: box(li), bot: !!li.querySelector("[data-bot-mark]"),
           row: ul.getBoundingClientRect().width, gap: gap,
           name: name.textContent, font: getComputedStyle(name).fontSize,
           scroll: name.scrollWidth, client: name.clientWidth, overflow: getComputedStyle(name).textOverflow,
-          parts: [...li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-remove-bot-button]")].map(box)
+          parts: [...li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-level-control], [data-remove-bot-button]")].map(box)
         }
       })
     JS
@@ -102,11 +102,14 @@ RSpec.shared_context "waiting fit" do
     end
   end
 
-  # SPEC §8 Big screen, Fit: the cap, half the row under 1080px tall and a third from 1080px.
+  # SPEC §8 Big screen, Fit: the cap, half the row under 1080px tall and a third from 1080px, but half again
+  # in a room with a bot on a window under 1440px wide.
   def expect_pills_capped
-    height = page.evaluate_script("window.innerHeight")
-    pills.each do |pill|
-      cap = (height < HeightSteps.step("h-under-1080")) ? (pill["row"] - pill["gap"]).fdiv(2) : (pill["row"] - 2 * pill["gap"]).fdiv(3)
+    width, height = page.evaluate_script("[window.innerWidth, window.innerHeight]")
+    list = pills
+    half = height < HeightSteps.step("h-under-1080") || (width < 1440 && list.any? { |pill| pill["bot"] })
+    list.each do |pill|
+      cap = half ? (pill["row"] - pill["gap"]).fdiv(2) : (pill["row"] - 2 * pill["gap"]).fdiv(3)
       expect(pill["box"]["width"]).to be <= cap + 0.5, "#{pill["name"]} #{pill["box"]["width"]}px wider than its #{cap}px cap at #{height}px tall"
     end
   end
@@ -118,7 +121,7 @@ RSpec.shared_context "waiting fit" do
         const out = (#{INSIDE_BOARD_JS})(#{WAITING_INSIDE_BOARD.to_json})
         document.querySelectorAll("#board li").forEach(li => {
           const pill = li.getBoundingClientRect()
-          li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-remove-bot-button]").forEach(part => {
+          li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-level-control], [data-remove-bot-button]").forEach(part => {
             const r = part.getBoundingClientRect()
             if (r.width <= 0 || r.left < pill.left - 0.5 || r.right > pill.right + 0.5 || r.top < pill.top - 0.5 || r.bottom > pill.bottom + 0.5) out.push(`a pill part ${r.left}..${r.right} outside its pill ${pill.left}..${pill.right}`)
           })

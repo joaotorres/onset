@@ -1,6 +1,6 @@
 # 198: Change a waiting bot's level with a level control
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,7 +8,7 @@ Feature: AI opponent
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: The host can change a waiting bot's level with one tap on the level control on its pill or roster row.
 
 ## Request
 
@@ -68,3 +68,11 @@ Write first: model specs for `Game#change_bot_level!` (rename to the lowest free
 ## Comments
 
 Decided: at triage 199, this ticket still builds the host's roster as briefed, the DESIGN v20 word control and 6px part gap, though DESIGN v21 marks those host rows retired; ticket 199, blocked by this one, then swaps in the v21 level meter, 4px and 8px gaps and -4px remove margin. Because this brief is settled and reviewed for security. Instead of: building the v21 meter here.
+
+Decided: a room with a bot, on a window 1080px tall or more but under 1440px wide, takes the 820px to 1009px waiting pills (half-row cap, 24px text, 44px pills, 12px gaps, 36px level and remove controls), written into SPEC §8 Big screen, Fit and DESIGN Screens > Big screen, because a third of a 1280px row (about 237px) cannot hold a bot's dot, mark, ✓, level control and remove control at the 1080 sizes even with no name. Instead of: shrinking only the controls, which still left no room for the name.
+
+Decided: on the 24px-name pill the level control is 36px tall, 18px text, 11px side padding, radius 9, because DESIGN v20 draws only the 44px and 28px controls and this sits between them like the remove control's 36px step. Instead of: the 28px small-pill control on a 24px pill.
+
+Decided: `Game#change_bot_level!` renames and relevels under the game lock and broadcasts the lobby after it, as `remove_bot!` does, because a stale request must lose to a start. Instead of: a Player callback broadcasting inside the lock.
+
+Security note: `PATCH /games/:game_code/bots/:id` answers 403 to anyone but the room's host (the host cookie), finds the bot only among this room's bots, ignores a person, a level outside easy, medium and hard, and any game not waiting, and shares the `bots` rate limit (30 a minute) with adding and removing.

@@ -30,20 +30,27 @@
           so 8 pills take at most four rows, three from 1080px. With 7 or 8 players the pills step down by the window's height,
           whatever the names (SPEC §8 Big screen, Fit); only the name gives. %>
       <% crowded = game.players.size >= 7 %>
-      <ul class="flex flex-wrap gap-x-(--pill-gap) gap-y-(--pill-gap) [--pill-gap:16px] <%= crowded ? "h-under-1010:[--pill-gap:12px] h-under-820:[--pill-gap:6px]" : "h-under-900:[--pill-gap:12px] h-under-800:gap-y-1.5" %>">
+      <%# A room with a bot, on a window 1080px tall or more but under 1440px wide: the pills take the 820-1009px step,
+          since a third of the row cannot hold a bot's controls at the 1080 sizes (SPEC §8 Big screen, Fit). %>
+      <% squeeze = game.players.any?(&:bot?) %>
+      <ul class="flex flex-wrap gap-x-(--pill-gap) gap-y-(--pill-gap) [--pill-gap:16px] <%= "tall-narrow:[--pill-gap:12px]" if squeeze %> <%= crowded ? "h-under-1010:[--pill-gap:12px] h-under-820:[--pill-gap:6px]" : "h-under-900:[--pill-gap:12px] h-under-800:gap-y-1.5" %>">
         <% game.players.each do |p| %>
           <% ready = game.ready?(p) %>
-          <li class="flex min-w-0 max-w-[calc((100%_-_2_*_var(--pill-gap))_/_3)] h-under-1080:max-w-[calc((100%_-_var(--pill-gap))_/_2)] items-center gap-3 rounded-2xl bg-gray-900 px-6 py-4 text-3xl h-under-1080:px-5 h-under-1080:py-3 h-under-1080:text-2xl <%= crowded ? "h-under-1010:py-1.5 h-under-820:gap-2.5 h-under-820:rounded-xl h-under-820:px-4 h-under-820:py-[3px] h-under-820:text-xl h-under-820:leading-7" : "h-under-900:py-2 h-under-768:py-1.5" %> font-semibold light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)] <%= "text-gray-400 light:text-gray-600" unless ready %>">
-            <span class="flex-none size-5 h-under-1080:size-4 <%= "h-under-820:size-3.5" if crowded %> rounded-full" style="background-color: <%= p.color %>;" data-pill-part></span>
+          <li class="flex min-w-0 max-w-[calc((100%_-_2_*_var(--pill-gap))_/_3)] h-under-1080:max-w-[calc((100%_-_var(--pill-gap))_/_2)] items-center gap-3 rounded-2xl bg-gray-900 px-6 py-4 text-3xl h-under-1080:px-5 h-under-1080:py-3 h-under-1080:text-2xl <%= "tall-narrow:max-w-[calc((100%_-_var(--pill-gap))_/_2)] tall-narrow:px-5 tall-narrow:py-1.5 tall-narrow:text-2xl" if squeeze %> <%= crowded ? "h-under-1010:py-1.5 h-under-820:gap-2.5 h-under-820:rounded-xl h-under-820:px-4 h-under-820:py-[3px] h-under-820:text-xl h-under-820:leading-7" : "h-under-900:py-2 h-under-768:py-1.5" %> font-semibold light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)] <%= "text-gray-400 light:text-gray-600" unless ready %>">
+            <span class="flex-none size-5 h-under-1080:size-4 <%= "tall-narrow:size-4" if squeeze %> <%= "h-under-820:size-3.5" if crowded %> rounded-full" style="background-color: <%= p.color %>;" data-pill-part></span>
             <span class="min-w-0 truncate" data-pill-name><%= p.name %></span>
-            <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
-            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part>✓</span><% end %>
-            <%# Last on a bot's pill, never a person's; 44px from 1080px tall, 36px under it, 28px on the small pill (DESIGN v10, Remove control). %>
+            <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] tall-narrow:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
+            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part>✓</span><% end %>
+            <%# Then the level control and, last, the remove control, on a bot's pill, never a person's; 44px from 1080px tall,
+                36px under it, 28px on the small pill (DESIGN v20, Level control; v10, Remove control). %>
             <% if p.bot? %>
+              <%= render "players/level_control", game: game, bot: p,
+                    margin: "-my-1 h-under-1080:-my-0.5 tall-narrow:-my-0.5 #{"h-under-820:my-0" if crowded}",
+                    box: "h-11 rounded-[10px] px-3.5 text-[22px] h-under-1080:h-9 h-under-1080:rounded-[9px] h-under-1080:px-[11px] h-under-1080:text-lg tall-narrow:h-9 tall-narrow:rounded-[9px] tall-narrow:px-[11px] tall-narrow:text-lg #{"h-under-820:h-7 h-under-820:rounded-lg h-under-820:px-[9px] h-under-820:text-base" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900" %>
               <%= render "players/remove_bot", game: game, bot: p,
-                    margin: "-my-1 -mr-2.5 -ml-1 h-under-1080:-my-0.5 h-under-1080:-mr-2 #{"h-under-820:my-0 h-under-820:-mr-1.5" if crowded}",
-                    box: "size-11 rounded-xl h-under-1080:size-9 h-under-1080:rounded-[10px] #{"h-under-820:size-7 h-under-820:rounded-lg" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900",
-                    glyph: "size-6 h-under-1080:size-5 #{"h-under-820:size-4" if crowded}" %>
+                    margin: "-my-1 -mr-2.5 -ml-1 h-under-1080:-my-0.5 h-under-1080:-mr-2 tall-narrow:-my-0.5 tall-narrow:-mr-2 #{"h-under-820:my-0 h-under-820:-mr-1.5" if crowded}",
+                    box: "size-11 rounded-xl h-under-1080:size-9 h-under-1080:rounded-[10px] tall-narrow:size-9 tall-narrow:rounded-[10px] #{"h-under-820:size-7 h-under-820:rounded-lg" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900",
+                    glyph: "size-6 h-under-1080:size-5 tall-narrow:size-5 #{"h-under-820:size-4" if crowded}" %>
             <% end %>
           </li>
         <% end %>

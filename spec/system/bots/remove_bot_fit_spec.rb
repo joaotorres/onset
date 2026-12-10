@@ -14,9 +14,22 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
       4.times { |i| game.players.create!(name: "Player #{i}", color: game.free_colors.first) }
       expect(page).to have_css("[data-roster] li", count: 8)
       expect(page).to have_css("[id^=remove_bot_]", count: 3)
+      expect(page).to have_css("[id^=bot-level-]", count: 3)
       expect_no_page_scroll
       sizes = page.evaluate_script("[...document.querySelectorAll('[id^=remove_bot_]')].map((el) => Math.min(el.offsetWidth, el.offsetHeight))")
       expect(sizes).to all(be >= 24)
+      # The level control shows whole inside its row, before the remove control (DESIGN v20, Level control).
+      misfits = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[id^=bot-level-]")].flatMap(el => {
+          const r = el.getBoundingClientRect(), row = el.closest("li").getBoundingClientRect()
+          const remove = el.closest("li").querySelector("[id^=remove_bot_]").getBoundingClientRect()
+          const out = []
+          if (el.scrollWidth > el.clientWidth || r.width < 24) out.push(`${el.id} cut at ${r.width}px`)
+          if (r.left < row.left - 0.5 || r.right > remove.left + 0.5) out.push(`${el.id} ${r.left}..${r.right} outside ${row.left}..${remove.left}`)
+          return out
+        })
+      JS
+      expect(misfits).to eq([])
     end
   end
 end

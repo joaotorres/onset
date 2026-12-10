@@ -20,6 +20,13 @@
 @custom-variant h-under-820 (@media (max-height: 819px));
 @custom-variant h-under-800 (@media (max-height: 799px));
 @custom-variant h-under-768 (@media (max-height: 767px));
+/* A room with a bot on a window 1080px tall or more but under 1440px wide: a
+   third of the row cannot hold a bot's pill with its level and remove controls
+   at the 1080 sizes, so the pills take the 820-1009px step instead (24px text,
+   half the row, 12px gaps). The page sets these only in a room with a bot
+   (SPEC §8 Big screen, Fit). Declared after the height steps, which never
+   apply at the same time. */
+@custom-variant tall-narrow (@media (min-height: 1080px) and (max-width: 1439px));
 
 /* Themes (SPEC §10): dark is every class as written; `light:` gives an element
    its light value next to it. Keyed on <html> only, never on markup rendered per

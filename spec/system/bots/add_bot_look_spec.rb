@@ -15,6 +15,8 @@ RSpec.describe "The add-bot tile and the bot mark on the big screen", type: :sys
   end
 
   it "takes the dark values, 136px tall with 56px buttons" do
+    # Under 1440px wide a room with a bot takes the smaller pills (SPEC §8 Big screen, Fit).
+    resize(1920, 1080)
     game.add_bot!("easy")
     visit_big_screen
     theme_cookie!("dark")

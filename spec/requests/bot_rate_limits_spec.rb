@@ -50,6 +50,26 @@ RSpec.describe "Bot rate limits" do
     expect(host.response).to have_http_status(:too_many_requests)
   end
 
+  # SPEC, AI opponent > Changing a bot's level: the level change shares the one count.
+  it "counts level changes with adds and removes, and refuses the change past 30" do
+    bot = game.add_bot!("easy")
+    10.times do
+      add_bot
+      host.delete game_bot_path(game.code, 0)
+    end
+    9.times { |n| host.patch game_bot_path(game.code, bot), params: {level: (n.even? ? "medium" : "easy")} }
+    expect(host.response).to have_http_status(:no_content)
+    expect(bot.reload.bot_level).to eq("medium")
+
+    host.patch game_bot_path(game.code, bot), params: {level: "hard"}
+    expect(host.response).to have_http_status(:no_content)
+    expect(bot.reload.bot_level).to eq("hard")
+
+    host.patch game_bot_path(game.code, bot), params: {level: "easy"}
+    expect(host.response).to have_http_status(:too_many_requests)
+    expect(bot.reload.bot_level).to eq("hard")
+  end
+
   it "is a count apart from Start game and Play again, both ways" do
     preload("bots", "bots", game.code, 30)
     host.post start_game_path(game.code)

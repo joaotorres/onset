@@ -1,16 +1,20 @@
 <%# Waiting roster: two columns, dot, name, "you", the bot mark on a bot and a ✓ once ready (a bot's from the start).
-    The host's own screen also gets a remove control on each bot, found through shows_bot_controls? as the add-bot row is. %>
+    The host's own screen also gets a level control and a remove control on each bot, found through shows_bot_controls? as the add-bot row is. %>
 <% remove = player.shows_bot_controls? %>
 <ul data-roster class="grid grid-cols-2 gap-x-3.5 gap-y-1.5 landscape:max-lg:gap-x-3 landscape:max-lg:gap-y-1 lg:gap-x-6 lg:gap-y-2">
   <% game.players.each do |p| %>
-    <li class="flex h-7 min-w-0 items-center gap-2 landscape:max-lg:h-[26px] landscape:max-lg:gap-[7px] lg:h-9 lg:gap-2.5">
+    <%# DESIGN v20: the part gap is 6px in portrait and landscape on every row, a person's included. %>
+    <li class="flex h-7 min-w-0 items-center gap-1.5 landscape:max-lg:h-[26px] landscape:max-lg:gap-1.5 lg:h-9 lg:gap-2.5">
       <span class="size-2.5 shrink-0 rounded-full lg:size-3" style="background-color: <%= p.color %>;"></span>
       <span class="min-w-0 truncate font-medium landscape:max-lg:text-[15px] lg:text-lg"><%= p.name %></span>
       <% if p.id == player.id %><span class="shrink-0 text-[13px] text-gray-400 landscape:max-lg:text-xs lg:text-sm light:text-gray-600">you</span><% end %>
       <% if p.bot? %><%= render "players/bot_mark", size: "size-3.5 landscape:max-lg:size-[13px] lg:size-4" %><% end %>
       <% if game.ready?(p) %><span aria-label="ready" class="ml-auto shrink-0 font-bold text-green-400 light:text-green-700 landscape:max-lg:text-[15px] lg:text-lg">✓</span><% end %>
-      <%# Last on a bot's row, on the host's own screen only (DESIGN v10, Remove control): 28px in portrait, 26px in landscape, 32px on the computer. %>
+      <%# Then the level control and, last, the remove control, on a bot's row on the host's own screen only (DESIGN v20, Level control:
+          24px in portrait, 22px in landscape, 32px on the computer; v10, Remove control: 28px, 26px, 32px). %>
       <% if p.bot? && remove %>
+        <%= render "players/level_control", game: game, bot: p, margin: "",
+              box: "h-6 rounded-md px-1.5 text-xs landscape:max-lg:h-[22px] landscape:max-lg:px-[5px] lg:h-8 lg:rounded-lg lg:px-2 lg:text-sm hover:bg-gray-800 hover:text-gray-50 light:hover:bg-gray-200 light:hover:text-gray-900" %>
         <%= render "players/remove_bot", game: game, bot: p,
               margin: "-mr-[7px] -ml-1.5 landscape:max-lg:-mr-1.5 landscape:max-lg:-ml-[5px] lg:-mr-2 lg:-ml-1",
               box: "size-7 rounded-lg landscape:max-lg:size-[26px] lg:size-8 hover:bg-gray-800 hover:text-gray-50 light:hover:bg-gray-200 light:hover:text-gray-900",

@@ -148,24 +148,24 @@ RSpec.describe "Removing a bot" do
     end
 
     it "puts a named, stable remove control last on a bot's pill and none on a person's" do
-      button = pill("Medium bot").at_css("form[action='#{game_bot_path(game.code, bot)}'] button")
+      button = pill("Medium bot").css("form[action='#{game_bot_path(game.code, bot)}'] button").last
       expect(button["id"]).to eq("remove_bot_#{bot.id}")
       expect(button["aria-label"]).to eq("Remove Medium bot")
-      expect(pill("Medium bot").css("button").size).to eq(1)
+      expect(pill("Medium bot").css("button").size).to eq(2)
       expect(pill("Medium bot").elements.last.at_css("button")["id"]).to eq(button["id"])
       expect(pill("Alice").at_css("button, form")).to be_nil
-      expect(pill("Medium bot").at_css("input[name=_method]")["value"]).to eq("delete")
+      expect(pill("Medium bot").css("input[name=_method]").last["value"]).to eq("delete")
     end
 
     it "sends bot_removed with the level on the tap" do
-      button = pill("Medium bot").at_css("button")
+      button = pill("Medium bot").at_css("#remove_bot_#{bot.id}")
       expect(button["data-action"]).to eq("click->remove-bot#track")
       expect(button["data-remove-bot-level-param"]).to eq("medium")
     end
 
     it "shows the control on a bot's row of the host's own screen only" do
-      button = row("Medium bot").at_css("button")
-      expect(button["id"]).to eq("remove_bot_#{bot.id}")
+      button = row("Medium bot").at_css("#remove_bot_#{bot.id}")
+      expect(button.name).to eq("button")
       expect(button["aria-label"]).to eq("Remove Medium bot")
       expect(row("Alice").at_css("button")).to be_nil
     end

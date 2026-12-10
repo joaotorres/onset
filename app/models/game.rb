@@ -119,6 +119,31 @@ class Game < ApplicationRecord
     end
   end
 
+  # The host changes a bot's level (SPEC, AI opponent > Changing a bot's level): only while waiting,
+  # checked under the lock as removing is, only a bot of this room and only to another of the three
+  # levels. The bot takes the lowest free name of its new level and keeps its color, readiness and
+  # join order. Its own row is written, so the lobby broadcasts carry a version newer than anything
+  # shown. Nil when ignored, a lost race for the name included.
+  def change_bot_level!(id, level)
+    return nil unless level.is_a?(String) && Player.bot_levels.key?(level)
+
+    bot = with_lock do
+      return nil unless waiting?
+
+      bot = players.bots.find_by(id: id)
+      return nil unless bot && bot.bot_level != level
+
+      others = players.where.not(id: bot.id).pluck(:name)
+      bot.update!(bot_level: level, name: Player.bot_name(level, others))
+      bot
+    end
+    players.reset
+    broadcast_lobby_state
+    bot
+  rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+    nil
+  end
+
   # Every preset color taken: no join and no bot fits (SPEC §4, The 8-player cap).
   def full?
     free_colors.empty?
