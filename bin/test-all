@@ -14,6 +14,11 @@
 set -o pipefail
 cd "$(dirname "$0")/.."
 
+# A fresh checkout (a worktree build) has neither: the test databases and the built CSS
+# are ignored files. The CSS build takes ~0.1 s and keeps it current with the views.
+[ -f storage/test8.sqlite3 ] || RAILS_ENV=test bin/rails 'parallel:create[8]' 'parallel:load_schema[8]' >/dev/null
+bin/rails tailwindcss:build >/dev/null 2>&1
+
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
 

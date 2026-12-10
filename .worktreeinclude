@@ -1,0 +1,3 @@
+# Ignored files a worktree build copies in (.gitignore syntax).
+# None needed: the test suite reads no credentials (config/master.key is not required),
+# and bin/test-all creates the parallel test databases and builds tailwind.css itself.
