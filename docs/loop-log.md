@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  review decision: a re-login after deleting an account may claim this browser's guest Player of a room ended within a day; SPEC Deleting an account says so (owner's answer 1 to review 20261209-232210). Next: none.
 - 2026-12-10  request 152: filed from 148's minor Deferred paragraph (review 20261209-232210), behavioural, held. Next: end of run.
 - 2026-12-10  quick review 20261209-232210: 148 meets its criteria, no hard standards breach; one pending decision carried forward (re-login after deleting), one Deferred (minor) on 148, its Changelog line corrected. Next: file the follow-up.
 - 2026-12-10  build 148: done, write_for skips deleted Users, Player nulls a deleted user_id, claim_for atomic; bin/test-all and standardrb pass. Next: review.
