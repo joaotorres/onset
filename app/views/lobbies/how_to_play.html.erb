@@ -10,7 +10,7 @@
       <div class="flex items-center gap-3">
         <%= link_to "Onset", root_path, class: "max-[360px]:hidden font-display text-xl font-extrabold tracking-tight" %>
         <%= render "layouts/account_links", return_to: @return_to %>
-        <%= render "layouts/settings" %>
+        <%= render "layouts/settings", account_return_to: @return_to %>
       </div>
     </nav>
 

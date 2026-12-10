@@ -10,7 +10,11 @@ RSpec.describe "Join page with preferred colors", type: :request do
 
   before { log_in("ada@example.com") }
 
-  describe "the color a fresh form selects" do
+  # A User with a name and preferred colors sees the form only when the straight-in join is refused (SPEC,
+  # Accounts, Joining straight in): here the name is already in the room.
+  describe "the color the form selects" do
+    before { game.players.create!(name: "ada", color: presets[7]) }
+
     it "is the first preferred color when it is free" do
       join_page
       expect(checked_colors).to eq([presets[2]])

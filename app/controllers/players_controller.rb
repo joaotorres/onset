@@ -4,15 +4,26 @@ class PlayersController < ApplicationController
   helper_method :full?, :existing_player
   RATE_LIMIT_MESSAGE = "Too many join attempts. Try again in a minute."
   # SPEC §5, Rate limits: Continue counts with joins, one limit.
-  rate_limit to: 20, within: 1.minute, only: [:create, :continue], with: -> {
+  # The join page's GET counts only when it joins straight in (Accounts, Joining straight in). After the
+  # before_actions above, which straight_in? reads.
+  rate_limit to: 20, within: 1.minute, only: [:create, :continue, :join], if: -> { action_name != "join" || straight_in? }, with: -> {
     @player = fresh_player
     flash.now[:alert] = RATE_LIMIT_MESSAGE
     render :new, status: :too_many_requests
   }
 
+  # SPEC, Accounts, Joining straight in: a User with a name and preferred colors joins on opening the page, as
+  # create would; a refused join shows the page. With no preferred color free the player picks one, or meets
+  # the full room.
   def join
     @player = fresh_player
-    render :new
+    return render :new unless straight_in?
+    return refuse_started unless @game.waiting?
+
+    color = preferred_free_color
+    return render :new unless color
+
+    join_room({name: current_user.last_player_name, color: color}, auto: true)
   end
 
   def new
@@ -32,18 +43,26 @@ class PlayersController < ApplicationController
   def create
     return refuse_with_join_page if existing_player
 
-    unless @game.waiting?
-      redirect_to join_game_players_path(@game.code), alert: "This game has already started." and return
-    end
+    return refuse_started unless @game.waiting?
 
-    @player = @game.players.build(player_params)
+    join_room(player_params, auto: false)
+  end
+
+  private
+
+  STARTED_MESSAGE = "This game has already started."
+
+  # The one join, from the form (create) and from the join page's GET (auto): the same checks, indexes and writes.
+  def join_room(attributes, auto:)
+    @player = @game.players.build(attributes)
     @player.user_id = current_user&.id
     if save_player
-      current_user&.update!(last_player_name: @player.name)      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
+      current_user&.update!(last_player_name: @player.name)
+      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
       # sees the add-bot row; the bots route still checks the cookie.
       @game.update!(host_player_id: @player.id) if host?(@game)
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
-      track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels)
+      track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels, auto: auto)
       redirect_to game_controller_path(@game.code)
     else
       # The User's own join from another browser may have committed a moment ago (the unique user index).
@@ -57,7 +76,25 @@ class PlayersController < ApplicationController
     end
   end
 
-  private
+  # Who joins on opening the join page: a logged-in User with a name and a preferred color and no Player in the
+  # room. Never a browser loading the page ahead of time (Turbo's hover prefetch sends X-Sec-Purpose).
+  def straight_in?
+    return false unless current_user&.last_player_name.present? && current_user.preferred_colors.any?
+
+    !prefetch? && !existing_player
+  end
+
+  def prefetch?
+    [request.headers["Sec-Purpose"], request.headers["X-Sec-Purpose"]].any? { |purpose| purpose.to_s.include?("prefetch") }
+  end
+
+  # A started room takes no new player. The form's POST goes back to the join page; the join action is that page.
+  def refuse_started
+    return redirect_to(join_game_players_path(@game.code), alert: STARTED_MESSAGE) if action_name == "create"
+
+    flash.now[:alert] = STARTED_MESSAGE
+    render :new, status: :unprocessable_content
+  end
 
   # The name comes prefilled from the logged-in User's last one (SPEC, Accounts, Where an account shows).
   def fresh_player = Player.new(color: first_free_color, name: current_user&.last_player_name)

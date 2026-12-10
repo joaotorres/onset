@@ -72,5 +72,14 @@
         <% end %>
       </div>
     </fieldset>
+
+    <%# SPEC §8 Settings menu, Name and colors; DESIGN v20, Components > Settings menu: a link, not an option, for a
+        logged-in browser on the pages that pass their own GET address (account_return_to). Divider, 6px, 44px row. %>
+    <% if current_user && local_assigns[:account_return_to] %>
+      <div class="border-t border-gray-800 pt-1.5 light:border-gray-200">
+        <%= link_to "Name and colors", edit_account_path(return_to: account_return_to),
+              class: "flex h-11 items-center rounded-lg px-1 text-[15px] font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+      </div>
+    <% end %>
   </div>
 </div>

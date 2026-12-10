@@ -12,7 +12,8 @@
             delete account pages only) sit before the settings button, 12px apart. %>
         <div class="flex items-center gap-3">
           <%= render "layouts/account_links", return_to: nil if local_assigns[:account_links] %>
-          <%= render "layouts/settings" %>
+          <%# name_and_colors_from: the page's own address, on the delete account page only (DESIGN v20, Settings menu). %>
+          <%= render "layouts/settings", account_return_to: local_assigns[:name_and_colors_from] %>
         </div>
       </nav>
       <div class="mt-10 lg:mt-24">

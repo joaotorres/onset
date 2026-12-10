@@ -85,7 +85,7 @@ RSpec.describe "Name and colors", type: :request do
         expect(response.headers["X-Robots-Tag"]).to eq("noindex")
         expect(doc.at_css("main .max-w-md")).to be_present
         expect(doc.at_css("h1").text).to eq("Your name and colors")
-        expect(doc.at_css("h1 + p").text).to eq("They fill in the join page, so joining a room takes one tap.")
+        expect(doc.at_css("h1 + p").text).to eq("With a name and a color, opening a room's link joins you straight in.")
         expect(doc.at_css("form fieldset legend").text).to eq("Preferred colors")
         expect(doc.at_css("form fieldset").text).to include("Tap up to 3, in order. In a room you get the first one still free.")
         expect(doc.at_css("form[action='/account'] button[type=submit]").text).to eq("Save")

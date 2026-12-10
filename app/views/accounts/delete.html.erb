@@ -1,7 +1,7 @@
 <% content_for :title, "Delete your account · Onset" %>
 <%# SPEC, Accounts, Deleting an account; DESIGN v17, Screens > Delete account and Components > Form page shell
     (Destructive button, Text link block under a button). The one filled red button in the app. %>
-<%= render layout: "layouts/form_page", locals: {account_links: true} do %>
+<%= render layout: "layouts/form_page", locals: {account_links: true, name_and_colors_from: delete_account_path} do %>
   <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Delete your account?</h1>
   <p class="mt-3 leading-normal text-gray-300 light:text-gray-700">This deletes the account for <span class="font-semibold text-gray-50 [overflow-wrap:anywhere] light:text-gray-900"><%= current_user.email_address %></span> and your stats for good. It can't be undone. Rooms you're playing in carry on, with you as a guest.</p>
   <%= button_to "Delete account", account_path, method: :delete, form_class: "mt-8",

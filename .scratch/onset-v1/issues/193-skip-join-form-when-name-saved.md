@@ -1,6 +1,6 @@
 # 193: Skip the join form for a logged in player with a saved name and colors
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Logged in with a saved name and a preferred color, opening a room's link joins you straight in, and the settings menu has a Name and colors link to change them.
 
 ## Request
 
@@ -118,3 +118,9 @@ Decided: every Onset link to the join page carries `data-turbo-prefetch="false"`
 Decided: `/games/:code/players/new`, unlinked and not in SPEC §5, stays the form, because SPEC names only `/players/join` for joining straight in. Instead of: straight-in there too.
 
 Decided: Model fable and Security yes, because the build issues the `player_token` cookie and creates a Player under the logged-in account on a GET any website can send. Instead of: the default model with no security review.
+
+Decided: build 193 counts a straight-in GET toward the join rate limit whenever the User qualifies (name, a preferred color, no Player in the room, not a prefetch), also when the room is full, started or has none of their colors free, because each is an attempt the page answers with a refusal. Instead of: counting only the GETs that reach the save.
+
+Decided: build 193 answers a straight-in join refused for its name or a started game with 422 and the join page, as a refused form join does, and the page with no preferred color free or a full room with 200, because nothing was tried there. Instead of: 200 for every refusal.
+
+Decided: build 193 found no advisor in the session, so the Security: yes change had no second read before the commit: the GET joins only with the session cookie (SameSite Lax, so a top-level visit from another site joins, as the owner chose, and an embedded request does not), and the return address in the menu link is built by the server. Instead of: parking for a review.
