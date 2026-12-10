@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-brief 185: spec gap, six questions (the selecting color against SPEC §10 and §11, where the result border shows, the correct Set's deal, wrong and time's up, the length, what replaces the overlay). Next: triage settles the gap.
 - 2026-12-10  request 185: filed, a claim's picks and result shown as the selection's border instead of the overlay, visual. Next: design pass.
 - 2026-12-10  deploy deploy-20261210-1007: 129, 143, 144, 145, 147, 148, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 deployed. Next: new requests.
 - 2026-12-10  request 184: filed minor Deferred from 165, docs match the account links as built, held. Next: waits for spare allowance.
