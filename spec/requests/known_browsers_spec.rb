@@ -77,6 +77,7 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
 
   describe "a known browser's own counts" do
     it "still gets a code and logs in while the shared count for its email waits" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       log_in
       post logout_path
       lock_email("ada@example.com")
@@ -135,6 +136,7 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
     end
 
     it "refuses a thirty-first code try, on the code step, unchecked and not counted against the code" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       freeze_time
       30.times { |i| Login.try_code(email: "user#{i}@example.com", code: "000000", ip: own_ip, browser: nil) }
       travel 5.minutes

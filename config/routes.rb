@@ -37,7 +37,9 @@ Rails.application.routes.draw do
   post "login/link/:token" => "login_links#create"
   post "logout" => "logins#destroy"
   get "stats" => "stats#show"
+  get "account/edit" => "accounts#edit", :as => :edit_account
   get "account/delete" => "accounts#delete", :as => :delete_account
   delete "account" => "accounts#destroy", :as => :account
+  patch "account" => "accounts#update"
   get "up" => "rails/health#show", :as => :rails_health_check
 end

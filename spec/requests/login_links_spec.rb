@@ -74,12 +74,12 @@ RSpec.describe "Login link", type: :request do
       expect { post link_path }.to change(User, :count).by(1)
       expect(User.sole.email_address).to eq("ada@example.com")
       expect(Session.sole.user).to eq(User.sole)
-      expect(response).to redirect_to("/how-to-play?game=ABCDEF")
+      expect(response).to redirect_to(edit_account_path(return_to: "/how-to-play?game=ABCDEF"))
       expect(LoginCode.sole.used_at).to be_present
     end
 
-    it "logs in the account an email already has" do
-      user = User.create!(email_address: "ada@example.com")
+    it "logs in the account an email already has, on to the return address once it has a name" do
+      user = User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       request_code
       expect { post link_path }.not_to change(User, :count)
       expect(Session.sole.user).to eq(user)
@@ -87,6 +87,7 @@ RSpec.describe "Login link", type: :request do
     end
 
     it "works from a browser other than the one that asked for the code" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       request_code
       path = link_path
       other = open_session
@@ -104,6 +105,7 @@ RSpec.describe "Login link", type: :request do
     end
 
     it "goes to / for a return address that is not a path on Onset" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       request_code(return_to: "//evil.example")
       post link_path
       expect(response).to redirect_to("/")
@@ -250,6 +252,7 @@ RSpec.describe "Login link", type: :request do
     end
 
     it "still log in by the link, and the login clears the wait" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       request_code
       path = link_path
       lock_email("ada@example.com")
@@ -286,6 +289,8 @@ RSpec.describe "Login link", type: :request do
   end
 
   describe "the per-IP try limit" do
+    before { User.create!(email_address: "ada@example.com", last_player_name: "Ada") }
+
     it "refuses the POST over the limit with the wait, logging nobody in and keeping the link" do
       freeze_time
       30.times { |i| Login.try_code(email: "user#{i}@example.com", code: "000000", ip: "127.0.0.1", browser: nil) }

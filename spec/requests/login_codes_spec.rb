@@ -53,11 +53,19 @@ RSpec.describe "Login, code step", type: :request do
   end
 
   describe "the right code" do
-    it "creates the account silently for a new email, trimmed and lowercased, and logs in" do
+    it "creates the account for a new email, trimmed and lowercased, logs in and asks for its name" do
       request_code("  Ada@Example.COM ")
       expect { try_code(emailed_code) }.to change(User, :count).by(1)
       expect(User.sole.email_address).to eq("ada@example.com")
       expect(Session.sole.user).to eq(User.sole)
+      expect(response).to redirect_to(edit_account_path(return_to: "/"))
+      follow_redirect!
+      expect(doc.at_css("h1").text).to eq("Your name and colors")
+    end
+
+    it "goes straight to the return address for an account that has a name" do
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
+      log_in
       expect(response).to redirect_to("/")
       follow_redirect!
       expect(doc.text).to include("Logged in as ada@example.com")
@@ -75,13 +83,19 @@ RSpec.describe "Login, code step", type: :request do
       expect(Session.count).to eq(1)
     end
 
-    it "goes to the return address stored with the code" do
+    it "goes to the return address stored with the code, through the name page for an account with no name" do
+      log_in(return_to: "/how-to-play?game=ABCDEF")
+      expect(response).to redirect_to(edit_account_path(return_to: "/how-to-play?game=ABCDEF"))
+
+      reset!
+      User.find_by!(email_address: "ada@example.com").update!(last_player_name: "Ada")
       log_in(return_to: "/how-to-play?game=ABCDEF")
       expect(response).to redirect_to("/how-to-play?game=ABCDEF")
     end
 
     ["https://evil.example/", "//evil.example", "http://www.example.com/how-to-play"].each do |address|
       it "goes to / for the return address #{address}" do
+        User.create!(email_address: "ada@example.com", last_player_name: "Ada")
         log_in(return_to: address)
         expect(response).to redirect_to("/")
       end
@@ -151,6 +165,7 @@ RSpec.describe "Login, code step", type: :request do
   describe "the wait after wrong codes" do
     before do
       freeze_time
+      User.create!(email_address: "ada@example.com", last_player_name: "Ada")
       request_code
       10.times { try_code(wrong_code) }
     end

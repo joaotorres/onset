@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -137,6 +137,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "last_player_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "preferred_colors", default: [], null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

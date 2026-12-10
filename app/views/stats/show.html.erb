@@ -8,7 +8,24 @@
       <%= render "layouts/content_page_nav", back_path: root_path %>
       <h1 class="mt-10 font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em] lg:mt-16">Your stats</h1>
   <p class="mt-2 font-medium [overflow-wrap:anywhere]"><%= current_user.email_address %></p>
-  <% panel = "rounded-2xl border border-gray-800 bg-gray-900 light:border-gray-200 light:bg-white" %>
+  <%# DESIGN v17, Components > Name line: the name, or No name yet, then the preferred colors as named dots in order. %>
+  <div data-name-line class="mt-6 flex min-h-7 flex-wrap items-center gap-x-3">
+    <% if current_user.last_player_name.present? %>
+      <p class="text-xl leading-7 font-bold [overflow-wrap:anywhere]"><%= current_user.last_player_name %></p>
+    <% else %>
+      <p class="text-xl leading-7 font-semibold text-gray-400 light:text-gray-600">No name yet</p>
+    <% end %>
+    <% if current_user.preferred_colors.any? %>
+      <ol aria-label="Preferred colors" class="flex items-center gap-1.5">
+        <% current_user.preferred_colors.each do |hex| %>
+          <li role="img" aria-label="Color <%= Player::PRESET_COLORS.index(hex) + 1 %>" class="size-3.5 rounded-full" style="background-color: <%= hex %>"></li>
+        <% end %>
+      </ol>
+    <% end %>
+  </div>
+  <%= link_to "Change name and colors", edit_account_path,
+        class: "flex h-11 w-fit items-center rounded-lg text-base leading-5 font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+  <% panel ="rounded-2xl border border-gray-800 bg-gray-900 light:border-gray-200 light:bg-white" %>
   <% if @summary.games.zero? %>
     <p class="mt-8 <%= panel %> p-6 leading-normal"><%= "No finished games yet. Your stats start with your next game." %></p>
   <% else %>

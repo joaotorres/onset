@@ -99,12 +99,16 @@ class PlayersController < ApplicationController
 
   def full? = @free_colors.empty?
 
-  def first_free_color = @free_colors.first
+  # The first of the logged-in User's preferred colors still free, else the first free preset (SPEC §8 Join page).
+  def first_free_color = preferred_free_color || @free_colors.first
 
-  # A clashed color moves to the next free preset after it, wrapping; a free
-  # choice is kept; anything else falls back to the first free color.
+  def preferred_free_color = current_user&.first_preferred_among(@free_colors)
+
+  # A clashed color moves to the first preferred color still free, else the next free preset after it,
+  # wrapping; a free choice is kept; anything else falls back to the first free color.
   def color_for_rerender(posted)
     return posted if @free_colors.include?(posted)
+    return preferred_free_color if preferred_free_color
 
     index = Player::PRESET_COLORS.index(posted)
     return first_free_color unless index

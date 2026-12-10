@@ -1,5 +1,5 @@
 # The email step of login, `/login`, and log out (SPEC, Accounts). It answers the same for an email with an
-# account and one without: there is no sign-up step.
+# account and one without: the name and colors page comes only after the code or link, never here.
 class LoginsController < ApplicationController
   include LoginFlow
 

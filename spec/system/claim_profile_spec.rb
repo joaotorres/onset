@@ -7,16 +7,6 @@ RSpec.describe "Claim profile", type: :system do
   let(:game) { Game.create! }
   let(:long_email) { "#{"ada.augusta.king.lovelace." * 4}notes@correspondence.example.co.uk" }
 
-  def log_in_as(email)
-    visit login_path
-    fill_in "Email", with: email
-    click_button "Send code"
-    expect(page).to have_css("h1", text: "Check your email")
-    fill_in "Login code", with: emailed_code
-    click_button "Log in"
-    expect(page).to have_content("Logged in as")
-  end
-
   it "shows a guest the login line and returns to the join page after logging in" do
     resize(375, 667)
     visit join_game_players_path(game.code)
@@ -27,8 +17,13 @@ RSpec.describe "Claim profile", type: :system do
     expect(page).to have_css("h1", text: "Check your email")
     fill_in "Login code", with: emailed_code
     click_button "Log in"
+    # The new account is asked for its name, then Save returns to the join page, which it fills in.
+    expect(page).to have_css("h1", text: "Your name and colors")
+    fill_in "Your name", with: "Ada L"
+    click_button "Save"
     expect(page).to have_current_path(join_game_players_path(game.code))
     expect(page).to have_css("#join_account_line", text: "Playing as ada@example.com.")
+    expect(find_field("Your name").value).to eq("Ada L")
   end
 
   it "shows the logged-in lines at 40px with a long email cut on one line, Join at the foot" do

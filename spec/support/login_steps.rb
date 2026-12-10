@@ -44,6 +44,12 @@ module LoginSystemSteps
     expect(page).to have_css("h1", text: "Check your email")
     fill_in "Login code", with: emailed_code
     click_button "Log in"
+    # A new account is asked for its name first (SPEC, Accounts, Name and colors): give one and go on.
+    expect(page).to have_content(/Logged in as|Your name and colors/)
+    if page.has_css?("h1", text: "Your name and colors", wait: 0)
+      fill_in "Your name", with: "Ada"
+      click_button "Save"
+    end
     expect(page).to have_content("Logged in as")
   end
 end

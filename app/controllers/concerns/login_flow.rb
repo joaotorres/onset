@@ -31,8 +31,8 @@ module LoginFlow
 
   def login_return_to = login_in_progress&.dig("return_to")
 
-  # The code or the link was right: the email's account, made now and silently when it has none, is logged in
-  # on this browser, and the email in progress ends. `method` is "code" or "link", for `logged_in`.
+  # The code or the link was right: the email's account, made now when it has none, is logged in on this
+  # browser, and the email in progress ends. `method` is "code" or "link", for `logged_in`.
   def log_in(email, return_to, method:)
     user = User.find_by(email_address: email)
     new_account = user.nil?
@@ -42,7 +42,11 @@ module LoginFlow
     Player.claim_for(user, cookies.encrypted[:player_token])
     session.delete(:login)
     track_event "logged_in", method: method, new_account: new_account
-    redirect_to ReturnAddress.safe(return_to), status: :see_other
+    # A User with no name is asked for it first, and goes on to the return address from there.
+    return_to = ReturnAddress.safe(return_to)
+    return redirect_to edit_account_path(return_to: return_to), status: :see_other if user.last_player_name.blank?
+
+    redirect_to return_to, status: :see_other
   end
 
   # The same words for any email and any limit (SPEC, Accounts, Codes and limits, Over a limit).

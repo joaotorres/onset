@@ -2,7 +2,7 @@ require "rails_helper"
 
 # SPEC, Accounts, Stats (What the page shows, Who sees it) and Where an account shows (Landing); DESIGN v16, Stats.
 RSpec.describe "Stats", type: :request do
-  let!(:ada) { User.create!(email_address: "ada@example.com") }
+  let!(:ada) { User.create!(email_address: "ada@example.com", last_player_name: "Ada") }
 
   def result(user, **attrs)
     GameResult.create!({user: user, mode: "standard", player_count: 2, finished_at: Time.current}.merge(attrs))

@@ -22,16 +22,22 @@ RSpec.describe "Login", type: :system do
     expect(page).to have_current_path(login_code_path)
     click_button "Log in"
 
+    # A new account is asked for its name before the landing (SPEC, Accounts, Name and colors).
+    expect(page).to have_css("h1", text: "Your name and colors")
+    expect(tracked.last).to eq(["logged_in", {"method" => "code", "new_account" => true}])
+    fill_in "Your name", with: "Ada"
+    click_button "Save"
+
     expect(page).to have_content("Logged in as ada@example.com")
     expect(page).to have_current_path(root_path)
-    expect(tracked.last).to eq(["logged_in", {"method" => "code", "new_account" => true}])
+    expect(tracked.last).to eq(["name_and_colors_saved", {"first_time" => true, "color_count" => 0}])
 
     click_button "Log out"
     expect(page).to have_link("Log in to keep your stats")
     expect(page).to have_no_content("ada@example.com")
     expect(page).to have_current_path(root_path)
     expect(tracked.last).to eq(["logged_out", {}])
-    expect(tracked_names).to eq(%w[login_code_requested logged_in logged_out])
+    expect(tracked_names).to eq(%w[login_code_requested logged_in name_and_colors_saved logged_out])
     expect(tracked.to_json).not_to include("ada")
   end
 

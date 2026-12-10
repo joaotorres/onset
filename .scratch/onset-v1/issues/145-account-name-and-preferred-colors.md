@@ -1,6 +1,6 @@
 # 145: Account name and preferred colors
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 144
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Your first login now asks for a name and up to 3 preferred colors, and joining a room fills in that name and your first color still free; change them from your stats page.
 
 ## Request
 
@@ -122,3 +122,11 @@ Decided: Priority normal, Feature Accounts, Model fable and Security yes, becaus
 Decided: the join page's own swatches, which have no accessible name today, are left for a request of their own, because this ticket draws no join page board and names only the new swatches and dots. Instead of: renaming them here.
 
 Deferred: name the join page's color swatches for screen readers, "Color 1" to "Color 8" by preset order as the name and colors page names them, and a taken one "Color N, taken by NAME". Filed as 147.
+
+Decided: the additive migration `20261210090000_add_preferred_colors_to_users` adds `users.preferred_colors` (json, not null, default `[]`), because the ticket's Scope names it. Instead of: three nullable color columns.
+
+Decided: the User's name rules apply only in a `:name_and_colors` validation context, never on a join's write-back, because a join's name has already passed a Player's own rules and the account keeps no name until set. Instead of: validating `last_player_name` on every save.
+
+Decided: the stats layout spec no longer expects the 375x667 page to fit without scrolling, only its content down to Delete account, because the name line and the link add 96px and DESIGN v17 Screens > Stats, Fit, says the content (660px) fits with the footer following below. Instead of: shrinking the name line.
+
+Decided: `log_in_as` in the shared system login steps fills a name and presses Save when a new account lands on the name page, and the duplicate in claim_profile_spec is dropped, because every system spec that logs in as a new email now meets that page. Instead of: a copy in each spec.

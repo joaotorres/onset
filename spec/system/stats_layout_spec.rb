@@ -51,7 +51,17 @@ RSpec.describe "Stats layout", type: :system do
 
         email = rect("h1 + p")
         tiles = page.evaluate_script("[...document.querySelectorAll('dl > div')].map(d => { const r = d.getBoundingClientRect(); return [r.left, r.top, r.width] })")
-        expect(rect("dl")["top"] - email["bottom"]).to be_within(0.5).of(32)
+        # DESIGN v17, Components > Name line: 24px under the email, the link right under it, the block 32px under that.
+        name_line = rect("[data-name-line]")
+        link = rect("a[href='/account/edit']")
+        expect(name_line["top"] - email["bottom"]).to be_within(0.5).of(24)
+        expect(name_line["height"]).to be >= 28
+        expect(css("[data-name-line] p", "font-size")).to eq("20px")
+        expect(css("[data-name-line] p", "font-weight")).to eq("700")
+        expect(link["top"] - name_line["bottom"]).to be_within(0.5).of(0)
+        expect(link["height"]).to be_within(0.5).of(44)
+        expect(link["left"]).to be_within(0.5).of(nav["left"])
+        expect(rect("dl")["top"] - link["bottom"]).to be_within(0.5).of(32)
         if width == 1280
           expect(tiles.map { |t| t[1] }.uniq.size).to eq(1)
           expect(tiles.map { |t| t[2] }).to all(be_within(0.5).of(227))
@@ -68,8 +78,18 @@ RSpec.describe "Stats layout", type: :system do
         expect(css("form[action='/logout'] button", "font-size")).to eq("16px")
         expect(logout["top"] - rect("dl")["bottom"]).to be_within(0.5).of(32)
 
-        expect_no_page_scroll
-        expect(rect("footer.byline-footer")["bottom"]).to be_within(0.5).of(inner_height)
+        if width == 1280
+          expect_no_page_scroll
+          expect(rect("footer.byline-footer")["bottom"]).to be_within(0.5).of(inner_height)
+        else
+          # With the name line the phone page's content fits 667 and the footer follows under it (DESIGN v17,
+          # Screens > Stats, Fit): the page scrolls to it, never sideways.
+          expect(rect("a[href='/account/delete']")["bottom"]).to be <= inner_height
+          scroll_height, _, scroll_width, inner_width = page_scroll
+          expect(scroll_width).to eq(inner_width)
+          expect(rect("footer.byline-footer")["top"]).to be >= rect("a[href='/account/delete']")["bottom"]
+          expect(scroll_height).to be > inner_height
+        end
         expect(rect("footer.byline-footer div.max-w-\\[944px\\]")["width"]).to be_within(0.5).of(box)
       end
     end
@@ -82,11 +102,11 @@ RSpec.describe "Stats layout", type: :system do
     expect(tops.uniq.size).to eq(1)
   end
 
-  it "spans the empty panel across the box, 32px under the email" do
+  it "spans the empty panel across the box, 32px under the Change name and colors link" do
     open_stats(1280, 800, games: false)
     panel = rect("h1 ~ p:not(:first-of-type)")
     expect(panel["width"]).to be_within(0.5).of(944)
-    expect(panel["top"] - rect("h1 + p")["bottom"]).to be_within(0.5).of(32)
+    expect(panel["top"] - rect("a[href='/account/edit']")["bottom"]).to be_within(0.5).of(32)
   end
 
   it "goes back to the landing from Back" do

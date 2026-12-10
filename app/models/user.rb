@@ -7,8 +7,25 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(email) { normalize_email(email) }
 
   validates :email_address, presence: true, uniqueness: true
+  # Saved from the name and colors page only (SPEC, Accounts, Name and colors): a join writes the name it
+  # used back without this check, as it has already passed a Player's own.
+  validates :last_player_name, presence: true, length: {maximum: 20}, on: :name_and_colors
+  validate :preferred_colors_are_up_to_three_different_presets
+
+  COLORS_MESSAGE = "Pick up to 3 different colors.".freeze
+
+  # The first of the preferred colors in `free`, in the User's order, else nil.
+  def first_preferred_among(free) = preferred_colors.find { |hex| free.include?(hex) }
 
   def self.normalize_email(email) = email.to_s.strip.downcase
+
+  # The name and colors page's save (SPEC, Accounts, Name and colors): both or neither. Colors that are not
+  # 0 to 3 different player colors fail on :preferred_colors, so the name is not saved either.
+  def save_name_and_colors(name:, colors:)
+    self.last_player_name = name.to_s.strip
+    self.preferred_colors = colors
+    save(context: :name_and_colors)
+  end
 
   # Deletes the account and its stats (SPEC, Accounts, Deleting an account), all or nothing: the row, its
   # sessions, its results and the login codes for its email. Its Players stay in their rooms as guests, set
@@ -22,5 +39,14 @@ class User < ApplicationRecord
       sessions.delete_all
       destroy!
     end
+  end
+
+  private
+
+  def preferred_colors_are_up_to_three_different_presets
+    colors = preferred_colors
+    valid = colors.is_a?(Array) && colors.size <= 3 && colors.uniq.size == colors.size &&
+      colors.all? { |hex| Player::PRESET_COLORS.include?(hex) }
+    errors.add(:preferred_colors, COLORS_MESSAGE) unless valid
   end
 end
