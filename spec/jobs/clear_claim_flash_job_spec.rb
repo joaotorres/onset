@@ -9,9 +9,9 @@ RSpec.describe ClearClaimFlashJob do
   let(:player) { create_player(game, name: "Alice") }
 
   # A correct claim resolved and showing.
-  def found!
+  def found!(ids = set_ids(game))
     claim = game.try_claim!(player)
-    claim.submit!(set_ids(game))
+    claim.submit!(ids)
     claim.reload
   end
 
@@ -27,6 +27,41 @@ RSpec.describe ClearClaimFlashJob do
       expect(game.deck).to eq((15..80).to_a)
       expect(game.flash_claim_id).to be_nil
       expect(game).to be_playing
+    end
+
+    it "deals the new cards into the Set's own slots, in draw order, leaving the other nine still" do
+      a, b, c = set_ids(game)
+      others = (0..11).to_a - [a, b, c]
+      board = others.dup.insert(1, a).insert(6, b).insert(11, c)
+      game.update!(board: board)
+      claim = found!([a, b, c])
+      described_class.perform_now(claim)
+      expected = board.dup
+      expected[1] = 12
+      expected[6] = 13
+      expected[11] = 14
+      expect(game.reload.board).to eq(expected)
+    end
+
+    it "keeps the other 12 in their order on a 15-card board" do
+      board = (0..14).to_a.reverse
+      game.update!(board: board, deck: (15..80).to_a)
+      claim = found!
+      described_class.perform_now(claim)
+      expect(game.reload.board).to eq(board - claim.card_ids)
+    end
+
+    it "places the last cards of the deck into the Set's slots and ends the room" do
+      a, b, c = set_ids(game)
+      others = (0..11).to_a - [a, b, c]
+      board = others.dup.insert(0, a).insert(5, b).insert(11, c)
+      game.update!(board: board, deck: [12, 13])
+      claim = found!([a, b, c])
+      described_class.perform_now(claim)
+      game.reload
+      expect(game.board).to eq([12] + board[1..4] + [13] + board[6..10])
+      expect(game.last_dealt).to eq([12, 13])
+      expect(game).to be_ended
     end
 
     it "enqueues the clearing of the arrival outline" do

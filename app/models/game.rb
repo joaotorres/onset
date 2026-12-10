@@ -375,8 +375,13 @@ class Game < ApplicationRecord
     new_deck = deck.drop(drawn.size)
     ended = new_deck.empty? || (quick? && claim.player.reload.score >= QUICK_WIN_SCORE)
 
+    # Each drawn card takes a removed card's slot, in board order; a removed
+    # slot with no drawn card closes up. No other card moves (SPEC §2 Round flow).
+    replacements = drawn.dup
+    new_board = board.filter_map { |id| ids.include?(id) ? replacements.shift : id }
+
     update!(
-      board: remaining + drawn,
+      board: new_board,
       deck: new_deck,
       discard: discard + ids,
       last_dealt: drawn,

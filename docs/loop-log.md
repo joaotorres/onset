@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 189: a found Set's new cards now take its own board slots, other cards keep their places. Next: auto.
 - 2026-12-10  triage 189: ready, spec says a found Set's new cards take its slots, three Decided lines. Next: build.
 - 2026-12-10  request 191: filed minor Deferred from 188, found panels' fade on the showing's clock, held. Next: waits for spare allowance.
 - 2026-12-10  request 190: filed minor Deferred from 187, stale docs and test gaps after 187/188, held. Next: waits for spare allowance.

@@ -1,13 +1,13 @@
 # 189: Deal a found Set's replacements into its own slots
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: After a Set is found, the new cards land in that Set's own spots, so the rest of the board stays put.
 
 ## Request
 
