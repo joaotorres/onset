@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 189: filed Deferred from 187, deal into the found Set's slots, needs-triage. Next: triage.
 - 2026-12-10  quick review 20261210-120434: 186 to 188 meet their tickets bar one bug (new cards after a found Set go to the board's end, not the Set's slots), no hard standards breach, no pending decision; Changelog of 187 and 188 corrected; one Deferred and one minor on 187, one minor on 188. Next: file the follow-ups.
 - 2026-12-10  copy pass: 0 fixed, 0 flagged over 186 to 188 (Time's up sub line, Set found panel, disabled SET! label, Changelog lines). Next: quick review.
 - 2026-12-10  build 188: done, the green Set found panel takes the status slot on every player screen (no banner over the board, "You found a Set" for the finder, no +1 in Hide scores) and the big screen's Correct panel drops its cards. Next: review.
