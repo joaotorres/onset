@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 195: filed remember last game creation settings, behavioural. Next: triage.
 - 2026-12-10  request 194: filed add a bot from Start a game, visual. Next: design pass.
 - 2026-12-10  request 193: filed skip the join form when name and colors are saved; edit them from Settings, visual. Next: design pass.
 - 2026-12-10  deploy deploy-20261210-1338: 186, 187, 188, 189 deployed. Next: new requests.
