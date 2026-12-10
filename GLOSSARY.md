@@ -85,7 +85,7 @@ The host's three buttons, Easy, Medium and Hard, each adding one bot at that lev
 _Avoid_: Bot picker, level picker
 
 **Level control**:
-The host's button on each bot showing its level, each tap moving it to the next (Easy, Medium, Hard, then Easy again) in a waiting room, the bot keeping its color and taking a name of its new level, on its pill on the big screen and on its row in the host's own player screen's roster. Never on a person, and gone once play starts.
+The host's button on each bot showing its level (the word on the big screen, the level meter's one, two or three filled bars on the host's player screen roster), each tap moving it to the next (Easy, Medium, Hard, then Easy again) in a waiting room, the bot keeping its color and taking a name of its new level, on its pill on the big screen and on its row in the host's own player screen's roster. Never on a person, and gone once play starts.
 _Avoid_: Level picker, difficulty switch
 
 **Remove control**:

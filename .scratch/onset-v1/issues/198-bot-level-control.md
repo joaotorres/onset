@@ -66,3 +66,5 @@ Write first: model specs for `Game#change_bot_level!` (rename to the lowest free
 - The landing's A bot choice (ticket 197)
 
 ## Comments
+
+Decided: at triage 199, this ticket still builds the host's roster as briefed, the DESIGN v20 word control and 6px part gap, though DESIGN v21 marks those host rows retired; ticket 199, blocked by this one, then swaps in the v21 level meter, 4px and 8px gaps and -4px remove margin. Because this brief is settled and reviewed for security. Instead of: building the v21 meter here.
