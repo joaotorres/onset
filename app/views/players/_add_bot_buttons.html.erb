@@ -1,0 +1,16 @@
+<%# The add-bot control's three level buttons (DESIGN v8, Components > Add-bot control; SPEC, AI opponent > Adding a bot).
+    One tap adds one bot; the 204 changes nothing and the broadcast shows the bot. Disabled with its reason
+    (the caller's "Room full" note, id add_bot_full) when every color is taken. The caller gives the size set for its
+    place in the design table: box (height, radius, text size, gap and their responsive variants, plus w-full where
+    the place needs it) and glyph (the svg's size classes). %>
+<% full = game.full? %>
+<% look = full ? "cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600" : "cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900" %>
+<% Player.bot_levels.each_key do |level| %>
+  <%= button_to game_bots_path(game.code), method: :post, params: {level: level},
+        form_class: "min-w-0 flex-1", class: "#{box} flex items-center justify-center border font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{look}", disabled: full, id: "add_bot_#{level}",
+        aria: {label: "Add #{level.capitalize} bot", describedby: ("add_bot_full" if full)},
+        data: {action: "click->add-bot#track", add_bot_level_param: level} do %>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="<%= glyph %>"><path d="M12 5v14M5 12h14"></path></svg>
+    <span><%= level.capitalize %></span>
+  <% end %>
+<% end %>

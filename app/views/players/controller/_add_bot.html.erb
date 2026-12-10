@@ -2,20 +2,10 @@
     Rendered from host_player_id, never the viewer's cookie, since this partial is rendered for broadcasts. One tap adds one bot;
     the 204 changes nothing and the broadcast shows the bot. Disabled with its reason under the label when every color is taken. %>
 <% full = game.full? %>
-<% button = "flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 landscape:max-lg:h-10 landscape:max-lg:text-sm lg:h-12 lg:text-base" %>
-<% look = full ? "cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600" : "cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900" %>
 <section role="group" aria-label="Add a bot" data-controller="add-bot" class="flex shrink-0 items-center gap-2 landscape:max-lg:gap-1.5 lg:gap-3">
   <div class="w-[72px] shrink-0 landscape:max-lg:w-16 lg:w-22">
     <p class="text-sm font-semibold leading-tight landscape:max-lg:text-[13px] lg:text-base"><span aria-hidden="true">Add a bot</span></p>
     <% if full %><p id="add_bot_full" class="text-xs leading-tight text-gray-400 light:text-gray-600">Room full</p><% end %>
   </div>
-  <% Player.bot_levels.each_key do |level| %>
-    <%= button_to game_bots_path(game.code), method: :post, params: {level: level},
-          form_class: "min-w-0 flex-1", class: "w-full #{button} #{look}", disabled: full, id: "add_bot_#{level}",
-          aria: {label: "Add #{level.capitalize} bot", describedby: ("add_bot_full" if full)},
-          data: {action: "click->add-bot#track", add_bot_level_param: level} do %>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="size-3.5 shrink-0 landscape:max-lg:size-[13px] lg:size-4"><path d="M12 5v14M5 12h14"></path></svg>
-      <span><%= level.capitalize %></span>
-    <% end %>
-  <% end %>
+  <%= render "players/add_bot_buttons", game:, box: "w-full h-11 min-w-0 flex-1 gap-1 rounded-xl text-[15px] landscape:max-lg:h-10 landscape:max-lg:text-sm lg:h-12 lg:text-base", glyph: "size-3.5 shrink-0 landscape:max-lg:size-[13px] lg:size-4" %>
 </section>

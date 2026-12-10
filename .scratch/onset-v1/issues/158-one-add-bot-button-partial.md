@@ -1,13 +1,13 @@
 # 158: One add-bot button partial
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the add-bot buttons on the big screen and the host's player screen come from one shared partial.
 
 ## Request
 
