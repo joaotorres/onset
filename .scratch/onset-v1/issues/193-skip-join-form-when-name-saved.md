@@ -45,3 +45,7 @@ Decided: the straight-in join counts toward the join rate limit and writes `user
 Decided: `player_joined` gains an `auto` boolean, and the menu link sends no event, as plain links (Back) send none. Instead of: a new event.
 
 Decided: the name and colors page's intro becomes "With a name and a color, opening a room's link joins you straight in.", because "joining a room takes one tap" is no longer true. Instead of: keeping the old line.
+
+Decided: design-brief 20261210-193-194 leaves the built boards top-landing-p-light, top-join-p-dark, acct-join-p-dark, SettingsMenu, me-settings-theme and me-name-p-dark as drawn, since no ticket after 143 and 165 changed the settings menu, the join page or the name and colors page; the code is the truth for parts the brief does not touch. Instead of: redrawing them from the code first.
+
+Decided: design-brief draws no board for the refused straight-in join, the creator's join page or the name and colors page's new intro: each is a built state with a known error, a removed link or new copy, so the brief describes them and the code is the truth. Instead of: a board each, over the 6-board round.

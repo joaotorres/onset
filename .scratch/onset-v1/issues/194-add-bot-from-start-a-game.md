@@ -44,3 +44,5 @@ Decided: the level control's accessible name is "Change Easy bot to Medium", and
 Decided: telemetry: `game_created` gains `bot_level` (`none`, `easy`, `medium`, `hard`) and the landing's bot sends no `bot_added`; a level change sends a new `bot_level_changed` with `from` and `to`. Instead of: a `bot_added` with a `source` property from the creator's join page.
 
 Decided: ticket 196 remembers the landing's bot choice; this ticket only adds it, because 195 left the bot choice to a follow-up once this one settles the form. Instead of: folding the remembering in here.
+
+Decided: design-brief 20261210-193-194 leaves bot-big-long720-dark, bot-big-long800-light, deck-big-waiting-light, bot-remove-p8-dark, bot-remove-l7-light, bot-remove-c7-dark, deck-waiting-p8-light, top-landing-p-light, top-landing-d-dark, deck-landing-d-light and deck-landing-p-dark as drawn: tickets 186 to 189 changed only the playing state and no ticket since 165 changed the landing or the waiting screens; the code is the truth for parts the brief does not touch. Instead of: redrawing them from the code first.
