@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  quick review 20261210-183841: 193 to 199 meet their tickets, no pending decisions, four minor follow-ups deferred on 193, 196, 197 and 198, Changelog of 196 and 199 corrected. Next: file the deferred follow-ups.
 - 2026-12-10  copy pass: 0 fixed, 0 flagged, the range's new copy (Name and colors lead and link, A bot choice, level control) is plain and matches SPEC. Next: quick review.
 - 2026-12-10  build 199: done, the host's roster shows each bot's level as the v21 level meter (a `meter:` local on the one level control partial), 4px and 8px part gaps on the host's roster and the remove control's -4px left margin, "Easy bot" and "Hard bot" whole in portrait, no Decided lines. Next: next ready ticket.
 - 2026-12-10  build 198: done, `PATCH /games/:code/bots/:id` and `Game#change_bot_level!` cycle a waiting bot's level and name from a level control on its big-screen pill and the host's roster row, `bot_level_changed`, bot rooms take the smaller pills on windows 1080px tall but under 1440px wide, three Decided lines. Next: build 199.

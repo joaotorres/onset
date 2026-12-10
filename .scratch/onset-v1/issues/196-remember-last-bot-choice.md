@@ -7,7 +7,7 @@ Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog: When you're logged in, Start a game remembers whether you last played with a bot, and at which level.
+Changelog: When you're logged in, Start a game's A bot choice comes set the way you last picked it.
 
 ## Request
 
@@ -70,3 +70,5 @@ Decided: Blocked by 194 and 195, because the bot choice and the `last_game_optio
 Decided: Blocked by 195 and 197, because ticket 194 was split and 197 builds the landing's bot choice, while 194 stays `split` and would never unblock it. Instead of: keeping 194, or waiting on 198 too.
 
 Decided: the spec that waiting screen bot changes leave the saved choice alone covers adding and removing a bot only, because the level change is ticket 198's and not built yet, and it never writes the User. Instead of: waiting on 198 to test it.
+
+Deferred (minor): Test that changing a waiting bot's level (`PATCH /games/:code/bots/:id`) leaves a logged-in User's saved `bot_level` unchanged, beside the add and remove cases in `spec/requests/games/create_spec.rb`, now that ticket 198 built the level change; the code already leaves it alone. From quick review 20261210-183841.

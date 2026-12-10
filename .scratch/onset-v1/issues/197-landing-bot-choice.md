@@ -65,3 +65,5 @@ Decided: `Game#add_bot!` takes an optional list of colors to skip, the landing's
 Decided: No bot is a radio with an empty `bot_level` value, which the server reads as no bot, because DESIGN v20 (Components > A bot choice) says "empty for No bot" and the radio must stay in the group. Instead of: a No bot radio with no name, sending no `bot_level` at all.
 
 Decided: the phone layout spec checks Start a game's sub-line ends inside 667px and the page scrolls down only, not the "about 791px" height, because the page built measures 909px (the figure with its How to play link is 148px, taller than the design's count) while the sub-line still ends at 649px. Instead of: asserting the 791px estimate.
+
+Deferred (minor): Make SPEC §8 Landing say the A bot choice submits an empty `bot_level` for No bot, as built and as this ticket's Decided line and DESIGN v20 say, in place of "nothing for No bot". From quick review 20261210-183841.

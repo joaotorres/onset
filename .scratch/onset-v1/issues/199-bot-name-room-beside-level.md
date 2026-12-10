@@ -7,7 +7,7 @@ Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog: On the host's phone and computer, a bot's level shows as a small three-bar meter, so names like "Easy bot" now fit beside it.
+Changelog: On the host's own player screen, a bot's level shows as a small three-bar meter, so names like "Easy bot" now fit beside it.
 
 ## Request
 
