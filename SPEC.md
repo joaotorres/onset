@@ -620,7 +620,7 @@ Every event goes through `window.jtTrack(name, props)`, which the gem defines in
 
 | Event | Properties | Fires |
 |---|---|---|
-| `game_created` | `mode` (`standard` or `quick`), `hide_scores` (boolean), `deck_levels` (boolean); every event below that carries `mode` carries `hide_scores` and `deck_levels` too. `bot_level` (`none`, `easy`, `medium` or `hard`: the bot added from the landing, AI opponent, Adding a bot from the landing), on this event only | `GamesController#create`, sent from the creator's join page |
+| `game_created` | `mode` (`standard` or `quick`), `hide_scores` (boolean), `deck_levels` (boolean); every event below that carries `mode` carries `hide_scores` and `deck_levels` too. `bot_level` (`none`, `easy`, `medium` or `hard`: the bot added from the landing, AI opponent, Adding a bot from the landing), on this event only | `GamesController#create`, sent from the creator's join page, or from their player screen, with `player_joined`, when they join straight in (Accounts, Joining straight in) |
 | `player_joined` | `player_count` (the room's players, the new one included), `is_creator` (this browser holds the room's `host_game` cookie), `mode`, `auto` (boolean: the join page joined straight in, Accounts, Joining straight in) | `PlayersController#create`, or the join page's GET when it joins straight in, sent from the new player's player screen |
 | `invite_shared` | `method`: `web_share` (the share sheet completed), `copy` (the link was copied) or `qr` (Show QR opened) | The waiting invite (`invite` controller, §8 Player screen) |
 | `bot_added` | `level`: `easy`, `medium` or `hard` | The host's add-bot control (AI opponent), on the tap, from the big screen or the host's player screen |

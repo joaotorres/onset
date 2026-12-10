@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 193: ready, straight-in join on the join page's GET and the settings menu's Name and colors link briefed, SPEC §17 game_created row updated, six Decided lines, Security yes, Model fable. Next: triage 194.
 - 2026-12-10  design-entry 193, 194: v20, six boards added (settings menu Name and colors link, landing A bot choice desktop and phone, level control on the big screen and the host's Waiting roster), phone landing 748px and scrolls, roster part gap 6px, two Decided lines, 1 Design question on 194, no conflict. Next: triage 193, 194.
 - 2026-12-10  design-brief 193, 194: brief 20261210-193-194 against v19, six boards (settings menu Name and colors link, landing bot choice desktop and phone, big screen 1280x720 level controls, host Waiting portrait and landscape level controls), nothing held. Next: draw.
 - 2026-12-10  triage 196: ready, blocked by 194 and 195, SPEC Accounts Last game options keeps the landing's bot choice, six Decided lines. Next: build after 194 and 195.

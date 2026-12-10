@@ -1,17 +1,72 @@
 # 193: Skip the join form for a logged in player with a saved name and colors
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
 Blocked by:
-Priority:
-Feature:
-Model:
+Priority: normal
+Feature: Accounts
+Model: fable
+Security: yes
 Effort:
 Changelog:
 
 ## Request
 
 Once a logged in player has already picked a name and color preference, can we skip the screen where you would enter the name and the color and hit "Join"? Instead it should go straight to the next screen and also allow the user to change name and color settings on the "Settings" menu.
+
+## Spec references
+
+- SPEC, Accounts > Joining straight in (the whole section)
+- SPEC, Accounts > Where an account shows (Join page, Settings menu bullets)
+- SPEC, Accounts > Name and colors (The page: the new sub-line; Changing them later)
+- SPEC, 8. Join page (the creator who joins straight in; the logged-in paragraph)
+- SPEC, 8. Settings menu (Name and colors bullet)
+- SPEC, §5 Routes (the join page GET row) and §5 Rate limits (Joining)
+- SPEC, §17 Custom events (`player_joined` `auto`; `game_created` sent from the player screen on a straight-in join)
+- GLOSSARY: Preferred colors, Settings menu
+- DESIGN v20: Shared: Rules added in v20 (the settings menu bullet); Components > Settings menu (Name and colors link); Screens > Name and colors (sub-line); board `auto-menu-p-dark`
+
+## Scope
+
+- The join page's GET (`PlayersController#join`): for a logged-in User with `last_player_name` present and `preferred_colors` not empty, no Player of theirs in the room, and a request that is not a prefetch (`Sec-Purpose` or `X-Sec-Purpose` containing `prefetch`), make the same join `POST /games/:code/players` makes, with the account's name and the first of its preferred colors still free (the existing `preferred_free_color`), then redirect to the player screen. Share one join path with `create` rather than a second copy: the same validations and unique-index race handling, `user_id`, `last_player_name` write-back, `host_player_id` for the host browser, the `player_token` cookie
+- Refused straight-in joins render the join page as SPEC, Joining straight in, says: name taken (name error under Your name), room full (the existing full state), game started ("This game has already started." in the red base box), no preferred color free in a room with free colors (no error, first free preset color selected). The rate limit: the GET counts toward the same per-IP join count as `create` and `continue` only when it attempts a straight-in join; over the limit it joins nothing and renders the join page with `RATE_LIMIT_MESSAGE`
+- Telemetry: `player_joined` carries `auto` (true from the GET, false from `create`). The creator's `game_created`, riding the flash from `GamesController#create`, must still reach the player screen after the second redirect
+- The settings menu partial (`layouts/_settings`): for a logged-in browser, under Card colors, the divider and the **Name and colors** link to `/account/edit?return_to=<the page's own GET address>`, as DESIGN v20 Components > Settings menu draws it. Shown on the landing, How to play, the join page, the stats page and the delete account page; not on the name and colors page, the big screen, the player screen, the login pages, nor for a guest
+- Every Onset link to the join page (the big screen's **Join from this computer →**) carries `data-turbo-prefetch="false"`
+- The name and colors page's sub-line becomes "With a name and a color, opening a room's link joins you straight in."
+- Existing specs that open the join page logged in with a name and preferred colors and expect the form are updated to the new behaviour, not deleted
+- Must not touch: the form `POST` behaviour for guests and Users without both a name and a preferred color, Continue as NAME, the landing form, the game screens' menu
+
+## Acceptance criteria
+
+- A logged-in User with a name and preferred colors opening `/games/:code/players/join` of a waiting room with their first preferred color free gets a redirect to the player screen; a Player exists with that name, that color and their `user_id`, the browser holds its `player_token`
+- With their first preferred color taken and the second free, the Player gets the second
+- The creator after **Start a game** (logged in, with a name and preferred colors) lands on the player screen with their Player as `host_player_id`, and the page there sends both `game_created` and `player_joined` with `auto: true` and `is_creator: true`
+- A form join sends `player_joined` with `auto: false`
+- A User with a name but no preferred colors, or preferred colors but no name, gets the prefilled form and no Player is created
+- A User who already has a Player in the room gets **Continue as NAME**, and no second Player is created
+- A request with `Sec-Purpose: prefetch` or `X-Sec-Purpose: prefetch` gets the join page and creates no Player
+- A guest gets the form as before
+- Refused straight-in: a name already in the room shows the name error under Your name; a full room shows "This room is full" with Join disabled; a started game shows "This game has already started." in the red box; none of the preferred colors free shows the page with no error and the first free preset color selected; none creates a Player
+- After 20 join attempts from one IP in a minute (form POSTs, Continue and straight-in GETs together), a straight-in GET creates no Player and shows "Too many join attempts. Try again in a minute."; a GET that shows the form without attempting a join does not count
+- Logged in, the settings menu on the landing, How to play, the join page, the stats page and the delete account page has a **Name and colors** link whose `href` is `/account/edit?return_to=` the page's own GET address; it is absent on the name and colors page, the big screen and the player screen, and for a guest
+- From the join page, pressing **Name and colors**, saving a new name, lands back on the join page and joins straight in under the new name
+- The big screen's **Join from this computer →** has `data-turbo-prefetch="false"`
+- The name and colors page reads "With a name and a color, opening a room's link joins you straight in."
+- Every spec file stays under 8 s
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first: request specs for the straight-in GET (join, second preferred color, name-only and colors-only, existing Player, prefetch headers, each refusal, rate limit counting, `auto` on both paths, the creator's `game_created` and `player_joined` on the player screen), in a new file under `spec/requests/players/`; a request spec for the settings menu link's presence and `href` per page and per login state; one system spec for the round trip join page, Name and colors, Save, joined straight in.
+
+## Out of scope
+
+- `/games/:code/players/new`, which no page links to: it stays the form
+- A per-room name or color override, a "Change" link on the player screen, or renaming a Player already in a room from the name and colors page
+- The settings menu link on the game screens
+- Any change to the bot color rules of ticket 194
 
 ## Comments
 
@@ -51,3 +106,15 @@ Decided: design-brief 20261210-193-194 leaves the built boards top-landing-p-lig
 Decided: design-brief draws no board for the refused straight-in join, the creator's join page or the name and colors page's new intro: each is a built state with a known error, a removed link or new copy, so the brief describes them and the code is the truth. Instead of: a board each, over the 6-board round.
 
 Decided: design-entry v20 adds the settings menu's Name and colors link under Card colors (Components > Settings menu) and makes the logged-in menu 355px tall on the pages with the account links, changing the v6 menu size and v18's "the settings menu's popover is unchanged", because the Request asks to change name and colors from the settings menu and triage put the link there. Instead of: leaving name and colors on the stats page alone.
+
+Decided: gate 2 passes on design-entry v20 (6b03ed6), which covers the settings menu link and the new sub-line and leaves the join page unchanged; no Design proposes, conflicts or question on this ticket. Instead of: waiting for another design pass.
+
+Decided: SPEC §17's `game_created` row now says it is sent from the creator's player screen, with `player_joined`, when they join straight in, because the second redirect moves it there. Instead of: leaving the row naming only the join page.
+
+Decided: a straight-in GET counts toward the join rate limit only when it attempts a join, and over the limit renders the join page with the wait as a refused form join does; a GET that only shows the form counts nothing, because SPEC §5 counts "the join page's GET when it joins straight in". Instead of: counting every join page GET.
+
+Decided: every Onset link to the join page carries `data-turbo-prefetch="false"`, because Turbo reuses a hover's prefetched response on the click, and the prefetch joins nothing, so the click would show the form. Instead of: relying on the prefetch headers alone.
+
+Decided: `/games/:code/players/new`, unlinked and not in SPEC §5, stays the form, because SPEC names only `/players/join` for joining straight in. Instead of: straight-in there too.
+
+Decided: Model fable and Security yes, because the build issues the `player_token` cookie and creates a Player under the logged-in account on a GET any website can send. Instead of: the default model with no security review.
