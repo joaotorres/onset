@@ -35,7 +35,21 @@ module LoginRequests
   def tracked_events = JSON.parse(doc.at_css("[data-controller=track]")&.[]("data-track-events-value") || "[]")
 end
 
+# Logging in through the pages, in a system spec.
+module LoginSystemSteps
+  def log_in_as(email)
+    visit login_path
+    fill_in "Email", with: email
+    click_button "Send code"
+    expect(page).to have_css("h1", text: "Check your email")
+    fill_in "Login code", with: emailed_code
+    click_button "Log in"
+    expect(page).to have_content("Logged in as")
+  end
+end
+
 RSpec.configure do |config|
+  config.include LoginSystemSteps, type: :system
   config.include LoginSteps, type: :request
   config.include LoginSteps, type: :system
   config.include LoginRequests, type: :request

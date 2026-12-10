@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 144: done, stats page on the 944px content layout with a Back link, Verification passed. Next: build 145.
 - 2026-12-09  triage 147: ready, the join page swatches' screen reader names in SPEC §8 Join page, five Decided lines. Next: build.
 - 2026-12-09  request 147: filed from 145's Deferred paragraph, behavioural. Next: triage.
 - 2026-12-09  triage 145: ready, the design proposals (swatch names, aria-disabled) and the hidden fields' tap order in SPEC and DESIGN, the page's own return address reads as /stats, seven Decided lines and one Deferred. Next: build after 144.

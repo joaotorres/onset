@@ -1,13 +1,13 @@
 # 144: Your stats page: a way back and the same width as the other screens
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Accounts
 Model:
 Effort:
-Changelog:
+Changelog: Your stats page has a Back link to the main screen and the same width as the other screens.
 
 ## Request
 

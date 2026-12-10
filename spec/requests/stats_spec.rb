@@ -27,6 +27,16 @@ RSpec.describe "Stats", type: :request do
   describe "logged in" do
     before { log_in }
 
+    it "opens with a Back link to the landing in the 944px content box, not the form page box" do
+      get stats_path
+      back = doc.at_css("main nav a")
+      expect(back.text).to eq("← Back")
+      expect(back["href"]).to eq("/")
+      expect(back["data-action"]).to be_nil
+      expect(doc.at_css("main .max-w-\\[944px\\]")).to be_present
+      expect(doc.at_css("main .max-w-md")).to be_nil
+    end
+
     it "shows the heading, the whole email and Log out, noindex" do
       get stats_path
       expect(response).to have_http_status(:ok)

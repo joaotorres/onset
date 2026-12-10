@@ -10,16 +10,6 @@ RSpec.describe "Login layout", type: :system do
     page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).getPropertyValue(#{property.to_json})")
   end
 
-  def log_in_as(email)
-    visit login_path
-    fill_in "Email", with: email
-    click_button "Send code"
-    expect(page).to have_css("h1", text: "Check your email")
-    fill_in "Login code", with: emailed_code
-    click_button "Log in"
-    expect(page).to have_content("Logged in as")
-  end
-
   # Headless Chrome opens no window under 500px wide, so the phone's box is measured against the window it got.
   [[375, 667, 16, 40], [1280, 800, 28, 96]].each do |width, height, top, gap|
     it "fits both login steps in the first screen at #{width}x#{height}, in the 448px box less the gutters" do

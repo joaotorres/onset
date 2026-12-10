@@ -1,14 +1,18 @@
 <% content_for :title, "Your stats · Onset" %>
-<%# SPEC, Accounts, Stats; DESIGN v16, Screens > Stats and Components > Stats block, Log out button. The email
-    wraps anywhere and is never cut: this is the page where its User reads it in full. %>
-<%= render layout: "layouts/form_page" do %>
-  <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em]">Your stats</h1>
+<%# SPEC, Accounts, Stats; DESIGN v17, Screens > Stats and Components > Content page nav row, Stats block, Log out
+    button. A content page in the 944px box, left-aligned throughout. The email wraps anywhere and is never cut:
+    this is the page where its User reads it in full. %>
+<main class="grow bg-gray-950 text-gray-50 light:bg-gray-50 light:text-gray-900">
+  <div class="px-5 pt-4 pb-6 sm:px-8 lg:px-10 lg:pt-7">
+    <div class="mx-auto max-w-[944px]">
+      <%= render "layouts/content_page_nav", back_path: root_path %>
+      <h1 class="mt-10 font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em] lg:mt-16">Your stats</h1>
   <p class="mt-2 font-medium [overflow-wrap:anywhere]"><%= current_user.email_address %></p>
   <% panel = "rounded-2xl border border-gray-800 bg-gray-900 light:border-gray-200 light:bg-white" %>
   <% if @summary.games.zero? %>
     <p class="mt-8 <%= panel %> p-6 leading-normal"><%= "No finished games yet. Your stats start with your next game." %></p>
   <% else %>
-    <dl class="mt-8 grid grid-cols-2 gap-3">
+    <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
       <% tiles = [
            ["Games played", @summary.games.to_s],
            ["Sets found", @summary.sets_found.to_s],
@@ -30,5 +34,7 @@
     </dl>
   <% end %>
   <%= button_to "Log out", logout_path, method: :post, form_class: "mt-8",
-        class: "flex h-11 w-full cursor-pointer items-center justify-center rounded-lg font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
-<% end %>
+        class: "flex h-11 cursor-pointer items-center rounded-lg text-base leading-5 font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+    </div>
+  </div>
+</main>
