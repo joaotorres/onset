@@ -73,6 +73,8 @@ RSpec.describe "The remove control's focus move", type: :system do
       expect(page).to have_css("#add_bot_easy[disabled]")
       page.driver.browser.logs.get(:browser)
       press(second)
+      # A browser ignores focus() on a disabled button, so only a spy on the call shows the controller's guard held.
+      page.execute_script("window.focusCalls = []; const focus = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (...args) { window.focusCalls.push(this.id); return focus.apply(this, args) }")
 
       Game.transaction do
         game.remove_bot!(second.id)
@@ -83,6 +85,7 @@ RSpec.describe "The remove control's focus move", type: :system do
       expect(page).to have_css("#add_bot_easy[disabled]")
       expect(page.evaluate_script("document.activeElement === document.body")).to be(true)
       expect(focus_log).to eq([])
+      expect(page.evaluate_script("window.focusCalls")).to eq([])
       errors = page.driver.browser.logs.get(:browser).select { |entry| entry.level == "SEVERE" && entry.message.exclude?("403") }
       expect(errors).to be_empty
     end

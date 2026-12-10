@@ -51,7 +51,16 @@ RSpec.describe "Big screen waiting fit, remove controls", type: :system do
       expect(bot["name"]).to eq("W" * 20)
       expect(bot["scroll"]).to be > bot["client"]
       expect(bot["overflow"]).to eq("ellipsis")
-      control = bot["parts"].last
+      controls = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("#board li")]
+          .filter(li => li.querySelector("[data-pill-name]").textContent === #{bot["name"].to_json})
+          .flatMap(li => [...li.querySelectorAll("[data-remove-bot-button]")].map(e => {
+            const r = e.getBoundingClientRect()
+            return {top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width}
+          }))
+      JS
+      expect(controls.size).to eq(1)
+      control = controls.first
       expect(control["width"]).to be > 0
       expect(control["left"]).to be >= bot["box"]["left"]
       expect(control["right"]).to be <= bot["box"]["right"]

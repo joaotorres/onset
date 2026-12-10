@@ -1,13 +1,13 @@
 # 168: Remove-bot specs that can fail
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the remove-bot specs now fail when the remove control or the disabled-button focus guard is broken.
 
 ## Request
 
