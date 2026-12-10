@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog: You can delete your account and its stats from the stats page, after a confirm page, and the home page then says it is done.
+Changelog: You can delete your account and its stats from your stats page, after a confirm page, and the main screen then says it is done.
 
 ## Request
 
@@ -108,3 +108,7 @@ Decided: deleting also clears `session[:login]` (the email a code step in progre
 Decided: Blocked by 144 added (134 is deployed), because 144 makes stats the content page and moves Log out to the left-aligned text-width foot that the Delete account link sits under; the controller is shared with 145 in either order. Instead of: building 129 on the 448px stats page and restyling Log out here.
 
 Decided: Players are nulled without broadcasting, because no game screen shows anything of accounts. Instead of: saving each Player through callbacks, which would redraw every screen in its room.
+
+Deferred: A room must always be able to end, even when a player's account was deleted while the room was in play. A join, a Continue as NAME or a login claim from another browser that read the account just before the deletion committed can still write a Player with the deleted account's user_id (players.user_id has no foreign key), and when that room ends GameResult.write_for's create! breaks the game_results to users foreign key, so the end-of-game update fails. Make every place that writes a result for a Player (GameResult.write_for, at room end and at login claim) skip Players whose User no longer exists, and every place that sets a Player's user_id (join, Continue, Player.claim_for) do so only for a User that still exists, so no room's end depends on an account outliving it.
+
+Deferred (minor): The landing's deleted-account notice sits in the actions section's 24px gap on phones; DESIGN v17 Screens > Landing draws it with the column's 20px gap under the tagline. Match the design's gap, or correct the design to the built 24px.

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  quick review 20261209-231126: 129, 143, 144, 145, 147 meet their criteria; one pending decision (re-login after deleting claims a finished room's game), one Deferred on 129, three minor, two Changelog lines corrected. Next: file the follow-ups.
 - 2026-12-10  copy pass: 0 fixed, 0 flagged, all new copy is SPEC wording. Next: quick review.
 - 2026-12-10  build 143: done, settings menu Theme and Card colors segments sized to their labels with 12px side padding, Verification passed. Next: review.
 - 2026-12-10  build 147: done, join page swatches named "Color N" or "Color N, taken by NAME" for screen readers, Verification passed. Next: review.
