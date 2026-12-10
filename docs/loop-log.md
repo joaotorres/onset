@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 177: filed minor Deferred from 153, split slow system spec files, held. Next: waits for spare allowance.
 - 2026-12-10  request 176: filed minor Deferred from 153, one bounded tab_to helper, held. Next: waits for spare allowance.
 - 2026-12-10  request 175: filed minor Deferred from 153, remove-bot focus example names, held. Next: waits for spare allowance.
 - 2026-12-10  request 174: filed minor Deferred from 153, tidy the waiting remove-controls fit spec, held. Next: waits for spare allowance.
