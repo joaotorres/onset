@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  quick review 20261210-013616: 168 meets its criteria, no findings, no pending decisions. Next: held tickets 169 to 171 wait for spare allowance.
 - 2026-12-10  build 168: done, both remove-bot examples now fail with the control or guard removed. Next: review.
 - 2026-12-10  triage 168: ready, specs only, four Decided lines. Next: build.
 - 2026-12-10  request 171: filed minor Deferred from 166, one request-spec join helper, held. Next: waits for spare allowance.
