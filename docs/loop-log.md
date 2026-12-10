@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  review land 20261202-205336: the deep review that conflicted on 2026-12-02 (tickets 48, 70) and waited unlanded on its branch merged by hand; its pending decision was already settled, its Deferred paragraphs now wait for filing. Next: file and triage them.
 - 2026-12-10  review decision: a re-login after deleting an account may claim this browser's guest Player of a room ended within a day; SPEC Deleting an account says so (owner's answer 1 to review 20261209-232210). Next: none.
 - 2026-12-10  request 152: filed from 148's minor Deferred paragraph (review 20261209-232210), behavioural, held. Next: end of run.
 - 2026-12-10  quick review 20261209-232210: 148 meets its criteria, no hard standards breach; one pending decision carried forward (re-login after deleting), one Deferred (minor) on 148, its Changelog line corrected. Next: file the follow-up.
@@ -126,6 +127,7 @@ What the skills-loop steps did, newest first.
 - 2026-12-02  request 119: one shared Set-Cookie parsing helper, deferred from 116, behavioural. Next: triage.
 - 2026-12-02  request 118: join re-render's next free color from Game#free_colors, deferred from 90, behavioural. Next: triage.
 - 2026-12-02  request 117: one shared expect_no_page_scroll helper, deferred from 70, behavioural. Next: triage.
+- 2026-12-02  review 20261202-205336: deep, 1 pending decision carried forward, 12 Deferred follow-ups on tickets 62, 90, 48, 70, 106, 112, 115 and 116, no scope creep. Next: file the Deferred follow-ups.
 - 2026-12-02  quick review 20261202-204819: 1 pending decision, 3 Deferred follow-ups (90, 70, 116), no scope creep. Next: file the Deferred follow-ups.
 - 2026-12-02  copy pass: 0 fixed, 0 flagged, text added by 48, 62, 70 and 115 and the 6 Changelog lines read clean. Next: quick review.
 - 2026-12-02  build 116: done, a theme or Color-blind pick sends one background request and the server renews its cookie a year, in order and with a cookie fallback on failure, suite green. Next: build.

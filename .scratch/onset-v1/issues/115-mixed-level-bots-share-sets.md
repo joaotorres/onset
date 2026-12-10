@@ -61,3 +61,7 @@ Decided: a bot whose timer runs out while another bot's claim runs draws a new d
 Decided: a bot meeting a person's claim still does nothing, because that claim's end draws for every bot, so against people nothing changes. Instead of: redrawing at the timer too, which the claim's end would replace anyway.
 
 Decided: no migration, because `bot_timer` already exists and only which bots it is raised for changes. Instead of: a new column.
+
+Deferred: Behind the scenes: the bot's draw, `update_all("bot_timer = bot_timer + 1")` then enqueueing its move, is written in both `app/models/game.rb:354` and `app/jobs/bot_move_job.rb:32`, against this ticket's "one rule in `Game` and `BotMoveJob`". Give it one method on `Player` (or `Game`) that both call, so the raise and the enqueue cannot drift apart, check every other `bot_timer` write and every other `players.where.not(bot_level: nil)` (three in `game.rb`) for the same copy, and fix the stale header comment of `bot_move_job.rb`, which still describes the old restart rule. No behaviour change.
+
+Decided: the doubled bot draw is a Deferred follow-up from the deep review 20261202-205336, because it is a plain fix with no user-visible change. Instead of: a pending decision.
