@@ -88,8 +88,7 @@ RSpec.describe "Picks shown live" do
       claim
       game.reload
       claim.submit!(set_ids(game))
-      claim_two = game.reload.try_claim!(bob)
-      sent = capture { claim_two.pick!([game.reload.board.first]) }
+      sent = capture { game.reload.broadcast_picks }
       expect(sent["player:#{alice.id}"].first.to_html).to include("found a Set")
     end
   end

@@ -34,7 +34,7 @@ RSpec.describe "Submitting a claim", type: :system do
       release!
       expect(page).to have_css("[data-found-banner]")
       expect(page).to have_no_css("[data-controller='card-selection']")
-      expect(page).to have_button("SET!")
+      expect(page).to have_button("SET!", disabled: true)
       expect(claim.reload).to be_correct
     end
 

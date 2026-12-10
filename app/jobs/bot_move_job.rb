@@ -11,6 +11,7 @@ class BotMoveJob < ApplicationJob
     game = bot.game
     game.with_lock do
       return unless bot.reload.bot_timer == number && game.playing?
+      return draw_again(bot) if game.found_set_showing?
 
       set = Card.sets_among(game.board_cards).to_a.sample(random: Player.bot_random)
       return unless set
@@ -30,6 +31,12 @@ class BotMoveJob < ApplicationJob
   def redraw_after_bot_claim(bot, game)
     return unless game.claiming_player&.bot?
 
+    draw_again(bot)
+  end
+
+  # A found Set shows (frozen board): no claim can start, and the deal that ends it draws for every
+  # bot (a bot's own Set, for that bot alone), so this bot draws a new delay for itself now.
+  def draw_again(bot)
     Player.where(id: bot.id).raise_bot_timers.each { |drawn, number| drawn.enqueue_bot_move(number) }
   end
 end

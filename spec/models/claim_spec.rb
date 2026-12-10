@@ -26,32 +26,34 @@ RSpec.describe Claim do
         .to change { player.reload.score }.by(1)
     end
 
-    it "removes the 3 cards from the board" do
-      ids = set_ids(game)
-      judge(ids)
-      expect(game.reload.board).not_to include(*ids)
-    end
-
-    it "deals replacement cards so the board stays at 12" do
+    it "leaves the board, the deck and the status as they were, the three cards in their slots" do
+      board = game.board.dup
+      deck = game.deck.dup
       judge(set_ids(game))
-      expect(game.reload.board.size).to eq(12)
+      game.reload
+      expect(game.board).to eq(board)
+      expect(game.deck).to eq(deck)
+      expect(game.discard).to eq([])
+      expect(game.last_dealt).to eq([])
+      expect(game).to be_playing
     end
 
-    it "records the replacement cards as just dealt" do
+    it "shows the found Set: the claim is the flash claim and the board is frozen" do
       judge(set_ids(game))
-      expect(game.reload.last_dealt).to eq([12, 13, 14])
+      game.reload
+      expect(game.flash_claim_id).to eq(claim.id)
+      expect(game).to be_found_set_showing
+      expect(game.claim_border).to eq([:found, claim.reload.card_ids])
     end
 
-    it "deals nothing new when the board had more than 12 cards" do
-      game.update!(board: (0..14).to_a, deck: (15..80).to_a)
-      judge(set_ids(game))
-      expect(game.reload.last_dealt).to eq([])
+    it "enqueues the end of the showing after RESULT_TIME" do
+      freeze_time
+      expect { judge(set_ids(game)) }
+        .to have_enqueued_job(ClearClaimFlashJob).with(claim).at(Game::RESULT_TIME.seconds.from_now)
     end
 
-    it "moves submitted cards to discard" do
-      ids = set_ids(game)
-      judge(ids)
-      expect(game.reload.discard).to include(*ids)
+    it "enqueues no deal outline to clear" do
+      expect { judge(set_ids(game)) }.not_to have_enqueued_job(ClearLastDealtJob)
     end
 
     it "releases the claim lock on the game" do
@@ -59,56 +61,24 @@ RSpec.describe Claim do
       expect(game.reload.claim_player_id).to be_nil
     end
 
-    it "clears this board's No Set refusal" do
+    it "keeps this board's No Set refusal until the deal" do
       game.update!(no_set_refuser_id: player.id, no_set_refused_at: Time.current)
       judge(set_ids(game))
-      game.reload
-      expect(game.no_set_refuser_id).to be_nil
-      expect(game.no_set_refused_at).to be_nil
+      expect(game.reload.no_set_refuser_id).to eq(player.id)
     end
   end
 
-  describe "#expire! on a Set that empties the deck (§2 Game end)" do
-    it "ends the game even when the new board holds a Set, the Set still scoring first" do
-      game.update!(deck: [12, 13, 14])
-      ids = set_ids(game)
-      judge(ids)
-      game.reload
-      expect(Card.any_set_on?(game.board_cards)).to be true
-      expect(game.deck).to be_empty
-      expect(game).to be_ended
-      expect(player.reload.score).to eq(1)
+  describe "#found_set_showing?" do
+    it "is false while the correct claim's cards are no longer on the board (a claim resolved before a deploy)" do
+      judge(set_ids(game))
+      game.update!(board: game.board - claim.reload.card_ids + [70, 71, 72])
+      expect(game.reload).not_to be_found_set_showing
+      expect(game.claim_border).to eq([:pick, []])
     end
 
-    it "ends the game when the last cards are only part of the replacements" do
-      game.update!(deck: [12])
-      judge(set_ids(game))
-      expect(game.reload).to be_ended
-    end
-
-    it "does not end a standard game that leaves cards in the deck" do
-      game.update!(deck: [12, 13, 14, 15])
-      judge(set_ids(game))
-      expect(game.reload).to be_playing
-    end
-
-    it "does not end the game on a board of 15 with cards left in the deck, dealing nothing" do
-      game.update!(board: (0..14).to_a, deck: (15..80).to_a)
-      judge(set_ids(game))
-      expect(game.reload).to be_playing
-      expect(game.last_dealt).to eq([])
-    end
-
-    it "ends a room already playing with an empty deck at its next correct Set" do
-      game.update!(deck: [])
-      judge(set_ids(game))
-      expect(game.reload).to be_ended
-    end
-
-    it "ends a quick game when a deal empties the deck before anyone reaches 5" do
-      game.update!(mode: :quick, deck: [12, 13, 14])
-      judge(set_ids(game))
-      expect(game.reload).to be_ended
+    it "is false for a wrong claim" do
+      judge(non_set_ids(game))
+      expect(game.reload).not_to be_found_set_showing
     end
   end
 
@@ -248,9 +218,11 @@ RSpec.describe Claim do
       Game.create!(mode: :quick).tap { |g| g.update!(status: :playing, board: (0..11).to_a, deck: (12..80).to_a, discard: []) }
     }
 
-    it "ends the game when a player reaches 5 points" do
+    it "ends the game at the deal after the Set that takes a player to 5 points" do
       player.update!(score: 4)
       judge(set_ids(game))
+      expect(game.reload).to be_playing
+      ClearClaimFlashJob.perform_now(claim)
       expect(game.reload).to be_ended
     end
 
@@ -330,7 +302,7 @@ RSpec.describe Claim do
       expect(Game::RESULT_TIME).to eq(5)
       travel_to(Time.current.change(usec: 0)) do
         [set_ids(game), non_set_ids(game), [0, 4]].each do |ids|
-          game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: nil, board: (0..11).to_a, deck: (12..80).to_a)
+          game.reload.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: nil, board: (0..11).to_a, deck: (12..80).to_a)
           player.update!(locked_until: nil)
           expect { game.try_claim!(player).tap { |c| c.pick!(ids) }.expire! }
             .to have_enqueued_job(ClearClaimFlashJob).at(Game::RESULT_TIME.seconds.from_now)
@@ -361,8 +333,15 @@ RSpec.describe Claim do
       expect(game.reload.claim_border).to eq([:miss, []])
     end
 
-    it "is nothing for a correct claim, whose green border is ticket 187's" do
+    it "is a correct claim's three cards, green, while the found Set shows" do
+      ids = set_ids(game)
+      judge(ids)
+      expect(game.reload.claim_border).to eq([:found, ids])
+    end
+
+    it "is nothing once the deal has ended the showing" do
       judge(set_ids(game))
+      ClearClaimFlashJob.perform_now(claim)
       expect(game.reload.claim_border).to eq([:pick, []])
     end
 
@@ -384,10 +363,10 @@ RSpec.describe Claim do
       expect(game.reload.flash_claim_id).to be_nil
     end
 
-    it "leaves a correct claim's flash for the found-set banner" do
+    it "leaves a correct claim's flash for the found-set banner, no claim opening while it shows" do
       judge(set_ids(game))
       found = claim
-      game.try_claim!(create_player(game, name: "Bob"))
+      expect(game.try_claim!(create_player(game, name: "Bob"))).to be_nil
       expect(game.reload.flash_claim_id).to eq(found.id)
     end
   end
@@ -400,7 +379,7 @@ RSpec.describe Claim do
       expect(claim.card_ids).to eq(ids)
       expect(claim.resolved_at).to be_present
       expect(player.reload.score).to eq(1)
-      expect(game.reload.board).not_to include(*ids)
+      expect(game.reload.board).to include(*ids)
       expect(game.claim_player_id).to be_nil
       expect(game.flash_claim_id).to eq(claim.id)
     end

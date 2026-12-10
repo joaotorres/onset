@@ -95,9 +95,10 @@ RSpec.describe "Bot timers" do
         expect(bot_jobs.first["arguments"].last).to eq(before_count + 1)
       end
 
-      it "a correct claim" do
+      it "the deal that ends a correct claim's showing" do
         claim = game.try_claim!(alice)
-        expect_raised_at_commit { claim.submit!(set_ids(game.reload)) }
+        claim.submit!(set_ids(game.reload))
+        expect_raised_at_commit { ClearClaimFlashJob.perform_now(claim) }
       end
 
       it "a wrong claim" do
@@ -110,10 +111,11 @@ RSpec.describe "Bot timers" do
         expect_raised_at_commit { ExpireClaimJob.perform_now(claim) }
       end
 
-      it "a bot's own claim submitted by BotSubmitJob" do
+      it "the deal that ends a bot's own claim's showing" do
         claim = game.try_claim!(bot)
         claim.update!(card_ids: set_ids(game.reload))
-        expect_raised_at_commit { BotSubmitJob.perform_now(claim) }
+        BotSubmitJob.perform_now(claim)
+        expect_raised_at_commit { ClearClaimFlashJob.perform_now(claim) }
       end
 
       it "No Set dealing cards" do
@@ -195,14 +197,16 @@ RSpec.describe "Bot timers" do
       end
     end
 
-    it "enqueues one job per bot, on the latest number, for a correct Submit" do
+    it "enqueues one job per bot, on the latest number, for the deal after a correct Submit, and none for the Submit" do
       other = game.add_bot!("hard")
       playing_on_known_board
       claim = game.try_claim!(alice)
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
 
       claim.submit!(set_ids(game.reload))
+      expect(bot_jobs).to be_empty
 
+      ClearClaimFlashJob.perform_now(claim)
       expect(bot_jobs.map { |j| j["arguments"].last }).to eq([bot, other].map { |b| b.reload.bot_timer })
     end
 
@@ -231,10 +235,13 @@ RSpec.describe "Bot timers" do
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
     end
 
+    # The bot's Set shows, then the deal ends the showing: the draw happens at the deal.
     def submit_bot_set(bot)
       claim = game.try_claim!(bot)
       claim.update!(card_ids: set_ids(game.reload))
       BotSubmitJob.perform_now(claim)
+      expect(bot_jobs).to be_empty
+      ClearClaimFlashJob.perform_now(claim)
     end
 
     it "raises that bot's number and enqueues one job for it alone" do
@@ -258,27 +265,39 @@ RSpec.describe "Bot timers" do
       claim.update!(card_ids: set_ids(game.reload))
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
       BotSubmitJob.perform_now(claim)
+      ClearClaimFlashJob.perform_now(claim)
       expect(game.reload).to be_ended
       expect(bot_jobs).to be_empty
     end
 
     it "lets the slower bots' queued jobs take their Sets in turn" do
       numbers = [hard, medium, easy].map { |b| b.reload.bot_timer }
-      run_bot_move(hard)
-      BotSubmitJob.perform_now(game.reload.current_claim)
-      run_bot_move(medium)
-      BotSubmitJob.perform_now(game.reload.current_claim)
-      run_bot_move(easy)
-      BotSubmitJob.perform_now(game.reload.current_claim)
+      [hard, medium, easy].each do |b|
+        run_bot_move(b)
+        claim = game.reload.current_claim
+        BotSubmitJob.perform_now(claim)
+        ClearClaimFlashJob.perform_now(claim)
+      end
 
       expect([hard, medium, easy].map { |b| b.reload.score }).to eq([1, 1, 1])
       expect(numbers).to all(be >= 1)
     end
 
-    it "is still every bot's draw when a person finds the Set" do
+    it "is still every bot's draw when a person finds the Set, at the deal" do
       claim = game.try_claim!(alice)
       claim.submit!(set_ids(game.reload))
+      expect(bot_jobs).to be_empty
+      ClearClaimFlashJob.perform_now(claim)
       expect(bot_jobs.size).to eq(3)
+    end
+
+    it "draws nothing at the correct claim's resolution, a bot's or a person's" do
+      claim = game.try_claim!(hard)
+      claim.update!(card_ids: set_ids(game.reload))
+      timers = [hard, medium, easy].map { |b| b.reload.bot_timer }
+      BotSubmitJob.perform_now(claim)
+      expect([hard, medium, easy].map { |b| b.reload.bot_timer }).to eq(timers)
+      expect(bot_jobs).to be_empty
     end
   end
 
@@ -299,9 +318,10 @@ RSpec.describe "Bot timers" do
       expect(delay_of(bot_jobs.first)).to be_between(15.0, 30.0)
     end
 
-    it "a person's correct claim (a Set removed)" do
+    it "the deal that ends a person's found Set" do
       claim = game.try_claim!(alice)
-      expect_new_draw { claim.submit!(set_ids(game.reload)) }
+      claim.submit!(set_ids(game.reload))
+      expect_new_draw { ClearClaimFlashJob.perform_now(claim) }
     end
 
     it "a person's wrong claim" do
@@ -343,6 +363,7 @@ RSpec.describe "Bot timers" do
       game.update!(board: set_ids(game.reload))
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear
       claim.submit!(set_ids(game.reload))
+      ClearClaimFlashJob.perform_now(claim)
       expect(game.reload).to be_ended
       expect(bot_jobs).to be_empty
     end

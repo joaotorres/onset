@@ -247,12 +247,23 @@ class Game < ApplicationRecord
     newest if newest&.pending? && newest.player_id == claim_player_id
   end
 
+  # A found Set shows (SPEC §6, Key invariants): the flash claim is correct and its three cards are
+  # still on the board, which is frozen until ClearClaimFlashJob deals. A claim resolved before the
+  # deal moved to the end of the showing has its cards gone, so it never freezes the board.
+  def found_set_showing?
+    return false unless playing? && flash_claim&.correct?
+
+    ids = flash_claim.card_ids
+    ids.present? && (ids - board).empty?
+  end
+
   # The claim border (SPEC §11): [state, card ids] drawn on the board's cards, the same on every
-  # screen. :pick on the running claim's picks, :miss on the picks of a wrong or expired claim
-  # while it is the flash claim, nothing otherwise. A found Set's green border is not drawn yet.
+  # screen. :pick on the running claim's picks, :found on a found Set's three cards while it shows,
+  # :miss on the picks of a wrong or expired claim while it is the flash claim, nothing otherwise.
   def claim_border
     claim = current_claim
     return [:pick, claim.card_ids || []] if claim
+    return [:found, flash_claim.card_ids] if found_set_showing?
 
     missed = flash_claim if playing?
     return [:miss, missed.card_ids || []] if missed&.wrong? || missed&.expired?
@@ -274,6 +285,7 @@ class Game < ApplicationRecord
   def try_claim!(player, arrived_at: Time.current)
     with_lock do
       return nil unless playing?
+      return nil if found_set_showing?
       return nil if player.locked?
       return log_near_tie(player, arrived_at) if claim_active?
 
@@ -295,6 +307,7 @@ class Game < ApplicationRecord
   def call_no_set!(player)
     with_lock do
       return nil unless playing?
+      return nil if found_set_showing?
       return nil if claim_active?
       return nil if no_set_active?
       return nil if no_set_blocked?
@@ -352,6 +365,28 @@ class Game < ApplicationRecord
     ClearLastDealtJob.set(wait: 3.seconds).perform_later(self, drawn) if drawn.any?
   end
 
+  # The end of a found Set's showing (SPEC §6), called by ClearClaimFlashJob inside the lock: the
+  # three cards leave, up to 12 are dealt (none on a 15 or 18-card board), the refusal is free and
+  # the room ends when the deal empties the deck or the finder reached the quick-win score.
+  def deal_found_set!(claim)
+    ids = claim.card_ids
+    remaining = board - ids
+    drawn = deck.first([12 - remaining.size, 0].max)
+    new_deck = deck.drop(drawn.size)
+    ended = new_deck.empty? || (quick? && claim.player.reload.score >= QUICK_WIN_SCORE)
+
+    update!(
+      board: remaining + drawn,
+      deck: new_deck,
+      discard: discard + ids,
+      last_dealt: drawn,
+      flash_claim_id: nil,
+      status: ended ? :ended : :playing,
+      **CLEAR_REFUSAL
+    )
+    ClearLastDealtJob.set(wait: 3.seconds).perform_later(self, drawn) if drawn.any?
+  end
+
   def just_dealt?(card_id)
     last_dealt.include?(card_id)
   end
@@ -403,9 +438,10 @@ class Game < ApplicationRecord
     GameResult.write_for(self)
   end
 
+  # A correct claim's resolution draws nothing: the deal that ends its showing does (a changed board).
   def bot_timers_due_change?
     saved_change_to_status? || saved_change_to_board? ||
-      (saved_change_to_claim_player_id? && claim_player_id.nil?)
+      (saved_change_to_claim_player_id? && claim_player_id.nil? && !found_set_showing?)
   end
 
   # Written without callbacks (SPEC §4 `bot_timer`): a draw shows nothing. Keeps each bot's new
@@ -414,15 +450,21 @@ class Game < ApplicationRecord
   def raise_bot_timers
     return @bot_moves_due = nil unless playing?
 
-    drawing = bot_set_found? ? players.where(id: claim_player_id_before_last_save) : players
+    drawing = bot_set_found? ? players.where(id: finder_before_last_save.id) : players
     @bot_moves_due = drawing.raise_bot_timers
   end
 
-  # A bot's own Set (SPEC, AI opponent > How a bot plays, Its timer): the board changed as a bot's
-  # claim cleared. Only that bot draws again; a start, a restart or anything a person does draws for all.
+  # A bot's own Set (SPEC, AI opponent > How a bot plays, Its timer): the deal that ended a bot's
+  # found Set. Only that bot draws again; a start, a restart or anything a person does draws for all.
   def bot_set_found?
-    saved_change_to_board? && !saved_change_to_status? && saved_change_to_claim_player_id? &&
-      claim_player_id.nil? && players.bots.exists?(claim_player_id_before_last_save)
+    saved_change_to_board? && !saved_change_to_status? && finder_before_last_save&.bot?
+  end
+
+  # The player whose correct claim's showing this update ended, nil for any other update.
+  def finder_before_last_save
+    return nil unless saved_change_to_flash_claim_id? && flash_claim_id.nil? && flash_claim_id_before_last_save
+    claim = Claim.find_by(id: flash_claim_id_before_last_save)
+    claim.player if claim&.correct?
   end
 
   def enqueue_bot_moves

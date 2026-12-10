@@ -43,6 +43,15 @@ RSpec.describe BotMoveJob do
     expect(game.claim_player_id).to eq(bot.id)
   end
 
+  it "meeting a found Set showing draws a new delay for itself, and claims nothing" do
+    claim = game.try_claim!(alice)
+    claim.submit!(set_ids(game.reload))
+    timer = latest
+    expect { described_class.perform_now(bot, timer) }.to have_enqueued_job(BotMoveJob).with(bot, timer + 1).exactly(:once)
+    expect(latest).to eq(timer + 1)
+    expect(game.reload).not_to be_claim_active
+  end
+
   it "does nothing for an older draw" do
     described_class.perform_now(bot, latest - 1)
     expect(game.reload).not_to be_claim_active

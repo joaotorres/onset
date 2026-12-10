@@ -1,13 +1,13 @@
 # 187: A found Set stays on a frozen board for 5 seconds, bordered green, then the deal
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 186
 Priority: normal
 Feature: Claiming a SET
 Model: fable
 Effort:
-Changelog:
+Changelog: After a correct Set the point counts at once and the three cards stay on the board, bordered green, for 5 seconds while nobody can claim, then new cards are dealt.
 
 ## Request
 

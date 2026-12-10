@@ -40,18 +40,20 @@ RSpec.describe ExpireClaimJob do
 
       expect(claim.reload).to be_correct
       expect(player.reload.score).to eq(1)
-      expect(game.reload.board).not_to include(*ids)
+      expect(game.reload.board).to include(*ids)
       expect(game.board.size).to eq(12)
-      expect(game.last_dealt).to eq([12, 13, 14])
+      expect(game.last_dealt).to eq([])
       expect(game.flash_claim_id).to eq(claim.id)
     end
 
-    it "ends a quick game when the Set reaches the winning score" do
+    it "ends a quick game at the deal after the Set that reaches the winning score" do
       game.update!(mode: :quick)
       player.update!(score: Game::QUICK_WIN_SCORE - 1)
       claim = game.try_claim!(player)
       claim.pick!(set_ids(game))
       described_class.new.perform(claim)
+      expect(game.reload).to be_playing
+      ClearClaimFlashJob.perform_now(claim)
       expect(game.reload).to be_ended
     end
 

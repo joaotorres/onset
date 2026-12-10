@@ -115,6 +115,25 @@
       </div>
     </div>
 
+  <% elsif game.found_set_showing? %>
+    <%# A found Set shows (§8, state 7): the board read-only with the three cards bordered green, SET! disabled with no ring
+        (a locked-out viewer keeps the red ring and countdown) and No Set disabled. The banner above stays until 188. %>
+    <div class="<%= body %>">
+      <%= render "players/controller/scoreboard", game: game, player: player %>
+      <%= render "players/controller/board_strip", game: game %>
+      <div data-action-column class="<%= column %>">
+        <%= render "players/controller/status_panel", game: game, player: player, variant: (:refused if blocked) %>
+        <% if locked %>
+          <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+        <% else %>
+          <div data-set-slot class="<%= slot %>">
+            <button type="button" id="set_button" disabled aria-label="SET! unavailable, a Set was found" class="<%= set_ring %> font-display text-[22px] font-extrabold tracking-widest text-gray-400 light:text-gray-600">SET!</button>
+          </div>
+        <% end %>
+        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player, disabled: true %></div>
+      </div>
+    </div>
+
   <% elsif my_claim %>
     <%# Claiming (mine): pick 3 cards, then Submit in the pill slot in every layout.
         Portrait: the claim bar in the status slot, the 128px tray in place of SET!, Submit under it, 176px as SET! and its pill.

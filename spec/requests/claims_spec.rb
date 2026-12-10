@@ -185,9 +185,9 @@ RSpec.describe "Claims" do
       expect(claim.resolved_at).to be_present
       expect(player.reload.score).to eq(1)
       game.reload
-      expect(game.board).not_to include(*ids)
+      expect(game.board).to include(*ids)
       expect(game.board.size).to eq(12)
-      expect(game.last_dealt).to eq([12, 13, 14])
+      expect(game.last_dealt).to eq([])
       expect(game.claim_player_id).to be_nil
       expect(game.flash_claim_id).to eq(claim.id)
     end

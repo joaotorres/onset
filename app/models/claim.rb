@@ -76,30 +76,12 @@ class Claim < ApplicationRecord
   end
 
   def resolve_correct!(submitted_ids)
-    new_board = game.board - submitted_ids
-    needed = [12 - new_board.size, 0].max
-    drawn = game.deck.first(needed)
-    new_board_final = new_board + drawn
-
-    # The game ends in the update that deals the deck's last cards, whatever the board holds (§2 Game end).
-    game_ended = game.deck.drop(needed).empty?
-
+    # The point counts at once; the three cards stay on the frozen board for RESULT_TIME, then
+    # ClearClaimFlashJob deals and may end the room (SPEC §6, Game#deal_found_set!).
     update!(result: :correct, card_ids: submitted_ids, resolved_at: Time.current)
     player.increment!(:score)
-    quick_ended = game.quick? && player.score >= Game::QUICK_WIN_SCORE
-    game.update!(
-      board: new_board_final,
-      deck: game.deck.drop(needed),
-      discard: game.discard + submitted_ids,
-      claim_player_id: nil,
-      claim_started_at: nil,
-      flash_claim_id: id,
-      last_dealt: drawn,
-      status: (game_ended || quick_ended) ? :ended : :playing,
-      **Game::CLEAR_REFUSAL
-    )
+    game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: id)
     ClearClaimFlashJob.set(wait: Game::RESULT_TIME.seconds).perform_later(self)
-    ClearLastDealtJob.set(wait: 3.seconds).perform_later(game, drawn) if drawn.any?
   end
 
   def resolve_expired!

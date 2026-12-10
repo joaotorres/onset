@@ -218,6 +218,30 @@ RSpec.describe Game do
       expect(game.reload.no_set_active?).to be false
     end
 
+    describe "while a found Set shows" do
+      let(:bob) { create_player(game, name: "Bob") }
+
+      before do
+        game.update!(board: (0..11).to_a, deck: (12..80).to_a)
+        game.try_claim!(player).submit!(set_ids(game.reload))
+      end
+
+      it "returns nil, from any player, and starts no claim" do
+        expect(game.reload.try_claim!(bob)).to be_nil
+        expect(game.try_claim!(player)).to be_nil
+        expect(game.reload.claim_player_id).to be_nil
+      end
+
+      it "logs no near tie" do
+        expect(near_tie_lines { game.reload.try_claim!(bob) }).to be_empty
+      end
+
+      it "claims again once the showing has ended" do
+        ClearClaimFlashJob.perform_now(game.reload.flash_claim)
+        expect(game.reload.try_claim!(bob)).to be_a(Claim)
+      end
+    end
+
     describe "near-tie log" do
       let(:bob) { create_player(game, name: "Bob") }
 
@@ -285,6 +309,14 @@ RSpec.describe Game do
       game.call_no_set!(player)
       other = create_player(game, name: "Bob", last_seen_at: Time.current)
       expect(game.call_no_set!(other)).to be_nil
+    end
+
+    it "returns nil while a found Set shows" do
+      other = create_player(game, name: "Bob", last_seen_at: Time.current)
+      game.update!(board: (0..11).to_a, deck: (12..80).to_a)
+      game.try_claim!(other).submit!(set_ids(game.reload))
+      expect(game.reload.call_no_set!(player)).to be_nil
+      expect(game.reload).not_to be_no_set_active
     end
   end
 
