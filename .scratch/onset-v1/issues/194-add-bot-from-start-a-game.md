@@ -55,7 +55,7 @@ Design question: on the host's phone and computer rosters a bot's name truncates
 
 Decided: the design question is settled by building the host's roster as v20 draws it, a bot's name truncating beside the level control and the host telling bots apart by color and level word, because both fixes change an older rule (v10's part order, or SPEC's ✓ on every ready player) and need a design pass of their own, and a small ticket undoes it. Instead of: holding this ticket for another design pass.
 
-Deferred: Give a bot's name more room beside its level control on the host's player screen roster (portrait, landscape and computer), where it truncates to one to three letters, for example by putting the bot mark inside the level control or dropping the ✓ on bot rows.
+Deferred: Give a bot's name more room beside its level control on the host's player screen roster (portrait, landscape and computer), where it truncates to one to three letters, for example by putting the bot mark inside the level control or dropping the ✓ on bot rows. Filed as 199.
 
 Decided: file the bot name room on the host's roster as its own request, because it changes older design rules the request did not ask about. Instead of: folding it into this ticket.
 
