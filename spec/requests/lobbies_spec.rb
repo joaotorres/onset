@@ -60,6 +60,77 @@ RSpec.describe "Lobbies", type: :request do
       expect(field["value"]).to be_blank
       expect(field["class"]).to include("border-red-500")
     end
+
+    # SPEC §8 Landing, A logged-in player's last choices; Accounts, Last game options.
+    describe "the form set to a logged-in User's last game options" do
+      let(:user) { User.create!(email_address: "ada@example.com", last_player_name: "Ada") }
+
+      def form_state
+        form = doc.at_css("form[action='#{games_path}']")
+        [form.css("input[name=mode][checked]").map { |r| r["value"] },
+          form.at_css("input[name=hide_scores]")["checked"].present?,
+          form.at_css("input[name=deck_levels]")["checked"].present?]
+      end
+
+      it "reads back each combination as saved" do
+        user
+        log_in("ada@example.com")
+        [["quick", true, true], ["standard", true, false], ["quick", false, true], ["standard", false, false]].each do |mode, hide, levels|
+          user.update!(last_game_options: {"mode" => mode, "hide_scores" => hide, "deck_levels" => levels})
+          get root_path
+          expect(form_state).to eq([[mode], hide, levels])
+        end
+      end
+
+      it "shows the defaults for a guest, a User with none saved and unexpected values" do
+        user.update!(last_game_options: {"mode" => "quick", "hide_scores" => true, "deck_levels" => true})
+        get root_path
+        expect(form_state).to eq([["standard"], false, false])
+
+        log_in("ada@example.com")
+        [{}, {"mode" => "bogus", "hide_scores" => "1", "deck_levels" => "1"}].each do |stored|
+          user.update!(last_game_options: stored)
+          get root_path
+          expect(form_state).to eq([["standard"], false, false])
+        end
+      end
+
+      it "shows the defaults after logout and the saved options again after the next login" do
+        user.update!(last_game_options: {"mode" => "quick", "hide_scores" => true, "deck_levels" => false})
+        log_in("ada@example.com")
+        post logout_path
+        get root_path
+        expect(form_state).to eq([["standard"], false, false])
+
+        log_in("ada@example.com")
+        get root_path
+        expect(form_state).to eq([["quick"], true, false])
+      end
+
+      context "when a create is rate limited" do
+        include_context "rate limits"
+
+        it "sets the re-rendered landing the same way" do
+          user.update!(last_game_options: {"mode" => "quick", "hide_scores" => false, "deck_levels" => true})
+          log_in("ada@example.com")
+          11.times { post games_path, params: {mode: "quick", deck_levels: "1"} }
+          expect(response).to have_http_status(:too_many_requests)
+          expect(form_state).to eq([["quick"], false, true])
+        end
+      end
+
+      it "is changed by no join, Play again or name and colors save" do
+        saved = {"mode" => "quick", "hide_scores" => true, "deck_levels" => true}
+        user.update!(last_game_options: saved)
+        log_in("ada@example.com")
+        game = Game.create!
+        post game_players_path(game.code), params: {player: {name: "Ada", color: presets.first}}
+        game.update!(status: :ended, board: [], deck: [], discard: [])
+        post ready_game_path(game.code)
+        patch account_path, params: {name: "Ada", preferred_colors: [presets.last]}
+        expect(user.reload.read_attribute(:last_game_options)).to eq(saved)
+      end
+    end
   end
 
   describe "GET /join" do

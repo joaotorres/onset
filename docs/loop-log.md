@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 195: done, `users.last_game_options` written by a logged-in `POST /games` and setting the landing's toggle and two checkboxes, no Decided lines. Next: next ready ticket.
 - 2026-12-10  build 193: done, the join page's GET joins a User with a name and a preferred color straight in, the settings menu's Name and colors link, three Decided lines. Next: review.
 - 2026-12-10  triage 199: ready, blocked by 198, the level meter in SPEC and the glossary, the ✓ kept on bot rows, five Decided lines. Next: build 198, then 199.
 - 2026-12-10  design-entry 199: v21, the level meter in place of the word on the host's roster, 4px and 8px part gaps, three name-wait boards, one Design proposes, one Design question, three Decided lines. Next: triage 199.

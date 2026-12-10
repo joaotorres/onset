@@ -27,6 +27,32 @@ RSpec.describe User do
     end
   end
 
+  # SPEC, Accounts, Last game options.
+  describe "#last_game_options" do
+    it "defaults to an empty hash, read as the landing's defaults" do
+      user = User.create!(email_address: "bob@example.com")
+      expect(user.reload.read_attribute(:last_game_options)).to eq({})
+      expect(user.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false)
+    end
+
+    it "reads unexpected values leniently as the defaults" do
+      [{"mode" => "bogus", "hide_scores" => "1", "deck_levels" => 1}, {"mode" => nil}, "junk", nil].each do |stored|
+        ada.last_game_options = stored
+        expect(ada.game_options).to eq(mode: "standard", hide_scores: false, deck_levels: false)
+      end
+    end
+
+    it "remembers all three options of a created room, off ones too" do
+      ada.save!
+      ada.remember_game_options!(Game.create!(mode: :quick, hide_scores: true, deck_levels: true))
+      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => true)
+      expect(ada.game_options).to eq(mode: "quick", hide_scores: true, deck_levels: true)
+
+      ada.remember_game_options!(Game.create!)
+      expect(ada.reload.read_attribute(:last_game_options)).to eq("mode" => "standard", "hide_scores" => false, "deck_levels" => false)
+    end
+  end
+
   describe "the account's name (last_player_name) saved from the page" do
     it "is present and at most 20 characters, as a Player's name" do
       ada.last_player_name = " "

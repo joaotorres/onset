@@ -19,16 +19,18 @@
       <% if flash[:notice] %>
         <p role="status" class="-order-1 rounded-xl border border-gray-800 bg-gray-900 px-4 py-3 text-[15px] leading-[22px] font-medium text-gray-50 light:border-gray-200 light:bg-white light:text-gray-900 lg:absolute lg:-inset-x-px lg:top-full lg:mt-4"><%= flash[:notice] %></p>
       <% end %>
+      <%# Set as a logged-in User last started a room, a guest gets the defaults (SPEC, Accounts, Last game options). %>
+      <% options = current_user&.game_options || User::DEFAULT_GAME_OPTIONS %>
       <%= form_with url: games_path, method: :post, class: "order-3 flex flex-col gap-3 lg:order-1" do %>
         <fieldset>
           <legend class="sr-only">Game mode</legend>
           <div class="grid grid-cols-2 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
             <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white">
-              <%= radio_button_tag :mode, "standard", true, class: "sr-only" %>
+              <%= radio_button_tag :mode, "standard", options[:mode] == "standard", class: "sr-only" %>
               Standard
             </label>
             <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-violet-600 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:text-white">
-              <%= radio_button_tag :mode, "quick", false, class: "sr-only" %>
+              <%= radio_button_tag :mode, "quick", options[:mode] == "quick", class: "sr-only" %>
               First to <%= Game::QUICK_WIN_SCORE %>
             </label>
           </div>
@@ -36,7 +38,7 @@
         <%# Hide scores (DESIGN v13, Components > Hide scores checkbox): a native checkbox, so the form works with no JavaScript. %>
         <label class="flex h-11 cursor-pointer items-center gap-3 px-1 font-medium">
           <span class="relative grid size-6 shrink-0 place-items-center">
-            <%= check_box_tag :hide_scores, "1", false, class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
+            <%= check_box_tag :hide_scores, "1", options[:hide_scores], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute hidden size-4 peer-checked:block"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
           </span>
           Hide scores until the end
@@ -44,7 +46,7 @@
         <%# Deck levels (DESIGN v14, Components > Deck levels checkbox): the same row as Hide scores, directly under it. %>
         <label class="flex h-11 cursor-pointer items-center gap-3 px-1 font-medium">
           <span class="relative grid size-6 shrink-0 place-items-center">
-            <%= check_box_tag :deck_levels, "1", false, class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
+            <%= check_box_tag :deck_levels, "1", options[:deck_levels], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute hidden size-4 peer-checked:block"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
           </span>
           Show the deck as levels

@@ -1,13 +1,13 @@
 # 195: Remember a logged in player's last game creation settings
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: When you're logged in, Start a game comes set the way you last started one: Standard or First to 5, Hide scores and Show the deck as levels.
 
 ## Request
 
