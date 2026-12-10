@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 161: ready, no spec change, every height-step threshold in the play area fit helper read by name through `HeightSteps.step` and each link and QR rule asserted once, one Deferred, eight Decided lines. Next: triage 162.
 - 2026-12-10  triage 160: done, SPEC Steps 11 and 13 carry since-ticket notes for the 106 lockout and the enum's `ended?`, seven Decided lines. Next: triage 161.
 - 2026-12-10  triage 159: ready, no spec change, all five `let(:presets)` copies give way to the support helper, four Decided lines. Next: triage 160.
 - 2026-12-10  triage 158: ready, no spec change, one `players/_add_bot_buttons` partial both add-bot screens render, six Decided lines. Next: triage 159.
