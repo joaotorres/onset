@@ -72,4 +72,4 @@ Decided: Kind stays behavioural, because only the existing toggle and checkboxes
 
 Decided: the bot part of the request goes to a follow-up blocked by ticket 194, because 194's design gap has not settled whether the landing offers one bot or several, nor the parameter `POST /games` takes, so what to remember is not yet defined, and the three options need not wait for it. Instead of: blocking this whole ticket on 194.
 
-Deferred: Remember a logged in player's last bot choice on the Start a game screen, with the other last game options (Accounts, Last game options), once ticket 194 has added the bot choice there. Blocked by 194 and 195.
+Deferred: Remember a logged in player's last bot choice on the Start a game screen, with the other last game options (Accounts, Last game options), once ticket 194 has added the bot choice there. Blocked by 194 and 195. Filed as 196.
