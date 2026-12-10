@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 168: ready, specs only, four Decided lines. Next: build.
 - 2026-12-10  request 171: filed minor Deferred from 166, one request-spec join helper, held. Next: waits for spare allowance.
 - 2026-12-10  request 170: filed minor Deferred from 155, SPEC host-control and claim lines, held. Next: waits for spare allowance.
 - 2026-12-10  request 169: filed minor Deferred from 153, one pill-parts-whole check, held. Next: waits for spare allowance.
