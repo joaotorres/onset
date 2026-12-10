@@ -1,13 +1,13 @@
 # 143: Settings menu theme options get side space
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: low
 Feature: Themes
 Model:
 Effort:
-Changelog:
+Changelog: The settings menu's Theme and Card colors options now size to their labels, so "Match device" has room on each side.
 
 ## Request
 
@@ -63,5 +63,7 @@ Decided: no spec change, because SPEC `## 8. Settings menu` decides the menu's o
 Decided: the fix covers both segmented controls in the settings menu and not the landing's Game mode toggle, because the menu's two controls share the equal-columns flaw and DESIGN v17 changes both, while the toggle's two labels have room to spare in the actions card. Instead of: changing every segmented control in the app.
 
 Decided: the 320px narrowing needs no new class, because the built menu already carries `max-w-[calc(100vw-2rem)]`, which gives the 288px DESIGN v17 asks for; the build adds one only if a measurement shows overflow. Instead of: adding `max-width: 100%` beside the cap.
+
+Decided: the 320px and 375px checks emulate the viewport through CDP (Emulation.setDeviceMetricsOverride), because headless Chrome's window is never under 500px wide, so `resize` cannot reach 320. Instead of: the "resizable window" resize helper alone.
 
 Decided: Priority low and Feature Themes, because the request is polish on the settings menu, whose built tickets carry Themes. Instead of: normal priority, or a new Settings menu feature.

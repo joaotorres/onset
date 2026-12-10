@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 143: done, settings menu Theme and Card colors segments sized to their labels with 12px side padding, Verification passed. Next: review.
 - 2026-12-10  build 147: done, join page swatches named "Color N" or "Color N, taken by NAME" for screen readers, Verification passed. Next: review.
 - 2026-12-10  build 145: done, name and preferred colors page after a first login, preferred color picked on the join page, name line on stats, Verification passed. Next: review.
 - 2026-12-10  build 129: done, delete account confirm page, deletion in one transaction and the landing notice, Verification passed. Next: build 145.
