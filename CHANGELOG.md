@@ -2,6 +2,31 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-10, deploy-20261210-1007
+
+- You can delete your account and its stats from your stats page, after a confirm page, and the main screen then says it is done. (129)
+- The settings menu's Theme and Card colors options now size to their labels, so "Match device" has room on each side. (143)
+- Your stats page has a Back link to the main screen and the same width as the other screens. (144)
+- Logging in without a name now asks for one and up to 3 preferred colors, and joining a room then fills in your name and the first of your colors still free; change them from your stats page. (145)
+- Screen readers now announce the join page's colors as "Color 1" to "Color 8", and a taken one as "Color 3, taken by Alex". (147)
+- A game now always ends, even if a player joined it or logged in just as their account was being deleted. (148)
+- Log in, or Your stats and Log out once you are logged in, now sit at the top of the landing, join, How to play, stats, name and colors and delete account pages, beside the settings button. (165)
+- Behind the scenes: the remove control's fit, look and focus move have specs. (153)
+- Behind the scenes: the host's room set-up in the system specs has one home. (154)
+- Behind the scenes: the glossary defines the remove control and says the host's own player screen shows it. (155)
+- Behind the scenes: the rate limit, join page, game result and redraw spec helpers each live in one shared place. (156)
+- Behind the scenes: one method decides which player screen shows the bot controls. (157)
+- Behind the scenes: the add-bot buttons on the big screen and the host's player screen come from one shared partial. (158)
+- Behind the scenes: the specs read the one shared presets helper instead of five copies of it. (159)
+- Behind the scenes: SPEC's implementation plan notes that a wrong Set's lockout is 3 s when it cost a point since ticket 106, and says what the code has in place of `Game#ended?`'s end check. (160)
+- Behind the scenes: the big screen fit specs read the height steps from the stylesheet and check the join link and QR rules in one place. (161)
+- Behind the scenes: a bot's timer is raised in one place, which the game and the bot's own move both use. (162)
+- Behind the scenes: the login and display cookie specs read Set-Cookie attributes and expiry from one shared helper. (163)
+- Behind the scenes: the design system's notes on the display cookies, the settings menu, the selected card, the big screen grid and the themed pages match SPEC again. (164)
+- Behind the scenes: the system specs' guest join flow lives in one helper. (166)
+- Behind the scenes: the inside-the-play-area and no-page-overflow spec checks each live in one script. (167)
+- Behind the scenes: the remove-bot specs now fail when the remove control or the disabled-button focus guard is broken. (168)
+
 ## 2026-12-09, deploy-20261209-1805
 
 - You can log in to Onset with a code sent to your email, from the main screen, and log out again. (130)

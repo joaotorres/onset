@@ -1,6 +1,6 @@
 # 148: A room can always end after a player's account is deleted
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

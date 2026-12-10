@@ -1,6 +1,6 @@
 # 168: Remove-bot specs that can fail
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

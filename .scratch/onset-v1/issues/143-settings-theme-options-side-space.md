@@ -1,6 +1,6 @@
 # 143: Settings menu theme options get side space
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: low

@@ -1,6 +1,6 @@
 # 164: Design system's settings cookie lines match SPEC
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

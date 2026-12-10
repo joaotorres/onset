@@ -1,6 +1,6 @@
 # 165: Log in / Log out at the top, next to the settings button
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

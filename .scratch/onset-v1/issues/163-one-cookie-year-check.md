@@ -1,6 +1,6 @@
 # 163: One year-ahead cookie check in the system specs
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

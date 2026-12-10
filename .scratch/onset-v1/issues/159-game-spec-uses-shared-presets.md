@@ -1,6 +1,6 @@
 # 159: Game spec uses the shared presets helper
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

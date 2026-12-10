@@ -1,6 +1,6 @@
 # 153: Specs for ticket 48's uncovered remove-bot criteria
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 154
 Priority: low

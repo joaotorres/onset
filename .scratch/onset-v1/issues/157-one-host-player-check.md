@@ -1,6 +1,6 @@
 # 157: One host-player check in the views
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

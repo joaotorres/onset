@@ -1,6 +1,6 @@
 # 145: Account name and preferred colors
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 144
 Priority: normal

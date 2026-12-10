@@ -1,6 +1,6 @@
 # 147: Name the join page's color swatches for screen readers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

@@ -1,6 +1,6 @@
 # 161: Play area fit helper reads the height steps from one place
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

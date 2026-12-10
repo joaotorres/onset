@@ -1,6 +1,6 @@
 # 166: One home for the system specs' guest join flow
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 154
 Priority: low

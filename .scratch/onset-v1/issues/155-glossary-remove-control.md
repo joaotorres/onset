@@ -1,6 +1,6 @@
 # 155: Glossary entry for remove control
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

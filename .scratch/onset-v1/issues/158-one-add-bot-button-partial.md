@@ -1,6 +1,6 @@
 # 158: One add-bot button partial
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

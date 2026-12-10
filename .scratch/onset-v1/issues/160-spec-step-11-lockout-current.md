@@ -1,6 +1,6 @@
 # 160: SPEC Step 11's lockout lines match the build
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

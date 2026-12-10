@@ -1,6 +1,6 @@
 # 144: Your stats page: a way back and the same width as the other screens
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

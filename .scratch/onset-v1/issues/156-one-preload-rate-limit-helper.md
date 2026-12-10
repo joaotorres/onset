@@ -1,6 +1,6 @@
 # 156: One preload helper for the rate limit specs
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

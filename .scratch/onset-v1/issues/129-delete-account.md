@@ -1,6 +1,6 @@
 # 129: Delete your account and its stats
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 134, 144
 Priority: normal

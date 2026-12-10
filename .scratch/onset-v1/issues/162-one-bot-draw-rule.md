@@ -1,6 +1,6 @@
 # 162: One home for the bot's draw
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low
