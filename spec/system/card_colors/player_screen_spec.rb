@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # SPEC §10 Palette on the player screen: the board, the portrait tray and the
-# found-set banner paint in the palette in force, with the marks under Color-blind.
+# paint in the palette in force, with the marks under Color-blind.
 RSpec.describe "Card colors on the player screen", type: :system do
   include_context "player screen"
   include_context "card colors"
@@ -16,20 +16,11 @@ RSpec.describe "Card colors on the player screen", type: :system do
     expect(page).to have_css("[data-tray] [data-slot-card-id] svg", count: 3)
   end
 
-  def show_banner
-    play_state("found-set banner")
-    visit game_controller_path(game.code)
-    expect(page).to have_css("[data-found-banner] svg", count: 3)
-  end
-
-  it "paints Classic with no cookie: board, tray and found-set banner, no marks" do
+  it "paints Classic with no cookie: board and tray, no marks" do
     visit game_controller_path(game.code)
     expect_cards("[data-board]", classic, marks: false)
     fill_tray
     expect_cards("[data-tray]", classic, marks: false)
-    game.release_claim!
-    show_banner
-    expect_cards("[data-found-banner]", classic, marks: false)
   end
 
   it "paints Color-blind with the marks under card_colors=colorblind, the same in both themes" do
@@ -42,8 +33,5 @@ RSpec.describe "Card colors on the player screen", type: :system do
     expect_cards("[data-board]", colorblind, marks: true)
     fill_tray
     expect_cards("[data-tray]", colorblind, marks: true)
-    game.release_claim!
-    show_banner
-    expect_cards("[data-found-banner]", colorblind, marks: true)
   end
 end

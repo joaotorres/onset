@@ -23,8 +23,9 @@ RSpec.describe "Light player screen panels", type: :system do
 
     play_state!("found-set banner")
     visit game_controller_path(game.code)
-    expect(page).to have_css("[data-found-banner]")
-    expect(style("[data-found-banner]", "background-color")).to eq(color("green-50"))
+    expect(page).to have_css("[data-found-panel]")
+    expect(style("[data-found-panel]", "background-color")).to eq(color("green-50"))
+    expect(style("[data-found-panel]", "border-top-color")).to eq(color("green-600"))
 
     waiting!
     visit game_controller_path(game.code)

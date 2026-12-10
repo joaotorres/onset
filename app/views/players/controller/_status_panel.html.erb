@@ -47,6 +47,23 @@
       </p>
       <p class="shrink-0 text-gray-300 landscape:max-lg:text-[13px] light:text-gray-700"><%= mine ? "say there's a Set" : "says there's a Set" %></p>
     </div>
+  <% when :found %>
+    <%# The Set found panel (DESIGN v19): in the slot while the found Set shows, nothing over the board. Holds 4s, fades over the last 1s. %>
+    <% finder = game.flash_claim.player %>
+    <% mine = finder == player %>
+    <div data-found-panel role="status" class="<%= panel %> found-set-flash items-center gap-2.5 border-2 border-green-500 bg-green-950 px-3 light:border-green-600 light:bg-green-50 landscape:max-lg:flex-col landscape:max-lg:justify-center landscape:max-lg:gap-1 landscape:max-lg:px-2 landscape:max-lg:text-center lg:px-4">
+      <p class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 landscape:max-lg:flex-none landscape:max-lg:justify-center">
+        <span class="inline-flex min-w-0 max-w-full items-center gap-2 landscape:max-lg:gap-[7px]">
+          <span class="size-3 shrink-0 rounded-full landscape:max-lg:size-2.5" style="background-color: <%= finder.color %>;"></span>
+          <span class="min-w-0 truncate text-[17px] font-bold"><%= mine ? "You" : finder.name %></span>
+          <% if finder.bot? %><%= render "players/bot_mark", inline: true, size: "size-4" %><% end %>
+        </span>
+        <span class="shrink-0 text-gray-300 landscape:max-lg:text-[13px] light:text-gray-700">found a Set</span>
+      </p>
+      <% if game.scores_visible? %>
+        <p class="shrink-0 font-display text-[28px] font-extrabold leading-none text-green-400 light:text-green-700 landscape:max-lg:text-[26px] lg:text-[32px]">+1</p>
+      <% end %>
+    </div>
   <% when :locked %>
     <% lockout_claim = player.lockout_claim %>
     <p role="status" class="<%= panel %> animate-shake items-center justify-center border-2 border-red-600 bg-red-950 px-2 text-center font-display text-[28px] font-extrabold leading-tight text-red-200 landscape:max-lg:text-[21px] light:bg-red-50 light:text-red-700"><%= (lockout_claim&.expired?) ? "Time's up!" : "Wrong!" %><%= " −1" if lockout_claim&.penalized? && game.scores_visible? %></p>

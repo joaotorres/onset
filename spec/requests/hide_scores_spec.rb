@@ -72,11 +72,13 @@ RSpec.describe "Hide scores", type: :request do
       expect(panel.text.strip).to eq("Wrong!")
     end
 
-    it "has no +1 in the found-set banner" do
-      claim = game.claims.create!(player: bob, started_at: Time.current, result: :correct, card_ids: game.board.first(3))
-      html = ApplicationController.render(partial: "players/controller/found_banner", locals: {claim: claim, game: game})
-      expect(html).to include("found a Set")
-      expect(html).not_to include("+1")
+    it "has no +1 in the Set found panel, nor in the page" do
+      game.start!
+      claim = game.claims.create!(player: bob, started_at: Time.current, result: :correct, card_ids: game.board.first(3), resolved_at: Time.current)
+      game.update!(flash_claim_id: claim.id)
+      get game_controller_path(game.code)
+      expect(doc.at_css("[data-found-panel]").text.squish).to eq("Bob found a Set")
+      expect(response.body).not_to include("+1")
     end
   end
 

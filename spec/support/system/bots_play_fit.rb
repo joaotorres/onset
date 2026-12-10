@@ -27,7 +27,7 @@ RSpec.shared_examples "bots in play fit" do |width, height|
 
     BotSubmitJob.perform_now(game.reload.current_claim)
     visit game_controller_path(game.code)
-    expect(page).to have_css("[data-found-banner] svg[aria-label=bot]")
+    expect(page).to have_css("[data-found-panel] svg[aria-label=bot]")
     expect(overflow).to eq([0, 0, 0])
 
     hard_bot.update_column(:score, 9)

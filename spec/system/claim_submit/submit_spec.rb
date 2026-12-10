@@ -32,7 +32,7 @@ RSpec.describe "Submitting a claim", type: :system do
       expect(sent.count { |r| r["url"].end_with?("/submit") }).to eq(1)
 
       release!
-      expect(page).to have_css("[data-found-banner]")
+      expect(page).to have_css("[data-found-panel]")
       expect(page).to have_no_css("[data-controller='card-selection']")
       expect(page).to have_button("SET!", disabled: true)
       expect(claim.reload).to be_correct

@@ -159,6 +159,12 @@ RSpec.describe "Games" do
           expect(flash(:expired, [])).not_to include("not 3")
         end
 
+        it "carries no cards in the Correct panel, with the finder and +1" do
+          text = flash(:correct, game.board.first(3))
+          expect(text).to include("Alice found a Set", "+1")
+          expect(Nokogiri::HTML(response.body).css("#announcement svg, #announcement .card-edge")).to be_empty
+        end
+
         it "carries no cards in the Wrong and Time's up panels" do
           [[:wrong, [0, 1, 2]], [:expired, [0, 1]]].each do |result, ids|
             flash(result, ids)

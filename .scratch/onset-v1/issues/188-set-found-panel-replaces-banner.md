@@ -1,13 +1,13 @@
 # 188: The Set found panel replaces the found-set banner; the Correct band loses its cards
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 187
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: A found Set no longer covers the board: a green "found a Set" panel replaces the banner above SET!, and the big screen's panel drops its cards.
 
 ## Request
 

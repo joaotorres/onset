@@ -6,17 +6,9 @@
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
 <div id="announcement" data-version="<%= stream_version(game) %>" class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
   <% if flash_claim %>
-    <%# The Wrong and Time's up panels carry no cards: the board shows them, bordered red (SPEC §8, Announcement band). %>
-    <% flash_cards = flash_claim.correct? ? (flash_claim.card_ids&.map { |cid| Card.new(cid) } || []) : [] %>
+    <%# No panel carries cards: the board shows them, bordered green or red (SPEC §8, Announcement band). %>
     <% picked = flash_claim.card_ids&.size || 0 %>
     <div class="h-full flex items-center gap-8 rounded-3xl px-8 ring-2 ring-inset <%= flash_claim.correct? ? "bg-green-500/10 ring-green-500 found-set-flash light:bg-green-50 light:ring-green-600" : "bg-red-500/10 ring-red-500 light:bg-red-50 light:ring-red-600" %>">
-      <% if flash_cards.any? %>
-        <div class="flex shrink-0 gap-3">
-          <% flash_cards.each do |card| %>
-            <div class="card-edge h-28 aspect-[5/7]"><%= render "cards/card", card: card %></div>
-          <% end %>
-        </div>
-      <% end %>
       <% if flash_claim.correct? %>
         <p class="font-display text-6xl font-bold"><span class="text-green-400 light:text-green-700"><%= flash_claim.player.name %></span><% if flash_claim.player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-green-400 light:text-green-700" %><% end %> found a Set</p>
         <% if game.scores_visible? %>

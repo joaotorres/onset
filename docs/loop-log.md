@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 188: done, the green Set found panel takes the status slot on every player screen (no banner over the board, "You found a Set" for the finder, no +1 in Hide scores) and the big screen's Correct panel drops its cards. Next: review.
 - 2026-12-10  build 187: done, a correct Set counts at once and stays on a frozen board bordered green for 5s (Game#found_set_showing?, refusing SET! and No Set), then ClearClaimFlashJob deals and may end the room; bots draw at the deal; player screens show SET! and No Set disabled; bin/test-all (1717 examples) and standardrb pass. Next: build 188.
 - 2026-12-10  build 186: done, the claim border (yellow picks on every screen, red 5s after a wrong claim or a time's up, via Game#claim_border and Game::RESULT_TIME) replaces the pick ring and the blue selected ring; band panels lose their cards, Time's up names the picks; bin/test-all (1700 examples) and standardrb pass. Next: build 187.
 - 2026-12-10  triage 185: split into 186 (claim border yellow and red), 187 (found Set held on a frozen board, Model fable) and 188 (Set found panel), all ready-for-agent; Time's up sub line names the picks, phone Locked out boards retired; three Decided lines. Next: build 186.

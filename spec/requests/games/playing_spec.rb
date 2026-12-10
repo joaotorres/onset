@@ -173,18 +173,40 @@ RSpec.describe "Games" do
       end
     end
 
-    it "shows the found-set banner with the finder and +1" do
-      claim = game.claims.create!(player: bob, result: :correct, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
+    def found_by(player)
+      claim = game.claims.create!(player: player, result: :correct, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
       game.update!(flash_claim_id: claim.id)
-      banner = status.at_css("[data-found-banner]")
-      expect(banner.text.squish).to include("Bob found a Set", "+1")
-      expect(banner["class"]).to include("found-set-flash", "pointer-events-none", "bg-green-950", "border-green-500")
     end
 
-    it "shows no banner for another player's wrong claim" do
+    it "shows the Set found panel in the status slot with the finder and +1, covering nothing" do
+      found_by(bob)
+      s = status
+      panel = s.at_css("[data-status-slot] [data-found-panel]")
+      expect(panel.text.squish).to eq("Bob found a Set +1")
+      expect(panel["role"]).to eq("status")
+      expect(panel["class"]).to include("found-set-flash", "bg-green-950", "border-green-500", "light:bg-green-50", "light:border-green-600")
+      expect(s.at_css("[data-found-banner]")).to be_nil
+      expect(s.css("[data-found-panel] svg")).to be_empty
+      expect(s.css(".absolute.inset-x-0")).to be_empty
+    end
+
+    it "reads You found a Set on the finder's own screen" do
+      found_by(alice)
+      expect(status.at_css("[data-found-panel]").text.squish).to eq("You found a Set +1")
+    end
+
+    it "shows the panel to a locked-out viewer with SET!'s lockout countdown running" do
+      found_by(bob)
+      alice.update!(locked_until: 10.seconds.from_now)
+      s = status
+      expect(s.at_css("[data-found-panel]").text.squish).to include("Bob found a Set")
+      expect(s.at_css("[data-set-slot] [data-countdown-target=display]")).to be_present
+    end
+
+    it "shows no panel for another player's wrong claim" do
       claim = game.claims.create!(player: bob, result: :wrong, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
       game.update!(flash_claim_id: claim.id)
-      expect(status.at_css("[data-found-banner]")).to be_nil
+      expect(status.at_css("[data-found-panel]")).to be_nil
     end
   end
 end

@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # SPEC §10 Palette on the big screen: the board and the announcement band's
-# found Set paint in the palette in force, the same in both themes.
+# paints in the palette in force, the same in both themes.
 RSpec.describe "Card colors on the big screen", type: :system do
   include_context "big screen theme"
   include_context "card colors"
@@ -18,16 +18,13 @@ RSpec.describe "Card colors on the big screen", type: :system do
   it "paints Classic with no cookie and Color-blind with its marks under the cookie, in both themes" do
     visit_big_screen
     expect_cards("#board", classic, marks: false)
-    expect_cards("#announcement", classic, marks: false)
 
     colorblind!
     visit_big_screen
     expect_cards("#board", colorblind, marks: true)
-    expect_cards("#announcement", colorblind, marks: true)
 
     light!
     visit_big_screen
     expect_cards("#board", colorblind, marks: true)
-    expect_cards("#announcement", colorblind, marks: true)
   end
 end

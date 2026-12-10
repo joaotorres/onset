@@ -152,7 +152,7 @@ RSpec.describe "Bots" do
       expect(capture_turbo_stream_broadcasts("player:#{bot.id}") { game.broadcast_game_state }).to be_empty
       person = statuses(alice) { game.broadcast_game_state }
       expect(person.size).to eq(1)
-      expect(person.first.at_css("[data-found-banner]")).to be_present
+      expect(person.first.at_css("[data-found-panel]")).to be_present
     end
 
     it "sends nothing to a bot's stream on its own update, and a person's still gets one" do

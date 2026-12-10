@@ -118,6 +118,29 @@ RSpec.shared_context "player screen with 3 players and 12 cards" do |width, heig
   end
 end
 
+# The Set found panel fills its status slot, clear of the board and of SET! (SPEC §8, state 7).
+RSpec.shared_examples "shows the Set found panel in its slot" do
+  it "fits the status slot, with nothing over the board" do
+    play_state("found-set banner")
+    visit game_controller_path(game.code)
+    expect(page).to have_css("[data-status-slot] [data-found-panel]")
+    panel = rect("[data-found-panel]")
+    slot = rect("[data-status-slot]")
+    board = rect("[data-board]")
+    set_slot = rect("[data-set-slot]")
+    expect(panel["left"]).to be_within(1).of(slot["left"])
+    expect(panel["right"]).to be_within(1).of(slot["right"])
+    expect(panel["top"]).to be_within(1).of(slot["top"])
+    expect(panel["bottom"]).to be_within(1).of(slot["bottom"])
+    [board, set_slot].each do |other|
+      overlaps = panel["left"] < other["right"] && panel["right"] > other["left"] && panel["top"] < other["bottom"] && panel["bottom"] > other["top"]
+      expect(overlaps).to be(false)
+    end
+    expect(page).to have_no_css("[data-found-banner]")
+    expect(overflow).to eq([0, 0, 0])
+  end
+end
+
 RSpec.shared_examples "fits the portrait screen" do |*names|
   names.each do |name|
     it "keeps no page scroll at 375x667 while #{name}" do
