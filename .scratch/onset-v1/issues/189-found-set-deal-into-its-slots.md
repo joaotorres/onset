@@ -1,6 +1,6 @@
 # 189: Deal a found Set's replacements into its own slots
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

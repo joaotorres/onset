@@ -2,6 +2,13 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-10, deploy-20261210-1338
+
+- A claim's picks now wear a yellow border on every screen, and turn red for 5 seconds after a wrong claim or a time's up; the Wrong and Time's up panels no longer show cards, and Time's up says how many cards were picked. (186)
+- After a correct Set the point counts at once and the three cards stay on the board, bordered green, for 5 seconds while nobody can call SET! or No Set; then they go and the board is dealt back up to 12. (187)
+- The found-set banner no longer covers the board: a green "found a Set" panel shows above SET! instead, and the big screen's "found a Set" panel no longer shows the cards. (188)
+- After a Set is found, the new cards land in that Set's own spots, so the rest of the board stays put. (189)
+
 ## 2026-12-10, deploy-20261210-1007
 
 - You can delete your account and its stats from your stats page, after a confirm page, and the main screen then says it is done. (129)

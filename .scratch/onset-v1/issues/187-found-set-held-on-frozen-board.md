@@ -1,6 +1,6 @@
 # 187: A found Set stays on a frozen board for 5 seconds, bordered green, then the deal
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 186
 Priority: normal

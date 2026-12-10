@@ -1,6 +1,6 @@
 # 186: The claim border: yellow picks on every screen, red on a wrong claim or a time's up
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

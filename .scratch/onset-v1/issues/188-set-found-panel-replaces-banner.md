@@ -1,6 +1,6 @@
 # 188: The Set found panel replaces the found-set banner; the Correct band loses its cards
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 187
 Priority: normal
