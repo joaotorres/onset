@@ -1,10 +1,10 @@
 # 165: Log in / Log out at the top, next to the settings button
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Accounts
 Model:
 Effort:
 Changelog:
@@ -14,6 +14,61 @@ Changelog:
 Move the log in / log out link to the top of the page, next to the settings button, as most websites do.
 
 Today the landing shows it in the account line under the actions card ("Log in to keep your stats" for a guest; "Logged in as EMAIL", Your stats and Log out when logged in), and the stats page has Log out at its foot.
+
+## Spec references
+
+- SPEC, Accounts, Where an account shows (the account links, the join page's line, the game screens, Log out)
+- SPEC, §8 Landing (`/`) (the account links bullet), §8 Settings menu (Opening it), §8 Join page (the closing paragraph)
+- SPEC, Accounts, Stats (the page, Back, Log out at the top, Delete account at the foot), Accounts, Deleting an account (After), Accounts, Screens (the return address)
+- GLOSSARY, Account links
+- DESIGN v18 (the design pass for this ticket): Components > Account links, Content page nav row, Form page shell, Log out button, Account line, Delete account link, Settings button, Landing notice; Shared: Rules added in v18; Screens > Settings button placement, Landing, Join page, Name and colors, Delete account, Stats, How to play; Open questions. Boards `top-landing-p-light`, `top-landing-d-dark`, `top-join-p-dark`, `top-htp-p-light`, `top-stats-p-dark`, `top-name-p-light` win over the older boards for the top rows
+
+## Scope
+
+Touches the views and partials of the landing, the join page, How to play, stats, the name and colors page and the delete account page, a new account links partial rendered by each, the landing's and the stats page's old controls, and the specs that name them. Must not touch the game screens, the login steps, the login link page, the login, logout and return address logic (`ReturnAddress`, `logins#destroy`), the settings menu's partial or behaviour, or the join page's account line under Join.
+
+- One account links partial, rendered by the six pages and nowhere else. Guest: **Log in**, a link to `/login` whose `return_to` is the page's own GET address: `/` on the landing, the join page's address `/games/:code/players/join` (also when the join page is drawn by a refused join, a POST, so never the request path), and on How to play `/how-to-play` with `?game=CODE` when the visit has a valid room code, otherwise no query. Logged in: **Your stats** (a link to `/stats`) then **Log out** (a button posting to `/logout`), no email. On stats, **Log out** alone
+- Placement as DESIGN gives it: on the landing and the join page absolutely placed in the settings button's row (landing phone `top: 20px; right: 72px`, desktop `top: 28px; right: 88px`; join page `top: 16px; right: 72px`), on How to play, stats, the name and colors page and the delete account page inside the nav row's right cluster before the settings button, 12px between every item. 14px, weight 600, link role, 44px tall, focus outline radius 8. The settings button keeps its size, look and place on every page; its menu opens over the links
+- Retire the landing's account line (`#account_line`, both rows), its partial and the Log out at the foot of stats. The join page's account line (`#join_account_line`) stays as it is. Delete account stays the stats foot's one control, 32px under the stats block or the empty panel, left-aligned
+- The join page's top padding goes from 40px to 68px so "Joining room" and the code clear the 44px row (DESIGN, Screens > Join page)
+- The form pages' wordmark steps from 28px to 24px below 360px wide. How to play's wordmark is left out below 360px wide, with a room or without, the links staying beside the settings button; from 360px the row holds ← Back, the wordmark, the links and the button. The landing phone logged in below 375px wide moves the wordmark column down 44px and the links take their own row there (DESIGN, Screens > Landing). Nothing else shrinks, wraps or hides
+- The widths in DESIGN's fit arithmetic are estimates: measure them in the build and check the 12px clear on the landing at 375, the 15px free on How to play at 360 and the free space on the form pages at 320, as DESIGN's Open questions asks. The How to play wordmark's tracking (spec -0.04em, built -0.025em) is settled in the build: keep the built one, since the 0.3px a letter does not change the fit
+- The Delete account notice and the landing notice stay where DESIGN puts them; the notice on desktop must clear the 72px top row (the build checks the card's top, DESIGN's Open questions)
+- Update the specs that name the old places: the request specs that read `#account_line` or "Logged in as" on the landing (`sessions_spec`, `stats_spec`, `login_codes_spec`, `name_and_colors_spec`, `account_deletion_spec`), the system specs that click "Log in to keep your stats", `Log out` or read "Logged in as" (`login_spec`, `login_layout_spec`, `account_deletion_spec`, `name_and_colors/leaving_spec`), and the `log_in_as` helper in `spec/support/login_steps.rb`, which waits for "Logged in as" and must wait for the account links instead
+- Telemetry: no new event. `logged_out` and the login events fire as before from their server actions; the links are plain navigation, as the account line's were. §17 stays as it is
+
+## Acceptance criteria
+
+- A guest sees **Log in** at the top, beside the settings button, on the landing, the join page and How to play, and no "Log in to keep your stats" anywhere
+- Its `href` is `/login?return_to=` the page's own GET address: `/` on the landing; `/games/CODE/players/join` on the join page, including after a refused join; `/how-to-play` on How to play without a room and `/how-to-play?game=CODE` with a valid room code
+- A logged-in browser sees **Your stats** and **Log out** at the top, beside the settings button, on the landing, the join page, How to play, the name and colors page and the delete account page, and **Log out** alone on stats; the email shows on none of them but stats' own page body and the join page's line under Join
+- **Log out** is a form posting to `/logout` with one place per page. The landing has no `#account_line` and the stats page has no Log out at its foot; its foot holds **Delete account** alone
+- The join page keeps `#join_account_line` unchanged beside the top links
+- The login steps, the login link page, the big screen and the player screen render no account links
+- The links, the settings button and the wordmark do not overlap, in a test at 375 wide (landing logged in and guest, join page, How to play, stats, name and colors, delete account), at 360 and 320 wide (How to play, stats, the form pages, the landing), and at 1280
+- At 359px wide or less How to play's wordmark is not shown and the links and the settings button are; at 360px and wider it is shown. The form pages' wordmark is 24px below 360px and 28px from it
+- The phone landing is 660px of 667px, guest and logged in alike, at 375×667 (below 375px wide, logged in, the wordmark column starts 44px lower)
+- Each link and the settings button has a 44px tall target, 12px apart; keyboard focus shows the focus outline on every link; Tab order runs links before the settings button where they share a row
+- Logging in through the top **Log in** brings the browser back to the page it was pressed on (a request spec per page; one system spec through How to play with a room)
+- Logging out from any page lands on `/` as before, with the `logged_out` event
+- `bin/test-all && bundle exec standardrb` passes
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Tests to write first: request specs for the six pages (the links, their hrefs, the guest and logged-in forms, none on the login steps, the login link page, the big screen, the player screen, no `#account_line`, no Log out at the foot of stats); a request spec that a refused join (POST) still carries the join address; system specs for the fit at 320, 360, 375 and 1280 (no overlap, 44px targets, 12px gaps, the landing's 660px, How to play's wordmark hidden below 360px); the existing specs updated as Scope lists.
+
+## Out of scope
+
+- Showing the email at the top, or any menu or avatar
+- Putting the account links on the login steps, the login link page or the game screens
+- Dropping the join page's account line, or changing its words
+- Changing the stats page's Back, which goes to `/`
+- Redrawing the older boards, or any design token
+- A new telemetry event for the links
+- Changing the return address check, login, logout, session or cookie behaviour
+- The landing notice's phone gap (ticket 149)
 
 ## Comments
 
@@ -80,3 +135,15 @@ Decided: the guest How to play row is written as 216px of 335px, about 119px fre
 Decided: the guest landing with the notice after deleting is written as a page of 786px on the phone (content 726px of 667px, 59px over), derived, because the notice adds 66px to the 660px content and the account line that made it 850px is gone; the return left the figure out. Ticket 149 (the notice's 20px or 24px phone gap) may still change it. Instead of: leaving v17's 850px.
 
 Decided: the How to play wordmark's tracking (spec and boards -0.04em, the built page `tracking-tight`, -0.025em) is a build-checks line in Open questions, because the 0.3px a letter does not change the fit. Instead of: a ticket of its own or a rule.
+
+Decided: How to play's wordmark is left out below 360px wide, with a room or without, and the account links stay beside the settings button, because only phones narrower than 360px lose it, the browser's Back and the game screen's own way out remain, and the request asked for the links beside the settings button; SPEC, Accounts, Where an account shows says so. Instead of: wrapping the links to a second 44px row below 360px, or dropping the wordmark only in a room.
+
+Decided: the top Log in's return address is the page's own GET address, so a join page redrawn by a refused join (a POST) returns to the join page and not to the POST's path, and How to play carries `?game=CODE` only with a valid room code, because the POST's path has no page to return to. Instead of: the request path as it stands.
+
+Decided: no new `jtTrack` event for the links, because Log in and Log out already send `login_code_requested`, `logged_in` and `logged_out` from their server actions, and the account line's links sent none for the plain navigation. Instead of: an event per link tap.
+
+Decided: priority normal and `Security:` empty, because the ticket moves existing controls and builds the return address through the existing check, with no change to who can log in or see what. Instead of: `Security: yes`.
+
+Decided: the open question on How to play's narrow row is marked answered in DESIGN's Open questions in this commit, as earlier triages did, because the answer lives in SPEC. Instead of: leaving it open for the build.
+
+Triage 165: ready. Gate 2 holds: DESIGN v18 (design-entry 165, commit after the ticket was filed) covers the request, and its one Design question is settled above. Gate 5: no open ticket's request conflicts; ticket 149 (held) may still change the landing notice's phone gap, which this ticket leaves as DESIGN draws it.
