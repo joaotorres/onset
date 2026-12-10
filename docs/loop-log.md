@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 183: filed minor Deferred from 168, bin/test-all stops on a failed build, held. Next: waits for spare allowance.
 - 2026-12-10  request 182: filed minor Deferred from 166, one start_with helper, held. Next: waits for spare allowance.
 - 2026-12-10  request 181: filed minor Deferred from 163, SetCookie cookie_pair helper, held. Next: waits for spare allowance.
 - 2026-12-10  request 180: filed minor Deferred from 158, add-bot buttons partial takes full:, held. Next: waits for spare allowance.
