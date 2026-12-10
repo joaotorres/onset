@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-brief 199: brief 20261210-199 against v20, three host Waiting boards for a bot's name beside its level control, one Decided line. Next: draw.
 - 2026-12-10  request 199: filed Deferred from 194, bot name room on the host roster, needs-triage. Next: triage.
 - 2026-12-10  triage 194: split into 197 (landing A bot choice) and 198 (level control, Security yes), design question settled as drawn with a Deferred for the bot name's room, 196 now blocked by 195 and 197, seven Decided lines. Next: file the Deferred, then build.
 - 2026-12-10  triage 193: ready, straight-in join on the join page's GET and the settings menu's Name and colors link briefed, SPEC §17 game_created row updated, six Decided lines, Security yes, Model fable. Next: triage 194.
