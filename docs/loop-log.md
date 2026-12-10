@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 159: ready, no spec change, all five `let(:presets)` copies give way to the support helper, four Decided lines. Next: triage 160.
 - 2026-12-10  triage 158: ready, no spec change, one `players/_add_bot_buttons` partial both add-bot screens render, six Decided lines. Next: triage 159.
 - 2026-12-10  triage 157: ready, `Player#host?` becomes `shows_bot_controls?` in the spec's methods list and both views call it, six Decided lines. Next: triage 158.
 - 2026-12-10  triage 156: ready, specs only, one home each for preload, join_page, the game result helper and redraw!, six Decided lines. Next: triage 157.
