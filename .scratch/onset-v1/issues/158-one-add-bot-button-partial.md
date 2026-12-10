@@ -59,4 +59,4 @@ Decided: Priority low, because nothing is broken for a user. Instead of: normal.
 
 Decided: Feature AI opponent, ticket 70's, which this is deferred from. Instead of: a new feature name.
 
-Deferred (minor): The add-bot buttons partial (`app/views/players/_add_bot_buttons.html.erb`) takes `full:` from its callers (`app/views/games/_add_bot.html.erb`, `app/views/players/controller/_add_bot.html.erb`) instead of calling `game.full?` a second time per render, so the "Room full" note and the disabled buttons always come from one read; drop the `min-w-0 flex-1` the player-screen caller passes in `box:`, which the partial already puts on the form.
+Deferred (minor): The add-bot buttons partial (`app/views/players/_add_bot_buttons.html.erb`) takes `full:` from its callers (`app/views/games/_add_bot.html.erb`, `app/views/players/controller/_add_bot.html.erb`) instead of calling `game.full?` a second time per render, so the "Room full" note and the disabled buttons always come from one read; drop the `min-w-0 flex-1` the player-screen caller passes in `box:`, which the partial already puts on the form. Filed as 180.
