@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 156: ready, specs only, one home each for preload, join_page, the game result helper and redraw!, six Decided lines. Next: triage 157.
 - 2026-12-10  triage 155: done in triage, records only, glossary gains Remove control and Host names the remove controls, seven Decided lines. Next: triage 156.
 - 2026-12-10  triage 154: ready, specs only, one home each for the host-joins and big-screen room set-up across every copy, guest join deferred, seven Decided lines. Next: triage 155.
 - 2026-12-10  triage 153: ready, specs only for 48's uncovered remove-control criteria plus the host screen's add-bot focus, blocked by 154, eight Decided lines. Next: triage 154.
