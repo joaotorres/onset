@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 196: ready, blocked by 194 and 195, SPEC Accounts Last game options keeps the landing's bot choice, six Decided lines. Next: build after 194 and 195.
 - 2026-12-10  triage 194: gap settled with the owner's answer 2, SPEC AI opponent Adding a bot from the landing and Changing a bot's level, ten Decided lines, needs-triage. Next: design pass.
 - 2026-12-10  triage 193: gap settled with the owner's answers 2, 4, 8, SPEC Accounts Joining straight in and a settings menu Name and colors link, ten Decided lines, needs-triage. Next: design pass.
 - 2026-12-10  request 196: filed Deferred from 195, remember the last bot choice, needs-triage. Next: triage.
