@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  request 175: filed minor Deferred from 153, remove-bot focus example names, held. Next: waits for spare allowance.
 - 2026-12-10  request 174: filed minor Deferred from 153, tidy the waiting remove-controls fit spec, held. Next: waits for spare allowance.
 - 2026-12-10  request 173: filed minor Deferred from 148, SPEC names claim_for and write_for, held. Next: waits for spare allowance.
 - 2026-12-10  request 172: filed minor Deferred from 148, one live-User check, held. Next: waits for spare allowance.
