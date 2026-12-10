@@ -31,7 +31,7 @@ The links at the top of a page, beside the settings button: Log in for a guest, 
 _Avoid_: Account line (the join page's line under Join), user menu
 
 **Preferred colors**:
-Up to three player colors an account holds, in order. On the join page the first one still free in the room comes selected, then the next. Set on the name and colors page, never by a join.
+Up to three player colors an account holds, in order. On the join page the first one still free in the room comes selected, then the next; with a name and at least one of them saved, opening a join page joins with that color straight away. Set on the name and colors page, never by a join.
 _Avoid_: Favourite colors, default color
 
 **Login code**:
@@ -51,7 +51,7 @@ A game option, chosen with the game's mode when a room is created, that shows ho
 _Avoid_: Hidden deck, deck mode (a room's mode is Standard or First to 5; Deck levels is a separate option)
 
 **Settings menu**:
-The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player.
+The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player. For a logged-in browser it also links to the account's name and colors page, on the pages that carry the account links; that link stores nothing itself.
 _Avoid_: Preferences, options page
 
 **Theme**:

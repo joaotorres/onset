@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  triage 193: gap settled with the owner's answers 2, 4, 8, SPEC Accounts Joining straight in and a settings menu Name and colors link, ten Decided lines, needs-triage. Next: design pass.
 - 2026-12-10  request 196: filed Deferred from 195, remember the last bot choice, needs-triage. Next: triage.
 - 2026-12-10  triage 195: ready, SPEC Accounts Last game options, users.last_game_options json, bot part deferred behind 194, seven Decided lines. Next: build.
 - 2026-12-10  design-brief 193, 194: spec gap, SPEC never skips the join form and keeps the settings menu per-browser display only (193, seven questions); POST /games takes no bots and no action changes a bot's level (194, six questions). Next: triage.
