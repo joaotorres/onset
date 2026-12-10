@@ -35,6 +35,9 @@
   <% end %>
   <%= button_to "Log out", logout_path, method: :post, form_class: "mt-8",
         class: "flex h-11 cursor-pointer items-center rounded-lg text-base leading-5 font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
+      <%# DESIGN v17, Components > Delete account link: Log out's look at 14px, right under it. %>
+      <%= link_to "Delete account", delete_account_path,
+            class: "flex h-11 w-fit items-center rounded-lg text-sm leading-5 font-semibold text-blue-300 underline decoration-1 underline-offset-4 light:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
     </div>
   </div>
 </main>

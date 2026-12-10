@@ -8,6 +8,13 @@
     </header>
 
     <section class="order-2 flex flex-col gap-6 lg:relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:rounded-3xl lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-9 lg:gap-7 lg:light:border-gray-200 lg:light:bg-white">
+      <%# Notice after deleting an account (DESIGN v17, Components > Landing notice): news, so never red or green,
+          read on arrival, no close button, one page load only (the flash). Phone: the column's first row, right under
+          the tagline. From 1024px it hangs 16px above the actions card, out of the grid's flow, so the card and the
+          brand column do not move. %>
+      <% if flash[:notice] %>
+        <p role="status" class="-order-1 rounded-xl border border-gray-800 bg-gray-900 px-4 py-3 text-[15px] leading-[22px] font-medium text-gray-50 light:border-gray-200 light:bg-white light:text-gray-900 lg:absolute lg:-inset-x-px lg:bottom-full lg:mb-4"><%= flash[:notice] %></p>
+      <% end %>
       <%= form_with url: games_path, method: :post, class: "order-3 flex flex-col gap-3 lg:order-1" do %>
         <fieldset>
           <legend class="sr-only">Game mode</legend>

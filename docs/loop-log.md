@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 129: done, delete account confirm page, deletion in one transaction and the landing notice, Verification passed. Next: build 145.
 - 2026-12-10  build 144: done, stats page on the 944px content layout with a Back link, Verification passed. Next: build 145.
 - 2026-12-09  triage 147: ready, the join page swatches' screen reader names in SPEC §8 Join page, five Decided lines. Next: build.
 - 2026-12-09  request 147: filed from 145's Deferred paragraph, behavioural. Next: triage.

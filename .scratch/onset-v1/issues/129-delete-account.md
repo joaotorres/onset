@@ -1,6 +1,6 @@
 # 129: Delete your account and its stats
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 134, 144
 Priority: normal
@@ -8,7 +8,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: You can delete your account and its stats from the stats page, after a confirm page, and the home page then says it is done.
 
 ## Request
 
