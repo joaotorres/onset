@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -23,3 +22,25 @@ Design gap: SPEC (8. Landing; AI opponent, Adding a bot, Removing a bot) lets th
 4. "Change the level of the bot": a new action on the big screen's waiting pill and the host's player screen roster? What control (a per-bot level picker, or tap to cycle Easy, Medium, Hard), its accessible names, its route (e.g. `PATCH /games/:code/bots/:id`, host only, waiting only, under the game lock as removal is), its rate limit, and does it apply to every bot or only those added from the landing? Or is the request satisfied by remove plus add at the new level, with no new control?
 5. On a level change, does the bot's name follow the level ("Easy bot" becomes the lowest free "Hard bot" name) and does it keep its color?
 6. Telemetry: does a bot added from the landing send `bot_added` with its level (and a `source` property), or ride `game_created` as a property? A new event for a level change (e.g. `bot_level_changed`, §17)?
+
+Gap settled by triage, 2026-12-10, with the owner's answer 2: SPEC AI opponent, Adding a bot from the landing and Changing a bot's level (new), Adding a bot; 8. Landing (A bot); 8. Big screen (Waiting, Fit); 8. Player screen (Waiting); Shared: 4. Data Model (`Game` actions, `Player#shows_bot_controls?`); Shared: 5. Routes (bots `update`, `GET /`, `POST /games`, `PATCH /games/:code/bots/:id`, URL surface, host's bot controls rate limit); Shared: 7 (Actions answer 204); Shared: 17. Custom events (`game_created` `bot_level`, `bot_level_changed`); GLOSSARY Host, Bot, Level control.
+
+Decided: a level control on each bot, beside its remove control on its big screen pill and host player screen roster row, host only, waiting only, the bot keeping its color and taking the lowest free name of its new level, on every bot however added, because the owner chose it (answer 2). Instead of: remove and add again at the new level, with no new control.
+
+Decided: the landing offers one bot at most, No bot (default), Easy, Medium or Hard, submitting `bot_level`, because the request asks for "a bot player" and more bots are one tap each on the waiting screen. Instead of: a count per level on the landing.
+
+Decided: `bot_level` other than `easy`, `medium` or `hard`, or none, adds no bot and is no error, because the form's other options read the same way (an unknown `mode` is Standard). Instead of: the landing back with an error.
+
+Decided: the landing's bot is added in the `POST /games` request, after the room and before the creator joins, named and ready as an add-bot tap makes it, so the creator's join page shows its color taken. Instead of: storing a pending bot on the room and adding it when the creator joins, which needs a column and never happens for a creator who only opens the big screen.
+
+Decided: the landing's bot takes the first free preset color that is not one of the creating User's preferred colors, because a logged-in creator joins straight in (ticket 193) and their own bot should not take their first preference. Instead of: the first preset color, as an add-bot tap takes.
+
+Decided: the level control is one button cycling Easy, Medium, Hard, sending the level it moves to (`PATCH /games/:code/bots/:id` with `level`), ignored when the level is the bot's own, because the add-bot control has no picker either and a target level makes a stale second tap harmless. Instead of: a picker per bot, or a "next level" request a stale tap would apply twice.
+
+Decided: a level change counts toward the host's bot controls rate limit (30 a minute, one count with add and remove), and the landing's bot toward room creation's alone. Instead of: a count of its own.
+
+Decided: the level control's accessible name is "Change Easy bot to Medium", and its `id` is named for the bot's id, so the focus stays on it through the redraw. Instead of: a name with the current level only, or an id by name, which the change renames.
+
+Decided: telemetry: `game_created` gains `bot_level` (`none`, `easy`, `medium`, `hard`) and the landing's bot sends no `bot_added`; a level change sends a new `bot_level_changed` with `from` and `to`. Instead of: a `bot_added` with a `source` property from the creator's join page.
+
+Decided: ticket 196 remembers the landing's bot choice; this ticket only adds it, because 195 left the bot choice to a follow-up once this one settles the form. Instead of: folding the remembering in here.
