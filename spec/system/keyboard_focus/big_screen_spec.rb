@@ -9,14 +9,6 @@ RSpec.describe "Keyboard focus on the big screen", type: :system do
 
   def press_enter = page.driver.browser.switch_to.active_element.send_keys(:enter)
 
-  def host_big_screen
-    visit root_path
-    click_button "Start a game"
-    click_link "Use this screen as the big screen instead"
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
-    Game.find_by!(code: find("[data-room-code]").text)
-  end
-
   it "keeps the focus on an add-bot button through its own adds and through a join" do
     game = host_big_screen
 

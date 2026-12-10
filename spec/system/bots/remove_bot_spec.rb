@@ -4,28 +4,10 @@ require "rails_helper"
 RSpec.describe "Removing a bot", type: :system do
   include_context "settings menu"
 
-  def big_screen_room
-    visit root_path
-    click_button "Start a game"
-    click_link "Use this screen as the big screen instead"
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
-    Game.last
-  end
-
-  def host_screen_room
-    visit root_path
-    click_button "Start a game"
-    fill_in "player[name]", with: "Alice"
-    click_button "Join"
-    expect(page).to have_content("You're in")
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
-    Game.last
-  end
-
   def focused_id = page.evaluate_script("document.activeElement.id")
 
   it "takes the pill off the big screen and a second screen, and the count follows" do
-    game = big_screen_room
+    game = host_big_screen
     alice = game.players.create!(name: "Alice", color: Player::PRESET_COLORS.last)
     bot = game.add_bot!("hard")
     expect(page).to have_css("#board li", text: "Hard bot")
@@ -54,7 +36,7 @@ RSpec.describe "Removing a bot", type: :system do
   end
 
   it "takes the bot's row off the host's roster, and the screen reads Waiting for more players again" do
-    game = host_screen_room
+    game = host_joins
     game.add_bot!("easy")
     expect(page).to have_css("[data-roster] li", text: "Easy bot")
     expect(page).to have_button("I'm ready")
@@ -69,7 +51,7 @@ RSpec.describe "Removing a bot", type: :system do
   end
 
   it "keeps every remove control at least 24px square" do
-    game = host_screen_room
+    game = host_joins
     game.add_bot!("easy")
     expect(page).to have_css("[id^=remove_bot_]")
     width, height = page.evaluate_script("(el => [el.offsetWidth, el.offsetHeight])(document.querySelector('[id^=remove_bot_]'))")
@@ -78,7 +60,7 @@ RSpec.describe "Removing a bot", type: :system do
 
   describe "the keyboard focus after a removal, on the screen that sent it" do
     it "goes to the bot now in the removed one's place, then the previous bot's, then Easy" do
-      game = host_screen_room
+      game = host_joins
       first, second, third = %w[easy medium hard].map { |level| game.add_bot!(level) }
       expect(page).to have_css("[id^=remove_bot_]", count: 3)
 
@@ -97,7 +79,7 @@ RSpec.describe "Removing a bot", type: :system do
     end
 
     it "moves nothing on a tap that held no keyboard focus" do
-      game = host_screen_room
+      game = host_joins
       first, second = %w[easy medium].map { |level| game.add_bot!(level) }
       expect(page).to have_css("[id^=remove_bot_]", count: 2)
       find("#remove_bot_#{first.id}").click
@@ -106,7 +88,7 @@ RSpec.describe "Removing a bot", type: :system do
     end
 
     it "leaves another screen's focus where it was" do
-      game = big_screen_room
+      game = host_big_screen
       first, second = %w[easy medium].map { |level| game.add_bot!(level) }
       expect(page).to have_css("[id^=remove_bot_]", count: 2)
       page.execute_script("document.getElementById('remove_bot_#{second.id}').focus()")

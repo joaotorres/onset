@@ -16,11 +16,7 @@ RSpec.shared_context "realtime sync" do
   end
 
   before do
-    visit root_path
-    click_button "Start a game"
-    click_link "Use this screen as the big screen instead"
-    @code = find("[data-room-code]").text
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    @code = host_big_screen.code
 
     join("phone1", "Alice", 0)
     join("phone2", "Bob", 1)

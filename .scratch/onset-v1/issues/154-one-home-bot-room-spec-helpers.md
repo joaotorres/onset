@@ -1,13 +1,13 @@
 # 154: One home for the bot system specs' room set-up
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the host's room set-up in the system specs has one home.
 
 ## Request
 
@@ -71,3 +71,5 @@ Deferred: Behind the scenes: one home for the system specs' guest join flow, a s
 Decided: Priority low, because nothing is broken for a user. Instead of: normal.
 
 Decided: Feature AI opponent, ticket 48's, which this is deferred from. Instead of: a new feature name for spec tidying.
+
+Decided: the helpers live in `spec/support/system/host_room.rb` (module `HostRoom`); the content width spec keeps its own path assertion after `host_joins`, since it checks that page. Instead of: dropping it. Note: `bin/test-all` names `host_player_screen_spec.rb` over 8 s (10 s); the move only removed a local helper from it, so the size is unchanged.

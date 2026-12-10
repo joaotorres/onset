@@ -91,16 +91,8 @@ RSpec.shared_context "pick ring" do
 
   # Alice joins through the page and watches Bob's claim; returns Bob's claim.
   def watch_claim_as_alice(picks: [0, 5])
-    visit root_path
-    click_button "Start a game"
-    expect(page).to have_current_path(%r{\A/games/\w+/players/join\z})
-    code = current_path.split("/")[2]
-    fill_in "player[name]", with: "Alice"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(code))
-
-    room = Game.find_by!(code: code)
+    room = host_joins(swatch: 0)
+    code = room.code
     room.start!
     bob = create_player(room, name: "Bob", color: presets[1])
     room.update!(board: (0..11).to_a, deck: (12..80).to_a)

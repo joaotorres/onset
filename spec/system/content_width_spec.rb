@@ -42,13 +42,7 @@ RSpec.describe "Content page width", type: :system do
   end
 
   it "leaves the big screen and the player screen without the box" do
-    visit root_path
-    click_button "Start a game"
-    expect(page).to have_current_path(%r{\A/games/\w+/players/join\z})
-    game_code = current_path.split("/")[2]
-    fill_in "player[name]", with: "Alice"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
+    game_code = host_joins(swatch: 0).code
     expect(page).to have_current_path(game_controller_path(game_code))
     expect(page.html).not_to include("max-w-[944px]")
 

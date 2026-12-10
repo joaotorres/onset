@@ -7,11 +7,7 @@ RSpec.describe "Adding a bot from the big screen", type: :system do
   def add_button(level) = find("#room_tile button[aria-label='Add #{level} bot']")
 
   it "adds a bot on a tap, shows its pill and mark without a reload, and goes once play starts" do
-    visit root_path
-    click_button "Start a game"
-    click_link "Use this screen as the big screen instead"
-    code = find("[data-room-code]").text
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    code = host_big_screen.code
     record_tracks
 
     within("#room_tile [role=group][aria-label='Add a bot']") do

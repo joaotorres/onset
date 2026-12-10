@@ -9,16 +9,6 @@ RSpec.describe "The add-bot row on the host's player screen", type: :system do
   def row = "#controller_status [role=group][aria-label='Add a bot']"
   def add_button(level) = find("#{row} button[aria-label='Add #{level} bot']")
 
-  def host_joins(name = "Alice")
-    visit root_path
-    click_button "Start a game"
-    fill_in "player[name]", with: name
-    click_button "Join"
-    expect(page).to have_content("You're in")
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
-    Game.last
-  end
-
   it "lets the host alone add a bot, and shows I'm ready with no reload" do
     host_joins
     expect(page).to have_content("Waiting for more players to join…")

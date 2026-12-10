@@ -11,16 +11,7 @@ RSpec.shared_context "tap card claim" do
 
   # Board ids 0..11: 0, 1, 2 differ only in shading (a Set); 0, 1, 3 is not.
   before do
-    visit root_path
-    click_button "Start a game"
-    expect(page).to have_current_path(%r{\A/games/\w+/players/join\z})
-    @code = current_path.split("/")[2]
-
-    fill_in "player[name]", with: "Alice"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
-    expect(page).to have_content("You're in")
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
+    @code = host_joins(swatch: 0).code
 
     create_player(game, name: "Bob", last_seen_at: Time.current)
     game.start!

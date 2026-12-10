@@ -11,11 +11,7 @@ RSpec.describe "Back to the main screen link", type: :system do
   end
 
   it "takes a host's big screen to the landing, keeping the host cookie and the room" do
-    visit root_path
-    click_button "Start a game"
-    click_link "Use this screen as the big screen instead"
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
-    game = Game.find_by!(code: find("[data-room-code]").text)
+    game = host_big_screen
     create_player(game, name: "Ada", score: 3)
     create_player(game, name: "Bob", score: 1)
     game.update!(status: :ended)
