@@ -7,7 +7,7 @@ Priority: normal
 Feature: Accounts
 Model: fable
 Effort:
-Changelog: A game now always ends, even if a player's account was deleted while it was in play.
+Changelog: A game now always ends, even if a player joined it or logged in just as their account was being deleted.
 
 ## Request
 
@@ -71,3 +71,5 @@ Decided: the login that races its own account's deletion is left as it is, becau
 Decided: the join guard lives on `Player` as a `before_save` that nulls a `user_id` naming no User (only when `user_id` is about to change), and `claim_for` wraps its check, write and result in one transaction, because every writer of `user_id` then gets it and the check sits inside the write's transaction. Instead of: a check in the controller.
 
 Decided: Model: fable, because the fix sits in the end-of-game transaction every room depends on and a wrong concurrency check is hard to spot in review. Security left empty: it changes no one's access to anything. Instead of: the default model.
+
+Deferred (minor): cover a room holding a Player whose User is gone through the real ways a room ends, in a `Game` model spec: the deal that empties the deck and a quick-mode player reaching 5 (today's spec in `spec/models/game_result_spec.rb` sets `status: :ended` directly), and a request spec for the join whose User is deleted after `current_user` loads, asserting it joins as a guest and redirects to the player screen (ticket 148, criteria 1 and 3).
