@@ -1,13 +1,13 @@
 # 153: Specs for ticket 48's uncovered remove-bot criteria
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 154
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the remove control's fit, look and focus move have specs.
 
 ## Request
 

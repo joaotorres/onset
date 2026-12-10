@@ -68,10 +68,23 @@ RSpec.shared_context "waiting fit" do
           row: ul.getBoundingClientRect().width, gap: gap,
           name: name.textContent, font: getComputedStyle(name).fontSize,
           scroll: name.scrollWidth, client: name.clientWidth, overflow: getComputedStyle(name).textOverflow,
-          parts: [...li.querySelectorAll("[data-pill-part], [data-bot-mark]")].map(box)
+          parts: [...li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-remove-bot-button]")].map(box)
         }
       })
     JS
+  end
+
+  # SPEC §8 Big screen, Fit: the dot, the check, the bot mark and the remove control always show in full on a pill.
+  def expect_pill_parts_whole
+    pills.each do |pill|
+      pill["parts"].each do |part|
+        expect(part["width"]).to be > 0, "a part of #{pill["name"]}'s pill has no width"
+        expect(part["left"]).to be >= pill["box"]["left"] - 0.5, "a part of #{pill["name"]}'s pill starts left of it"
+        expect(part["right"]).to be <= pill["box"]["right"] + 0.5, "a part of #{pill["name"]}'s pill ends right of it"
+        expect(part["top"]).to be >= pill["box"]["top"] - 0.5, "a part of #{pill["name"]}'s pill starts above it"
+        expect(part["bottom"]).to be <= pill["box"]["bottom"] + 0.5, "a part of #{pill["name"]}'s pill ends below it"
+      end
+    end
   end
 
   # SPEC §8 Big screen, Fit: the cap, half the row under 1080px tall and a third from 1080px.
@@ -99,6 +112,13 @@ RSpec.shared_context "waiting fit" do
             if (r.top < board.top - 0.5 || r.bottom > board.bottom + 0.5) out.push(`${s} ${r.top}..${r.bottom} outside ${board.top}..${board.bottom}`)
           })
         }
+        document.querySelectorAll("#board li").forEach(li => {
+          const pill = li.getBoundingClientRect()
+          li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-remove-bot-button]").forEach(part => {
+            const r = part.getBoundingClientRect()
+            if (r.width <= 0 || r.left < pill.left - 0.5 || r.right > pill.right + 0.5 || r.top < pill.top - 0.5 || r.bottom > pill.bottom + 0.5) out.push(`a pill part ${r.left}..${r.right} outside its pill ${pill.left}..${pill.right}`)
+          })
+        })
         const qr = document.querySelector("[data-qr-tile] svg").getBoundingClientRect()
         if (qr.width < 160) out.push(`QR ${qr.width}px`)
         const link = document.querySelector("[data-join-here]")
@@ -147,6 +167,7 @@ RSpec.shared_context "waiting fit" do
   def expect_waiting_fits
     expect(page).to have_css("#start_button button")
     expect_inside_board("[data-qr-tile]", "[data-join-here]", "[data-hero-text] > p", "#board li", "#start_button")
+    expect_pill_parts_whole
     expect_join_link_under_qr
     expect_settings_in_corner
   end
