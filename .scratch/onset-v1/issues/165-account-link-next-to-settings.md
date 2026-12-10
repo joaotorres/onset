@@ -62,3 +62,21 @@ Decided: the stats page's Back still always goes to `/`, though Your stats now o
 Decided: the brief draws six new `top-` boards from the code as built (landing phone and desktop, join page, How to play, stats, name and colors with the delete account page's row in a callout), and leaves every existing board of those screens as drawn (`acct-landing-*`, `acct-join-*`, `me-stats-*`, `me-name-p-dark`, `me-delete-p-light`, `me-landing-deleted-p-dark`, the How to play and landing boards), because tickets 128, 129, 133, 144 and 145 changed these screens after their boards and new boards keep the older drawings as history, as v16 and v17 did. Instead of: redrawing those boards in place, which for the `me-*` boards the handoff doc still marks `exploring` would need asking first.
 
 Decided: the brief holds to six boards with the other states, both themes, focus and the desktop width in callouts, and draws desktop as a board only for the landing, because the top rows are tightest at 375 and the round cap is 6 boards. Instead of: a phone and a desktop board per screen.
+
+Design question: How to play from a room, below 360px wide. Its nav row cannot hold ← Back, the wordmark, Your stats, Log out and the settings button at 320 or 340 wide, so the wordmark has to go or the links have to move. From a room, Back goes to the game and the wordmark is the only link to the landing; the page's closing "Start a game" only shows without a room. Not drawn on any board. Behaviour: SPEC, Accounts, Where an account shows (the links "beside" the settings button) and §5 Routes (`/how-to-play?game=`).
+
+**How to play's top row below 360px.** Phones narrower than 360px are rare; at 360 and wider the row holds everything (about 15px free at 360, 30px at 375).
+
+**1.** Drop the wordmark from How to play's row below 360px (recommended): only those phones lose the link to the landing, and the browser's Back and the game screen's own way out remain. The links stay beside the settings button. Changing it later costs a small ticket
+
+**2.** Keep the wordmark and wrap the account links to a second 44px row below 360px: nothing is lost, but the page grows 44px there and the links are no longer beside the settings button, which SPEC says
+
+Decided: the design system's draft takes no rule for the case and lists it in Open questions, because dropping a link is a behaviour a user would notice and triage settles it under gate 1, though the design tool recommends dropping the wordmark. Instead of: writing the drop into DESIGN as a visual rule.
+
+Decided: design-entry 165 retires or changes these existing rules and lines, each one the request or the brief asked for: the landing's Account line component and its two rows (Components > Account line, Screens > Landing, v16 rule "Landing desktop: the account line hangs under the actions card"), the v16 rule that "The game screens and How to play show nothing of accounts" (How to play now carries the links), Log out's two placements (the landing's account line and the stats foot, Components > Log out button), "Delete account right under Log out, no gap" and "quieter than Log out by size" (Components > Delete account link, Shared: Rules added in v17), and the v17 "Log out and Delete account start at the box's left edge" line. Instead of: leaving them as history beside the new rules.
+
+Decided: the guest How to play row is written as 216px of 335px, about 119px free at 375 (Back 50 + wordmark 52 + Log in 46 + button 44 + two gaps of 12), because the return's "about 55px free" does not add up from its own widths. Instead of: copying the return's figure.
+
+Decided: the guest landing with the notice after deleting is written as a page of 786px on the phone (content 726px of 667px, 59px over), derived, because the notice adds 66px to the 660px content and the account line that made it 850px is gone; the return left the figure out. Ticket 149 (the notice's 20px or 24px phone gap) may still change it. Instead of: leaving v17's 850px.
+
+Decided: the How to play wordmark's tracking (spec and boards -0.04em, the built page `tracking-tight`, -0.025em) is a build-checks line in Open questions, because the 0.3px a letter does not change the fit. Instead of: a ticket of its own or a rule.

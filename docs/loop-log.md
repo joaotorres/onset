@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  design-entry 165: v18, six top- boards added, the account links in the design system, one Design question, no conflicts. Next: triage.
 - 2026-12-10  design-brief 165: brief 20261210-165 against v17, six new top- boards drawn from the code, existing boards left as history. Next: design draw.
 - 2026-12-10  triage 165: design gap settled, account links at the top in SPEC and GLOSSARY, five Decided lines, still needs-triage. Next: design pass.
 - 2026-12-10  design-brief 165: spec gap, SPEC places the account controls where the request moves them from; four questions in its Comments. Next: triage.
