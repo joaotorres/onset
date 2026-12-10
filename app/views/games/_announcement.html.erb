@@ -6,7 +6,9 @@
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
 <div id="announcement" data-version="<%= stream_version(game) %>" class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
   <% if flash_claim %>
-    <% flash_cards = flash_claim.card_ids&.map { |cid| Card.new(cid) } || [] %>
+    <%# The Wrong and Time's up panels carry no cards: the board shows them, bordered red (SPEC §8, Announcement band). %>
+    <% flash_cards = flash_claim.correct? ? (flash_claim.card_ids&.map { |cid| Card.new(cid) } || []) : [] %>
+    <% picked = flash_claim.card_ids&.size || 0 %>
     <div class="h-full flex items-center gap-8 rounded-3xl px-8 ring-2 ring-inset <%= flash_claim.correct? ? "bg-green-500/10 ring-green-500 found-set-flash light:bg-green-50 light:ring-green-600" : "bg-red-500/10 ring-red-500 light:bg-red-50 light:ring-red-600" %>">
       <% if flash_cards.any? %>
         <div class="flex shrink-0 gap-3">
@@ -24,7 +26,7 @@
         <div class="min-w-0">
           <% if flash_claim.expired? %>
             <p class="font-display text-6xl font-bold"><span class="text-red-400 light:text-red-700"><%= flash_claim.player.name %></span> · Time's up!</p>
-            <p class="mt-1 text-2xl text-gray-300 light:text-gray-700">The <%= Game::CLAIM_TIMEOUT %> seconds ran out · locked out for <%= flash_claim.lockout_seconds %> seconds</p>
+            <p class="mt-1 text-2xl text-gray-300 light:text-gray-700"><%= (picked == 0) ? "No cards picked" : "#{pluralize(picked, "card")} picked, not 3" %> · locked out for <%= flash_claim.lockout_seconds %> seconds</p>
           <% else %>
             <p class="font-display text-6xl font-bold"><span class="text-red-400 light:text-red-700"><%= flash_claim.player.name %></span> · Wrong!</p>
             <p class="mt-1 text-2xl text-gray-300 light:text-gray-700">Not a Set · locked out for <%= flash_claim.lockout_seconds %> seconds</p>

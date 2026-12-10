@@ -42,7 +42,7 @@ RSpec.describe "Stimulus polish", type: :system do
       setup_striped_claim(width: 1280, height: 800)
 
       find("[data-card-id='4']").click
-      expect(find("[data-card-id='4']")[:class]).to include("ring-4")
+      expect(find("[data-card-id='4']")["data-claim-border"]).to eq("pick")
       striped_cards_resolve!
     end
 

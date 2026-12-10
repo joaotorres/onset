@@ -7,7 +7,7 @@ RSpec.describe "Tapping a card calls SET!", type: :system do
     card(4).click
 
     expect(page).to have_content("Your SET!")
-    expect(card(4)[:class]).to include("ring-4")
+    expect(card(4)["data-claim-border"]).to eq("pick")
     expect(card(4)["aria-pressed"]).to eq("true")
     expect(count_text).to all(eq("1"))
     expect(game.claims.where(player: alice, result: :pending).count).to eq(1)

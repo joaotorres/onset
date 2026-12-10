@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-10  build 186: done, the claim border (yellow picks on every screen, red 5s after a wrong claim or a time's up, via Game#claim_border and Game::RESULT_TIME) replaces the pick ring and the blue selected ring; band panels lose their cards, Time's up names the picks; bin/test-all (1700 examples) and standardrb pass. Next: build 187.
 - 2026-12-10  triage 185: split into 186 (claim border yellow and red), 187 (found Set held on a frozen board, Model fable) and 188 (Set found panel), all ready-for-agent; Time's up sub line names the picks, phone Locked out boards retired; three Decided lines. Next: build 186.
 - 2026-12-10  design-entry 185: design system v19, six boards added (result-*), the claim border yellow/green/red replacing the pick ring, selected ring and found-set banner, the Set found panel; one Design proposes (big screen Time's up sub line), one Design question (phone Locked out boards), no conflicts. Next: triage.
 - 2026-12-10  design-brief 185: brief 20261210-185 against design system v18, six boards (result border yellow/green/red, green Set found panel, band panels without cards). Next: draw.

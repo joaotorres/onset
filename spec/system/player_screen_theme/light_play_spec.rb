@@ -7,7 +7,7 @@ RSpec.describe "Light player screen during play", type: :system do
   include_context "player screen theme"
   include_context "player screen with 8 players and 18 cards", 375, 667
 
-  it "draws the idle board light, then the claim bar, the selected ring and the arrive outline" do
+  it "draws the idle board light, then the claim bar, the claim border and the arrive outline" do
     light!
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-card-id]", count: 18)
@@ -24,7 +24,7 @@ RSpec.describe "Light player screen during play", type: :system do
     expect(page).to have_css(bar, text: "Your SET!")
     expect(style(bar, "background-color")).to eq(color("yellow-400"))
     expect(style(bar, "color")).to eq(color("gray-950"))
-    expect(style('[data-board] [aria-pressed="true"]', "box-shadow")).to include(color("blue-500"))
+    expect(style('[data-board] [aria-pressed="true"]', "box-shadow")).to include(color("yellow-700"))
     # Held at the animation's start, before the outline fades.
     page.execute_script("document.querySelector('[data-board] .animate-arrive').getAnimations().forEach(a => { a.pause(); a.currentTime = 0 })")
     # The keyframes give it in oklab, as Tailwind's color-mix does.

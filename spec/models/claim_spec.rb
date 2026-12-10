@@ -325,6 +325,73 @@ RSpec.describe Claim do
     end
   end
 
+  describe "the result's time on the board (SPEC §6, Server-side timers)" do
+    it "clears the flash after Game::RESULT_TIME for a correct, a wrong and an expired claim" do
+      expect(Game::RESULT_TIME).to eq(5)
+      travel_to(Time.current.change(usec: 0)) do
+        [set_ids(game), non_set_ids(game), [0, 4]].each do |ids|
+          game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: nil, board: (0..11).to_a, deck: (12..80).to_a)
+          player.update!(locked_until: nil)
+          expect { game.try_claim!(player).tap { |c| c.pick!(ids) }.expire! }
+            .to have_enqueued_job(ClearClaimFlashJob).at(Game::RESULT_TIME.seconds.from_now)
+        end
+      end
+    end
+  end
+
+  describe "the claim border" do
+    it "is the current claim's picks, yellow" do
+      claim.pick!([0, 5])
+      expect(game.reload.claim_border).to eq([:pick, [0, 5]])
+    end
+
+    it "is a wrong claim's three cards, red, while the flash holds it" do
+      ids = non_set_ids(game)
+      judge(ids)
+      expect(game.reload.claim_border).to eq([:miss, ids])
+    end
+
+    it "is a time's up's picks, red" do
+      judge([0, 4])
+      expect(game.reload.claim_border).to eq([:miss, [0, 4]])
+    end
+
+    it "is nothing for a time's up with no picks" do
+      claim.expire!
+      expect(game.reload.claim_border).to eq([:miss, []])
+    end
+
+    it "is nothing for a correct claim, whose green border is ticket 187's" do
+      judge(set_ids(game))
+      expect(game.reload.claim_border).to eq([:pick, []])
+    end
+
+    it "clears a wrong claim's flash when the next claim opens, in the update that opens it" do
+      judge(non_set_ids(game))
+      player.update!(locked_until: nil)
+      bob = create_player(game, name: "Bob")
+      expect(game.reload.flash_claim_id).to eq(claim.id)
+      next_claim = game.try_claim!(bob)
+      expect(game.reload.flash_claim_id).to be_nil
+      expect(game.claim_player_id).to eq(bob.id)
+      expect(next_claim).to be_pending
+    end
+
+    it "clears an expired claim's flash the same way" do
+      judge([0, 4])
+      player.update!(locked_until: nil)
+      game.try_claim!(create_player(game, name: "Bob"))
+      expect(game.reload.flash_claim_id).to be_nil
+    end
+
+    it "leaves a correct claim's flash for the found-set banner" do
+      judge(set_ids(game))
+      found = claim
+      game.try_claim!(create_player(game, name: "Bob"))
+      expect(game.reload.flash_claim_id).to eq(found.id)
+    end
+  end
+
   describe "#submit!" do
     it "judges a submitted Set at once, as expiry would" do
       ids = set_ids(game)

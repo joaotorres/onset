@@ -10,10 +10,10 @@ RSpec.describe "Stimulus polish", type: :system do
     first_card = cards.first
 
     first_card.click
-    expect(first_card[:class]).to include("ring-4")
+    expect(first_card["data-claim-border"]).to eq("pick")
 
     first_card.click
-    expect(first_card[:class]).not_to include("ring-4")
+    expect(first_card["data-claim-border"]).to be_nil
   end
 
   it "selecting two cards and deselecting one leaves only one highlighted" do
@@ -22,12 +22,12 @@ RSpec.describe "Stimulus polish", type: :system do
     cards = all("[data-card-id]")
     cards[0].click
     cards[1].click
-    expect(cards[0][:class]).to include("ring-4")
-    expect(cards[1][:class]).to include("ring-4")
+    expect(cards[0]["data-claim-border"]).to eq("pick")
+    expect(cards[1]["data-claim-border"]).to eq("pick")
 
     cards[0].click
-    expect(cards[0][:class]).not_to include("ring-4")
-    expect(cards[1][:class]).to include("ring-4")
+    expect(cards[0]["data-claim-border"]).to be_nil
+    expect(cards[1]["data-claim-border"]).to eq("pick")
   end
 
   it "shows the picks again after a redraw mid-claim in a portrait window" do
@@ -45,7 +45,7 @@ RSpec.describe "Stimulus polish", type: :system do
     game.update!(flash_claim_id: nil)
     expect(page).to have_no_css("#controller_status[data-before-redraw]")
 
-    ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'].ring-4") }
+    ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'][data-claim-border='pick']") }
     expect(page).to have_css("[data-card-selection-target='count']", text: "2")
     ids.each { |id| expect(page).to have_css("[data-slot-card-id='#{id}'] svg") }
   end

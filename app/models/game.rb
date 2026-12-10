@@ -4,6 +4,9 @@ class Game < ApplicationRecord
   CLAIM_TIMEOUT = 15
   SHORT_LOCKOUT = 3
   NO_SET_TIMEOUT = 15
+  # How long a claim's result shows: the found Set's banner, a wrong claim's or a time's up's
+  # red border, and the band's panels (SPEC §6, Server-side timers).
+  RESULT_TIME = 5
 
   enum :status, {waiting: 0, playing: 1, ended: 2}, default: :waiting
   enum :mode, {standard: 0, quick: 1}, default: :standard
@@ -244,6 +247,19 @@ class Game < ApplicationRecord
     newest if newest&.pending? && newest.player_id == claim_player_id
   end
 
+  # The claim border (SPEC §11): [state, card ids] drawn on the board's cards, the same on every
+  # screen. :pick on the running claim's picks, :miss on the picks of a wrong or expired claim
+  # while it is the flash claim, nothing otherwise. A found Set's green border is not drawn yet.
+  def claim_border
+    claim = current_claim
+    return [:pick, claim.card_ids || []] if claim
+
+    missed = flash_claim if playing?
+    return [:miss, missed.card_ids || []] if missed&.wrong? || missed&.expired?
+
+    [:pick, []]
+  end
+
   # A refusal blocks No Set for everyone for NO_SET_TIMEOUT (§2).
   def no_set_blocked?
     no_set_refused_at.present? && no_set_refused_at > NO_SET_TIMEOUT.seconds.ago
@@ -264,7 +280,9 @@ class Game < ApplicationRecord
       cancel_no_set! if no_set_active?
 
       claim = claims.create!(player: player, started_at: Time.current, result: :pending)
-      update!(claim_player_id: player.id, claim_started_at: Time.current)
+      # A wrong or expired claim's red border goes in the update that opens this one (SPEC §11).
+      missed = flash_claim&.wrong? || flash_claim&.expired?
+      update!(claim_player_id: player.id, claim_started_at: Time.current, **(missed ? {flash_claim_id: nil} : {}))
       ExpireClaimJob.set(wait: CLAIM_TIMEOUT.seconds).perform_later(claim)
       claim
     end

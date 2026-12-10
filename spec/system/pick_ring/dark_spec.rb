@@ -1,27 +1,21 @@
 require "rails_helper"
 
-# SPEC §11, Everyone else sees the picks, live; DESIGN v12, Components > Pick ring: dark theme.
-RSpec.describe "Pick ring in dark", type: :system do
+# SPEC §11, Everyone else sees the picks, live; DESIGN v19, Components > Claim border: dark theme.
+RSpec.describe "Claim border in dark", type: :system do
   include_context "pick ring"
 
   before { dark! }
 
-  it "is the page color then the player's color on the big screen, for each of the 8 presets" do
+  it "is the page color then yellow-400 on the big screen, whoever claims" do
     resize(1920, 1080)
-    claim_on_big_screen
+    claim_on_big_screen(color: Player::PRESET_COLORS[3])
     visit_big_screen
     expect(page).to have_css(big_ring, count: 2)
 
     gap, gap_spread, ring, ring_spread = gap_and_ring(big_ring)
     expect_rgb(gap, page_rgb("gray-950"))
     expect([gap_spread, ring_spread]).to eq([3, 9])
-    expect_rgb(ring, hex_rgb(Player::PRESET_COLORS.first))
-
-    Player::PRESET_COLORS.each do |hex|
-      caller_color!(big_ring, hex)
-      _, _, ring, = gap_and_ring(big_ring)
-      expect_rgb(ring, hex_rgb(hex))
-    end
+    expect_rgb(ring, page_rgb("yellow-400"))
   end
 
   {
@@ -29,19 +23,19 @@ RSpec.describe "Pick ring in dark", type: :system do
     "375x667 (phone portrait)" => [375, 667, 1, 3],
     "667x375 (phone landscape)" => [667, 375, 1, 3]
   }.each do |name, (width, height, k, total)|
-    it "spreads #{k} and #{total}px on the player screen at #{name}" do
+    it "spreads #{k} and #{total}px, yellow-400, on another player's screen at #{name}" do
       resize(width, height)
       watch_claim_as_alice
       expect(page).to have_css(player_ring, count: 2)
 
       gap, gap_spread, ring, ring_spread = gap_and_ring(player_ring)
       expect_rgb(gap, page_rgb("gray-950"))
-      expect_rgb(ring, hex_rgb(Player::PRESET_COLORS[1]))
+      expect_rgb(ring, page_rgb("yellow-400"))
       expect([gap_spread, ring_spread]).to eq([k, total])
     end
   end
 
-  it "never moves or resizes a card when the broadcast adds a ring" do
+  it "never moves or resizes a card when the broadcast adds a border" do
     resize(1920, 1080)
     claim = claim_on_big_screen(picks: [0])
     visit_big_screen
@@ -60,15 +54,29 @@ RSpec.describe "Pick ring in dark", type: :system do
     expect(style("#{big_ring} > .card-edge", "box-shadow")).to eq("none")
   end
 
-  it "draws no ring and keeps the blue selected ring on the claimer's own screen" do
+  it "borders the claimer's own picks yellow, with no blue ring and no scale" do
     resize(375, 667)
     claim = setup_claim_state
     picked = claim.game.board.first
     claim.pick!([picked])
     visit game_controller_path(claim.game.code)
-    expect(page).to have_css("button[aria-pressed='true']", count: 1)
-    expect(page).not_to have_css("[data-pick-ring]")
-    expect(page).to have_css("#board_card_#{picked}.ring-blue-400")
+    expect(page).to have_css("button[aria-pressed='true'][data-claim-border='pick']", count: 1)
+    expect(page).not_to have_css(".ring-blue-400, .scale-95")
+    gap, _, ring, = gap_and_ring("#board_card_#{picked}")
+    expect_rgb(gap, page_rgb("gray-950"))
+    expect_rgb(ring, page_rgb("yellow-400"))
+    expect(style("#board_card_#{picked}", "transform")).to eq("none")
+  end
+
+  it "draws the border at once when the claimer taps a card, and takes it off on a second tap" do
+    resize(375, 667)
+    claim = setup_claim_state
+    card = "#board_card_#{claim.game.board.first}"
+    expect(page).to have_css(card)
+    find(card).click
+    expect(page).to have_css("#{card}[data-claim-border='pick']")
+    find(card).click
+    expect(page).to have_no_css("#{card}[data-claim-border]")
   end
 
   it "draws no blue selected ring on the other screens" do

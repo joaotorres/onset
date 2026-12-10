@@ -98,7 +98,7 @@ class Claim < ApplicationRecord
       status: (game_ended || quick_ended) ? :ended : :playing,
       **Game::CLEAR_REFUSAL
     )
-    ClearClaimFlashJob.set(wait: 3.seconds).perform_later(self)
+    ClearClaimFlashJob.set(wait: Game::RESULT_TIME.seconds).perform_later(self)
     ClearLastDealtJob.set(wait: 3.seconds).perform_later(game, drawn) if drawn.any?
   end
 
@@ -116,7 +116,7 @@ class Claim < ApplicationRecord
     length = lockout_seconds
     player.update!(score: [player.score - 1, 0].max, locked_until: length.seconds.from_now)
     game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: id)
-    ClearClaimFlashJob.set(wait: 3.seconds).perform_later(self)
+    ClearClaimFlashJob.set(wait: Game::RESULT_TIME.seconds).perform_later(self)
     UnlockBroadcastJob.set(wait: length.seconds).perform_later(player)
   end
 

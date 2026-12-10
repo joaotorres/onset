@@ -1,13 +1,13 @@
 # 186: The claim border: yellow picks on every screen, red on a wrong claim or a time's up
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: A claim's picks now wear a yellow border on every screen, and turn red for 5 seconds after a wrong claim or a time's up; the Wrong and Time's up panels no longer show cards, and Time's up says how many cards were picked.
 
 ## Request
 

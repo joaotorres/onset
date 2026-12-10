@@ -46,7 +46,7 @@ RSpec.describe "Picks across a redraw", type: :system do
   end
 
   def expect_picks(ids, board)
-    ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'].ring-4") }
+    ids.each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'][data-claim-border='pick']") }
     (board - ids).each { |id| expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='false']") }
     expect(page).to have_css("[data-card-selection-target='count']", text: ids.size.to_s)
     expect(page).to have_css("[data-slot-card-id]", count: ids.size)

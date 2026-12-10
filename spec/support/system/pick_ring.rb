@@ -1,13 +1,18 @@
-# Shared by spec/system/pick_ring/: another player's picks as a ring in their color on the
-# big screen and the other player screens (SPEC §11, Everyone else sees the picks, live;
-# DESIGN v12, Components > Pick ring).
+# Shared by spec/system/pick_ring/: a claim's picks wear the claim border, yellow, on the
+# big screen and every player screen, the claimer's own included, and red once the claim
+# resolves wrong (SPEC §11, Everyone else sees the picks live, The result on the board;
+# DESIGN v19, Components > Claim border).
 RSpec.shared_context "pick ring" do
   include_context "big screen theme"
   include CallerShadeTables
 
-  def big_ring = "#board [data-board-card][data-pick-ring]"
+  def big_ring = "#board [data-board-card][data-claim-border]"
 
-  def player_ring = "[data-board] [data-pick-ring]"
+  def player_ring = "[data-board] [data-claim-border]"
+
+  def big_miss = "#board [data-board-card][data-claim-border='miss']"
+
+  def player_miss = "[data-board] [data-claim-border='miss']"
 
   # The computed shadows of the first element matching the selector, top first:
   # [{"rgb" => [r, g, b], "spread" => px}, ...]. Colors go through a canvas, so oklch,
@@ -66,11 +71,6 @@ RSpec.shared_context "pick ring" do
   def gap_and_ring(selector)
     gap, ring = shadows(selector)
     [gap["rgb"], gap["spread"], ring["rgb"], ring["spread"]]
-  end
-
-  # The wrapper's --caller, swapped in place, to read the ring a color gives.
-  def caller_color!(selector, hex)
-    page.execute_script("document.querySelector(#{selector.to_json}).style.setProperty('--caller', #{hex.to_json})")
   end
 
   def dark! = emulate_color_scheme("dark")

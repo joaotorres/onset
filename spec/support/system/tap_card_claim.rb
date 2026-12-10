@@ -38,7 +38,7 @@ RSpec.shared_context "tap card claim" do
 
   def expect_picked(*ids)
     ids.each do |id|
-      expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'].ring-4")
+      expect(page).to have_css("[data-card-id='#{id}'][aria-pressed='true'][data-claim-border='pick']")
     end
   end
 

@@ -6,17 +6,17 @@
 <% box = "aspect-[5/7] w-[min(calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]" %>
 <% size = "#{box} rounded-lg" %>
 <% arrive = ->(card) { "outline-3 outline-green-400 animate-arrive [--arrive-extent:3px] light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) } %>
-<%# Read-only: another player's picks ring in their color (SPEC §11, Everyone else sees the picks, live), passed by the "someone else is claiming" case. %>
-<% picks = local_assigns[:picks] %>
-<% pick_color = local_assigns[:pick_color] %>
-<%# The card wrapper's light edge (DESIGN v6) sits on a span inside each card's box, so it never meets the selected ring. %>
+<%# The claim border (SPEC §11): the running claim's picks yellow, on the claimer's own board too, a wrong or expired claim's red,
+    in every mode, so a red card stays tappable. %>
+<% border = game.claim_border %>
+<%# The card wrapper's light edge (DESIGN v6) sits on a span inside each card's box, so it never meets the claim border. %>
 <% edged = ->(card) { tag.span(render("cards/card", card: card), class: "card-edge block size-full") } %>
 <div class="<%= local_assigns[:class] %> flex min-h-0 min-w-0 flex-1 flex-col lg:col-start-1 lg:row-span-2 lg:row-start-1">
   <div data-board class="min-h-0 flex-1 [container-type:size] [--gap:5px] lg:[--gap:12px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">
     <% if mode == :tap %>
       <%= form_with url: game_claims_path(game.code), method: :post, class: grid, data: {controller: "card-tap"} do %>
         <% game.board_cards.each do |card| %>
-          <button type="submit" id="board_card_<%= card.id %>" class="<%= size %> <%= arrive.call(card) %> cursor-pointer"
+          <button type="submit" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, border) %> class="<%= size %> <%= arrive.call(card) %> cursor-pointer"
                   data-card-id="<%= card.id %>"
                   data-action="click->card-tap#tap">
             <%= edged.call(card) %>
@@ -28,8 +28,8 @@
       <% picked = claim.card_ids || [] %>
       <div class="<%= grid %>">
         <% game.board_cards.each do |card| %>
-          <button type="button" id="board_card_<%= card.id %>"
-                  class="<%= size %> <%= arrive.call(card) %> transition <%= "ring-4 ring-blue-400 light:ring-blue-500 scale-95" if picked.include?(card.id) %>"
+          <button type="button" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, [:pick, picked]) %>
+                  class="<%= size %> <%= arrive.call(card) %>"
                   aria-pressed="<%= picked.include?(card.id) %>"
                   data-card-selection-target="card"
                   data-card-id="<%= card.id %>"
@@ -41,7 +41,7 @@
     <% else %>
       <div class="<%= grid %>">
         <% game.board_cards.each do |card| %>
-          <div <%= pick_ring_attributes(card.id, picks, pick_color) %> class="<%= box %> <%= pick_ring_radius(card.id, picks) || "rounded-lg" %> <%= arrive.call(card) %>" data-card-id="<%= card.id %>"><%= edged.call(card) %></div>
+          <div <%= claim_border_attributes(card.id, border) %> class="<%= box %> rounded-lg <%= arrive.call(card) %>" data-card-id="<%= card.id %>"><%= edged.call(card) %></div>
         <% end %>
       </div>
     <% end %>

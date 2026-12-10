@@ -149,7 +149,21 @@ RSpec.describe "Games" do
         end
 
         it "names the claim time as the lockout on a time's up that cost no point" do
-          expect(flash(:expired, [0])).to include("ran out · locked out for #{Game::CLAIM_TIMEOUT} seconds")
+          expect(flash(:expired, [0])).to include("1 card picked, not 3 · locked out for #{Game::CLAIM_TIMEOUT} seconds")
+        end
+
+        it "names the picks held on a time's up: 2, 1 or none" do
+          expect(flash(:expired, [0, 1])).to include("2 cards picked, not 3 · locked out for")
+          expect(flash(:expired, [0])).to include("1 card picked, not 3 · locked out for")
+          expect(flash(:expired, [])).to include("No cards picked · locked out for")
+          expect(flash(:expired, [])).not_to include("not 3")
+        end
+
+        it "carries no cards in the Wrong and Time's up panels" do
+          [[:wrong, [0, 1, 2]], [:expired, [0, 1]]].each do |result, ids|
+            flash(result, ids)
+            expect(Nokogiri::HTML(response.body).css("#announcement svg, #announcement .card-edge")).to be_empty
+          end
         end
 
         it "names the short lockout on a wrong claim that cost a point" do
@@ -157,7 +171,7 @@ RSpec.describe "Games" do
         end
 
         it "names the short lockout on a time's up that cost a point" do
-          expect(flash(:expired, [0], penalized: true)).to include("ran out · locked out for #{Game::SHORT_LOCKOUT} seconds")
+          expect(flash(:expired, [0], penalized: true)).to include("1 card picked, not 3 · locked out for #{Game::SHORT_LOCKOUT} seconds")
         end
       end
     end

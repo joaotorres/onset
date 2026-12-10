@@ -11,7 +11,7 @@ RSpec.describe "Pick ring and the arrival outline on a phone", type: :system do
     expect(page).to have_css(player_ring, count: 2)
 
     card = "[data-board] [data-card-id='0']"
-    expect(page).to have_css("#{card}.animate-arrive[data-pick-ring]")
+    expect(page).to have_css("#{card}.animate-arrive[data-claim-border]")
     expect(gap_and_ring(card)[1]).to eq(3 + 1)
     expect(style("[data-board] [data-card-id='9']", "outline-width")).to eq("3px")
 

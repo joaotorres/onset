@@ -90,8 +90,7 @@
 /* Caller shades (DESIGN v12, tickets 104, 105): shades of the claimer's hex, set as --caller on
    an element, by a fixed percentage per theme, keyed on <html>. tint: a 10% (dark) or 12% (light)
    alpha fill; ring: the hex in dark, 70% of it over black in light; strong: 70% of it over white
-   in dark, 55% over black in light. The pick ring (104) and the call's announcement (105) */
-[data-pick-ring],
+   in dark, 55% over black in light. The call's announcement and status panel (105) */
 [data-caller] {
   --caller-tint: color-mix(in srgb, var(--caller) 10%, transparent);
   --caller-ring: var(--caller);
@@ -109,33 +108,54 @@
   background-image: linear-gradient(var(--caller-tint), var(--caller-tint));
 }
 
-/* Pick ring (DESIGN v12, SPEC §11): another player's pick, two box-shadow spreads on the card's
-   wrapper, the page color then the caller's ring, so the board never moves. k and w by place: the
-   player screen 1 and 2px on a phone, 2 and 3px from 1024px; the big screen 3 and 6px.
-   --pick-extra is the arrival outline's extent while it shows (set by the arrive keyframes) */
-[data-pick-ring] {
-  --pick-page: var(--color-gray-950);
-  --pick-k: 1px;
-  --pick-w: 2px;
+/* Claim border (DESIGN v19, SPEC §11; the v12 pick ring recolored): a claim's cards on every screen,
+   two box-shadow spreads on the card's wrapper, the page color then the border's color, so the board
+   never moves. data-claim-border is the state: pick (yellow, the claim running), found (green, wired
+   for ticket 187) or miss (red, a wrong claim or a time's up). Each takes its dark and light shade.
+   k and w by place: the player screen 1 and 2px on a phone, 2 and 3px from 1024px; the big screen
+   3 and 6px. --claim-extra is the arrival outline's extent while it shows (set by the arrive keyframes) */
+[data-claim-border] {
+  --claim-page: var(--color-gray-950);
+  --claim-color: var(--color-yellow-400);
+  --claim-k: 1px;
+  --claim-w: 2px;
   @variant light {
-    --pick-page: var(--color-gray-50);
+    --claim-page: var(--color-gray-50);
+    --claim-color: var(--color-yellow-700);
   }
+  border-radius: 6% / 4.3%;
   box-shadow:
-    0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px)) var(--pick-page),
-    0 0 0 calc(var(--pick-k) + var(--pick-extra, 0px) + var(--pick-w)) var(--caller-ring);
+    0 0 0 calc(var(--claim-k) + var(--claim-extra, 0px)) var(--claim-page),
+    0 0 0 calc(var(--claim-k) + var(--claim-extra, 0px) + var(--claim-w)) var(--claim-color);
+}
+[data-claim-border="found"] {
+  --claim-color: var(--color-green-500);
+  @variant light {
+    --claim-color: var(--color-green-700);
+  }
+}
+[data-claim-border="miss"] {
+  --claim-color: var(--color-red-500);
+  @variant light {
+    --claim-color: var(--color-red-600);
+  }
 }
 @media (min-width: 1024px) {
-  [data-pick-ring] {
-    --pick-k: 2px;
-    --pick-w: 3px;
+  [data-claim-border] {
+    --claim-k: 2px;
+    --claim-w: 3px;
   }
 }
-[data-board-card][data-pick-ring] {
-  --pick-k: 3px;
-  --pick-w: 6px;
+[data-board-card][data-claim-border] {
+  --claim-k: 3px;
+  --claim-w: 6px;
 }
-/* The gap covers the light card edge, so a ringed card drops it */
-[data-pick-ring] > .card-edge {
+/* Keyboard focus draws outside the border, one pixel clear of it */
+[data-claim-border]:focus-visible {
+  outline-offset: calc(var(--claim-k) + var(--claim-w) + 1px);
+}
+/* The gap covers the light card edge, so a bordered card drops it */
+[data-claim-border] > .card-edge {
   @variant light {
     box-shadow: none;
   }
@@ -159,19 +179,20 @@
     /* --arrive-outline: a light screen's shade (the player screen's board), green-400 everywhere else */
     0%, 50% { outline-color: var(--arrive-outline, var(--color-green-400)); }
     100% { outline-color: transparent; }
-    /* The pick ring clears the outline while it shows: --arrive-extent (8px big screen, 3px player screen)
+    /* The claim border clears the outline while it shows: --arrive-extent (8px big screen, 3px player screen)
        until the very end of the animation, driven here and not by the class, which stays on past 3s */
-    0%, 99.9% { --pick-extra: var(--arrive-extent, 0px); }
-    100% { --pick-extra: 0px; }
+    0%, 99.9% { --claim-extra: var(--arrive-extent, 0px); }
+    100% { --claim-extra: 0px; }
   }
 }
 
 @keyframes found-set-fade-out {
-  0%, 50% { opacity: 1; }
+  0%, 80% { opacity: 1; }
   100% { opacity: 0; }
 }
+/* Game::RESULT_TIME: opaque for 4 seconds, fading over the last 1 (DESIGN v19) */
 .found-set-flash {
-  animation: found-set-fade-out 3s ease-in-out forwards;
+  animation: found-set-fade-out 5s ease-in-out forwards;
 }
 
 /* Byline footer: the joaotorr.es logo colours, the dark values in the dark theme and the light ones on :root in the light theme */

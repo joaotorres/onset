@@ -1,7 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import { takePendingCardTap } from "controllers/card_tap_controller"
 
-const SELECTED = ["ring-4", "ring-blue-400", "light:ring-blue-500", "scale-95"]
 const EMPTY_SLOT = ["border-2", "border-dashed", "border-gray-700", "light:border-gray-400"]
 // A filled tray slot is a card's wrapper: it takes the light card edge (DESIGN v6).
 const FILLED_SLOT = ["card-edge"]
@@ -141,11 +140,12 @@ export default class extends Controller {
     this.updateCount()
   }
 
+  // A pick wears the yellow claim border, the same as the server renders it (DESIGN v19).
   markCard(card, picked) {
     if (picked) {
-      card.classList.add(...SELECTED)
+      card.dataset.claimBorder = "pick"
     } else {
-      card.classList.remove(...SELECTED)
+      delete card.dataset.claimBorder
     }
     card.setAttribute("aria-pressed", String(picked))
   }

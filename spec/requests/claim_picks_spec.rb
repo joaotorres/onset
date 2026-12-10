@@ -28,11 +28,14 @@ RSpec.describe "Picks shown live" do
 
   def targets(list) = list.map { |s| s["target"] }
 
-  def ringed(node) = node.css("[data-pick-ring]")
+  # The claim border's yellow (a claim in progress) and red (a wrong claim or a time's up).
+  def ringed(node) = node.css("[data-claim-border='pick']")
 
-  # Positions on the board of the cards that carry the ring, in board order.
-  def ringed_positions(node, selector)
-    node.css(selector).each_with_index.select { |card, _| card["data-pick-ring"] }.map(&:last)
+  def missed(node) = node.css("[data-claim-border='miss']")
+
+  # Positions on the board of the cards that carry the yellow border, in board order.
+  def ringed_positions(node, selector, state = "pick")
+    node.css(selector).each_with_index.select { |card, _| card["data-claim-border"] == state }.map(&:last)
   end
 
   describe "a pick that changes the stored picks" do
@@ -47,7 +50,7 @@ RSpec.describe "Picks shown live" do
       expect(sent["player:#{bot.id}"]).to be_empty
     end
 
-    it "rings exactly the picked cards in the claimer's color, with nothing a screen reader reads" do
+    it "borders exactly the picked cards yellow, whoever claims, with nothing a screen reader reads" do
       claim
       sent = capture { pick([0, 5]) }
       board = sent["game:#{game.code}"].first.at_css("template").children
@@ -56,7 +59,7 @@ RSpec.describe "Picks shown live" do
       expect(ringed_positions(board, "[data-board-card]")).to eq([0, 5])
       expect(ringed_positions(status, "[data-card-id]")).to eq([0, 5])
       [board, status].each do |node|
-        expect(ringed(node).map { |w| w["style"] }).to all(include("--caller: #E74C3C"))
+        expect(ringed(node).map { |w| w["style"] }).to all(be_nil)
         expect(ringed(node).flat_map { |w| w.xpath(".//@*[starts-with(name(), 'aria-')] | @*[starts-with(name(), 'aria-')]") }).to be_empty
         expect(ringed(node).map { |w| w["title"] }).to all(be_nil)
       end
@@ -154,28 +157,75 @@ RSpec.describe "Picks shown live" do
       expect(sent.values).to all(be_empty)
     end
 
-    it "carries no ring when the time runs out, wrong or expired" do
+    it "carries no yellow border when the time runs out, but a red one on the same cards on every screen, the claimer's too" do
       claim
-      pick(non_set_ids(game))
+      ids = non_set_ids(game)
+      pick(ids)
       sent = capture { ExpireClaimJob.perform_now(claim) }
       expect(sent.values.flatten.flat_map { |s| ringed(s.at_css("template").children).to_a }).to be_empty
+
+      board = sent["game:#{game.code}"].find { |s| s["target"] == "board" }.at_css("template").children
+      expect(ringed_positions(board, "[data-board-card]", "miss")).to eq(ids.map { |id| game.reload.board.index(id) }.sort)
+      [alice, bob].each do |person|
+        status = sent["player:#{person.id}"].last.at_css("template").children
+        expect(ringed_positions(status, "[data-card-id]", "miss")).to eq(ids.map { |id| game.board.index(id) }.sort)
+      end
+    end
+
+    it "borders a time's up's one or two picks red and nothing with none" do
+      claim
+      claim.pick!([0, 4])
+      claim.expire!
+      get game_path(game.code)
+      expect(ringed_positions(doc, "#board [data-board-card]", "miss")).to eq([0, 4])
+
+      game.update!(claim_player_id: nil, flash_claim_id: nil)
+      alice.update!(locked_until: nil)
+      empty = game.try_claim!(alice)
+      empty.expire!
+      get game_path(game.code)
+      expect(missed(doc)).to be_empty
+    end
+
+    it "leaves a red-bordered card tappable and claimable" do
+      claim
+      pick(non_set_ids(game))
+      claim.reload.expire!
+      alice.reload.update!(locked_until: nil)
+      get game_controller_path(game.code)
+      red = doc.css("button[data-claim-border='miss']")
+      expect(red.size).to eq(3)
+      expect(red.map { |b| b["type"] }).to all(eq("submit"))
+      expect(red.map { |b| b["disabled"] }).to all(be_nil)
+    end
+
+    it "clears the red border in the broadcast that opens the next claim" do
+      claim
+      pick(non_set_ids(game))
+      claim.reload.expire!
+      bob.update!(locked_until: nil)
+      sent = capture { game.reload.try_claim!(bob) }
+      board = sent["game:#{game.code}"].find { |s| s["target"] == "board" }.at_css("template").children
+      expect(missed(board)).to be_empty
+      expect(sent["game:#{game.code}"].map { |s| s["target"] }).to include("announcement")
+      expect(sent["player:#{alice.id}"].flat_map { |s| missed(s.at_css("template").children).to_a }).to be_empty
     end
   end
 
   describe "a page load mid-claim" do
-    it "rings the stored picks on the big screen, in the claimer's color" do
+    it "borders the stored picks yellow on the big screen, not in the claimer's color" do
       claim.pick!([0, 5])
       get game_path(game.code)
       expect(ringed_positions(doc, "#board [data-board-card]")).to eq([0, 5])
-      expect(ringed(doc).map { |w| w["style"] }).to all(include("--caller: #E74C3C"))
+      expect(ringed(doc).map { |w| w["style"] }).to all(be_nil)
     end
 
-    it "gives the claimer's own screen the blue ring and aria-pressed, and no pick ring" do
+    it "gives the claimer's own screen the yellow border and aria-pressed, with no blue ring and no scale" do
       claim.pick!([0, 5])
       get game_controller_path(game.code)
-      expect(ringed(doc)).to be_empty
       expect(doc.css("[aria-pressed='true']").size).to eq(2)
-      expect(doc.css("[data-card-id='0']").first["class"]).to include("ring-blue-400")
+      expect(ringed_positions(doc, "[data-card-id]")).to eq([0, 5])
+      expect(doc.css("[data-card-id='0']").first["class"]).not_to include("ring-blue", "scale-95")
     end
 
     it "rings the picks for another player, a locked-out one too" do
@@ -212,14 +262,14 @@ RSpec.describe "Picks shown live" do
       room.update!(board: (0..11).to_a, deck: (12..80).to_a)
     end
 
-    it "rings its three cards in its color on every screen once opened, and none after it submits" do
+    it "borders its three cards yellow on every screen once opened, and none after it submits" do
       sent = capture(["game:#{room.code}", "player:#{person.id}"]) { BotMoveJob.perform_now(bot, bot.reload.bot_timer) }
       board = sent["game:#{room.code}"].find { |s| s["target"] == "board" }.at_css("template").children
       status = sent["player:#{person.id}"].last.at_css("template").children
 
       expect(ringed(board).size).to eq(3)
       expect(ringed(status).size).to eq(3)
-      expect(ringed(board).map { |w| w["style"] }).to all(include("--caller: #{bot.color}"))
+      expect(ringed(board).map { |w| w["style"] }).to all(be_nil)
 
       sent = capture(["game:#{room.code}", "player:#{person.id}"]) { BotSubmitJob.perform_now(room.reload.current_claim) }
       expect(sent.values.flatten.flat_map { |s| ringed(s.at_css("template").children).to_a }).to be_empty

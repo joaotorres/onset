@@ -147,7 +147,7 @@
     <%# Someone else is claiming: a read-only board, the seconds inside a ring in the caller's shade (DESIGN v12, Caller shades). %>
     <div class="<%= body %>">
       <%= render "players/controller/scoreboard", game: game, player: player %>
-      <%= render "players/controller/board_strip", game: game, picks: running&.card_ids || [], pick_color: game.claiming_player.color %>
+      <%= render "players/controller/board_strip", game: game %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :other %>
         <div data-set-slot <%= caller_attributes(game.claiming_player.color) %> class="<%= slot %>"

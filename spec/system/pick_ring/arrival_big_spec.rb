@@ -14,7 +14,7 @@ RSpec.describe "Pick ring and the arrival outline on the big screen", type: :sys
     expect(page).to have_css(big_ring, count: 2)
 
     card = "#board [data-board-card]:nth-child(1)"
-    expect(page).to have_css("#{card}.animate-arrive[data-pick-ring]")
+    expect(page).to have_css("#{card}.animate-arrive[data-claim-border]")
     expect(gap_and_ring(card)[1]).to eq(8 + 3)
     expect(style("#board [data-board-card]:nth-child(10)", "outline-width")).to eq("4px")
 
@@ -35,8 +35,7 @@ RSpec.describe "Pick ring and the arrival outline on the big screen", type: :sys
 
     page.execute_script(<<~JS)
       const el = document.querySelector(#{card.to_json})
-      el.setAttribute("data-pick-ring", "")
-      el.style.setProperty("--caller", "#E74C3C")
+      el.setAttribute("data-claim-border", "pick")
     JS
     expect(gap_and_ring(card)[1]).to eq(3)
   end
