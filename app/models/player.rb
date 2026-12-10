@@ -21,6 +21,8 @@ class Player < ApplicationRecord
   validate :name_unique_within_game
 
   before_validation :generate_session_token, on: :create
+  # SPEC, Accounts, Deleting an account: a join racing the deletion joins as a guest. Runs inside the save's transaction.
+  before_save :drop_deleted_user_id, if: :will_save_change_to_user_id?
   after_create_commit :broadcast_player_joined
   after_update_commit :broadcast_controller_status
 
@@ -44,8 +46,13 @@ class Player < ApplicationRecord
     guest = where(session_token: session_token, user_id: nil, bot_level: nil).take
     return unless guest && !where(game_id: guest.game_id, user_id: user.id).exists?
 
-    guest.update_column(:user_id, user.id)
-    GameResult.write_for(guest.game, [guest])
+    # One transaction: the User's existence is checked and the claim written before a deletion can commit.
+    transaction do
+      next unless User.exists?(user.id)
+
+      guest.update_column(:user_id, user.id)
+      GameResult.write_for(guest.game, [guest])
+    end
   rescue ActiveRecord::RecordNotUnique
     nil # the User joined that room from another browser a moment ago
   end
@@ -106,6 +113,10 @@ class Player < ApplicationRecord
   end
 
   private
+
+  def drop_deleted_user_id
+    self.user_id = nil if user_id && !User.exists?(user_id)
+  end
 
   def broadcast_player_joined
     game.broadcast_lobby_state

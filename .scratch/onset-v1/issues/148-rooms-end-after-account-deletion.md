@@ -1,13 +1,13 @@
 # 148: A room can always end after a player's account is deleted
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accounts
 Model: fable
 Effort:
-Changelog:
+Changelog: A game now always ends, even if a player's account was deleted while it was in play.
 
 ## Request
 
@@ -67,5 +67,7 @@ Decided: no migration and no backfill of orphans already in the database, becaus
 Decided: Continue as NAME is left unchanged, because it writes no `user_id`, only this browser's player cookie, and it finds the Player by the User's id, which the deletion has already nulled once committed. Instead of: adding a check that guards nothing.
 
 Decided: the login that races its own account's deletion is left as it is, because `start_new_session_for` hits the `sessions` foreign key first and writes nothing, so no orphan and no room is affected. Instead of: widening this ticket to the login flow.
+
+Decided: the join guard lives on `Player` as a `before_save` that nulls a `user_id` naming no User (only when `user_id` is about to change), and `claim_for` wraps its check, write and result in one transaction, because every writer of `user_id` then gets it and the check sits inside the write's transaction. Instead of: a check in the controller.
 
 Decided: Model: fable, because the fix sits in the end-of-game transaction every room depends on and a wrong concurrency check is hard to spot in review. Security left empty: it changes no one's access to anything. Instead of: the default model.

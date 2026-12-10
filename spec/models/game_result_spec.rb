@@ -134,8 +134,45 @@ RSpec.describe GameResult do
     end
   end
 
+  # SPEC, Accounts, Deleting an account (a join or login claim racing the deletion): the race leaves a Player
+  # whose user_id names no User; the room must still end.
+  describe "with a Player whose account is gone" do
+    let!(:orphan) do
+      create_player(game, name: "Orphan").tap do |player|
+        gone = User.create!(email_address: "gone@example.com")
+        player.update_column(:user_id, gone.id)
+        User.where(id: gone.id).delete_all
+      end
+    end
+
+    it "ends the room and writes rows for the other players only" do
+      game.start!
+      expect { game.update!(status: :ended) }.not_to raise_error
+      expect(game.reload).to be_ended
+      expect(GameResult.pluck(:user_id)).to contain_exactly(ada.id, bob.id)
+    end
+
+    it "writes nothing for the orphan and raises nothing" do
+      game.start!
+      game.update_column(:status, Game.statuses[:ended])
+      expect { GameResult.write_for(game, [orphan]) }.not_to raise_error
+      expect(GameResult.count).to eq(0)
+    end
+  end
+
   describe "at login" do
     let(:guest) { create_player(game, name: "Guest") }
+
+    it "leaves the guest alone and writes nothing for a User whose row is gone" do
+      game.start!
+      game.update!(status: :ended)
+      before = GameResult.count
+      gone = User.create!(email_address: "gone@example.com")
+      User.where(id: gone.id).delete_all
+      expect { Player.claim_for(gone, guest.session_token) }.not_to raise_error
+      expect(guest.reload.user_id).to be_nil
+      expect(GameResult.count).to eq(before)
+    end
 
     it "writes the claimed Player's result once when its room has ended" do
       game.start!

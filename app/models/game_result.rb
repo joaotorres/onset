@@ -24,7 +24,11 @@ class GameResult < ApplicationRecord
   def self.write_for(game, players = game.players.where.not(user_id: nil))
     return unless game.ended? && game.started_at
 
+    # Skip a Player whose User is gone (a join or claim raced the deletion, SPEC Accounts): the room still ends.
+    # Checked here, inside the caller's write transaction, which SQLite serializes against the deletion.
     players = players.to_a
+    live = User.where(id: players.filter_map(&:user_id)).pluck(:id)
+    players = players.select { |player| live.include?(player.user_id) }
     return if players.empty?
 
     everyone = game.standings # fresh from the database: the association may hold stale scores

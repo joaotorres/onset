@@ -17,6 +17,22 @@ RSpec.describe Player do
     end
   end
 
+  # SPEC, Accounts, Deleting an account: a join racing the deletion joins as a guest.
+  describe "user_id guard" do
+    let(:game) { Game.create! }
+
+    it "saves a user_id of a User that exists" do
+      user = User.create!(email_address: "ada@example.com")
+      expect(create_player(game, name: "Ada", user_id: user.id).reload.user_id).to eq(user.id)
+    end
+
+    it "saves nil instead of a user_id whose User is gone" do
+      user = User.create!(email_address: "gone@example.com")
+      User.where(id: user.id).delete_all
+      expect(create_player(game, name: "Ada", user_id: user.id).reload.user_id).to be_nil
+    end
+  end
+
   describe "name validations" do
     it "is invalid without a name" do
       expect(Player.new(valid_attrs.merge(name: ""))).not_to be_valid
