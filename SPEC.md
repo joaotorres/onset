@@ -1095,12 +1095,12 @@ without callbacks.
 - **Acceptance:** call SET, ignore the timer, watch it auto-expire and unfreeze the board within 1s of the deadline.
 
 ### Step 11 — Wrong-claim lockout
-**Goal:** a wrong submission penalizes the player and bars them for 15s.
+**Goal:** a wrong submission penalizes the player and bars them for 15s (since ticket 106, 3 s when the claim cost a point and 15 s otherwise, §2 Round flow).
 
-- On wrong claim, set `Player#locked_until = Game::CLAIM_TIMEOUT.seconds.from_now` inside the same transaction.
+- On wrong claim, set `Player#locked_until = Game::CLAIM_TIMEOUT.seconds.from_now` inside the same transaction (since ticket 106, the lockout's own length from now: `Game::SHORT_LOCKOUT` when the claim is `penalized`, `Game::CLAIM_TIMEOUT` otherwise, §2 Round flow).
 - Server rejects further claims from a locked player.
 - Phone state: locked-out (SET button greyed out with countdown ring).
-- **Acceptance:** deliberately submit a wrong Set, see your SET button disabled for 15s while others remain free.
+- **Acceptance:** deliberately submit a wrong Set, see your SET button disabled for 15s while others remain free (since ticket 106, 3 s when the wrong Set cost a point).
 
 ### Step 12 — No-Set mechanic
 **Goal:** the table can collectively decide there is no Set, draw 3 more cards.
@@ -1114,7 +1114,7 @@ without callbacks.
 ### Step 13 — Game end + Play again
 **Goal:** the game has a clean stop and restart.
 
-- `Game#ended?` per §6 (deck empty AND no Set on board; since ticket 108, deck empty alone, §2 Round flow).
+- `Game#ended?` per §6 (deck empty AND no Set on board; since ticket 108, deck empty alone, §2 Round flow). The code has no such check: `ended?` is only the `status` enum's predicate, and the deal that empties the deck sets `ended` itself, in a correct claim's update or `Game#resolve_no_set!` (§6 Key invariants).
 - End screen on board (final scoreboard, top-3 podium); end screen on phone ("Game over — final score: X").
 - `POST /games/:code/restart` resets deck/scores, status → `playing`.
 - "Play again" button (host only).
