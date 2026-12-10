@@ -11,10 +11,7 @@ RSpec.describe "Big screen", type: :system do
 
     join_tab = window_opened_by { click_link "Join from this computer" }
     within_window(join_tab) do
-      fill_in "player[name]", with: "Alice"
-      all("label.cursor-pointer").first.click
-      click_button "Join"
-      expect(page).to have_current_path(game_controller_path(game.code))
+      join_as("Alice", swatch: 0)
     end
 
     expect(page).to have_css("#board li", text: "Alice")

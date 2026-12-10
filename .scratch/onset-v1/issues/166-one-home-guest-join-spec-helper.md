@@ -1,13 +1,13 @@
 # 166: One home for the system specs' guest join flow
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 154
 Priority: low
 Feature: AI opponent
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: the system specs' guest join flow lives in one helper.
 
 ## Request
 

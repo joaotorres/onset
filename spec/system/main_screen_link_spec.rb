@@ -30,10 +30,7 @@ RSpec.describe "Back to the main screen link", type: :system do
 
   it "takes a player to the landing and leaves them in the standings" do
     game = Game.create!
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: "Ada"
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
+    join_as("Ada", code: game.code)
     create_player(game, name: "Bob", score: 1)
     game.reload.update!(status: :ended)
     expect(page).to have_link("Back to the main screen")

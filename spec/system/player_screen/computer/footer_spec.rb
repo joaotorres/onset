@@ -26,12 +26,8 @@ RSpec.describe "Player screen during play, computer", type: :system do
   end
 
   it "keeps the footer centred on the screen while waiting" do
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: "Ada"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
+    join_as("Ada", swatch: 0, code: game.code)
     resize(1024, 640)
-    expect(page).to have_text("You're in")
     expect(centre("main > p")).to be_within(1).of(512)
   end
 end

@@ -30,10 +30,7 @@ RSpec.describe "Adding a bot from the big screen", type: :system do
     expect(add_button("Medium")).not_to be_disabled
 
     on("phone") do
-      visit join_game_players_path(code)
-      fill_in "player[name]", with: "Alice"
-      click_button "Join"
-      expect(page).to have_content("You're in")
+      join_as("Alice", code: code)
       row = find("[data-roster] li", text: "Easy bot")
       expect(row).to have_css("svg[role=img][aria-label=bot]")
       expect(row).to have_css("[aria-label=ready]")

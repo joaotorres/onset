@@ -8,11 +8,7 @@ RSpec.describe "Keyboard focus on the player screen", type: :system do
 
   it "keeps the focus on I'm ready through a join, and on SET! through another player's No Set call" do
     game = Game.create!
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: "Ada"
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
-    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all, count: 2)
+    join_as("Ada", code: game.code)
     other = create_player(game, name: "Alex", last_seen_at: Time.current)
     expect(page).to have_button("I'm ready")
 

@@ -40,10 +40,7 @@ RSpec.describe "Claim profile", type: :system do
   it "continues as the same Player from a second browser, in a playing room" do
     resize(375, 667)
     log_in_as("ada@example.com")
-    visit join_game_players_path(game.code)
-    fill_in "Your name", with: "Ada"
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
+    join_as("Ada", code: game.code)
     game.update_columns(status: Game.statuses.fetch("playing"))
 
     on(:second) do

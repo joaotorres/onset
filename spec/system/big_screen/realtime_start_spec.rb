@@ -13,11 +13,7 @@ RSpec.describe "Big screen", type: :system do
 
     %w[Alice Bob].each_with_index do |name, i|
       Capybara.using_session("phone#{i}") do
-        visit join_game_players_path(game.code)
-        fill_in "player[name]", with: name
-        all("label.cursor-pointer")[i].click
-        click_button "Join"
-        expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
+        join_as(name, swatch: i, code: game.code)
       end
     end
     # Ready is disabled until a second player joins, so vote once both are in.

@@ -8,7 +8,7 @@ RSpec.describe "Player screen waiting with both options", type: :system do
   let(:game) { Game.create!(deck_levels: true, hide_scores: true) }
 
   before do
-    join_as("Bartholomew Ashworth")
+    join_as("Bartholomew Ashworth", code: game.code)
     add_players(7)
   end
 

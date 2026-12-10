@@ -12,7 +12,7 @@ RSpec.describe "Player screen waiting invite", type: :system do
         window.__shared = null;
         navigator.share = (data) => { window.__shared = data; return Promise.resolve(); };
       JS
-      join_as("Ada")
+      join_as("Ada", code: game.code)
       add_players(1)
       expect(page).to have_css("[data-roster] li", count: 2)
     end

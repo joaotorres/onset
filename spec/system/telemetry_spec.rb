@@ -14,7 +14,7 @@ RSpec.describe "Telemetry", type: :system do
       click_button "Start a game"
       expect(page).to have_content("Joining room")
       expect(tracked).to eq([["game_created", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false}]])
-      join("Alice", 0)
+      join_as("Alice", swatch: 0)
       expect(tracked.last).to eq(["player_joined", {"player_count" => 1, "is_creator" => true, "mode" => "standard", "hide_scores" => false, "deck_levels" => false}])
     end
     game = Game.last
@@ -22,7 +22,7 @@ RSpec.describe "Telemetry", type: :system do
     on("phone2") do
       record_events
       visit join_game_players_path(game.code)
-      join("Bob", 1)
+      join_as("Bob", swatch: 1)
       expect(tracked).to eq([["player_joined", {"player_count" => 2, "is_creator" => false, "mode" => "standard", "hide_scores" => false, "deck_levels" => false}]])
     end
 

@@ -5,7 +5,7 @@ RSpec.describe "Player screen waiting invite", type: :system do
 
   describe "with 8 players" do
     before do
-      join_as("Bartholomew Ashworth")
+      join_as("Bartholomew Ashworth", code: game.code)
       add_players(7)
     end
 

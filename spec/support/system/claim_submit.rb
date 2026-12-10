@@ -14,11 +14,7 @@ RSpec.shared_context "claim submit" do
   end
 
   def join(names: ["Alice"], cards: 12)
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: names.first
-    all("label.cursor-pointer").first.click
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
+    join_as(names.first, swatch: 0, code: game.code)
     names.drop(1).each { |name| create_player(game, name: name, last_seen_at: Time.current) }
     game.start!
     game.update!(board: (0...cards).to_a, deck: (cards..80).to_a)

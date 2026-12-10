@@ -10,14 +10,6 @@ RSpec.shared_context "waiting invite" do
     expect(URI(url).path).to eq(join_path)
   end
 
-  def join_as(name)
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: name
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
-  end
-
   def add_players(count)
     names = ["Alexandria Pemberton", "Samuel Wainwright", "Priya Ramanathan", "Jonas Oppenheimer",
       "Mei Lin Takahashi", "Tomás Villanueva", "Leopold Fairweather"]
@@ -31,7 +23,7 @@ end
 
 RSpec.shared_context "waiting invite with a pointer and no Web Share" do
   before do
-    join_as("Bartholomew Ashworth")
+    join_as("Bartholomew Ashworth", code: game.code)
     add_players(1)
     expect(page).to have_css("[data-roster] li", count: 2)
   end

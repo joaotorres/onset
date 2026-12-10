@@ -9,7 +9,7 @@ RSpec.describe "Telemetry, main_screen_opened", type: :system do
     create_player(game, name: "Bob", score: 1)
     on("phone") do
       visit join_game_players_path(game.code)
-      join("Ada", 0)
+      join_as("Ada", swatch: 0)
     end
     game.players.find_by!(name: "Ada").update!(score: 2)
     game.reload.update!(status: :ended)

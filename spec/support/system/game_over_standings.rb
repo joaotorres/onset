@@ -5,11 +5,7 @@ RSpec.shared_context "game over standings" do
   let(:game) { Game.create! }
 
   before do
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: "Bartholomew Ashworth"
-    all("label.cursor-pointer").first.click
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
+    join_as("Bartholomew Ashworth", swatch: 0, code: game.code)
 
     ["Alexandria Pemberton", "Samuel Wainwright", "Priya Ramanathan", "Jonas Oppenheimer",
       "Mei Lin Takahashi", "Tomás Villanueva", "Leopold Fairweather"].each { |name| create_player(game, name: name) }

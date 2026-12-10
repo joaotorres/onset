@@ -47,10 +47,7 @@ RSpec.describe "The add-bot row on the host's player screen", type: :system do
   it "shows another player's screen no row" do
     game = host_joins
     on("phone") do
-      visit join_game_players_path(game.code)
-      fill_in "player[name]", with: "Bob"
-      click_button "Join"
-      expect(page).to have_content("You're in")
+      join_as("Bob", code: game.code)
       expect(page).to have_css("[data-roster] li", text: "Alice")
       expect(page).not_to have_css("[aria-label='Add a bot']")
     end

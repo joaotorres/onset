@@ -24,10 +24,7 @@ RSpec.describe "Keyboard focus on the Back to the main screen link", type: :syst
   end
 
   it "shows it on the player screen" do
-    visit join_game_players_path(game.code)
-    fill_in "player[name]", with: "Ada"
-    click_button "Join"
-    expect(page).to have_current_path(game_controller_path(game.code))
+    join_as("Ada", code: game.code)
     create_player(game, name: "Bob")
     game.update!(status: :ended)
     resize(375, 667)

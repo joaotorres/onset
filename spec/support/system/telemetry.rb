@@ -20,12 +20,4 @@ RSpec.shared_context "telemetry" do
 
   def tracked = page.evaluate_script("window.tracked")
   def tracked_names = tracked.map(&:first)
-
-  def join(name, swatch)
-    fill_in "player[name]", with: name
-    all("label.cursor-pointer")[swatch].click
-    click_button "Join"
-    expect(page).to have_content("You're in")
-    expect(page).to have_css("turbo-cable-stream-source[connected]", count: 2, visible: :all)
-  end
 end
