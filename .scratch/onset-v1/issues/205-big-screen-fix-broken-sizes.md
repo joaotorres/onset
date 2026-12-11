@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -59,3 +58,15 @@ Design gap: the sheet's broken rows are the four phone viewports (375×667, 390�
 **9.** The band stays 9rem everywhere and the QR floor drops on short windows: phones may fail to scan a smaller code.
 
 **10.** Both stay; the waiting state alone may scroll on short windows.
+
+Gap settled by triage in SPEC §8 Big screen, Small windows (and its opening paragraph and Announcement band bullet). The ticket goes back to the design pass, now with rules to draw against.
+
+Decided: the big screen works on every window down to 360px on its shorter side, portrait and landscape, tablets and split windows included, in a portrait and a landscape layout below 1280×720 (SPEC §8 Big screen, Small windows), because the request asks for a computer and a phone in both orientations and the phone band starts at 360, the standard (LAYOUT.md, How each class reflows). Instead of: only the seven bin/screens viewports, or a "open this on a computer" note under 1280×720.
+
+Decided: no page scroll on any window, in any state, everything shrinking to fit, because SPEC already says so for the big screen (§8 Byline footer) and the player screen fits 18 cards and 8 players at 375×667 and 667×375. Instead of: a vertical page scroll below 1280×720.
+
+Decided: every part the big screen shows stays on small windows, their place and sizes from the design pass, the 26rem rail, 14rem podium columns, 288px QR and 10rem room code being the wide layout's numbers and not floors, because dropping parts would change what the request asked for and the player screen's layouts set the precedent. Instead of: a phone big screen without the room tile or Join from this computer.
+
+Decided: the announcement band keeps one fixed height per window and goes under 9rem only on windows under about 500px tall, the design pass naming the steps, while the 160px QR floor holds everywhere, because a phone must still scan the QR and the band needs only its lines and ring. Instead of: dropping the QR floor, or letting the waiting state scroll.
+
+Decided: on small windows no line breaks inside a word and every name that does not fit truncates with an ellipsis, the band's headlines included, so each stays within two lines, because the rail's rows already do so and a hero line broken one letter per line is what the owner saw on a phone. Instead of: letting long names push a band headline to a third line.
