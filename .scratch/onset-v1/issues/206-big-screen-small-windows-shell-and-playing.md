@@ -1,13 +1,13 @@
 # 206: The big screen's small-window layouts, and playing on them
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: The big screen now fits phones and tablets while playing, in portrait and landscape, with no page scroll.
 
 ## Request
 
@@ -60,3 +60,10 @@ Tests first: a new `spec/system/big_screen_small/` folder (the "resizable window
 - Windows under 360px on their shorter side
 
 ## Comments
+
+Built: one unlayered CSS section at the end of `application.css` (range-syntax media queries, so HeightSteps never reads them; each step sets `--sw-*` numbers on `main[data-big-screen]`), plus data hooks in the views. The new specs are in `spec/system/big_screen_small/` and `spec/support/system/big_screen_small.rb`. `bin/screens` passes, 26 rows, and the playing and menu shots at the phone sizes look as on the boards.
+
+Decided: the arrival outline on small windows sits against the card (3px, offset 0, `--arrive-extent: 3px`), as on the player screen, so it stays inside half of the 8px gap.
+Decided: the settings button is 56×56 (radius 16, 26px icon) on L2 and L3, and the room tile takes the L1 sizes (64px tall, ROOM 10, code 22, address 11) in every landscape step; DESIGN v22 names only P1, P2 and L1.
+Decided: 44px scoreboard rows (P2 from 900px tall, L3) use an 18px name on a 24px line and a 26px score, one step up from the 36px rows' 16 and 22.
+Decided: until 207 the band's panel text may spill past the band's box on small windows, inside `main`, which never scrolls; clipping it hid the caller's name, and `bin/screens` checks it.

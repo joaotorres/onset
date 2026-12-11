@@ -202,6 +202,357 @@
   animation: found-set-fade-out 5s ease-in-out forwards;
 }
 
+/* Big screen, small windows (SPEC §8 Big screen, Small windows; DESIGN v22, Shared: Rules added in v22). Under
+   1280px wide or 720px tall the viewport alone picks a portrait layout (the height at least the width) or a
+   landscape one. CSS only, never markup per viewer: #board, #announcement, #room_tile and #scoreboard are shared
+   broadcast targets (SPEC §7). Steps: P1 under 600px wide, P2 from 600px; L1 under 420px tall, L2 420px to 719px,
+   L3 from 720px (under 1280px wide). Each step sets the --sw-* numbers on main, the rules read them. Unlayered, so
+   they win over the wide layout's utilities, and only under these queries: from 1280x720 up none applies. Range
+   syntax, so HeightSteps (the wide layout's max-height steps) never reads them.
+   Portrait, top to bottom: the Players scoreboard, #board, the band, the footer row (the room tile, the settings
+   button at its right). Landscape: the play column at the left, the right column holding the room tile, the
+   scoreboard and the settings button at its foot. */
+@media (width < 1280px) or (height < 720px) {
+  [data-big-screen] {
+    padding: var(--sw-pad);
+    gap: var(--sw-gap);
+    --sw-band: 144px;
+  }
+  [data-big-screen] > [data-controller="settings"] {
+    right: var(--sw-pad);
+    bottom: var(--sw-pad);
+  }
+  [data-big-screen] > [data-controller="settings"] > button {
+    width: var(--sw-button);
+    height: var(--sw-button);
+    border-radius: var(--sw-button-radius);
+  }
+  [data-big-screen] > [data-controller="settings"] > button > svg {
+    width: var(--sw-icon);
+    height: var(--sw-icon);
+  }
+  /* The menu opens 8px above the button, its right edge 12px from the window's, over the board */
+  [data-big-screen] #settings_menu {
+    margin-bottom: 8px;
+    right: calc(12px - var(--sw-pad));
+  }
+
+  /* Players: the heading, the "Scores hidden" note on its line, compact rows, every name on one line */
+  [data-big-screen] [data-players] { flex-shrink: 0; }
+  [data-big-screen] [data-players] > p {
+    margin-bottom: 4px;
+    padding: 0 8px;
+    font-size: var(--sw-heading);
+    line-height: var(--sw-heading-line);
+    letter-spacing: 0.1em;
+  }
+  [data-big-screen] #scoreboard {
+    display: grid;
+    row-gap: var(--sw-row-gap);
+    column-gap: 8px;
+  }
+  [data-big-screen] #scoreboard > li { margin-block: 0; }
+  [data-big-screen] [data-scores-note] {
+    right: 8px;
+    margin-bottom: 4px;
+    height: var(--sw-heading-line);
+    gap: 4px;
+    font-size: var(--sw-note);
+  }
+  [data-big-screen] [data-scores-note] svg {
+    width: var(--sw-note-mark);
+    height: var(--sw-note-mark);
+  }
+  [data-big-screen] [data-score-row] {
+    height: var(--sw-row);
+    padding: 0 8px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  [data-big-screen] [data-score-dot] {
+    width: 10px;
+    height: 10px;
+  }
+  [data-big-screen] [data-score-who] { gap: 4px; }
+  [data-big-screen] [data-score-who] svg {
+    width: 14px;
+    height: 14px;
+  }
+  [data-big-screen] [data-score-name] {
+    font-size: var(--sw-name);
+    line-height: var(--sw-name-line);
+  }
+  [data-big-screen] [data-locked-tag] {
+    padding: 1px 6px;
+    font-size: 10px;
+    line-height: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  [data-big-screen] [data-score-value] { font-size: var(--sw-score); }
+  [data-big-screen] [data-score] { height: auto; }
+  [data-big-screen] [data-score] svg {
+    width: var(--sw-mark);
+    height: var(--sw-mark);
+  }
+
+  /* The room tile; while waiting its place holds the add-bot control, at the place's size */
+  [data-big-screen] #room_tile {
+    flex-shrink: 0;
+    min-width: 0;
+    height: var(--sw-room-height);
+    overflow: hidden;
+  }
+  [data-big-screen] [data-room-panel] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: var(--sw-room-pad);
+    border-radius: 12px;
+  }
+  [data-big-screen] [data-room-line] {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  [data-big-screen] [data-room-line] > p:first-child {
+    font-size: var(--sw-room-label);
+    line-height: 1;
+  }
+  [data-big-screen] [data-room-tile-code] { font-size: var(--sw-room-code); }
+  [data-big-screen] [data-room-host] {
+    margin-top: 2px;
+    font-size: var(--sw-room-host);
+    line-height: 1.3;
+  }
+
+  /* The deck line, right-aligned, and the board under it */
+  [data-big-screen] [data-playing-board] { gap: var(--sw-deck-gap); }
+  [data-big-screen] [data-deck-count],
+  [data-big-screen] [data-playing-board] > [data-deck-line] {
+    flex-shrink: 0;
+    height: var(--sw-deck);
+    line-height: var(--sw-deck);
+    font-size: var(--sw-deck-text);
+    white-space: nowrap;
+  }
+  [data-big-screen] [data-deck-count] > span,
+  [data-big-screen] [data-deck-word] { font-size: var(--sw-deck-number); }
+  [data-big-screen] [data-playing-board] > [data-deck-line] [data-deck-marker] {
+    gap: 3px;
+    margin-left: 8px;
+  }
+  [data-big-screen] [data-playing-board] > [data-deck-line] [data-deck-marker] > span {
+    width: 5px;
+    border-width: 1.5px;
+    border-radius: 1.5px;
+    height: 6px;
+  }
+  [data-big-screen] [data-playing-board] > [data-deck-line] [data-deck-marker] > span:nth-child(2) { height: 9px; }
+  [data-big-screen] [data-playing-board] > [data-deck-line] [data-deck-marker] > span:nth-child(3) { height: 12px; }
+  [data-big-screen] [data-board-grid] { --gap: var(--sw-board-gap); }
+  /* The claim border follows the gap, reaching less than half of it (Components > Claim border, v22) */
+  [data-big-screen] [data-board-card][data-claim-border] {
+    --claim-k: var(--sw-claim-k);
+    --claim-w: var(--sw-claim-w);
+  }
+  /* The arrival outline sits against the card, as on the player screen, so it stays inside the smaller gap */
+  [data-big-screen] [data-board-card].animate-arrive {
+    outline-width: 3px;
+    outline-offset: 0;
+    --arrive-extent: 3px;
+  }
+
+  /* The band: its height by window, the same in every playing state; its empty box takes no room while waiting
+     and once ended. The panels' compact contents are ticket 207's; until then their text may spill past the band,
+     inside main, which never scrolls */
+  [data-big-screen] #announcement { height: var(--sw-band); }
+  [data-big-screen] #announcement[data-off-play] { display: none; }
+  [data-big-screen] [data-band-idle] {
+    font-size: var(--sw-idle);
+    line-height: 1.4;
+  }
+}
+@media (height < 500px) {
+  [data-big-screen] { --sw-band: 112px; }
+}
+@media (height < 420px) {
+  [data-big-screen] { --sw-band: 80px; }
+}
+
+/* Portrait: one column; the play column and the right column give their parts to main, the scoreboard first and
+   the room tile last, beside the settings button. P1 is the default, P2 from 600px wide */
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) {
+  [data-big-screen] {
+    display: flex;
+    flex-direction: column;
+    --sw-pad: 12px;
+    --sw-gap: 12px;
+    --sw-button: 44px;
+    --sw-button-radius: 12px;
+    --sw-icon: 20px;
+    --sw-room-height: 44px;
+    --sw-room-pad: 4px 12px;
+    --sw-room-label: 11px;
+    --sw-room-code: 20px;
+    --sw-room-host: 12px;
+    --sw-heading: 11px;
+    --sw-heading-line: 20px;
+    --sw-note: 12px;
+    --sw-note-mark: 14px;
+    --sw-row: 36px;
+    --sw-row-gap: 4px;
+    --sw-name: 16px;
+    --sw-name-line: 20px;
+    --sw-score: 22px;
+    --sw-mark: 16px;
+    --sw-deck: 24px;
+    --sw-deck-text: 13px;
+    --sw-deck-number: 18px;
+    --sw-deck-gap: 8px;
+    --sw-board-gap: 8px;
+    --sw-claim-k: 1px;
+    --sw-claim-w: 2px;
+    --sw-idle: 16px;
+  }
+  [data-big-screen] > [data-play-column],
+  [data-big-screen] > aside { display: contents; }
+  [data-big-screen] [data-players] { order: -1; }
+  [data-big-screen] #room_tile {
+    order: 1;
+    width: calc(100% - var(--sw-button) - 12px);
+  }
+  [data-big-screen] [data-room-panel] {
+    width: fit-content;
+    max-width: 100%;
+  }
+  /* 8 rows in 2 columns of 4, filled column first */
+  [data-big-screen] #scoreboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, var(--sw-row));
+    grid-auto-flow: column;
+  }
+}
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) and (height < 780px) {
+  [data-big-screen] {
+    --sw-row: 28px;
+    --sw-row-gap: 2px;
+    --sw-name: 14px;
+    --sw-name-line: 18px;
+    --sw-score: 18px;
+  }
+}
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) and (width >= 600px) {
+  [data-big-screen] {
+    --sw-pad: 24px;
+    --sw-gap: 16px;
+    --sw-button: 56px;
+    --sw-button-radius: 16px;
+    --sw-icon: 26px;
+    --sw-room-height: 56px;
+    --sw-board-gap: 12px;
+    --sw-claim-k: 2px;
+    --sw-claim-w: 3px;
+  }
+}
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) and (width >= 600px) and (height >= 900px) {
+  [data-big-screen] {
+    --sw-row: 44px;
+    --sw-name: 18px;
+    --sw-name-line: 24px;
+    --sw-score: 26px;
+    --sw-mark: 20px;
+  }
+}
+
+/* Landscape: the play column and a right column. L2 is the default, L1 under 420px tall, L3 from 720px */
+@media ((width < 1280px) or (height < 720px)) and (orientation: landscape) {
+  [data-big-screen] {
+    grid-template-columns: minmax(0, 1fr) var(--sw-right);
+    --sw-pad: 20px;
+    --sw-gap: 20px;
+    --sw-right: 288px;
+    --sw-band-gap: 16px;
+    --sw-button: 56px;
+    --sw-button-radius: 16px;
+    --sw-icon: 26px;
+    --sw-room-height: 64px;
+    --sw-room-pad: 9px 12px;
+    --sw-room-label: 10px;
+    --sw-room-code: 22px;
+    --sw-room-host: 11px;
+    --sw-heading: 11px;
+    --sw-heading-line: 20px;
+    --sw-note: 12px;
+    --sw-note-mark: 14px;
+    --sw-row: 36px;
+    --sw-row-gap: 4px;
+    --sw-name: 16px;
+    --sw-name-line: 20px;
+    --sw-score: 22px;
+    --sw-mark: 16px;
+    --sw-deck: 24px;
+    --sw-deck-text: 13px;
+    --sw-deck-number: 18px;
+    --sw-deck-gap: 8px;
+    --sw-board-gap: 16px;
+    --sw-claim-k: 2px;
+    --sw-claim-w: 4px;
+    --sw-idle: 16px;
+  }
+  [data-big-screen] > [data-play-column] { gap: var(--sw-band-gap); }
+  [data-big-screen] > aside {
+    gap: 8px;
+    padding-bottom: calc(var(--sw-button) + 8px);
+  }
+  [data-big-screen] #scoreboard { grid-auto-rows: var(--sw-row); }
+}
+@media (orientation: landscape) and (height < 420px) {
+  [data-big-screen] {
+    --sw-pad: 12px;
+    --sw-gap: 12px;
+    --sw-right: 224px;
+    --sw-band-gap: 8px;
+    --sw-button: 36px;
+    --sw-button-radius: 10px;
+    --sw-icon: 18px;
+    --sw-heading: 10px;
+    --sw-heading-line: 16px;
+    --sw-note: 11px;
+    --sw-note-mark: 12px;
+    --sw-row: 24px;
+    --sw-row-gap: 2px;
+    --sw-name: 13px;
+    --sw-name-line: 16px;
+    --sw-score: 16px;
+    --sw-mark: 14px;
+    --sw-deck: 20px;
+    --sw-deck-text: 12px;
+    --sw-deck-number: 16px;
+    --sw-deck-gap: 6px;
+    --sw-board-gap: 8px;
+    --sw-claim-k: 1px;
+    --sw-claim-w: 2px;
+    --sw-idle: 15px;
+  }
+}
+@media (orientation: landscape) and (height < 370px) {
+  [data-big-screen] { --sw-row: 22px; }
+}
+@media (orientation: landscape) and (width < 1280px) and (height >= 720px) {
+  [data-big-screen] {
+    --sw-pad: 24px;
+    --sw-gap: 24px;
+    --sw-right: 320px;
+    --sw-row: 44px;
+    --sw-name: 18px;
+    --sw-name-line: 24px;
+    --sw-score: 26px;
+    --sw-mark: 20px;
+  }
+}
+
 /* Byline footer: the joaotorr.es logo colours, the dark values in the dark theme and the light ones on :root in the light theme */
 :root {
   --wm-green: #009C3B;

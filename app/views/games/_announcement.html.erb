@@ -4,7 +4,8 @@
     Claiming takes the caller's shades instead (DESIGN v12, Caller shades): --caller on the panel, the shades from CSS. %>
 <% purple_panel = "h-full flex items-center gap-6 rounded-3xl bg-purple-500/10 px-8 ring-2 ring-inset ring-purple-500 light:bg-purple-50 light:ring-purple-600" %>
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
-<div id="announcement" data-version="<%= stream_version(game) %>" class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
+<%# data-off-play: the empty box while waiting or once ended, which takes no room on small windows (DESIGN v22). %>
+<div id="announcement" data-version="<%= stream_version(game) %>" <%= "data-off-play" if empty && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
   <% if flash_claim %>
     <%# No panel carries cards: the board shows them, bordered green or red (SPEC §8, Announcement band). %>
     <% picked = flash_claim.card_ids&.size || 0 %>
@@ -61,6 +62,6 @@
     </div>
 
   <% elsif game.playing? %>
-    <p class="text-2xl text-muted light:text-gray-500">Spot a Set? Hit SET! on your screen.</p>
+    <p data-band-idle class="text-2xl text-muted light:text-gray-500">Spot a Set? Hit SET! on your screen.</p>
   <% end %>
 </div>

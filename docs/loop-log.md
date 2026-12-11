@@ -2,6 +2,8 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  build 206: done, the big screen's small-window layouts (portrait P1/P2, landscape L1/L2/L3) and playing on them, CSS only, 18 new examples, 1869 green, standardrb clean, bin/screens 26 rows, four Decided lines. Next: build 207.
+
 - 2026-12-11  triage 205: split into 206, 207, 208, 209 (small-window shell and playing, band panels, waiting, ended), the band's empty box collapsed on small windows and the 24px gap read as the wide layout's in SPEC, DESIGN open question answered, three Decided lines. Next: build 206.
 - 2026-12-11  design-entry 205: v22, the big screen on small windows (layout steps, band heights, board gaps and claim border by gap, compact parts, fit arithmetic), six boards added, one Design question (the band's empty box while waiting and ended), no conflict. Next: triage.
 - 2026-12-11  design-brief 205: brief 20261211-205, v21, six small-window boards (portrait and landscape phones: waiting, claiming, No Set, ended, menu open), built wide boards left as drawn. Next: draw.

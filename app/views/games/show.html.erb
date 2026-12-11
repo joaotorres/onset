@@ -3,15 +3,17 @@
 <%# Full-screen game view: no byline footer, it would make the page scroll. %>
 <% content_for :hide_byline, "true" %>
 
-<main class="relative h-dvh overflow-hidden bg-gray-950 text-white p-10 grid grid-cols-[minmax(0,1fr)_26rem] gap-10 light:bg-gray-50 light:text-gray-900">
-  <div class="min-h-0 flex flex-col gap-6">
+<%# Under 1280x720 the data-* hooks take the small-window layout, portrait or landscape (application.css, Big screen,
+    small windows; SPEC §8 Big screen, Small windows); from 1280x720 up the classes below are the whole layout. %>
+<main data-big-screen class="relative h-dvh overflow-hidden bg-gray-950 text-white p-10 grid grid-cols-[minmax(0,1fr)_26rem] gap-10 light:bg-gray-50 light:text-gray-900">
+  <div data-play-column class="min-h-0 flex flex-col gap-6">
     <%= render "board", game: @game %>
     <%= render "announcement", game: @game, flash_claim: @game.flash_claim %>
   </div>
 
   <aside class="min-h-0 flex flex-col gap-8 h-under-1000:gap-4 h-under-800:gap-3">
     <%= render "room_tile", game: @game %>
-    <div class="min-h-0">
+    <div data-players class="min-h-0">
       <p class="mb-3 h-under-1000:mb-2 h-under-800:mb-1.5 px-5 text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Players</p>
       <%= render "scoreboard", game: @game %>
     </div>
