@@ -1,13 +1,13 @@
 # 208: The big screen's waiting state on small windows
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 206
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: The big screen's waiting room fits phones and tablets: the QR code, room code, players, bot controls, Start game and Add a bot all show without scrolling, and no word breaks across lines.
 
 ## Request
 
@@ -51,3 +51,9 @@ Tests first: `spec/system/big_screen_small/waiting_spec.rb` and, to stay under 8
 - Any change from 1280×720 up
 
 ## Comments
+
+Decided: a bot's level control on the waiting pills renders both the word and the meter (`meter: :small`), and CSS shows the meter on P1 and L1 and the word elsewhere, since the markup is shared by every viewer.
+Decided: in portrait the hero is a grid with the QR column spanning the scan, code and option lines, and the rules line runs under the QR at the full width, as v22 draws it; the option lines stay beside the QR.
+Decided: the portrait add-bot control has no panel (label column and three buttons in the footer row); in landscape every step (L1, L2, L3) uses the L1 tile with 30px buttons, and P2 uses the P1 footer row.
+Decided: under 375px wide the add-bot label column is 64px, not 72, and the "+" 11px with a 3px gap, so "+ Medium" fits its button at 360.
+Decided: one compact hero on every small window: scan 14px and code 30px, 13px and 26px on L1; gaps 4px, pill rows 3px apart and a 32px start row under 370px tall.

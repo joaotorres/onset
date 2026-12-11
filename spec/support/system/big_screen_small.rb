@@ -72,6 +72,91 @@ RSpec.shared_context "small big screen" do
   end
 end
 
+# What breaks the waiting state on a small window (SPEC §8 Big screen, Small windows; DESIGN v22, Screens > Big
+# screen, Small windows, the parts): the hero, the pills and the start row outside #board or over each other, a pill
+# part cut or outside its pill, a pill without its dot or a ready one without its ✓, a bot's pill without its mark and
+# controls, a pill name over one line, the QR under 160px, the join link over one line or wider than its tile, a word
+# broken across lines in the hero or the start row, Start game and its line on two rows, the add-bot buttons' words
+# wider than their buttons.
+SMALL_WAITING_MISFITS_JS = <<~JS.freeze
+  () => {
+    const out = []
+    const box = e => e.getBoundingClientRect()
+    const inside = (r, s) => r.left >= s.left - 0.5 && r.right <= s.right + 0.5 && r.top >= s.top - 0.5 && r.bottom <= s.bottom + 0.5
+    const board = box(document.querySelector("#board"))
+    const blocks = {hero: "[data-hero]", pills: "#board ul", start: "#start_button"}
+    const rects = Object.fromEntries(Object.entries(blocks).map(([k, s]) => [k, box(document.querySelector(s))]))
+    Object.entries(rects).forEach(([k, r]) => { if (!inside(r, board)) out.push(`${k} ${r.top}..${r.bottom} outside the board ${board.top}..${board.bottom}`) })
+    if (rects.hero.bottom > rects.pills.top + 0.5) out.push("hero over the pills")
+    if (rects.pills.bottom > rects.start.top + 0.5) out.push("pills over the start row")
+    document.querySelectorAll("[data-hero] *").forEach(e => {
+      const r = box(e)
+      if (r.width === 0 && r.height === 0) return
+      if (!inside(r, rects.hero)) out.push(`${e.tagName} ${e.textContent.trim().slice(0, 20)} outside the hero`)
+    })
+    document.querySelectorAll("#board li").forEach(li => {
+      const pill = box(li)
+      const name = li.querySelector("[data-pill-name]")
+      const parts = [...li.querySelectorAll("[data-pill-part], [data-bot-mark], [data-level-control], [data-remove-bot-button]")]
+      parts.forEach(part => {
+        const r = box(part)
+        if (r.width <= 0 || !inside(r, pill)) out.push(`a part of ${name.textContent}'s pill ${r.left}..${r.right} outside ${pill.left}..${pill.right}`)
+      })
+      if (!li.querySelector("[data-pill-part]")) out.push(`${name.textContent} has no dot`)
+      if (!li.textContent.includes("✓") && !li.classList.contains("text-gray-400")) out.push(`${name.textContent} is ready with no ✓`)
+      if (li.querySelector("[data-bot-mark]") && !(li.querySelector("[data-level-control]") && li.querySelector("[data-remove-bot-button]"))) out.push(`${name.textContent} lacks a control`)
+      const ns = getComputedStyle(name)
+      if (box(name).height > parseFloat(ns.lineHeight) + 0.5) out.push(`pill name ${name.textContent} over one line`)
+      if (name.scrollWidth > name.clientWidth && ns.textOverflow !== "ellipsis") out.push(`pill name ${name.textContent} cut with no ellipsis`)
+    })
+    const tile = box(document.querySelector("[data-qr-tile]"))
+    const qr = box(document.querySelector("[data-qr-tile] svg"))
+    if (qr.width < 160 || qr.height < 160) out.push(`QR ${qr.width}x${qr.height}`)
+    const link = document.querySelector("[data-join-here]")
+    const lr = box(link), ls = getComputedStyle(link)
+    if (lr.height > parseFloat(ls.lineHeight) + 0.5) out.push(`link ${lr.height}px tall, over one line`)
+    if (lr.width > tile.width + 0.5) out.push(`link ${lr.width}px wider than its ${tile.width}px tile`)
+    if (lr.top < tile.bottom - 0.5) out.push("link over its tile")
+    if (parseFloat(ls.fontSize) > tile.width / 13.8 + 0.01) out.push(`link font ${ls.fontSize} over ${tile.width / 13.8}`)
+    ;["[data-hero]", "#start_button"].forEach(s => {
+      const walker = document.createTreeWalker(document.querySelector(s), NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const m of node.textContent.matchAll(/\\S+/g)) {
+          const range = document.createRange()
+          range.setStart(node, m.index)
+          range.setEnd(node, m.index + m[0].length)
+          const tops = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)))
+          if (tops.size > 1) out.push(`"${m[0]}" broken across lines`)
+        }
+      }
+    })
+    const button = box(document.querySelector("#start_game_button"))
+    const line = document.querySelector("#start_button p")
+    const pr = box(line)
+    if (pr.top < button.top - 0.5 || pr.bottom > button.bottom + 0.5) out.push(`start line ${pr.top}..${pr.bottom} off the button's row ${button.top}..${button.bottom}`)
+    if (pr.right > rects.start.right + 0.5 || pr.right > board.right + 0.5) out.push("start line past the board")
+    document.querySelectorAll("#room_tile [id^=add_bot_]:not(#add_bot_full)").forEach(b => {
+      if (b.scrollWidth > b.clientWidth + 0.5) out.push(`${b.id} words ${b.scrollWidth}px in ${b.clientWidth}px`)
+    })
+    return out
+  }
+JS
+
+# The waiting room the small-window waiting specs draw (SPEC §8 Big screen, Small windows): 8 players of 20-character
+# names, the last 3 bots, Hide scores and Deck levels on, every person ready.
+RSpec.shared_context "small waiting" do
+  include_context "small big screen"
+
+  def wait_long_names(bots: 3, ready: true)
+    players = LONG_NAMES.each_with_index.map do |name, i|
+      create_player(game, name: name, last_seen_at: Time.current, bot_level: ((i >= LONG_NAMES.size - bots) ? :medium : nil))
+    end
+    game.update!(hide_scores: true, deck_levels: true, start_voters: ready ? players.map(&:id) : [])
+  end
+
+  def waiting_small_misfits = page.evaluate_script("(#{SMALL_WAITING_MISFITS_JS})()")
+end
+
 # The band's windows (DESIGN v22, Shared: Rules added in v22): 144px, a 112px window 450px tall, 80px.
 BAND_WINDOWS = [[375, 667], [390, 844], [768, 1024], [800, 450], [667, 375], [640, 360], [844, 390]].freeze
 

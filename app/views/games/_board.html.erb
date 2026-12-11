@@ -1,8 +1,9 @@
 <% if game.waiting? %>
-  <div id="board" data-version="<%= stream_version(game, *game.players) %>" class="flex-1 min-h-0 flex flex-col justify-center gap-12 h-under-1080:gap-8 h-under-1010:gap-6 h-under-900:gap-5 h-under-768:gap-2">
-    <%# Sizes step down with the window's height (SPEC §8 Big screen, Fit). %>
-    <div class="flex items-center gap-14 h-under-900:gap-10">
-      <div class="shrink-0 flex flex-col items-center gap-4 h-under-900:gap-2">
+  <div id="board" data-waiting-board data-version="<%= stream_version(game, *game.players) %>" class="flex-1 min-h-0 flex flex-col justify-center gap-12 h-under-1080:gap-8 h-under-1010:gap-6 h-under-900:gap-5 h-under-768:gap-2">
+    <%# Sizes step down with the window's height (SPEC §8 Big screen, Fit). Small windows take v22's compact hero,
+        pills and start row through the data-* hooks (application.css, Big screen, small windows, waiting). %>
+    <div data-hero class="flex items-center gap-14 h-under-900:gap-10">
+      <div data-qr-column class="shrink-0 flex flex-col items-center gap-4 h-under-900:gap-2">
         <div class="rounded-3xl bg-white p-6 h-under-900:p-4 light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]" data-qr-tile><%= join_qr_svg(game, "size-72 h-under-1080:size-60 h-under-1010:size-52 h-under-900:size-44 h-under-768:size-40") %></div>
         <%= link_to "Join from this computer →", join_game_players_path(game.code),
               target: "_blank", rel: "noopener", id: "join_here_link",
@@ -13,14 +14,14 @@
           (DESIGN v13, Shared: Rules added in v13); a room without one keeps the built hero. %>
       <% option_lines = [game.hide_scores, game.deck_levels].count(true) %>
       <div class="@container min-w-0 flex-1" data-hero-text <%= "data-option-lines=#{option_lines}".html_safe if option_lines > 0 %>>
-        <p class="text-3xl h-under-900:text-2xl text-gray-300 light:text-gray-700">Scan to join, or open <span class="font-semibold text-white light:text-gray-900"><%= join_host %></span> and enter</p>
+        <p data-hero-scan class="text-3xl h-under-900:text-2xl text-gray-300 light:text-gray-700">Scan to join, or open <span class="font-semibold text-white light:text-gray-900"><%= join_host %></span> and enter</p>
         <p class="mt-3 whitespace-nowrap font-display text-[length:min(10rem,17cqi)] h-under-1080:text-[length:min(8rem,17cqi)] h-under-1010:text-[length:min(6rem,17cqi)] h-under-900:text-[length:min(5rem,17cqi)] h-under-768:text-[length:min(4rem,17cqi)] font-bold leading-none tracking-[0.12em]" data-room-code><%= game.code %></p>
-        <p class="mt-6 h-under-900:mt-3 text-2xl <%= option_lines > 0 ? "h-under-900:text-base h-under-900:leading-[22px]" : "h-under-900:text-xl" %> text-gray-400 wrap-anywhere light:text-gray-600">New to Set? The rules are at <span class="font-semibold text-white light:text-gray-900"><%= join_host %>/how-to-play</span></p>
+        <p data-hero-rules class="mt-6 h-under-900:mt-3 text-2xl <%= option_lines > 0 ? "h-under-900:text-base h-under-900:leading-[22px]" : "h-under-900:text-xl" %> text-gray-400 wrap-anywhere light:text-gray-600">New to Set? The rules are at <span class="font-semibold text-white light:text-gray-900"><%= join_host %>/how-to-play</span></p>
         <% if game.hide_scores %>
-          <p class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "players/hidden_score", size: "size-6 h-under-900:size-[18px]", decorative: true %>Scores are hidden until the game ends</p>
+          <p data-hero-option class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "players/hidden_score", size: "size-6 h-under-900:size-[18px]", decorative: true %>Scores are hidden until the game ends</p>
         <% end %>
         <% if game.deck_levels %>
-          <p class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "games/deck_marker", level: nil, size: "scale_big" %>The deck shows as beginning, middle or end</p>
+          <p data-hero-option class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "games/deck_marker", level: nil, size: "scale_big" %>The deck shows as beginning, middle or end</p>
         <% end %>
       </div>
     </div>
@@ -33,18 +34,19 @@
       <%# A room with a bot, on a window 1080px tall or more but under 1440px wide: the pills take the 820-1009px step,
           since a third of the row cannot hold a bot's controls at the 1080 sizes (SPEC §8 Big screen, Fit). %>
       <% squeeze = game.players.any?(&:bot?) %>
-      <ul class="flex flex-wrap gap-x-(--pill-gap) gap-y-(--pill-gap) [--pill-gap:16px] <%= "tall-narrow:[--pill-gap:12px]" if squeeze %> <%= crowded ? "h-under-1010:[--pill-gap:12px] h-under-820:[--pill-gap:6px]" : "h-under-900:[--pill-gap:12px] h-under-800:gap-y-1.5" %>">
+      <ul data-pills class="flex flex-wrap gap-x-(--pill-gap) gap-y-(--pill-gap) [--pill-gap:16px] <%= "tall-narrow:[--pill-gap:12px]" if squeeze %> <%= crowded ? "h-under-1010:[--pill-gap:12px] h-under-820:[--pill-gap:6px]" : "h-under-900:[--pill-gap:12px] h-under-800:gap-y-1.5" %>">
         <% game.players.each do |p| %>
           <% ready = game.ready?(p) %>
-          <li class="flex min-w-0 max-w-[calc((100%_-_2_*_var(--pill-gap))_/_3)] h-under-1080:max-w-[calc((100%_-_var(--pill-gap))_/_2)] items-center gap-3 rounded-2xl bg-gray-900 px-6 py-4 text-3xl h-under-1080:px-5 h-under-1080:py-3 h-under-1080:text-2xl <%= "tall-narrow:max-w-[calc((100%_-_var(--pill-gap))_/_2)] tall-narrow:px-5 tall-narrow:py-1.5 tall-narrow:text-2xl" if squeeze %> <%= crowded ? "h-under-1010:py-1.5 h-under-820:gap-2.5 h-under-820:rounded-xl h-under-820:px-4 h-under-820:py-[3px] h-under-820:text-xl h-under-820:leading-7" : "h-under-900:py-2 h-under-768:py-1.5" %> font-semibold light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)] <%= "text-gray-400 light:text-gray-600" unless ready %>">
-            <span class="flex-none size-5 h-under-1080:size-4 <%= "tall-narrow:size-4" if squeeze %> <%= "h-under-820:size-3.5" if crowded %> rounded-full" style="background-color: <%= p.color %>;" data-pill-part></span>
+          <li data-pill class="flex min-w-0 max-w-[calc((100%_-_2_*_var(--pill-gap))_/_3)] h-under-1080:max-w-[calc((100%_-_var(--pill-gap))_/_2)] items-center gap-3 rounded-2xl bg-gray-900 px-6 py-4 text-3xl h-under-1080:px-5 h-under-1080:py-3 h-under-1080:text-2xl <%= "tall-narrow:max-w-[calc((100%_-_var(--pill-gap))_/_2)] tall-narrow:px-5 tall-narrow:py-1.5 tall-narrow:text-2xl" if squeeze %> <%= crowded ? "h-under-1010:py-1.5 h-under-820:gap-2.5 h-under-820:rounded-xl h-under-820:px-4 h-under-820:py-[3px] h-under-820:text-xl h-under-820:leading-7" : "h-under-900:py-2 h-under-768:py-1.5" %> font-semibold light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)] <%= "text-gray-400 light:text-gray-600" unless ready %>">
+            <span class="flex-none size-5 h-under-1080:size-4 <%= "tall-narrow:size-4" if squeeze %> <%= "h-under-820:size-3.5" if crowded %> rounded-full" style="background-color: <%= p.color %>;" data-pill-part data-pill-dot></span>
             <span class="min-w-0 truncate" data-pill-name><%= p.name %></span>
             <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] tall-narrow:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
-            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part>✓</span><% end %>
+            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part data-pill-check>✓</span><% end %>
             <%# Then the level control and, last, the remove control, on a bot's pill, never a person's; 44px from 1080px tall,
                 36px under it, 28px on the small pill (DESIGN v20, Level control; v10, Remove control). %>
             <% if p.bot? %>
-              <%= render "players/level_control", game: game, bot: p,
+              <%# meter: :small holds both the word and the meter; small windows show the meter on P1 and L1 (DESIGN v22). %>
+              <%= render "players/level_control", game: game, bot: p, meter: :small, glyph: "hidden size-4",
                     margin: "-my-1 h-under-1080:-my-0.5 tall-narrow:-my-0.5 #{"h-under-820:my-0" if crowded}",
                     box: "h-11 rounded-[10px] px-3.5 text-[22px] h-under-1080:h-9 h-under-1080:rounded-[9px] h-under-1080:px-[11px] h-under-1080:text-lg tall-narrow:h-9 tall-narrow:rounded-[9px] tall-narrow:px-[11px] tall-narrow:text-lg #{"h-under-820:h-7 h-under-820:rounded-lg h-under-820:px-[9px] h-under-820:text-base" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900" %>
               <%= render "players/remove_bot", game: game, bot: p,

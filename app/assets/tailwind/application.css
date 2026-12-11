@@ -672,6 +672,264 @@
   }
 }
 
+/* Big screen, small windows, waiting (DESIGN v22, Screens > Big screen, Small windows, the parts: Waiting hero,
+   Waiting pills, Add-bot control; Fit, waiting). One compact hero at every step: the 168px QR tile with the 12px link
+   on one line under it, the scan line, the code, the rules line and the option lines beside it; in portrait the rules
+   line runs under the QR at the full width. No rule lets a word break: the rules line wraps between words. Pills 24px
+   tall, 2 a row; a bot's level is the meter on P1 and L1, the word from P2, L2 and L3. The start row 36px. The
+   add-bot control holds the room tile's place: a label column and three buttons in the portrait footer, a 64px tile
+   atop the landscape right column. The --sw-wait-*, --sw-scan, --sw-code and --sw-start numbers are set by step */
+@media (width < 1280px) or (height < 720px) {
+  [data-big-screen] {
+    --sw-wait-gap: 8px;
+    --sw-pill-row-gap: 4px;
+    --sw-scan: 14px;
+    --sw-code: 30px;
+    --sw-start: 36px;
+  }
+  [data-big-screen] [data-waiting-board] { gap: var(--sw-wait-gap); }
+  [data-big-screen] [data-hero] {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  [data-big-screen] [data-qr-column] { gap: 4px; }
+  [data-big-screen] [data-qr-tile] {
+    padding: 4px;
+    border-radius: 12px;
+  }
+  [data-big-screen] [data-qr-tile] > svg {
+    width: 160px;
+    height: 160px;
+  }
+  [data-big-screen] [data-join-here] {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  [data-big-screen] [data-hero-text] { container-type: normal; }
+  [data-big-screen] [data-hero-scan] {
+    font-size: var(--sw-scan);
+    line-height: 1.3;
+  }
+  [data-big-screen] [data-room-code] {
+    margin-top: 4px;
+    font-size: var(--sw-code);
+    letter-spacing: 0.08em;
+  }
+  [data-big-screen] [data-hero-rules] {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    overflow-wrap: normal;
+  }
+  [data-big-screen] [data-hero-option] {
+    margin-top: 4px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+  [data-big-screen] [data-hero-option] > [data-hidden-score] {
+    width: 14px;
+    height: 14px;
+  }
+  [data-big-screen] [data-hero-option] > [data-deck-marker] {
+    gap: 2px;
+    width: 14px;
+  }
+  [data-big-screen] [data-hero-option] > [data-deck-marker] > span {
+    width: 4px;
+    height: 6px;
+  }
+  [data-big-screen] [data-hero-option] > [data-deck-marker] > span:nth-child(2) { height: 10px; }
+  [data-big-screen] [data-hero-option] > [data-deck-marker] > span:nth-child(3) { height: 14px; }
+
+  [data-big-screen] [data-pills] {
+    column-gap: 6px;
+    row-gap: var(--sw-pill-row-gap);
+  }
+  [data-big-screen] [data-pill] {
+    flex: 0 0 calc((100% - 6px) / 2);
+    max-width: calc((100% - 6px) / 2);
+    height: 24px;
+    gap: 5px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  [data-big-screen] [data-pill-dot] {
+    width: 8px;
+    height: 8px;
+  }
+  [data-big-screen] [data-pill] > [data-bot-mark] {
+    width: 13px;
+    height: 13px;
+  }
+  [data-big-screen] [data-pill-check] {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  [data-big-screen] [data-pill] > form { margin: 0; }
+  [data-big-screen] [data-pill] > form:last-child { margin: 0 -5px 0 -3px; }
+  [data-big-screen] [data-pill] [data-level-control] {
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  [data-big-screen] [data-pill] [data-remove-bot-button] {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+  [data-big-screen] [data-pill] [data-remove-bot-button] > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  [data-big-screen] #start_button {
+    gap: 12px;
+    white-space: nowrap;
+  }
+  [data-big-screen] #start_game_button {
+    height: var(--sw-start);
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 17px;
+    line-height: 1;
+  }
+  [data-big-screen] #start_button > p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  [data-big-screen] #start_button > p > span { font-size: 17px; }
+
+  [data-big-screen] [data-add-bot] {
+    display: flex;
+    height: 100%;
+    gap: 6px;
+  }
+  [data-big-screen] [data-add-bot-buttons] {
+    margin-top: 0;
+    gap: 6px;
+  }
+  [data-big-screen] [data-add-bot-buttons] button { gap: 4px; }
+}
+/* P1 and L1: a bot's level as the 24x24 meter (Components > Level control, Roster variant) */
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) and (width < 600px),
+  (orientation: landscape) and (height < 420px) {
+  [data-big-screen] [data-pill] [data-level-control] {
+    width: 24px;
+    padding: 0;
+  }
+  [data-big-screen] [data-level-control] > [data-level-word] { display: none; }
+  [data-big-screen] [data-level-control] > [data-level-meter] {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+/* Portrait: the rules line under the QR, at the full width; the add-bot control a label column and three buttons */
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) {
+  [data-big-screen] [data-hero] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    gap: 0 12px;
+  }
+  [data-big-screen] [data-qr-column] { grid-row: 1 / 6; }
+  [data-big-screen] [data-hero-text] { display: contents; }
+  [data-big-screen] [data-hero-text] > p { grid-column: 2; }
+  [data-big-screen] [data-hero-text] > [data-hero-rules] {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin-top: 8px;
+  }
+  [data-big-screen] [data-add-bot] {
+    align-items: center;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  [data-big-screen] [data-add-bot-label] {
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 72px;
+  }
+  [data-big-screen] [data-add-bot-label] > p:first-child {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  [data-big-screen] #add_bot_full {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  [data-big-screen] [data-add-bot-buttons] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  [data-big-screen] [data-add-bot-buttons] button {
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  [data-big-screen] [data-add-bot-buttons] button > svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+/* Under 375px wide the label column takes the player screen's landscape 64px, so "+ Medium" stays inside its button */
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) and (width < 375px) {
+  [data-big-screen] [data-add-bot-label] { width: 64px; }
+  [data-big-screen] [data-add-bot-buttons] button { gap: 3px; }
+  [data-big-screen] [data-add-bot-buttons] button > svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+/* Landscape: the add-bot tile, "ADD A BOT" and the reason on one line, the three buttons under it */
+@media ((width < 1280px) or (height < 720px)) and (orientation: landscape) {
+  [data-big-screen] { --sw-scan: 14px; }
+  [data-big-screen] [data-add-bot] {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 12px;
+    border-radius: 12px;
+  }
+  [data-big-screen] [data-add-bot-label] > p {
+    font-size: 10px;
+    line-height: 12px;
+  }
+  [data-big-screen] [data-add-bot-buttons] button {
+    height: 30px;
+    border-radius: 8px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  [data-big-screen] [data-add-bot-buttons] button > svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (orientation: landscape) and (height < 420px) {
+  [data-big-screen] {
+    --sw-scan: 13px;
+    --sw-code: 26px;
+  }
+}
+@media (orientation: landscape) and (height < 370px) {
+  [data-big-screen] {
+    --sw-wait-gap: 4px;
+    --sw-pill-row-gap: 3px;
+    --sw-start: 32px;
+  }
+}
+
 /* Byline footer: the joaotorr.es logo colours, the dark values in the dark theme and the light ones on :root in the light theme */
 :root {
   --wm-green: #009C3B;

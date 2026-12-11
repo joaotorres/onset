@@ -6,7 +6,9 @@
     the flex item) and box (height, text size, side padding, radius and the hover look, which differs between the big
     screen and the player screen). With meter: true (the host's player screen roster, DESIGN v21, Roster variant) the
     button holds the level meter in place of the word, hidden from assistive tech, and glyph sizes it; the id, the
-    accessible name, the PATCH and the tracking are the same. %>
+    accessible name, the PATCH and the tracking are the same. With meter: :small (the big screen's pill) the button holds
+    both, the word and the meter, so one markup serves every viewer and the stylesheet shows one (DESIGN v22: the meter
+    on the small windows' P1 and L1, application.css, Big screen, small windows); glyph then hides the meter by default. %>
 <% meter = local_assigns.fetch(:meter, false) %>
 <% levels = Player.bot_levels.keys %>
 <% to = levels[(levels.index(bot.bot_level) + 1) % levels.size] %>
@@ -17,7 +19,7 @@
       form: {data: {controller: "level-control"}} do %>
   <% if meter %>
     <% filled = levels.index(bot.bot_level) + 1 %>
-    <svg viewBox="0 0 24 24" aria-hidden="true" class="<%= local_assigns[:glyph] %>">
+    <svg viewBox="0 0 24 24" aria-hidden="true" data-level-meter class="<%= local_assigns[:glyph] %>">
       <% [[3, 7], [9.75, 12], [16.5, 17]].each_with_index do |(x, height), i| %>
         <% if i < filled %>
           <rect data-level-bar="filled" x="<%= x %>" y="<%= 21 - height %>" width="4.5" height="<%= height %>" rx="1" class="fill-gray-300 light:fill-gray-700 group-hover:fill-gray-50 light:group-hover:fill-gray-900"></rect>
@@ -26,7 +28,10 @@
         <% end %>
       <% end %>
     </svg>
-  <% else %>
+  <% end %>
+  <% if meter == :small %>
+    <span data-level-word><%= bot.bot_level.capitalize %></span>
+  <% elsif !meter %>
     <%= bot.bot_level.capitalize %>
   <% end %>
 <% end %>
