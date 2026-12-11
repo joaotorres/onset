@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  build 204: done, bin/screens writes 182 shots and tmp/screens/index.html, tests and standardrb green, four Decided lines. Next: the owner reviews the sheet; the chain files the Deferred fix request.
 - 2026-12-11  triage 204: ready, no spec change, 26-row by 7-viewport matrix, eight Decided lines and a Deferred fix request. Next: build.
 - 2026-12-11  request 204: filed bin/screens screenshot matrix, behavioural. Next: triage.
 - 2026-12-11  deploy deploy-20261211-0039: 193, 195, 196, 197, 198, 199 deployed. Next: new requests.

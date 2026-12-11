@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# A screenshot matrix of every screen in every mode (ticket 204), for auditing the layouts by eye.
+# Usage: bin/screens, from the repo root, no arguments.
+# Photographs the 26 rows of script/screens/matrix.rb (content pages, player screen, big screen, the
+# settings menu open) at 7 viewports (phone portrait 375x667 and 390x844, phone landscape 844x390 and
+# 667x375, desktop 1280x720, 1440x900 and 1920x1080), dark theme, whole page, device scale factor 1.
+# Writes tmp/screens/<row>-<size>.png and tmp/screens/index.html, the contact sheet, emptying the folder
+# first. Runs in the test environment with the system specs' headless Chrome, test database and helpers
+# (script/screens/screens_run.rb), so the development database is never touched and no server is needed.
+# Not part of bin/test-all. Takes a few minutes. Prints the sheet's path; exits non-zero when any shot
+# fails, naming it.
+set -o pipefail
+cd "$(dirname "$0")/.."
+
+[ -f storage/test.sqlite3 ] || RAILS_ENV=test bin/rails db:prepare >/dev/null
+bin/rails tailwindcss:build >/dev/null 2>&1
+
+bundle exec rspec script/screens/screens_run.rb
+status=$?
+
+echo "Contact sheet: $(pwd)/tmp/screens/index.html"
+exit "$status"

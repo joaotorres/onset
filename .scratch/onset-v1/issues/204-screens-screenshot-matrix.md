@@ -1,13 +1,13 @@
 # 204: bin/screens: a screenshot matrix of every screen in every mode
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Screen audit
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: bin/screens photographs every screen in every state at phone and desktop sizes into one contact sheet.
 
 ## Request
 
@@ -88,3 +88,11 @@ Decided: Priority high, because the owner found broken screens on a phone and th
 Decided: the fixes the owner found and will note on the sheet go to a request of their own, filed as the Deferred line below, because the request puts the matrix first and the fixes after the owner's review. Instead of: folding any fix into this tool's ticket.
 
 Deferred: Fix the screens the bin/screens contact sheet shows off on phones and computers, portrait and landscape, from the owner's notes on the sheet once reviewed, starting with the two seen on a phone after the 2026-12-11 deploy: the big screen opened on a phone in portrait overlaps its panels and stacks "Scan or open onset.joaotorr.es" one letter per line, and the waiting roster on phone landscape puts bots side by side and the player alone on the next row, with a gap before each check.
+
+Decided: the code lives in `script/screens/` (matrix.rb, contact_sheet.rb, and screens_run.rb, an RSpec system file `bin/screens` runs by path), because a file outside `spec/` and not named `_spec.rb` is never picked up by `bin/test-all`, and `script/` is not autoloaded. Instead of: `lib/`, which `autoload_lib` loads in production.
+
+Decided: phone viewports also get a stubbed `navigator.share` (only under a coarse pointer), because headless Chrome has no Web Share and the invite reads Share link only with both. Instead of: touch emulation alone, as the web share system spec also stubs it.
+
+Decided: the run refreshes each row's people (`last_seen_at`) and claim or No Set start time before every shot, because the 7 shots of a row outlast the 30 s activity window and the 15 s countdowns. Instead of: building the state once and letting later shots show it expired.
+
+Decided: the big screen waiting rows wait for the room code in the DOM, not visible, because at phone sizes the broken layout can squeeze it out of sight, and that is what the sheet must show. Instead of: failing those shots.
