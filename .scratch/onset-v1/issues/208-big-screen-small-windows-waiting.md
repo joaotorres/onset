@@ -57,3 +57,5 @@ Decided: in portrait the hero is a grid with the QR column spanning the scan, co
 Decided: the portrait add-bot control has no panel (label column and three buttons in the footer row); in landscape every step (L1, L2, L3) uses the L1 tile with 30px buttons, and P2 uses the P1 footer row.
 Decided: under 375px wide the add-bot label column is 64px, not 72, and the "+" 11px with a 3px gap, so "+ Medium" fits its button at 360.
 Decided: one compact hero on every small window: scan 14px and code 30px, 13px and 26px on L1; gaps 4px, pill rows 3px apart and a 32px start row under 370px tall.
+
+Deferred (minor): SPEC AI opponent, The control, and GLOSSARY's Level control entry say the big screen's pill shows the level word; since 208 (DESIGN v22) it shows the level meter on the small windows' P1 and L1 steps and the word elsewhere. Say so in both.

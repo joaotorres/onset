@@ -54,3 +54,5 @@ Decided: Play again and the podium take the state area's full width but at most 
 Decided: the sizes v22 does not name: the headline 8px under "Game over", the podium and Play again 16px under what is above (4px and 12px on L1), from the Fit, ended arithmetic; the rank stays 22px on L1 with 6px over it in the 36px bar; the podium bot mark 14px (12px on L1); Play again 18px display bold, radius 12. Instead of: other gaps summing to the same fit.
 
 Decided: the landscape scoreboard's grid column is `minmax(0, 1fr)`, because with an implicit auto column (build 206) a 20-character capitals name ("MAXIMILIANO WOLFGANG") pushed every row 3px past the right column at 640×360; the fix is in the shared landscape rule, so playing and waiting gain it too. Instead of: a ticket of its own.
+
+Deferred (minor): SPEC §8 Big screen, Fit says the winner's name is never cut in the headline, with no window range, while the Small windows bullet and 209 cut it with an ellipsis there. Scope that Fit sentence to windows from 1280×720 up.
