@@ -1,13 +1,13 @@
 # 207: The big screen's announcement band panels on small windows
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 206
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: On phones and tablets the big screen's announcement band now fits every call and result inside it, a long name cut short with an ellipsis.
 
 ## Request
 
@@ -51,3 +51,11 @@ Tests first: `spec/system/big_screen_small/band_panels_spec.rb` (split by `descr
 - Any change to what the panels say or to their colors
 
 ## Comments
+
+Built: `data-band-*` hooks in `games/_announcement` and `games/_ring`, sized by `--swb-*` numbers per band height in the small-window CSS of `application.css`. Specs in `spec/system/big_screen_small/band_panels_spec.rb` and `band_results_spec.rb`. `bin/screens` passes, 26 rows; the claiming and No Set shots at the phone sizes look as on the boards.
+
+Decided: the 112px band takes radius 14, padding 0 14, ring 68, seconds 24px, 13px gap, headline 19px, subline 12px on 16px, between the 144px and 80px numbers DESIGN v22 gives. Instead of: the 80px sizes at 112px.
+Decided: panel sizes go by the band's height, not the layout step, so a 144px band in landscape (1024×768, 1280×600) takes the P1 sizes with the No Set count at the right; only portrait moves the count under the subline. Instead of: P1 sizes in portrait only.
+Decided: the No Set count, "+1" and "−1" are 28px at 144px, 24px at 112px and 22px at 80px (the "+1" and "−1" 32, 28, 24), as DESIGN names only the L1 count. Instead of: one size at every height.
+Decided: sublines wrap at 144px and are one line with an ellipsis at 112px and 80px, as the L1 board draws them. Instead of: one line everywhere, which cut "2 cards picked, not 3 · locked out for 15 seconds" on P1.
+Decided: on L1 the play column fits a 20-character name whole, so the ellipsis shows on P1 only for such names; the specs check the cut where it does not fit and the one-line rule everywhere. Instead of: forcing a cut on L1.

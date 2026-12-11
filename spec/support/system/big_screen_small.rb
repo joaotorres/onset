@@ -71,3 +71,87 @@ RSpec.shared_context "small big screen" do
     second["top"] - first["bottom"]
   end
 end
+
+# The band's windows (DESIGN v22, Shared: Rules added in v22): 144px, a 112px window 450px tall, 80px.
+BAND_WINDOWS = [[375, 667], [390, 844], [768, 1024], [800, 450], [667, 375], [640, 360], [844, 390]].freeze
+
+# What breaks a compact band panel: a part outside the band, page scroll, a headline over two lines, the name not
+# a one-line ellipsis on the headline's first line, a word broken across lines.
+BAND_MISFITS_JS = <<~JS.freeze
+  () => {
+    const out = []
+    const band = document.querySelector("#announcement").getBoundingClientRect()
+    const root = document.documentElement, main = document.querySelector("main")
+    const over = [root.scrollHeight - window.innerHeight, root.scrollWidth - window.innerWidth, main.scrollHeight - main.clientHeight]
+    if (over.some(n => n !== 0)) out.push(`overflow ${over}`)
+    if (!document.querySelector("#announcement [data-band-panel]")) out.push("no panel")
+    document.querySelectorAll("#announcement *").forEach(e => {
+      const r = e.getBoundingClientRect()
+      if (r.width === 0 && r.height === 0) return
+      if (r.left < band.left - 0.5 || r.right > band.right + 0.5 || r.top < band.top - 0.5 || r.bottom > band.bottom + 0.5) out.push(`${e.tagName} ${e.textContent.trim().slice(0, 20)} ${r.left},${r.top}..${r.right},${r.bottom} outside the band ${band.left},${band.top}..${band.right},${band.bottom}`)
+    })
+    const head = document.querySelector("#announcement [data-band-headline]")
+    const line = parseFloat(getComputedStyle(head).lineHeight)
+    const hr = head.getBoundingClientRect()
+    if (hr.height > 2 * line + 1) out.push(`headline ${hr.height}px, over two ${line}px lines`)
+    const name = head.querySelector("[data-band-name]")
+    const ns = getComputedStyle(name), nr = name.getBoundingClientRect()
+    if (ns.textOverflow !== "ellipsis" || ns.whiteSpace !== "nowrap" || ns.display !== "inline-block") out.push(`name ${ns.display} ${ns.whiteSpace} ${ns.textOverflow}`)
+    if (nr.height > line + 1) out.push(`name ${nr.height}px, over one line`)
+    if (Math.abs(nr.top - hr.top) > line / 2) out.push("name not on the first line")
+    if (nr.right > hr.right + 0.5) out.push("name wider than the headline")
+    const walker = document.createTreeWalker(document.querySelector("#announcement"), NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      for (const m of node.textContent.matchAll(/\\S+/g)) {
+        const range = document.createRange()
+        range.setStart(node, m.index)
+        range.setEnd(node, m.index + m[0].length)
+        const tops = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)))
+        if (tops.size > 1) out.push(`"${m[0]}" broken across lines`)
+      }
+    }
+    return out
+  }
+JS
+
+# The announcement band's panels on small windows (DESIGN v22): each state set up on the room of
+# play_long_names, so the caller has a 20-character name.
+RSpec.shared_context "small band panels" do
+  include_context "small big screen"
+
+  def band_misfits = page.evaluate_script("(#{BAND_MISFITS_JS})()")
+
+  def band_caller = game.players.order(:id).first
+
+  def claiming! = game.try_claim!(band_caller)
+
+  def no_set!
+    game.call_no_set!(band_caller)
+    game.update!(no_set_voters: game.players.order(:id).first(3).map(&:id))
+  end
+
+  def refused! = game.update!(no_set_refuser_id: band_caller.id, no_set_refused_at: Time.current)
+
+  def flash!(result, card_ids)
+    claim = game.claims.create!(player: band_caller, result: result, card_ids: card_ids, penalized: result != :correct,
+      started_at: Time.current, resolved_at: Time.current)
+    game.update!(flash_claim_id: claim.id)
+  end
+
+  def correct! = flash!(:correct, [0, 1, 2])
+
+  def wrong! = flash!(:wrong, [0, 1, 2])
+
+  def time_up! = flash!(:expired, [0, 4])
+
+  # Every band window in dark and light: the panel inside the band, its headline within two lines.
+  def expect_panel_fits
+    %w[dark light].each do |theme|
+      emulate_color_scheme(theme)
+      BAND_WINDOWS.each do |width, height|
+        at(width, height)
+        expect(band_misfits).to eq([]), "at #{width}x#{height} in #{theme}"
+      end
+    end
+  end
+end

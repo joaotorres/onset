@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  build 207: done, the band's compact panels on small windows (144/112/80px sizes, names cut on the first line, No Set count under the subline in portrait), CSS only, 13 new examples, 1882 green, standardrb clean, bin/screens 26 rows, five Decided lines. Next: build 208.
 - 2026-12-11  build 206: done, the big screen's small-window layouts (portrait P1/P2, landscape L1/L2/L3) and playing on them, CSS only, 18 new examples, 1869 green, standardrb clean, bin/screens 26 rows, four Decided lines. Next: build 207.
 
 - 2026-12-11  triage 205: split into 206, 207, 208, 209 (small-window shell and playing, band panels, waiting, ended), the band's empty box collapsed on small windows and the 24px gap read as the wide layout's in SPEC, DESIGN open question answered, three Decided lines. Next: build 206.

@@ -365,20 +365,139 @@
   }
 
   /* The band: its height by window, the same in every playing state; its empty box takes no room while waiting
-     and once ended. The panels' compact contents are ticket 207's; until then their text may spill past the band,
-     inside main, which never scrolls */
+     and once ended. Its panels take the compact sizes of the band's height, the --swb-* numbers: 144px as P1,
+     80px as L1, 112px between the two. Each headline within two lines: the name an inline-block cut with an
+     ellipsis on the first line, the verb phrase on the second */
   [data-big-screen] #announcement { height: var(--sw-band); }
   [data-big-screen] #announcement[data-off-play] { display: none; }
   [data-big-screen] [data-band-idle] {
     font-size: var(--sw-idle);
     line-height: 1.4;
   }
+  [data-big-screen] [data-band-panel] {
+    gap: var(--swb-gap);
+    padding: 0 var(--swb-pad);
+    border-radius: var(--swb-radius);
+  }
+  [data-big-screen] [data-band-ring] {
+    width: var(--swb-ring);
+    height: var(--swb-ring);
+  }
+  [data-big-screen] [data-band-seconds] {
+    font-size: var(--swb-seconds);
+    line-height: 1;
+  }
+  [data-big-screen] [data-band-text],
+  [data-big-screen] [data-band-panel] > [data-band-headline] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  [data-big-screen] [data-band-headline] {
+    font-size: var(--swb-head);
+    line-height: 1.1;
+  }
+  [data-big-screen] [data-band-name] {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  [data-big-screen] [data-band-headline] [data-bot-mark] {
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.1em;
+  }
+  [data-big-screen] [data-band-subline] {
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: var(--swb-sub-wrap);
+    font-size: var(--swb-sub);
+    line-height: var(--swb-sub-line);
+  }
+  [data-big-screen] [data-band-count] > p:first-child {
+    font-size: var(--swb-count);
+    line-height: 1;
+  }
+  [data-big-screen] [data-band-count] > p:last-child {
+    margin-top: 2px;
+    font-size: var(--swb-sub);
+    line-height: var(--swb-sub-line);
+  }
+  [data-big-screen] [data-band-points] {
+    flex-shrink: 0;
+    font-size: var(--swb-points);
+    line-height: 1;
+  }
+}
+@media (width < 1280px) or (height < 720px) {
+  [data-big-screen] {
+    --swb-radius: 16px;
+    --swb-pad: 16px;
+    --swb-ring: 80px;
+    --swb-seconds: 28px;
+    --swb-gap: 14px;
+    --swb-head: 22px;
+    --swb-sub: 13px;
+    --swb-sub-line: 18px;
+    --swb-sub-wrap: normal;
+    --swb-count: 28px;
+    --swb-points: 32px;
+  }
 }
 @media (height < 500px) {
-  [data-big-screen] { --sw-band: 112px; }
+  [data-big-screen] {
+    --sw-band: 112px;
+    --swb-radius: 14px;
+    --swb-pad: 14px;
+    --swb-ring: 68px;
+    --swb-seconds: 24px;
+    --swb-gap: 13px;
+    --swb-head: 19px;
+    --swb-sub: 12px;
+    --swb-sub-line: 16px;
+    --swb-sub-wrap: nowrap;
+    --swb-count: 24px;
+    --swb-points: 28px;
+  }
 }
 @media (height < 420px) {
-  [data-big-screen] { --sw-band: 80px; }
+  [data-big-screen] {
+    --sw-band: 80px;
+    --swb-radius: 12px;
+    --swb-pad: 12px;
+    --swb-ring: 56px;
+    --swb-seconds: 20px;
+    --swb-gap: 12px;
+    --swb-head: 17px;
+    --swb-count: 22px;
+    --swb-points: 24px;
+  }
+}
+/* Portrait: a 2-line headline leaves no room at its right, so the No Set count is a text line under the subline */
+@media ((width < 1280px) or (height < 720px)) and (orientation: portrait) {
+  [data-big-screen] [data-band-panel="no-set"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    column-gap: var(--swb-gap);
+    row-gap: 2px;
+  }
+  [data-big-screen] [data-band-panel="no-set"] > [data-band-ring] { grid-row: 1 / span 2; }
+  [data-big-screen] [data-band-count] {
+    grid-column: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    text-align: left;
+  }
+  [data-big-screen] [data-band-count] > p:first-child {
+    font-size: var(--swb-sub);
+    line-height: var(--swb-sub-line);
+  }
+  [data-big-screen] [data-band-count] > p:last-child { margin-top: 0; }
 }
 
 /* Portrait: one column; the play column and the right column give their parts to main, the scoreboard first and
