@@ -1,6 +1,6 @@
 # 199: Give a bot's name more room beside its level control
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 198
 Priority: low

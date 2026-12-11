@@ -2,6 +2,15 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-11, deploy-20261211-0039
+
+- Logged in with a saved name and a preferred color, opening a room's link joins you straight in, and the settings menu has a Name and colors link to change them. (193)
+- When you're logged in, Start a game comes set the way you last started one: Standard or First to 5, Hide scores and Show the deck as levels. (195)
+- When you're logged in, Start a game's A bot choice comes set the way you last picked it. (196)
+- You can start a game with a bot already in the room, at Easy, Medium or Hard, from the landing's new A bot choice. (197)
+- The host can change a waiting bot's level with one tap on the level control on its pill or roster row. (198)
+- On the host's own player screen, a bot's level shows as a small three-bar meter, so names like "Easy bot" now fit beside it. (199)
+
 ## 2026-12-10, deploy-20261210-1338
 
 - A claim's picks now wear a yellow border on every screen, and turn red for 5 seconds after a wrong claim or a time's up; the Wrong and Time's up panels no longer show cards, and Time's up says how many cards were picked. (186)

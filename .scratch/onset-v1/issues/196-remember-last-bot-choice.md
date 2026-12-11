@@ -1,6 +1,6 @@
 # 196: Remember a logged in player's last bot choice on Start a game
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 195, 197
 Priority: normal

@@ -1,6 +1,6 @@
 # 197: Start a game with a bot from the landing's A bot choice
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

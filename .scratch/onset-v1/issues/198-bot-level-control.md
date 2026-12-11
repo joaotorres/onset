@@ -1,6 +1,6 @@
 # 198: Change a waiting bot's level with a level control
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

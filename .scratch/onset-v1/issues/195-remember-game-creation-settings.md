@@ -1,6 +1,6 @@
 # 195: Remember a logged in player's last game creation settings
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

@@ -1,6 +1,6 @@
 # 193: Skip the join form for a logged in player with a saved name and colors
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal
