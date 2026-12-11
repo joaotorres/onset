@@ -1,13 +1,14 @@
 # 205: Fix the big screen where the bin/screens sheet shows it broken
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: high
+Feature: Page layout
 Model:
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -78,3 +79,11 @@ Decided: the brief draws six boards, the round's cap, across the broken states a
 Design question: should the announcement band's box show on small windows while waiting and at the end of a game? It is empty in both states (`games/_announcement` renders nothing there), but SPEC §8 Big screen, Small windows names the band among the parts that stay in every state. With the box kept, waiting needs a page scroll at 375×667 portrait (111px over), on every landscape phone (88px over at 667×375), at 640×800 (48px over) and at 1280×600 (50px over), and the ended view is 44px over at 375×667 and 9px over at 667×375; 390×844, 768×1024 and 1024×768 fit either way. Option 1 (recommended, drawn on every `small-big-*` board, DESIGN v22): on small windows the box shows only while playing, and its height goes to the hero, the roster and the podium; SPEC Small windows would read "the announcement band while playing". Option 2: keep the box where it fits (portrait from 780px tall, landscape from 720px tall) and drop it below that; tall windows show an empty strip under the hero and the podium, as the wide layout does, and phones look as in option 1.
 
 Decided: the big screen's board gap steps down on small windows, 8px on P1 and L1, 12px on P2, 16px on L2 and L3, and the claim border's `k` and `w` follow the gap (k1 w2, k2 w3, k2 w4), because SPEC Small windows gives the small-window sizes to the design pass and §10 Component's Big screen grid's 24px gap is read as the wide layout's number, as the 26rem rail is; DESIGN v22 changes the rules "the 9rem band", "the 24px gap" and "big screen `k` 3 `w` 6" to hold from 1280×720 up, and adds the settings button's small-window place, all within what this ticket's Request and brief asked for. Triage may add "from 1280×720 up" to SPEC §10 Component's Big screen grid line. Instead of: the 24px gap and k3 w6 on every window, which leave cards 39px wide at 375×667 against 51px and the border reaching past half the gap.
+
+Decided: on small windows the announcement band's box shows only while playing; while waiting and once ended it renders nothing, so its empty box takes no room and its height goes to the hero, the pills and the podium, as every `small-big-*` board draws it (SPEC §8 Big screen, Small windows; DESIGN Open questions marked answered), because SPEC forbids page scroll and keeping the box overflows waiting at 375×667 (111px), on every landscape phone and at 1280×600, and ended at 375×667, while hiding an empty box takes nothing a user reads off the screen. Instead of: keeping the box where it fits (portrait from 780px tall, landscape from 720px tall), which leaves an empty strip on tablets and phones look the same.
+
+Decided: SPEC §10 Component's Big screen grid line reads the 24px gap as the wide layout's, from 1280×720 up, with the smaller small-window gaps named by the design system, as the design entry proposed, because SPEC Small windows gives the small sizes to the design pass. Instead of: the 24px gap everywhere.
+
+Decided: split into four tickets, published without a review of the breakdown, because portrait and landscape layouts in five steps for every big screen state, with the compact band panels and fit specs across ten windows, would not fit one fresh session; 206 builds the small-window shell and the playing state (layout steps, portrait and landscape arrangement, scoreboard, room tile, deck line, board gap and claim border, the band's heights and its empty box collapsed, the settings button and menu), and 207 (the band's compact panels), 208 (waiting) and 209 (ended) build on it, each fixing rows of the owner's sheet on its own. Instead of: one ticket, or a ticket per orientation.
+
+Split into 206, 207, 208, 209.
