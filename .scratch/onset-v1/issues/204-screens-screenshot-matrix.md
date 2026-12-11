@@ -87,7 +87,7 @@ Decided: Priority high, because the owner found broken screens on a phone and th
 
 Decided: the fixes the owner found and will note on the sheet go to a request of their own, filed as the Deferred line below, because the request puts the matrix first and the fixes after the owner's review. Instead of: folding any fix into this tool's ticket.
 
-Deferred: Fix the screens the bin/screens contact sheet shows off on phones and computers, portrait and landscape, from the owner's notes on the sheet once reviewed, starting with the two seen on a phone after the 2026-12-11 deploy: the big screen opened on a phone in portrait overlaps its panels and stacks "Scan or open onset.joaotorr.es" one letter per line, and the waiting roster on phone landscape puts bots side by side and the player alone on the next row, with a gap before each check.
+Deferred: Fix the screens the bin/screens contact sheet shows off on phones and computers, portrait and landscape, from the owner's notes on the sheet once reviewed, starting with the two seen on a phone after the 2026-12-11 deploy: the big screen opened on a phone in portrait overlaps its panels and stacks "Scan or open onset.joaotorr.es" one letter per line, and the waiting roster on phone landscape puts bots side by side and the player alone on the next row, with a gap before each check. Filed as 205.
 
 Decided: the code lives in `script/screens/` (matrix.rb, contact_sheet.rb, and screens_run.rb, an RSpec system file `bin/screens` runs by path), because a file outside `spec/` and not named `_spec.rb` is never picked up by `bin/test-all`, and `script/` is not autoloaded. Instead of: `lib/`, which `autoload_lib` loads in production.
 
