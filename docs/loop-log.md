@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  request 211: held, deferred minor from 209 (SPEC Fit winner's name uncut only from 1280×720 up). Next: waits for --unhold.
 - 2026-12-11  request 210: held, deferred minor from 208 (SPEC and glossary level control meter on small windows). Next: waits for --unhold.
 - 2026-12-11  quick review 20261211-190225: 204, 206-209, no pending decisions, no standards breaches, two minor SPEC/glossary wording follow-ups on 208 and 209, no copy pass (no text changed). Next: auto files the deferred.
 - 2026-12-11  build 209: done, the big screen's ended state on small windows (12px label, headline min(32px, width / 18) with the name on its own line, podium 96/72/56 bars or 64/48/36 on L1, names cut, Play again 44px or 40px full width, the 15px link), CSS plus data hooks, 8 new examples, 1900 green, standardrb clean, bin/screens checked, three Decided lines. Next: auto.

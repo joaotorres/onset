@@ -55,4 +55,4 @@ Decided: the sizes v22 does not name: the headline 8px under "Game over", the po
 
 Decided: the landscape scoreboard's grid column is `minmax(0, 1fr)`, because with an implicit auto column (build 206) a 20-character capitals name ("MAXIMILIANO WOLFGANG") pushed every row 3px past the right column at 640×360; the fix is in the shared landscape rule, so playing and waiting gain it too. Instead of: a ticket of its own.
 
-Deferred (minor): SPEC §8 Big screen, Fit says the winner's name is never cut in the headline, with no window range, while the Small windows bullet and 209 cut it with an ellipsis there. Scope that Fit sentence to windows from 1280×720 up.
+Deferred (minor): SPEC §8 Big screen, Fit says the winner's name is never cut in the headline, with no window range, while the Small windows bullet and 209 cut it with an ellipsis there. Scope that Fit sentence to windows from 1280×720 up. Filed as 211.
