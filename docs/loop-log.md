@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  design-entry 205: v22, the big screen on small windows (layout steps, band heights, board gaps and claim border by gap, compact parts, fit arithmetic), six boards added, one Design question (the band's empty box while waiting and ended), no conflict. Next: triage.
 - 2026-12-11  design-brief 205: brief 20261211-205, v21, six small-window boards (portrait and landscape phones: waiting, claiming, No Set, ended, menu open), built wide boards left as drawn. Next: draw.
 - 2026-12-11  triage 205: gap settled, SPEC §8 Big screen gains Small windows (portrait and landscape down to 360px, no page scroll, every part kept, band steps down under 500px tall, QR floor 160px), five Decided lines, needs-triage. Next: the design pass.
 - 2026-12-11  design-brief 205: spec gap, SPEC covers the big screen only from 1280×720 up, four questions on phones and tablets for triage. Next: triage settles the gap.
