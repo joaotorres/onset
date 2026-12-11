@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  design-brief 205: spec gap, SPEC covers the big screen only from 1280×720 up, four questions on phones and tablets for triage. Next: triage settles the gap.
 - 2026-12-11  request 205: filed Deferred from 204, big screen broken rows from the owner's sheet notes, needs-triage. Next: triage.
 - 2026-12-11  build 204: done, bin/screens writes 182 shots and tmp/screens/index.html, tests and standardrb green, four Decided lines. Next: the owner reviews the sheet; the chain files the Deferred fix request.
 - 2026-12-11  triage 204: ready, no spec change, 26-row by 7-viewport matrix, eight Decided lines and a Deferred fix request. Next: build.
