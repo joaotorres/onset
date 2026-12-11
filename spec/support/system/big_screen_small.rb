@@ -157,6 +157,84 @@ RSpec.shared_context "small waiting" do
   def waiting_small_misfits = page.evaluate_script("(#{SMALL_WAITING_MISFITS_JS})()")
 end
 
+# What breaks the ended state on a small window (SPEC §8 Big screen, Small windows; DESIGN v22, Screens > Big screen,
+# Small windows, the parts: Ended): "Game over", the headline, a podium column, Play again or the link outside #board
+# or over the next part; the headline over two lines or the name over one; a podium name over one line or cut with no
+# ellipsis; a podium column's ★, name, bot mark, points or bar outside it.
+SMALL_ENDED_MISFITS_JS = <<~JS.freeze
+  () => {
+    const out = []
+    const box = e => e.getBoundingClientRect()
+    const inside = (r, s) => r.left >= s.left - 0.5 && r.right <= s.right + 0.5 && r.top >= s.top - 0.5 && r.bottom <= s.bottom + 0.5
+    const board = box(document.querySelector("#board"))
+    const parts = ["#board > p", "#board h2", "[data-podium]", "#board form", "#main_screen_link"]
+    const rects = parts.map(s => [s, document.querySelector(s)]).map(([s, e]) => [s, e && box(e)])
+    rects.forEach(([s, r]) => {
+      if (!r) return out.push(`no ${s}`)
+      if (r.height <= 0 || !inside(r, board)) out.push(`${s} ${r.left},${r.top}..${r.right},${r.bottom} outside the board ${board.left},${board.top}..${board.right},${board.bottom}`)
+    })
+    rects.slice(1).forEach(([s, r], i) => {
+      const [p, q] = rects[i]
+      if (r && q && q.bottom > r.top + 0.5) out.push(`${p} over ${s}`)
+    })
+    const head = document.querySelector("#board h2")
+    const line = parseFloat(getComputedStyle(head).lineHeight)
+    if (box(head).height > 2 * line + 1) out.push(`headline ${box(head).height}px, over two ${line}px lines`)
+    const name = head.querySelector("[data-ended-name-text]")
+    if (name) {
+      const ns = getComputedStyle(name)
+      if (box(name).height > line + 1) out.push(`headline name ${box(name).height}px, over one line`)
+      if (name.scrollWidth > name.clientWidth && ns.textOverflow !== "ellipsis") out.push("headline name cut with no ellipsis")
+    }
+    document.querySelectorAll("[data-podium-column]").forEach(column => {
+      const c = box(column)
+      const pn = column.querySelector("[data-podium-name]")
+      const ps = getComputedStyle(pn)
+      if (box(pn).height > parseFloat(ps.lineHeight) + 1) out.push(`podium name ${pn.textContent} over one line`)
+      if (pn.scrollWidth > pn.clientWidth && ps.textOverflow !== "ellipsis") out.push(`podium name ${pn.textContent} cut with no ellipsis`)
+      column.querySelectorAll("*").forEach(e => {
+        const r = box(e)
+        if (r.width === 0 && r.height === 0) return
+        if (!inside(r, c)) out.push(`${e.tagName} ${e.textContent.trim().slice(0, 20)} outside ${pn.textContent}'s column`)
+      })
+      column.querySelectorAll("[data-bot-mark]").forEach(m => { if (box(m).width <= 0) out.push(`${pn.textContent}'s bot mark hidden`) })
+    })
+    return out
+  }
+JS
+
+# The ended room the small-window ended specs draw (SPEC §8 Big screen, Small windows): 8 players of 20-character names,
+# the winner "MAXIMILIANO WOLFGANG" as on small-big-ended-p-light, or a tie, or a bot winner.
+RSpec.shared_context "small ended" do
+  include_context "small big screen"
+
+  let(:winner_name) { "MAXIMILIANO WOLFGANG" }
+
+  def end_long_names(tie: false, bot: false)
+    names = [winner_name] + LONG_NAMES.drop(1)
+    players = names.each_with_index.map do |name, i|
+      create_player(game, name: name, last_seen_at: Time.current, score: 12 - i, bot_level: ((bot && i.zero?) ? :hard : nil))
+    end
+    players[1].update!(score: 12) if tie
+    game.update!(status: :ended)
+  end
+
+  def ended_small_misfits = page.evaluate_script("(#{SMALL_ENDED_MISFITS_JS})()")
+
+  # Every small window in dark and light: no page scroll, nothing over anything, every part inside the state area.
+  def expect_ended_fits
+    %w[dark light].each do |theme|
+      emulate_color_scheme(theme)
+      (SMALL_PORTRAIT + SMALL_LANDSCAPE).each do |width, height|
+        at(width, height)
+        misfits = small_misfits + ended_small_misfits
+        expect(misfits).to eq([]), "at #{width}x#{height} in #{theme}: #{misfits}"
+        expect(page).to have_css("[data-podium-column]", count: 3)
+      end
+    end
+  end
+end
+
 # The band's windows (DESIGN v22, Shared: Rules added in v22): 144px, a 112px window 450px tall, 80px.
 BAND_WINDOWS = [[375, 667], [390, 844], [768, 1024], [800, 450], [667, 375], [640, 360], [844, 390]].freeze
 

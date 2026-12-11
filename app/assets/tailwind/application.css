@@ -625,7 +625,11 @@
     gap: 8px;
     padding-bottom: calc(var(--sw-button) + 8px);
   }
-  [data-big-screen] #scoreboard { grid-auto-rows: var(--sw-row); }
+  /* One column no wider than the right column, so a wide name is cut rather than pushing its row past it */
+  [data-big-screen] #scoreboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: var(--sw-row);
+  }
 }
 @media (orientation: landscape) and (height < 420px) {
   [data-big-screen] {
@@ -927,6 +931,133 @@
     --sw-wait-gap: 4px;
     --sw-pill-row-gap: 3px;
     --sw-start: 32px;
+  }
+}
+
+/* Big screen, small windows, ended (DESIGN v22, Screens > Big screen, Small windows, the parts: Ended; Fit, ended).
+   "GAME OVER" 12px; the headline by the play width, min(32px, width / 18), the name on its own line, cut with an
+   ellipsis only as a safeguard, then "wins"; the podium 2-1-3, 8px apart, each column a third of it, every name on one
+   line with an ellipsis and the bot mark in full; Play again the podium's full width; the link 15px on a 24px box 4px
+   under it. Portrait, L2 and L3 take one set of sizes, L1 the smaller --sw-end-* numbers */
+@media (width < 1280px) or (height < 720px) {
+  [data-big-screen] {
+    --sw-end-head-gap: 8px;
+    --sw-end-gap: 16px;
+    --sw-end-bar-1: 96px;
+    --sw-end-bar-2: 72px;
+    --sw-end-bar-3: 56px;
+    --sw-end-bar-pad: 8px;
+    --sw-end-star: 18px;
+    --sw-end-name: 16px;
+    --sw-end-name-line: 20px;
+    --sw-end-mark: 14px;
+    --sw-end-points: 13px;
+    --sw-end-points-line: 18px;
+    --sw-end-play: 44px;
+  }
+  [data-big-screen] [data-ended-board] > p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  [data-big-screen] [data-ended-board] > h2 {
+    max-width: 100%;
+    margin-top: var(--sw-end-head-gap);
+    font-size: min(32px, 100cqw / 18);
+    line-height: 1.05;
+    text-align: center;
+  }
+  [data-big-screen] [data-ended-name] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25em;
+  }
+  [data-big-screen] [data-ended-name-text] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-big-screen] [data-ended-name] > [data-bot-mark] { flex: none; }
+  [data-big-screen] [data-ended-wins] { display: block; }
+
+  [data-big-screen] [data-podium] {
+    width: 100%;
+    max-width: calc(42rem + 16px);
+    margin-top: var(--sw-end-gap);
+    gap: 8px;
+  }
+  [data-big-screen] [data-podium-column] {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  [data-big-screen] [data-podium-star] {
+    font-size: var(--sw-end-star);
+    line-height: 1;
+  }
+  [data-big-screen] [data-podium-line] {
+    margin-top: 2px;
+    gap: 4px;
+    font-size: var(--sw-end-name);
+    line-height: var(--sw-end-name-line);
+    font-weight: 700;
+  }
+  [data-big-screen] [data-podium-line] > [data-bot-mark] {
+    width: var(--sw-end-mark);
+    height: var(--sw-end-mark);
+  }
+  [data-big-screen] [data-podium-points] {
+    margin-bottom: 4px;
+    font-size: var(--sw-end-points);
+    line-height: var(--sw-end-points-line);
+  }
+  [data-big-screen] [data-podium-bar] {
+    padding-top: var(--sw-end-bar-pad);
+    border-radius: 16px 16px 0 0;
+    font-size: 22px;
+    line-height: 1;
+  }
+  [data-big-screen] [data-podium-bar="1"] { height: var(--sw-end-bar-1); }
+  [data-big-screen] [data-podium-bar="2"] { height: var(--sw-end-bar-2); }
+  [data-big-screen] [data-podium-bar="3"] { height: var(--sw-end-bar-3); }
+
+  [data-big-screen] [data-ended-board] > form {
+    width: 100%;
+    max-width: calc(42rem + 16px);
+    margin-top: var(--sw-end-gap);
+  }
+  [data-big-screen] #play_again_button {
+    width: 100%;
+    height: var(--sw-end-play);
+    padding: 0;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+  [data-big-screen] #main_screen_link {
+    margin-top: 4px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 6px;
+    font-size: 15px;
+    text-underline-offset: 4px;
+  }
+}
+@media (orientation: landscape) and (height < 420px) {
+  [data-big-screen] {
+    --sw-end-head-gap: 4px;
+    --sw-end-gap: 12px;
+    --sw-end-bar-1: 64px;
+    --sw-end-bar-2: 48px;
+    --sw-end-bar-3: 36px;
+    --sw-end-bar-pad: 6px;
+    --sw-end-star: 16px;
+    --sw-end-name: 14px;
+    --sw-end-name-line: 18px;
+    --sw-end-mark: 12px;
+    --sw-end-points: 12px;
+    --sw-end-points-line: 16px;
+    --sw-end-play: 40px;
   }
 }
 

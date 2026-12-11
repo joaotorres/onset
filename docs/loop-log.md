@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-11  build 209: done, the big screen's ended state on small windows (12px label, headline min(32px, width / 18) with the name on its own line, podium 96/72/56 bars or 64/48/36 on L1, names cut, Play again 44px or 40px full width, the 15px link), CSS plus data hooks, 8 new examples, 1900 green, standardrb clean, bin/screens checked, three Decided lines. Next: auto.
 - 2026-12-11  build 208: done, the big screen's waiting state on small windows (168px QR tile, 24px pills 2 a row, meter on P1/L1, 36px start row, add-bot in the portrait footer or atop the landscape right column), CSS plus data hooks, 10 new examples, 1892 green, standardrb clean, bin/screens checked, five Decided lines. Next: build 209.
 - 2026-12-11  build 207: done, the band's compact panels on small windows (144/112/80px sizes, names cut on the first line, No Set count under the subline in portrait), CSS only, 13 new examples, 1882 green, standardrb clean, bin/screens 26 rows, five Decided lines. Next: build 208.
 - 2026-12-11  build 206: done, the big screen's small-window layouts (portrait P1/P2, landscape L1/L2/L3) and playing on them, CSS only, 18 new examples, 1869 green, standardrb clean, bin/screens 26 rows, four Decided lines. Next: build 207.

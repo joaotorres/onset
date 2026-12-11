@@ -1,13 +1,13 @@
 # 209: The big screen's ended state on small windows
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 206
 Priority: high
 Feature: Page layout
 Model:
 Effort:
-Changelog:
+Changelog: On a phone or a tablet the big screen's game over view fits: the winner's headline, the podium, Play again and Back to the main screen, with no scrolling.
 
 ## Request
 
@@ -48,3 +48,9 @@ Tests first: `spec/system/big_screen_small/ended_spec.rb`: no page scroll and ev
 - Any change from 1280×720 up
 
 ## Comments
+
+Decided: Play again and the podium take the state area's full width but at most 42rem + 16px (the wide podium's three 14rem columns and gaps), so on L2 and L3 (932px of play area at 1280×600) the button is not a 932px bar; at every phone and tablet width the cap is not reached, so it is full width there. Instead of: the full play width on every small window.
+
+Decided: the sizes v22 does not name: the headline 8px under "Game over", the podium and Play again 16px under what is above (4px and 12px on L1), from the Fit, ended arithmetic; the rank stays 22px on L1 with 6px over it in the 36px bar; the podium bot mark 14px (12px on L1); Play again 18px display bold, radius 12. Instead of: other gaps summing to the same fit.
+
+Decided: the landscape scoreboard's grid column is `minmax(0, 1fr)`, because with an implicit auto column (build 206) a 20-character capitals name ("MAXIMILIANO WOLFGANG") pushed every row 3px past the right column at 640×360; the fix is in the shared landscape rule, so playing and waiting gain it too. Instead of: a ticket of its own.
