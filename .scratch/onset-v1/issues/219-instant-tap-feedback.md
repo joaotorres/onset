@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -45,3 +44,19 @@ Design gap: SPEC decides none of the three looks the request proposes, and two o
 **7.** As 6, but at once, with no 100 ms wait: every tap flickers the pending look even when the answer is quick
 
 **8.** Only the page forms (Start a game, Join, the login steps, Save, Delete account), whose answer is a new page; the game screens' actions, which answer `204` in a few ms, get the pressed look only
+
+Answered by the owner: 1, 4, 6.
+
+Gap settled in SPEC §8 Views & UX (Shared), Tap feedback, a new part with a history line, and pointed to from §7, Actions answer 204, broadcasts update the screen, §7, Hooks, Keyboard focus survives a redraw, and §8 Player screen, state 3 (Submit's "Submitted" stays its own look); GLOSSARY.md gains Pressed look and Pending look. Checked against the spec changes since deploy-20261212-1515 (212's roster, 213's on-screen QR, 214's top row, 215's big screen settings button, 216's Waiting header, 217's roster marks: none touches how a control answers a tap) and the open tickets' requests (180 and 218 resize the add-bot buttons, no look of a tap; none conflicts). Today Turbo marks a submitting button `aria-disabled` (`app/javascript/application.js`) and nothing styles it; a few views carry `active:` classes of their own. Next: the design pass draws the pressed and pending looks, replacing the design system's "Pressed or pending: none" on the add-bot, remove and level controls (Components, the bot controls).
+
+Decided: nothing shows its result before the server answers, every tap getting the pressed look and, while its request is out, the pending look, because the owner chose option 1. Instead of: I'm ready and a bot's level control showing their new state at once (2), or those and a new bot's row (3).
+
+Decided: every control the app renders gets the pressed look, plain text links keeping hover and focus only, because the owner chose option 4. Instead of: the game screens only (5).
+
+Decided: every form submit and game-screen action shows the pending look after its request has been out 100 ms, ending when the request answers, Submit keeping its "Submitted" look and a failed request giving the control back at rest, because the owner chose option 6. Instead of: at once with no wait (7), or the page forms only (8).
+
+Decided: the board's cards get the pressed look only where a tap on them does something (idle, and the claimer's own claim), on the card's wrapper, a tap on an idle card also taking SET!'s pending look, and a disabled control gets no pressed look, because §10 Component never restyles a card, a read-only card or a disabled control is no control to press, and an idle card's tap sends SET!'s request. Instead of: every card on every board, or a pressed look on disabled controls.
+
+Decided: a claim's picks, the settings menu's picks and Copy link get no pending look, because each already shows its result at once and sends no form. Instead of: a pending look on each pick request.
+
+Decided: a redraw that replaces a pending control ends its pending look, the new control at rest, because the redraw is the server's answer arriving. Instead of: carrying the pending look across a redraw.

@@ -2,6 +2,8 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 219: design gap settled, SPEC adds Tap feedback to Views & UX (owner's answers 1, 4, 6: pressed look on every control, pending look after 100 ms until the answer, nothing shown before the server answers), glossary gains Pressed look and Pending look, six Decided lines; stays needs-triage. Next: design pass.
+- 2026-12-12  standard candidate: UI feedback: every control but plain text links gets a pressed look; a control whose request is out shows a pending look after 100 ms, ending when the request answers, a failure returning it to rest; no optimistic updates, the server's answer shows the result.
 - 2026-12-12  design-brief 219: spec gap, 3 questions (what shows before the server answers, which controls get a pressed look, the pending look's controls and timing); no brief this round, so 215 (big screen settings button, spec settled) waits for the next one. Next: triage 219, then design-brief 215.
 - 2026-12-12  design-entry 214: v24, 9 boards added (top-wait-*, top-play-*, top-over-*), none changed; 0 Design proposes, 1 question (the menu no longer covers SET!, a SPEC rewording), 0 conflicts; 1 Decided line (the footer rules of v6 to v23 retired, the header score after the name, the computer play row across the top). Next: triage.
 - 2026-12-12  request 219: filed, visual (instant tap feedback: pressed, pending and a few optimistic states). Next: design pass.

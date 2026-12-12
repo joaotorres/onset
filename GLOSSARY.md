@@ -66,6 +66,14 @@ _Avoid_: Color-blind mode (a game's mode is Standard or First to 5), accessibili
 The small mark the Color-blind card colors add to every card, one per color, so the colors can be told apart without seeing color.
 _Avoid_: Color symbol, pattern (shading already means solid, striped, outline)
 
+**Pressed look**:
+The instant change a control shows while a finger or the mouse is down on it, on every control the app renders but plain text links.
+_Avoid_: Active state, tap highlight
+
+**Pending look**:
+The look a tapped control takes once the request it sent has been out 100 ms, until the request answers. It never shows the tap's result: that waits for the server.
+_Avoid_: Loading state, busy state, optimistic update
+
 ### Game
 
 **Room**:
