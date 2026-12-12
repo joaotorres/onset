@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 223: All 8 host roster rows fit at 1280x800 (deferred from 213). Next: triage.
 - 2026-12-12  quick review 20261212-202607: 212-218 and 220-222 meet their criteria but 213's host fit at 1280×800, no hard standards breach, Changelog of 215, 217, 220 corrected; one Deferred on 213, two Deferred (minor) on 213 and 220, no pending decisions. Next: file the follow-ups.
 - 2026-12-12  copy pass: 0 fixed, 1 flagged (220's Changelog says pressed controls darken, the dark theme's gray ones lighten). Next: quick review.
 - 2026-12-12  build 222: the player screen's tappable cards (idle board and own claim) show a 3px gray-300/gray-600 overlay ring 3px out while held, over a pick's yellow border, and an idle card pending its SET! the ring pulsing (steady under reduced motion); read-only cards none, the face untouched; two Decided lines (ring radius and fixed widths, 221's spec assertion). Next: the next ready ticket.
