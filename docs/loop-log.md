@@ -2,6 +2,8 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 219: split into 220 (the pressed look on every control), 221 (the pending look on every form submit and game-screen action) and 222 (the board cards' pressed ring and pending pulse), design pass v25 covers it, SPEC AI opponent's two "on its way" sentences aligned with Tap feedback, 2 Decided lines on the parent and 9 on the children; priority normal, feature Tap feedback. Next: build 220 after 213 to 218.
+
 - 2026-12-12  triage 215: ready, design pass v25 covers it, no spec change, brief written (the big screen's settings button at the top right in every layout: the 344px room tile beside it and the add-bot tile under it on the wide layout, the portrait top row and the landscape column headed by it on small windows, the menu below it), blocked by 214, 4 Decided lines; priority normal, feature Settings button placement. Next: build after 214.
 - 2026-12-12  triage 218: ready, design pass v23 covers it, no spec change, brief written (the host's player screen add-bot buttons sized to content, 32px tall in portrait and landscape and 36px on computer, the big screen tile unchanged), blocked by 212, 4 Decided lines; priority normal, feature Waiting room. Next: build after 212.
 - 2026-12-12  triage 217: ready, design pass v23 covers it, brief written (no ✓ on a bot's player roster row, the host's level control as a 40×24 / 52×32 raised button with the meter and a cycle arrow), blocked by 212, 3 Decided lines; priority normal, feature Waiting room. Next: build after 212.

@@ -1,13 +1,14 @@
 # 219: Instant visual feedback on tap, before the server answers
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Tap feedback
 Model:
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -70,3 +71,11 @@ Decided: design entry v25 (return 20261212-215-219) retires `active:scale-95` an
 Decided: SET! takes the pressed look as well as the pending look, both `blue-700` with its glow and ring kept, because SPEC Tap feedback gives every button a pressed look and the return, which drew SET! "pending only, its own press look not part of 219", also removes `active:scale-95`, SET!'s only press look, so it would have none. Instead of: SET! with no pressed look, as the tap sheets draw it.
 
 Decided: the design system gives the pending look's end as SPEC Tap feedback does (the request's answer, the next page or the page back with its error, a redraw replacing the control, a failure giving it back at rest), not the return's "it ends when the page updates (Turbo stream or navigation)", because that wording would hold the look past an ignored `204` that brings no broadcast, which SPEC and the owner's answer 6 rule out; when the look ends is behaviour, not the design pass's. Instead of: writing the return's wording into the design system.
+
+Triage: design pass v25 (7fc2a55) covers this ticket, committed after it was filed, with no Design proposes, conflicts or questions left. Checked against the spec changes since deploy-20261212-1515 (212 to 218, and 219's own Tap feedback) and the open tickets' requests: 212 to 218 restyle controls this one gives pressed and pending looks, without contradicting it, so the first child waits for them. SPEC AI opponent's two "does not change while ... on its way" sentences aligned with Tap feedback.
+
+Decided: SPEC AI opponent, Adding a bot (Levels) and Changing a bot's level (The control) now read that no bot or new level shows while the request is on its way, the tapped control taking the pending look meanwhile, because the old "the control does not change" contradicted Tap feedback, the owner's newer decision. Instead of: leaving the two sentences as they read.
+
+Decided: split into three tickets, published without a review of the breakdown, because the pressed look on some forty controls in about twenty views in two themes, a shared pending mechanism with its timing and every way it ends, and the cards' ring and pulse, each with system specs held under 8 s, would not fit one fresh session; 220 builds the pressed look on every control through one `pressed:` variant, 221 the pending look on every form submit and game-screen action on top of it, 222 the board cards' pressed ring and pending pulse. Instead of: one ticket, or a ticket per screen.
+
+Split into 220, 221, 222.
