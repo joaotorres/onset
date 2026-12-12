@@ -7,7 +7,7 @@ Priority: normal
 Feature: Settings button placement
 Model:
 Effort:
-Changelog: On the big screen the settings button now sits at the top right, as on every other screen, with the room code beside it.
+Changelog: On the big screen the settings button now sits at the top right, as on every other screen, with the room code beside it during a game and the add-a-bot tile under it while waiting.
 
 ## Request
 

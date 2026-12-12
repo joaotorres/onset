@@ -7,7 +7,7 @@ Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog: In the waiting list on your phone, bots no longer show a pointless ready check, and the host's bot level control now looks like a button with a cycle arrow.
+Changelog: In the waiting list on your player screen, bots no longer show a pointless ready check, and the host's bot level control now looks like a button with a cycle arrow.
 
 ## Request
 
