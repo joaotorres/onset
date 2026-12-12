@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 219: filed, visual (instant tap feedback: pressed, pending and a few optimistic states). Next: design pass.
 - 2026-12-12  design-brief 214: brief 20261212-214 against v23, 9 boards of the player screen's top row (Waiting, play, game over in portrait, landscape, computer); 215 held for it, over the 6-board round; no built board redrawn (the footer unchanged since build 46). Next: the draw subagent draws it.
 - 2026-12-12  design-entry 212, 213, 216, 217, 218: v23, 5 boards added (roster-wait-*), none changed; all visual, 0 Design proposes, 0 questions, 0 conflicts; 7 Decided lines (retired rules named on each ticket; other players' part gap left to 203; big screen small pills keep the v21 meter box). Next: triage.
 - 2026-12-12  design-brief 212, 213, 216, 217, 218: brief 20261212-212-213-216-217-218 against v22, 5 boards of the player screen's Waiting; 214 and 215 held for it, over the 6-board round; no built board redrawn (the name-wait boards match the build). Next: the draw subagent draws it.
