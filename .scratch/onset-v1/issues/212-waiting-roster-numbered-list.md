@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -33,3 +32,9 @@ Design gap: SPEC §8 Player screen, state 1 Waiting, says "a two-column roster w
 **4.** Join order, 1 to n, bots included, in the order the roster lists them; a player leaving or a bot removed renumbers the rest, so the last number is always the count (recommended: the request's "count plain at a glance")
 
 **5.** A number fixed at join, so a gap shows after someone leaves
+
+Gap settled in SPEC §8 Player screen, state 1 Waiting, the roster paragraph and the no-page-scroll line; checked against the spec changes since deploy-20261212-1515 (none) and the open tickets' requests (203 keeps a part gap on other players' rows, 213 and 214 change the invite and the footer on the same screen: no conflict). Next: the design pass draws it.
+
+Decided: one player per row in every layout, the rows scrolling inside the roster where 8 do not fit, "You're in", the add-bot control, the invite and I'm ready staying on screen, because it is what the request asks on every window and the game over standings on the same screen already scroll that way. Instead of: two columns kept on short windows, or rows shrinking so all 8 always show.
+
+Decided: the number counts join order 1 to n, bots included, renumbering when a player leaves or a bot is removed, because the request wants the count plain at a glance and the last number then always is it. Instead of: a number fixed at join that leaves gaps.
