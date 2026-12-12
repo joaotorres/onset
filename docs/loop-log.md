@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  copy pass: 0 fixed, 1 flagged (220's Changelog says pressed controls darken, the dark theme's gray ones lighten). Next: quick review.
 - 2026-12-12  build 222: the player screen's tappable cards (idle board and own claim) show a 3px gray-300/gray-600 overlay ring 3px out while held, over a pick's yellow border, and an idle card pending its SET! the ring pulsing (steady under reduced motion); read-only cards none, the face untouched; two Decided lines (ring radius and fixed widths, 221's spec assertion). Next: the next ready ticket.
 - 2026-12-12  build 221: every Turbo form submit's control shows the pending look once its request has been out 100 ms (pressed fill held, label hidden, a spinning three-quarter arc in the label's color, three still dots under reduced motion), ended by the answer, the next page or a failure; "…" gone from the game buttons; the landing's and join page's Join now buttons; three Decided lines (Join as button, icon-only spinner size, round caps without max() ellipses). Next: build 222.
 - 2026-12-12  build 220: every enabled control the app renders darkens while pressed, through one `pressed:` Tailwind variant (`:active`, not disabled or aria-disabled), `active:scale-95` gone everywhere, a passive touchstart listener so iOS shows it; five Decided lines (Delete account red-700, How to play's Join, the bordered settings button's fill, transitions dropped, zero-duration pointer moves in the specs). Next: build 221.
