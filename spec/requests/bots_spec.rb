@@ -243,15 +243,21 @@ RSpec.describe "Bots" do
 
     before { post game_players_path(game.code), params: {player: {name: "Alice", color: presets.last}} }
 
-    it "shows a bot in the roster with its mark and ✓, and no add-bot control" do
+    it "shows a bot in the roster with its mark and no ✓, a person's ✓ once they vote, and no add-bot control" do
       game.add_bot!("medium")
       s = status
       row = s.css("[data-roster] li").find { |li| li.text.include?("Medium bot") }
       expect(row.at_css("svg[role=img][aria-label=bot]")).to be_present
-      expect(row.at_css("[aria-label=ready]")).to be_present
-      expect(row.inner_html.index("<svg")).to be < row.inner_html.index("✓")
+      expect(row.at_css("[aria-label=ready]")).to be_nil
+      expect(row.text).not_to include("✓")
       own = s.css("[data-roster] li").find { |li| li.text.include?("Alice") }
       expect(own.at_css("svg")).to be_nil
+      expect(own.at_css("[aria-label=ready]")).to be_nil
+      create_player(game, name: "Bob")
+      post ready_game_path(game.code)
+      voted = status.css("[data-roster] li")
+      expect(voted.find { |li| li.text.include?("Alice") }.at_css("[aria-label=ready]")).to be_present
+      expect(voted.find { |li| li.text.include?("Medium bot") }.at_css("[aria-label=ready]")).to be_nil
       expect(s.at_css("[aria-label='Add a bot']")).to be_nil
       expect(s.at_css("form[action='#{game_bots_path(game.code)}']")).to be_nil
     end

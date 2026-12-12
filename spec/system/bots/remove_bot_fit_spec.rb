@@ -19,16 +19,21 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
       expect_no_page_scroll
       sizes = page.evaluate_script("[...document.querySelectorAll('[id^=remove_bot_]')].map((el) => Math.min(el.offsetWidth, el.offsetHeight))")
       expect(sizes).to all(be >= 24)
-      # Every part of a bot's row shows whole inside it: the dot, the bot mark, the ✓, the meter and the remove
-      # control; the level control sits before the remove control (DESIGN v20, v21, Level control).
+      # Every part of a bot's row shows whole inside it: the number, the dot, the bot mark, the level control and the
+      # remove control, with no ✓; the level control follows the bot mark at the row's right end, before the remove
+      # control (DESIGN v23, Level control, Remove control).
       misfits = page.evaluate_script(<<~JS)
         [...document.querySelectorAll("[id^=bot-level-]")].flatMap(el => {
           const li = el.closest("li"), row = li.getBoundingClientRect()
-          const remove = li.querySelector("[id^=remove_bot_]").getBoundingClientRect()
+          const removeButton = li.querySelector("[id^=remove_bot_]"), remove = removeButton.getBoundingClientRect()
           const out = []
           const r = el.getBoundingClientRect()
+          const mark = li.querySelector("[data-bot-mark]").getBoundingClientRect()
+          if (li.querySelector("[aria-label=ready]")) out.push(`${el.id} row has a ✓`)
+          if (r.left < mark.right) out.push(`${el.id} ${r.left} before the bot mark at ${mark.right}`)
           if (r.right > remove.left + 0.5) out.push(`${el.id} ${r.right} past the remove control at ${remove.left}`)
-          const parts = [li.firstElementChild, li.querySelector("[data-bot-mark]"), li.querySelector("[aria-label=ready]"), el, li.querySelector("[id^=remove_bot_]")]
+          if (el.form.nextElementSibling !== removeButton.form || removeButton.form.nextElementSibling) out.push(`${el.id} not at the row's end before the remove control`)
+          const parts = [li.children[1], li.querySelector("[data-bot-mark]"), el, removeButton]
           parts.forEach((part, i) => {
             if (!part) return out.push(`${el.id} part ${i} missing`)
             const p = part.getBoundingClientRect()

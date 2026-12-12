@@ -1,6 +1,7 @@
 <%# Waiting roster (DESIGN v23): one row per player in join order, bots included, each starting with its number, 1 to n, then the dot,
-    the name, "you", the bot mark on a bot and a ✓ once ready (a bot's from the start).
-    The host's own screen also gets a level control and a remove control on each bot, found through shows_bot_controls? as the add-bot row is.
+    the name, "you", the bot mark on a bot and, on a person's row, a ✓ once ready; a bot's row has no ✓ (v23, ticket 217).
+    The host's own screen also ends each bot's row with a level control, at the row's right end, and a remove control, found through
+    shows_bot_controls? as the add-bot row is.
     The list is the scroll box: it shrinks and scrolls inside itself where the rows do not fit, so the rest of the waiting screen stays
     on screen. Its padding, offset by an equal negative margin, keeps a focused control's outline whole: 4px top and bottom, 8px left
     and 12px right, as the remove control's box overhangs the row by up to 8px (v10) and its outline adds 4px; scroll-padding keeps a
@@ -16,14 +17,15 @@
       <span class="min-w-0 truncate font-medium landscape:max-lg:text-[15px] lg:text-lg"><%= p.name %></span>
       <% if p.id == player.id %><span class="shrink-0 text-[13px] text-gray-400 landscape:max-lg:text-xs lg:text-sm light:text-gray-600">you</span><% end %>
       <% if p.bot? %><%= render "players/bot_mark", size: "size-3.5 landscape:max-lg:size-[13px] lg:size-4" %><% end %>
-      <% if game.ready?(p) %><span aria-label="ready" class="ml-auto shrink-0 font-bold text-green-400 light:text-green-700 landscape:max-lg:text-[15px] lg:text-lg">✓</span><% end %>
-      <%# Then the level meter and, last, the remove control, on a bot's row on the host's own screen only (DESIGN v21, Level control,
-          Roster variant: 24×24 with a 16px meter in portrait and landscape, 32×32 with a 20px meter on the computer; v10, Remove
-          control: 28px, 26px, 32px, its left margin -4px in every layout). %>
+      <% if !p.bot? && game.ready?(p) %><span aria-label="ready" class="ml-auto shrink-0 font-bold text-green-400 light:text-green-700 landscape:max-lg:text-[15px] lg:text-lg">✓</span><% end %>
+      <%# Then the level control at the row's right end and, last, the remove control, on a bot's row on the host's own screen only
+          (DESIGN v23, Level control, Roster variant: a raised bordered button, 40×24 with a 16px meter and a 12px arrow in portrait
+          and landscape, 52×32 with a 20px meter and a 14px arrow on the computer; v10, Remove control: 28px, 26px, 32px, its left
+          margin -4px in every layout). %>
       <% if p.bot? && remove %>
-        <%= render "players/level_control", game: game, bot: p, margin: "", meter: true,
-              box: "size-6 rounded-md lg:size-8 lg:rounded-lg hover:bg-gray-800 light:hover:bg-gray-200",
-              glyph: "size-4 lg:size-5" %>
+        <%= render "players/level_control", game: game, bot: p, margin: "ml-auto", meter: true,
+              box: "h-6 w-10 gap-0.5 rounded-md px-1 lg:h-8 lg:w-[52px] lg:rounded-lg lg:px-1.5 bg-gray-800 light:bg-gray-100 hover:border-gray-600 hover:bg-gray-700 light:hover:border-gray-300 light:hover:bg-gray-200",
+              glyph: "size-4 shrink-0 lg:size-5", arrow: "size-3 lg:size-3.5" %>
         <%= render "players/remove_bot", game: game, bot: p,
               margin: "-mr-[7px] -ml-1 landscape:max-lg:-mr-1.5 lg:-mr-2",
               box: "size-7 rounded-lg landscape:max-lg:size-[26px] lg:size-8 hover:bg-gray-800 hover:text-gray-50 light:hover:bg-gray-200 light:hover:text-gray-900",

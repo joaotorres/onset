@@ -4,9 +4,10 @@
     the 204 changes nothing and the broadcast shows the new level. The id is named for the bot, so the focus stays on it
     through the redraw (SPEC §7). The caller gives the size set for its place in the design table: margin (on the form,
     the flex item) and box (height, text size, side padding, radius and the hover look, which differs between the big
-    screen and the player screen). With meter: true (the host's player screen roster, DESIGN v21, Roster variant) the
-    button holds the level meter in place of the word, hidden from assistive tech, and glyph sizes it; the id, the
-    accessible name, the PATCH and the tracking are the same. With meter: :small (the big screen's pill) the button holds
+    screen and the player screen). With meter: true (the host's player screen roster, DESIGN v23, Roster variant) the
+    button holds the level meter then a cycle arrow in place of the word, both hidden from assistive tech, glyph sizing
+    the meter and arrow the arrow; the caller's box gives the raised bordered fill and its hover. The id, the accessible
+    name, the PATCH and the tracking are the same. With meter: :small (the big screen's pill) the button holds
     both, the word and the meter, so one markup serves every viewer and the stylesheet shows one (DESIGN v22: the meter
     on the small windows' P1 and L1, application.css, Big screen, small windows); glyph then hides the meter by default. %>
 <% meter = local_assigns.fetch(:meter, false) %>
@@ -28,6 +29,13 @@
         <% end %>
       <% end %>
     </svg>
+    <% if meter == true %>
+      <%# The cycle arrow (DESIGN v23): Lucide's refresh-cw, in secondary text, primary on hover. %>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-level-arrow
+           class="shrink-0 text-gray-400 light:text-gray-600 group-hover:text-gray-50 light:group-hover:text-gray-900 <%= local_assigns[:arrow] %>">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+      </svg>
+    <% end %>
   <% end %>
   <% if meter == :small %>
     <span data-level-word><%= bot.bot_level.capitalize %></span>

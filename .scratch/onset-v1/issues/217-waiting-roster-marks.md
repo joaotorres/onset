@@ -1,13 +1,13 @@
 # 217: Player waiting roster: drop the pointless green check, make the bot level control distinct and clickable
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 212
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: In the waiting list on your phone, bots no longer show a pointless ready check, and the host's bot level control now looks like a button with a cycle arrow.
 
 ## Request
 

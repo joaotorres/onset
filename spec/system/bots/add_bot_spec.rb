@@ -33,7 +33,8 @@ RSpec.describe "Adding a bot from the big screen", type: :system do
       join_as("Alice", code: code)
       row = find("[data-roster] li", text: "Easy bot")
       expect(row).to have_css("svg[role=img][aria-label=bot]")
-      expect(row).to have_css("[aria-label=ready]")
+      expect(row).not_to have_css("[aria-label=ready]")
+      expect(row).not_to have_content("✓")
       expect(page).not_to have_css("[aria-label='Add a bot']")
       expect(page).not_to have_button("Easy")
       click_button "I'm ready"

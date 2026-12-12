@@ -34,15 +34,28 @@ RSpec.describe "The level meter on the host's roster", type: :system do
     expect(page).to have_css("#bot-level-#{bots[2].id}[aria-label='Change Hard bot to Easy']")
   end
 
-  [[375, 667, 24, 4], [667, 375, 24, 4], [1024, 640, 32, 8]].each do |w, h, size, gap|
-    it "keeps the meter #{size}px square at every level and the row's parts #{gap}px apart at #{w}x#{h}" do
+  [[375, 667, 40, 24, 4], [667, 375, 40, 24, 4], [1024, 640, 52, 32, 8]].each do |w, h, width, height, gap|
+    it "keeps the control #{width}x#{height} at every level, the meter and arrow inside, the row's parts #{gap}px apart at #{w}x#{h}" do
       resize(w, h)
       game = host_joins
       %w[easy medium hard].each { |level| game.add_bot!(level) }
       expect(page).to have_css("[id^=bot-level-]", count: 3)
 
       sizes = page.evaluate_script("[...document.querySelectorAll('[id^=bot-level-]')].map(el => [el.offsetWidth, el.offsetHeight])")
-      expect(sizes).to eq([[size, size]] * 3)
+      expect(sizes).to eq([[width, height]] * 3)
+      outside = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[id^=bot-level-]")].flatMap(el => {
+          const box = el.getBoundingClientRect()
+          return [el.querySelector("[data-level-meter]"), el.querySelector("[data-level-arrow]")].filter(part => {
+            if (!part) return true
+            const r = part.getBoundingClientRect()
+            return r.width <= 0 || r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom
+          }).map(part => el.id)
+        })
+      JS
+      expect(outside).to eq([])
+      hidden = page.evaluate_script("[...document.querySelectorAll('[id^=bot-level-] [data-level-arrow]')].map(el => el.getAttribute('aria-hidden'))")
+      expect(hidden).to eq(["true"] * 3)
       gaps = page.evaluate_script("[...document.querySelectorAll('[data-roster] li')].map(li => getComputedStyle(li).columnGap)")
       expect(gaps).to all(eq("#{gap}px"))
       margins = page.evaluate_script("[...document.querySelectorAll('[id^=remove_bot_]')].map(el => getComputedStyle(el.form).marginLeft)")
