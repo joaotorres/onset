@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 214: design gap settled in SPEC §8 Player screen and Settings menu (room code and settings button in a top row on the player screen, footer gone, big screen unchanged), three Decided lines, one Deferred (big screen button top right), still needs-triage. Next: file the Deferred, design pass.
 - 2026-12-12  triage 213: design gap settled in SPEC §8 Player screen (QR on screen without a tap in the computer layout from a height the design pass names, Show QR kept elsewhere), two Decided lines, still needs-triage. Next: design pass.
 - 2026-12-12  triage 212: design gap settled in SPEC §8 Player screen (one numbered row per player, roster scrolls inside itself where 8 do not fit), two Decided lines, still needs-triage. Next: design pass.
 - 2026-12-12  design-brief 212, 213, 214: spec gap, SPEC keeps a two-column roster (212, two questions), keeps the QR behind Show QR (213, two questions) and places the room code in the footer (214, two questions). Next: triage settles the gaps.

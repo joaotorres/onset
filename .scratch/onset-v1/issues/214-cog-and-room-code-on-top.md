@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -33,3 +32,13 @@ Design gap: SPEC §8 Player screen says "A strip of the player's color across th
 **4.** The player screen only; the big screen keeps its settings button bottom right and its room tile in the rail (recommended: the big screen's top right holds the deck line and the rail's room tile, and its small-window layouts from ticket 205 are still marked exploring on the canvas)
 
 **5.** The player screen and the big screen, the big screen's settings button moving to the top right too
+
+Gap settled in SPEC §8 Player screen (the new Top row paragraph, the Deck bullet), §8 Settings menu (Opening it) and §10 Visual system (the muted text list); checked against the spec changes since deploy-20261212-1515 (212's roster and 213's on-screen QR, same screen: both sit in the waiting body, and 213's QR sits above the invite's own room code, not the footer's, so the top row takes neither's room) and the open tickets' requests (none moves the footer, the settings button or the room code). Next: the design pass draws the top row in every state and layout.
+
+Decided: on the player screen "Room CODE" and the settings button move to one top row under the color strip in every state and layout, the button at the top right, and the footer goes; whether the code is centred or beside the button, and whether in landscape and computer during play the row spans the screen or only the right-hand column's top, are left to the design pass, because the request left the code's place to triage and where something sits in a row is how it looks, while a full-width row in landscape would cost the board height the footer never took. Instead of: the code fixed centred, or fixed beside the button.
+
+Decided: the big screen keeps its settings button bottom right, under the rail, and its room tile in the rail; the landing, join page, How to play, stats and form pages already have it top right, so the move applies to the player screen alone, because the big screen's top right holds the deck line and the rail's room tile, and its 8-player rail fit (tickets 67, 71) and small-window layouts (ticket 205) were built around the bottom-right corner, a refit of every big screen layout that is a ticket of its own. Instead of: moving the big screen's button to the top right in this ticket.
+
+Decided: the big screen's move is filed as a follow-up of its own (Deferred below), because the request expected the placement could apply there too and filing is undone with wontfix. Instead of: dropping it.
+
+Deferred: Big screen: the settings button moves from the bottom right to the top right, as on the player screen and every other page, in every layout (two columns and the small windows), keeping the 8-player rail fit and no page scroll.
