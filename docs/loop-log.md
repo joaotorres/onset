@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 218: filed, visual (add-bot buttons smaller). Next: design pass.
 - 2026-12-12  request 217: filed, visual (roster check mark and bot level control). Next: design pass.
 - 2026-12-12  request 216: filed, visual (hidden-scores eye shown once). Next: design pass.
 - 2026-12-12  request 215: filed, visual, deferred from 214 (big screen settings button top right). Next: design pass.
