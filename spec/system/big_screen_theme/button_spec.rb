@@ -1,6 +1,6 @@
 require "rails_helper"
 
-# SPEC §8 Settings menu and Big screen: the settings button bottom-right in
+# SPEC §8 Settings menu and Big screen: the settings button top-right in
 # waiting, playing and ended, with no page scroll and the grid and band at
 # their sizes.
 RSpec.describe "Settings button on the big screen", type: :system do

@@ -1,9 +1,10 @@
 <%# The add-bot control's big screen tile (DESIGN v8, Components > Add-bot control; SPEC, AI opponent > Adding a bot).
     Shown on every big screen, accepted from the host only. One tap adds one bot; the 204 changes nothing
     and the broadcast shows the bot. Disabled with its reason when every color is taken. Small windows take v22's
-    compact row and tile through the data-* hooks (application.css, Big screen, small windows, waiting). %>
+    compact row and tile through the data-* hooks (application.css, Big screen, small windows, waiting). From
+    1280x720 up it sits under the top-right settings button at the rail's full width, 16px below it (DESIGN v25). %>
 <% full = game.full? %>
-<section role="group" aria-label="Add a bot" data-controller="add-bot" data-add-bot class="rounded-3xl bg-gray-900 p-5 h-under-1000:p-4 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
+<section role="group" aria-label="Add a bot" data-controller="add-bot" data-add-bot class="mt-18 rounded-3xl bg-gray-900 p-5 h-under-1000:p-4 light:bg-white light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]">
   <div data-add-bot-label class="flex items-baseline justify-between gap-3">
     <p class="text-lg uppercase tracking-widest text-gray-400 light:text-gray-600">Add a bot</p>
     <% if full %><p id="add_bot_full" class="text-lg text-gray-400 light:text-gray-600">Room full</p><% end %>

@@ -1,13 +1,13 @@
 # 215: Big screen's settings button moves to the top right
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 214
 Priority: normal
 Feature: Settings button placement
 Model:
 Effort:
-Changelog:
+Changelog: On the big screen the settings button now sits at the top right, as on every other screen, with the room code beside it.
 
 ## Request
 
@@ -98,3 +98,7 @@ Decided: blocked by 214, because both change the `look` hash and the variant com
 Decided: the room tile's narrower width and the add-bot tile's place come from CSS or a wrapper outside `#room_tile`, never from markup that differs per viewer, because `#room_tile` is a shared broadcast target (SPEC §7) and the button must stay outside it. Instead of: rendering the button inside the room tile.
 
 Decided: Priority normal, Feature "Settings button placement" (214's), Model empty (a visual layout change), no Security, because the owner chose this move for the big screen (option 1 above), so it is not low-priority polish of a follow-up, and it touches no auth or privacy. Instead of: low priority as a Deferred follow-up.
+
+Decided: the wide room tile's 344px width and the add-bot tile's 72px drop come from `mr-18` on `[data-room-panel]` and `mt-18` on `[data-add-bot]`, markup the same for every viewer, and the small windows' places from `:has()` rules on `#room_tile` in application.css that reset those margins, because the broadcast replaces `#room_tile`'s contents whole and a margin inside it is the one place that survives each replace without a wrapper. Instead of: a wrapper element around `#room_tile` in show.html.erb.
+
+Decided: the new small-window tests sit in top_row_spec.rb (split from layout_spec.rb) and menu_spec.rb (split from settings_spec.rb), because both files went over the 8 s limit with them. Instead of: keeping each in its first file.

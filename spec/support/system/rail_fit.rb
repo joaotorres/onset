@@ -1,6 +1,8 @@
 # Shared by spec/system/big_screen_theme/rail_fit_*_spec.rb (SPEC §8 Big screen,
-# Scoreboard): with 8 players every row shows in full and the rail ends at least
-# 8px above the settings button, under 1000px tall too.
+# Scoreboard; DESIGN v25): with 8 players every row shows in full, inside the
+# window's bottom padding, under 1000px tall too, and nothing in the rail runs
+# under the settings button at the top right: the room tile beside it, 344px wide,
+# or the add-bot tile under it at the rail's full 416px.
 RSpec.shared_context "rail fit" do
   include_context "big screen theme"
 
@@ -18,12 +20,26 @@ RSpec.shared_context "rail fit" do
   def expect_rail_clear
     expect(page).to have_css("#scoreboard li", count: 8)
     window_height = page.evaluate_script("window.innerHeight")
-    button_top = rect('button[aria-label="Settings"]')["top"]
     list = rows
     expect(list.first["top"]).to be >= 0
-    expect(list.last["bottom"]).to be <= window_height
-    expect(list.last["bottom"]).to be <= button_top - 8
+    expect(list.last["bottom"]).to be <= window_height - 40 + 0.5
     expect_settings_in_corner
+    expect_rail_beside_button
+  end
+
+  def expect_rail_beside_button
+    button = rect('button[aria-label="Settings"]')
+    if page.has_css?("#room_tile [data-add-bot]", wait: 0)
+      tile = rect("#room_tile [data-add-bot]")
+      expect(tile["width"]).to be_within(1).of(416)
+      expect(tile["top"]).to be_within(1).of(button["bottom"] + 16)
+    else
+      tile = rect("#room_tile [data-room-panel]")
+      expect(tile["width"]).to be_within(1).of(344)
+      expect(tile["top"]).to be_within(1).of(button["top"])
+      expect(tile["right"]).to be_within(1).of(button["left"] - 16)
+    end
+    expect(rect("main > aside [data-players]")["top"]).to be >= button["bottom"]
   end
 
   def start_with_claim_and_lock

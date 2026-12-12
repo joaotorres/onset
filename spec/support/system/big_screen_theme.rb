@@ -17,15 +17,15 @@ RSpec.shared_context "big screen theme" do
 
   def shadow(selector) = style(selector, "box-shadow")
 
-  # The button 56x56 in the bottom-right corner, 40px in from both edges,
-  # outside every broadcast target, and the page does not scroll.
+  # The button 56x56 in the top-right corner, 40px in from the top and the
+  # right (DESIGN v25), outside every broadcast target, and the page does not scroll.
   def expect_settings_in_corner
     expect(page).to have_css('main > [data-controller=settings] > button[aria-label="Settings"]', visible: true)
     button = rect('button[aria-label="Settings"]')
-    width, height = page.evaluate_script("[window.innerWidth, window.innerHeight]")
+    width = page.evaluate_script("window.innerWidth")
     expect([button["width"], button["height"]]).to eq([56, 56])
     expect(width - button["right"]).to be_within(1).of(40)
-    expect(height - button["bottom"]).to be_within(1).of(40)
+    expect(button["top"]).to be_within(1).of(40)
     expect_no_page_scroll
   end
 end

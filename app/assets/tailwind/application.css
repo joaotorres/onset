@@ -213,9 +213,10 @@
    L3 from 720px (under 1280px wide). Each step sets the --sw-* numbers on main, the rules read them. Unlayered, so
    they win over the wide layout's utilities, and only under these queries: from 1280x720 up none applies. Range
    syntax, so HeightSteps (the wide layout's max-height steps) never reads them.
-   Portrait, top to bottom: the Players scoreboard, #board, the band, the footer row (the room tile, the settings
-   button at its right). Landscape: the play column at the left, the right column holding the room tile, the
-   scoreboard and the settings button at its foot. */
+   The settings button sits at the top right at the page padding (DESIGN v25). Portrait, top to bottom: the top row
+   (the room tile, or the add-bot control while waiting, and the settings button at its right), the Players
+   scoreboard, #board, the band. Landscape: the play column at the left, the right column headed by the settings
+   button, the room tile beside it or the add-bot tile under it, then the scoreboard. */
 @media (width < 1280px) or (height < 720px) {
   [data-big-screen] {
     padding: var(--sw-pad);
@@ -223,8 +224,8 @@
     --sw-band: 144px;
   }
   [data-big-screen] > [data-controller="settings"] {
+    top: var(--sw-pad);
     right: var(--sw-pad);
-    bottom: var(--sw-pad);
   }
   [data-big-screen] > [data-controller="settings"] > button {
     width: var(--sw-button);
@@ -235,11 +236,8 @@
     width: var(--sw-icon);
     height: var(--sw-icon);
   }
-  /* The menu opens 8px above the button, its right edge 12px from the window's, over the board */
-  [data-big-screen] #settings_menu {
-    margin-bottom: 8px;
-    right: calc(12px - var(--sw-pad));
-  }
+  /* The menu opens 8px below the button, its right edge on the button's, over the board */
+  [data-big-screen] #settings_menu { margin-top: 8px; }
 
   /* Players: the heading, the "Scores hidden" note on its line, compact rows, every name on one line */
   [data-big-screen] [data-players] { flex-shrink: 0; }
@@ -307,11 +305,14 @@
     height: var(--sw-room-height);
     overflow: hidden;
   }
+  /* The wide layout's room beside the button and add-bot tile under it are the layouts' own below */
+  [data-big-screen] [data-add-bot] { margin-top: 0; }
   [data-big-screen] [data-room-panel] {
     display: flex;
     flex-direction: column;
     justify-content: center;
     height: 100%;
+    margin-right: 0;
     padding: var(--sw-room-pad);
     border-radius: 12px;
   }
@@ -504,8 +505,8 @@
   [data-big-screen] [data-band-count] > p:last-child { margin-top: 0; }
 }
 
-/* Portrait: one column; the play column and the right column give their parts to main, the scoreboard first and
-   the room tile last, beside the settings button. P1 is the default, P2 from 600px wide */
+/* Portrait: one column; the play column and the right column give their parts to main, the room tile first, beside
+   the settings button (the top row, DESIGN v25), then the scoreboard. P1 is the default, P2 from 600px wide */
 @media ((width < 1280px) or (height < 720px)) and (orientation: portrait) {
   [data-big-screen] {
     display: flex;
@@ -543,8 +544,8 @@
   [data-big-screen] > aside { display: contents; }
   [data-big-screen] [data-players] { order: -1; }
   [data-big-screen] #room_tile {
-    order: 1;
-    width: calc(100% - var(--sw-button) - 12px);
+    order: -2;
+    width: calc(100% - var(--sw-button) - var(--sw-gap));
   }
   [data-big-screen] [data-room-panel] {
     width: fit-content;
@@ -625,10 +626,10 @@
     --sw-idle: 16px;
   }
   [data-big-screen] > [data-play-column] { gap: var(--sw-band-gap); }
-  [data-big-screen] > aside {
-    gap: 8px;
-    padding-bottom: calc(var(--sw-button) + 8px);
-  }
+  [data-big-screen] > aside { gap: 8px; }
+  /* The settings button heads the column: the room tile beside it, the add-bot tile under it (DESIGN v25) */
+  [data-big-screen] #room_tile:has(> [data-room-panel]) { margin-right: calc(var(--sw-button) + 8px); }
+  [data-big-screen] #room_tile:has(> [data-add-bot]) { margin-top: calc(var(--sw-button) + 8px); }
   /* One column no wider than the right column, so a wide name is cut rather than pushing its row past it */
   [data-big-screen] #scoreboard {
     grid-template-columns: minmax(0, 1fr);
@@ -685,8 +686,8 @@
    on one line under it, the scan line, the code, the rules line and the option lines beside it; in portrait the rules
    line runs under the QR at the full width. No rule lets a word break: the rules line wraps between words. Pills 24px
    tall, 2 a row; a bot's level is the meter on P1 and L1, the word from P2, L2 and L3. The start row 36px. The
-   add-bot control holds the room tile's place: a label column and three buttons in the portrait footer, a 64px tile
-   atop the landscape right column. The --sw-wait-*, --sw-scan, --sw-code and --sw-start numbers are set by step */
+   add-bot control holds the room tile's place: a label column and three buttons in the portrait top row, a 64px tile
+   under the settings button atop the landscape right column (DESIGN v25). The --sw-wait-*, --sw-scan, --sw-code and --sw-start numbers are set by step */
 @media (width < 1280px) or (height < 720px) {
   [data-big-screen] {
     --sw-wait-gap: 8px;
