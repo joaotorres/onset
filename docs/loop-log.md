@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  design-brief 219: spec gap, 3 questions (what shows before the server answers, which controls get a pressed look, the pending look's controls and timing); no brief this round, so 215 (big screen settings button, spec settled) waits for the next one. Next: triage 219, then design-brief 215.
 - 2026-12-12  design-entry 214: v24, 9 boards added (top-wait-*, top-play-*, top-over-*), none changed; 0 Design proposes, 1 question (the menu no longer covers SET!, a SPEC rewording), 0 conflicts; 1 Decided line (the footer rules of v6 to v23 retired, the header score after the name, the computer play row across the top). Next: triage.
 - 2026-12-12  request 219: filed, visual (instant tap feedback: pressed, pending and a few optimistic states). Next: design pass.
 - 2026-12-12  design-brief 214: brief 20261212-214 against v23, 9 boards of the player screen's top row (Waiting, play, game over in portrait, landscape, computer); 215 held for it, over the 6-board round; no built board redrawn (the footer unchanged since build 46). Next: the draw subagent draws it.
