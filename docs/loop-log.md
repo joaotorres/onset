@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  design-brief 212, 213, 214: spec gap, SPEC keeps a two-column roster (212, two questions), keeps the QR behind Show QR (213, two questions) and places the room code in the footer (214, two questions). Next: triage settles the gaps.
 - 2026-12-12  request 214: filed, visual (cog top right, room code top, across screens). Next: design pass.
 - 2026-12-12  request 213: filed, visual (QR shown above the room code on wide windows). Next: design pass.
 - 2026-12-12  request 212: filed, visual (waiting roster as a numbered vertical list). Next: design pass.
