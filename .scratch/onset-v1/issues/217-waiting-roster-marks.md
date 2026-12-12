@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -27,3 +26,11 @@ Design gap: SPEC requires the green check. §8 Player screen, state 1 Waiting, s
 **2.** Gone on every row, the voted line "Ready ✓ · waiting for n more" alone telling how many are left, not who
 
 **3.** Kept on every row, the design pass making it read as "ready" (the word beside it, or a quieter look) so its point shows
+
+Answered by the owner: 1.
+
+Gap settled in SPEC §8 Player screen, state 1 Waiting (the Bots sentence and the roster paragraph, with a history line) and AI opponent, Adding a bot, Ready at once; Hide scores, What stays ("the ready marks") still holds, people's ✓ staying. Checked against the spec changes since deploy-20261212-1515 (212's roster, 213's on-screen QR, 214's top row, 215's big screen settings button and 216's Waiting header: 212's roster paragraph is the one edited here, and its one player per row stands) and the open tickets' requests (212 to 216 and 218: none touches the ready mark). The player roster's ✓ lives in one partial, `app/views/players/controller/_roster.html.erb`; the big screen's pills draw theirs in `app/views/games/_board.html.erb`, out of this request. Next: the design pass drops the ✓ from bot rows on the player Waiting boards and tells the level meter apart from the deck-progress mark, making it read as a control.
+
+Decided: on the player screen's waiting roster a bot's row has no ✓ while a person's row keeps it once they vote, because the owner chose option 1. Instead of: dropping the ✓ on every row, or keeping it on every row with a clearer look.
+
+Decided: the big screen's waiting pills keep a bot's ✓, because the request and the answer name the player roster, and the big screen's pill fit rules (§8 Big screen, Fit and Small windows) are sized around the bot's ✓. Instead of: dropping it there too.
