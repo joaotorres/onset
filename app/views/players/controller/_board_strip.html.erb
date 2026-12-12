@@ -1,6 +1,8 @@
 <%# The board during play, with the deck line. mode: :tap (idle, a card tap calls SET!, §8), :select (claiming, mine, needs claim:) or read-only.
     In every layout the cards take the largest size at which cards / 3 columns fit the board's width and 3 rows
-    its height (§10), with a 5px gap on phones and 12px on computer, so the board never scrolls sideways. %>
+    its height (§10), with a 5px gap on phones and 12px on computer, so the board never scrolls sideways.
+    The tap and select cards wear the card pressed ring while held, and an idle card pending its SET! the ring
+    pulsing (card-press, DESIGN v25); a read-only card takes neither, and no card's face is ever restyled. %>
 <% mode = local_assigns[:mode] %>
 <% grid = "h-full grid grid-rows-[repeat(3,auto)] grid-flow-col content-center justify-center gap-(--gap)" %>
 <% box = "aspect-[5/7] w-[min(calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]" %>
@@ -16,7 +18,7 @@
     <% if mode == :tap %>
       <%= form_with url: game_claims_path(game.code), method: :post, class: grid, data: {controller: "card-tap"} do %>
         <% game.board_cards.each do |card| %>
-          <button type="submit" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, border) %> class="<%= size %> <%= arrive.call(card) %> cursor-pointer"
+          <button type="submit" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, border) %> class="<%= size %> <%= arrive.call(card) %> card-press cursor-pointer"
                   data-card-id="<%= card.id %>"
                   data-action="click->card-tap#tap">
             <%= edged.call(card) %>
@@ -29,7 +31,7 @@
       <div class="<%= grid %>">
         <% game.board_cards.each do |card| %>
           <button type="button" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, [:pick, picked]) %>
-                  class="<%= size %> <%= arrive.call(card) %>"
+                  class="<%= size %> <%= arrive.call(card) %> card-press"
                   aria-pressed="<%= picked.include?(card.id) %>"
                   data-card-selection-target="card"
                   data-card-id="<%= card.id %>"

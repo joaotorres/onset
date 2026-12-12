@@ -1,13 +1,13 @@
 # 222: The board cards' pressed ring and pending pulse
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 221
 Priority: normal
 Feature: Tap feedback
 Model:
 Effort:
-Changelog:
+Changelog: Holding a card you can tap on your board draws a gray ring around it, and after tapping a card for SET! the ring pulses until your claim opens.
 
 ## Request
 
@@ -57,3 +57,7 @@ Tests first:
 ## Comments
 
 Decided: on a picked card held during the player's own claim, the pressed ring shows over the yellow border while the pointer is down, because both sit in the same place and the press is the newer, shorter state. Instead of: no ring on a picked card.
+
+Decided: the ring's radius is 15% / 11% of its own box (9px at the 54×76 wrapper's 60×82 ring) and its width and 3px offset stay fixed at every card size, because the AC give 3px at both 375 and 1024 and percentages scale the corner with the wrapper. Instead of: following the claim border's per-breakpoint k and w.
+
+Decided: 221's pending_game spec now expects the idle card's ::after to carry the ring's card-ring-pulse with no spinner mask, because the card ring's pending look draws that pseudo-element. Instead of: content none, which 221 asserted before this ticket existed.

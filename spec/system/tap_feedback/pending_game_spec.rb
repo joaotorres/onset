@@ -91,7 +91,8 @@ RSpec.describe "The pending look on the game screens", type: :system do
     expect(page).to have_no_css("[data-turbo-submits-with]")
     card = first("[data-card-id]")
     look = probe("##{card[:id]}")
-    expect(look["at150"]["spinner"]).to eq("none")
+    expect(look["at150"]["animation"]).to eq("card-ring-pulse") # the card ring's pending look, not the spinner
+    expect(look["at150"]["mask"]).to eq("none")
     expect(look["at150"]["fill"]).not_to eq("rgba(0, 0, 0, 0)")
     expect(look["at150"]["children"]).to all(eq(["1", "visible"]))
 

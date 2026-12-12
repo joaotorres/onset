@@ -235,6 +235,40 @@
   --claim-k: 3px;
   --claim-w: 6px;
 }
+/* Card pressed ring (SPEC §8 Tap feedback; DESIGN v25, Components > Card pressed ring): the board's
+   cards a tap does something with (players/controller/_board_strip, the idle board and the player's
+   own claim). An overlay on the wrapper in the pick border's place, 3px out and 3px wide, its radius
+   9 at the 54×76 wrapper and scaling with it, over a pick's yellow border while held; the face is
+   never restyled. Pressed while the pointer is down on an enabled card; pending (pending_look.js's
+   data-pending on an idle card, its SET! out 100 ms) the ring pulses, steady under reduced motion. */
+.card-press {
+  --card-ring: var(--color-gray-300);
+  @variant light {
+    --card-ring: var(--color-gray-600);
+  }
+  position: relative;
+  &::after {
+    position: absolute;
+    inset: -3px;
+    border: 3px solid var(--card-ring);
+    border-radius: 15% / 11%;
+    pointer-events: none;
+  }
+  &:active:not(:disabled):not([aria-disabled="true"])::after,
+  &[data-pending]:not(:disabled)::after {
+    content: "";
+  }
+  &[data-pending]:not(:disabled)::after {
+    animation: card-ring-pulse 1s ease-in-out infinite alternate;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+@keyframes card-ring-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
 /* Keyboard focus draws outside the border, one pixel clear of it */
 [data-claim-border]:focus-visible {
   outline-offset: calc(var(--claim-k) + var(--claim-w) + 1px);
