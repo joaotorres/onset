@@ -10,7 +10,8 @@ RSpec.describe "Games" do
         bob.update!(score: 3)
         s = status
         board = s.at_css("[data-scoreboard]")
-        expect(board["class"]).to include("landscape:max-lg:flex-col", "landscape:max-lg:order-last")
+        expect(board["class"]).to include("landscape:max-lg:flex-col")
+        expect(board.parent["class"]).to include("landscape:max-lg:order-last")
         expect(entries(s).map { |li| li.at_css("[data-name]").text.strip }).to eq(%w[Bob Alice Cleo])
         expect(entries(s).map { |li| li.at_css("[data-score]").text.strip }).to eq(%w[3 2 0])
       end
@@ -73,9 +74,16 @@ RSpec.describe "Games" do
       end
     end
 
-    it "keeps the deck line with the board in landscape" do
-      line = status.css("p").find { |n| n.text.include?("cards left in the deck") }
-      expect(line["class"]).not_to include("landscape:max-lg:hidden")
+    # DESIGN v24 (ticket 214): landscape moves the deck line to the scores column's foot, under "Room CODE" and the rows.
+    it "puts the deck line under the board, and at the scores column's foot in landscape" do
+      s = status
+      under_board = s.at_css("[data-board] ~ [data-deck-count]")
+      expect(under_board["class"]).to include("landscape:max-lg:hidden")
+      column = s.at_css("[data-scoreboard]").parent
+      expect(column.element_children.first.at_css("[data-top-room-code]")).to be_present
+      foot = column.element_children.last
+      expect(foot["class"]).to include("hidden", "mt-auto", "landscape:max-lg:block")
+      expect(foot.at_css("[data-deck-count]").text.squish).to eq("#{game.deck.size} cards left in the deck")
     end
 
     it "fits the board to its width with no sideways scroll" do

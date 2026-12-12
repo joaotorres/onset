@@ -1,13 +1,16 @@
-<header class="landscape:hidden mb-3 flex items-center justify-between">
-  <div class="min-w-0 flex items-center gap-2.5">
-    <span class="size-4 shrink-0 rounded-full" style="background-color: <%= player.color %>;"></span>
-    <span class="truncate text-lg font-semibold"><%= player.name %></span>
-  </div>
+<%# The Waiting and Game over header, portrait and computer (DESIGN v24, ticket 214): the dot, the name (truncating), the
+    score right after it, then "Room CODE" at the right end, the settings button (outside #controller_status) over the
+    space kept on the right. Portrait 52px; computer 64px across the screen, padding 0 32px 0 40px. Landscape puts the
+    name in the left column's top row and "Room CODE" atop the right-hand column instead. %>
+<header class="landscape:max-lg:hidden -mt-3 flex h-[52px] shrink-0 items-center gap-2.5 pr-9 lg:-mx-4 lg:-mt-4 lg:h-16 lg:pl-10 lg:pr-20">
+  <span class="size-4 shrink-0 rounded-full" style="background-color: <%= player.color %>;"></span>
+  <span data-header-name class="min-w-0 truncate text-lg font-semibold lg:text-xl"><%= player.name %></span>
   <%# DESIGN v23 (ticket 216): with scores hidden (Waiting in a Hide scores room) no score slot, the waiting line's eye the one mark. %>
   <% if game.scores_visible? %>
-    <div class="flex items-baseline gap-2">
+    <div data-header-score class="flex shrink-0 items-baseline gap-2">
       <span class="text-xs uppercase tracking-widest text-gray-400 light:text-gray-600">Score</span>
       <span class="font-display text-4xl font-bold leading-none tabular-nums <%= local_assigns[:score_class] %>"><%= player.score %></span>
     </div>
   <% end %>
+  <%= render "players/controller/room_code", game: game, class: "ml-auto pl-1", size: "text-xs lg:text-[13px]" %>
 </header>

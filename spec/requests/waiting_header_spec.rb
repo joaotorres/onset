@@ -11,7 +11,7 @@ RSpec.describe "Waiting header score", type: :request do
   it "shows Score and 0 in the header and 0 in the top row" do
     s = status
     header = s.at_css("header")
-    expect(header.text.squish).to eq("Alice Score 0")
+    expect(header.text.squish).to eq("Alice Score 0 Room #{game.code}")
     top_row = s.at_css("[data-waiting-top-row]")
     expect(top_row.text.squish).to eq("Alice 0")
     expect(s.css("[data-hidden-score]")).to be_empty

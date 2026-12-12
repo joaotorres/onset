@@ -46,11 +46,5 @@
       </div>
     <% end %>
   </div>
-  <% if game.deck_count_visible? %>
-    <p class="flex h-6 shrink-0 items-center justify-center text-xs text-gray-400 light:text-gray-600">
-      <%= game.deck.size %> cards left in the deck
-    </p>
-  <% else %>
-    <%= render "games/deck_line", game: game, variant: "player" %>
-  <% end %>
+  <%= render "players/controller/deck_line", game: game, class: "landscape:max-lg:hidden" %>
 </div>

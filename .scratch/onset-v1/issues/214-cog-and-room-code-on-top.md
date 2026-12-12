@@ -1,13 +1,13 @@
 # 214: Settings cog and room code move from the footer to the top
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 212, 213, 216, 217, 218
 Priority: normal
 Feature: Settings button placement
 Model:
 Effort:
-Changelog:
+Changelog: On the player screen the room code and the settings button now sit together at the top right instead of in a footer, and the settings menu opens below the button.
 
 ## Request
 
@@ -117,3 +117,13 @@ Decided: SPEC Leaving after the game says the player screens' link sits last, at
 Decided: blocked by 212, 213, 216, 217 and 218, because the `top-wait-*` boards are drawn on those tickets' Waiting bodies and header, and the landscape Waiting fit (32 + 10 + 303 = 345 of 345px) is measured against them, so building the top row after them keeps the fit honest and the header partial changed once at a time. Instead of: building it now against the built Waiting body.
 
 Decided: Priority normal, Feature "Settings button placement" (215 is the same feature on the big screen), Model empty (a visual layout change), no Security, because it is the user's own layout request, not polish of a follow-up, and touches no auth or privacy. Instead of: low priority.
+
+Decided: the computer Waiting and Game over get the 64px name header (name, score, then "Room CODE" and the button at its right end), and the in-panel name rows show in landscape only, because v24 draws the code at the computer header's right end and the old computer layout had no header to hold it. Instead of: a separate top row over the computer panels.
+
+Decided: in landscape during play the deck line moves to the foot of the scores column and the board's own copy is hidden there, so the board gains its 24px, because the ticket puts the deck line last in that column and the board keeps its top under the strip. Instead of: two deck lines, or the board's line kept with the column's.
+
+Decided: the settings button is placed absolutely in `main`, outside `#controller_status`, at tops measured to line up with each header or row (the menu tops land at portrait play 42, Waiting and over 56, landscape 56 and 58, computer play 56, computer Waiting and over 60, a few pixels off the v24 figures of 50, 56, 46 and 62), because the button must stay outside every broadcast target and the geometry follows the rows' stated heights and padding. Instead of: rendering the button inside the replaced header.
+
+Decided: the portrait header is 52px with a -12px top margin and keeps its "Score" label, so the row adds no height over the footer's, the Game over standings fit windows moving 32px down (375×618 spends the gap, 375×608 scrolls). Instead of: dropping the label to save width.
+
+Decided: the slow new specs are split by state (portrait play, its menu, Waiting, Game over) to stay near the 8 s limit, and the settings menu spec's tap test runs at 375×667 with the menu over the board's top, since on computer the menu now covers the first card. Instead of: one file per layout.

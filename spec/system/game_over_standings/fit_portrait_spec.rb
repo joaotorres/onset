@@ -26,8 +26,9 @@ RSpec.describe "Player screen game over standings, portrait", type: :system do
         expect_link_whole
       end
 
-      it "spends the gap before the list scrolls at 375x650" do
-        open_portrait_at(650)
+      # The heights below moved 32px down with ticket 214: the footer gone and the header on the top row's line.
+      it "spends the gap before the list scrolls at 375x618" do
+        open_portrait_at(618)
         scroll, client = list_scroll
         expect(scroll).to be <= client
         expect(gap_above(block)).to be < 12
@@ -35,8 +36,8 @@ RSpec.describe "Player screen game over standings, portrait", type: :system do
         expect_link_whole
       end
 
-      it "scrolls the list inside itself with no gap at 375x640" do
-        open_portrait_at(640)
+      it "scrolls the list inside itself with no gap at 375x608" do
+        open_portrait_at(608)
         scroll, client, overflow = list_scroll
         expect(scroll).to be > client
         expect(overflow).to eq("auto")

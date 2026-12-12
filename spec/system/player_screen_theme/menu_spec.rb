@@ -4,8 +4,8 @@ require "rails_helper"
 # carries on under it, a room update leaving it open with its choice.
 RSpec.describe "Settings menu on the player screen", type: :system do
   include_context "player screen theme"
-  # On a computer, where the open menu leaves SET! and the first card uncovered.
-  include_context "player screen with 3 players and 12 cards", 1024, 640
+  # In portrait, where the menu under the top row's button ends above SET! and the board's bottom row (DESIGN v24).
+  include_context "player screen with 3 players and 12 cards", 375, 667
 
   before do
     visit game_controller_path(game.code)
@@ -19,7 +19,7 @@ RSpec.describe "Settings menu on the player screen", type: :system do
     expect(settings_button["aria-expanded"]).to eq("false")
 
     open_settings
-    tap_on all("[data-board] [data-card-id]").first
+    tap_on all("[data-board] [data-card-id]")[2]
     expect(page).to have_no_css("#settings_menu", visible: true)
     expect(Claim.count).to eq(0)
     expect(page).to have_button("SET!")

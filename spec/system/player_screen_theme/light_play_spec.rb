@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # DESIGN v6 Shared: Themes (v6): spot checks of the light player screen
-# during play: the page, footer, card edge, claim bar, selected ring and
+# during play: the page, "Room CODE", card edge, claim bar, selected ring and
 # arrive outline.
 RSpec.describe "Light player screen during play", type: :system do
   include_context "player screen theme"
@@ -12,7 +12,7 @@ RSpec.describe "Light player screen during play", type: :system do
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-card-id]", count: 18)
     expect(page_background).to eq(color("gray-50"))
-    expect(style("main > p", "color")).to eq(color("gray-500"))
+    expect(style("[data-top-room-code]", "color")).to eq(color("gray-500"))
     expect(style("[data-board] [data-card-id] .card-edge", "box-shadow")).to include("rgb(209, 213, 219) 0px 0px 0px 1px")
     expect(style('button[aria-label="Settings"]', "color")).to eq(color("gray-500"))
 

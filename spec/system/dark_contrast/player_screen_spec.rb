@@ -1,7 +1,7 @@
 require "rails_helper"
 
-# DESIGN v7 Shared: Themes (v6) Muted: the player screen's footer, settings
-# icon and tray slot numbers.
+# DESIGN v7 Shared: Themes (v6) Muted: the player screen's "Room CODE" (the top
+# row since v24), settings icon and tray slot numbers.
 RSpec.describe "Dark muted text on the player screen", type: :system do
   include_context "player screen theme"
   include_context "dark contrast"
@@ -9,12 +9,12 @@ RSpec.describe "Dark muted text on the player screen", type: :system do
 
   let(:slot) { "[data-tray] [data-card-selection-target=slot]" }
 
-  it "draws the footer, the settings icon and the empty slot numbers muted, with the slot border as built" do
+  it "draws Room CODE, the settings icon and the empty slot numbers muted, with the slot border as built" do
     dark_device!
     game.try_claim!(me)
     visit game_controller_path(game.code)
     expect(page).to have_css(slot, count: 3)
-    expect(style("main > p", "color")).to eq(muted)
+    expect(style("[data-top-room-code]", "color")).to eq(muted)
     expect(style('button[aria-label="Settings"]', "color")).to eq(muted)
     expect(style(slot, "color")).to eq(muted)
     expect(style(slot, "border-top-color")).to eq(color("gray-700"))

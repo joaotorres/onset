@@ -4,8 +4,15 @@
     Computer: the same rows in a gray-900 panel at the top of the 248px side column. %>
 <%# Hide scores (DESIGN v13): join order, each score the hidden mark, and the "Scores hidden" note out of flow
     (below the chips in portrait, under the rows in landscape, on the panel's top border on computer). %>
+<%# Landscape (DESIGN v24, ticket 214): the scores column, last, opens with a 28px row holding "Room CODE" at 11px, 8px
+    above the rows, the settings button over its right end, and ends with the deck line at its foot. Elsewhere the wrapper
+    is display: contents, so the list sits where it did. %>
 <% hidden = !game.scores_visible? %>
-<ol data-scoreboard aria-label="Scoreboard" class="<%= local_assigns[:class] %> relative flex shrink-0 flex-wrap content-start gap-1.5 pt-2 landscape:max-lg:order-last landscape:max-lg:w-[132px] landscape:max-lg:flex-col landscape:max-lg:flex-nowrap landscape:max-lg:gap-[3px] landscape:max-lg:pt-0 lg:col-start-2 lg:row-start-1 lg:flex-col lg:flex-nowrap lg:gap-1 lg:rounded-2xl lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-2.5 light:lg:border-gray-200 light:lg:bg-white">
+<div class="contents landscape:max-lg:order-last landscape:max-lg:flex landscape:max-lg:w-[132px] landscape:max-lg:shrink-0 landscape:max-lg:flex-col">
+<div class="hidden h-7 shrink-0 items-center justify-end pr-9 mb-2 landscape:max-lg:flex">
+  <%= render "players/controller/room_code", game: game, size: "text-[11px]" %>
+</div>
+<ol data-scoreboard aria-label="Scoreboard" class="<%= local_assigns[:class] %> relative flex shrink-0 flex-wrap content-start gap-1.5 pt-2 landscape:max-lg:w-[132px] landscape:max-lg:flex-col landscape:max-lg:flex-nowrap landscape:max-lg:gap-[3px] landscape:max-lg:pt-0 lg:col-start-2 lg:row-start-1 lg:flex-col lg:flex-nowrap lg:gap-1 lg:rounded-2xl lg:border lg:border-gray-800 lg:bg-gray-900 lg:p-2.5 light:lg:border-gray-200 light:lg:bg-white">
   <% if hidden %>
     <li data-scores-note class="pointer-events-none absolute inset-x-0 top-full mt-1 flex items-center justify-center gap-1 text-[11px] leading-[14px] text-gray-400 light:text-gray-600 landscape:max-lg:static landscape:max-lg:justify-start lg:inset-x-auto lg:left-3.5 lg:top-0 lg:mt-0 lg:-translate-y-1/2 lg:bg-gray-950 lg:px-1.5 lg:text-xs lg:leading-5 light:lg:bg-gray-50">
       <%= render "players/hidden_score", size: "size-3", decorative: true %>Scores hidden
@@ -41,3 +48,5 @@
     </li>
   <% end %>
 </ol>
+<div class="hidden mt-auto pt-2 landscape:max-lg:block"><%= render "players/controller/deck_line", game: game %></div>
+</div>

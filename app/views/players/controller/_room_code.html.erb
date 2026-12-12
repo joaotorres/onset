@@ -1,0 +1,5 @@
+<%# "Room CODE" in the player screen's top row (DESIGN v24, ticket 214), just before the settings button, which sits outside
+    #controller_status (layouts/_settings) so a broadcast never closes its menu: each place that renders this leaves the
+    button's width free on its right. Muted, "Room" regular, the code semibold and tracked; one copy shows per layout.
+    size: the text size class, 12px unless given. %>
+<span data-top-room-code class="shrink-0 whitespace-nowrap text-muted light:text-gray-500 <%= local_assigns[:size] || "text-xs" %> <%= local_assigns[:class] %>">Room <span class="font-semibold tracking-[0.08em]"><%= game.code %></span></span>

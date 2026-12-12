@@ -4,29 +4,12 @@ RSpec.shared_context "player screen theme" do
   include_context "player screen"
   include_context "settings menu"
 
-  # The open menu's distance from the viewport's right and bottom edges, in the named state.
-  def expect_menu_offsets(state, right:, bottom:)
+  # The open menu's distance from the viewport's right and top edges, in the named state.
+  def expect_menu_offsets(state, right:, top:)
     open_settings
     menu = rect("#settings_menu")
-    width, height = page.evaluate_script("[window.innerWidth, window.innerHeight]")
-    expect(width - menu["right"]).to be_within(1).of(right), state
-    expect(height - menu["bottom"]).to be_within(1).of(bottom), state
-  end
-
-  # The settings button sits in the "Room CODE" footer row, outside
-  # #controller_status, at the given size, and the screen keeps its fit.
-  # right: the button's distance from the viewport's right edge.
-  def expect_settings_in_footer(right:, width: 40, height: 28)
-    expect(page).to have_css('button[aria-label="Settings"]', visible: true)
-    expect(page).to have_no_css('#controller_status button[aria-label="Settings"]')
-    button = rect('button[aria-label="Settings"]')
-    footer = rect("main > p")
-    expect([button["width"], button["height"]]).to eq([width, height])
-    footer_middle = (footer["top"] + footer["bottom"]) / 2
-    expect(footer_middle).to be_between(button["top"], button["bottom"])
-    expect(page.evaluate_script("window.innerWidth") - button["right"]).to be_within(1).of(right)
-    expect(button["bottom"]).to be <= page.evaluate_script("window.innerHeight")
-    expect(overflow).to eq([0, 0, 0])
+    expect(page.evaluate_script("window.innerWidth") - menu["right"]).to be_within(1).of(right), state
+    expect(menu["top"]).to be_within(1).of(top), state
   end
 
   # The card size is the one the screen had before the settings button: taking

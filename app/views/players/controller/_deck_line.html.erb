@@ -1,0 +1,9 @@
+<%# The player screen's deck line: "N cards left in the deck", or the deck level in a Deck levels room. Under the board in
+    portrait and on computer, at the scores column's foot in landscape (DESIGN v24, ticket 214); class: where it shows. %>
+<% if game.deck_count_visible? %>
+  <p data-deck-count class="flex h-6 shrink-0 items-center justify-center text-xs text-gray-400 light:text-gray-600 <%= local_assigns[:class] %>">
+    <%= game.deck.size %> cards left in the deck
+  </p>
+<% else %>
+  <%= render "games/deck_line", game: game, variant: "player", class: local_assigns[:class] %>
+<% end %>

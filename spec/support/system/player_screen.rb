@@ -74,20 +74,6 @@ RSpec.shared_context "player screen" do
     expect(status["top"]).to be >= scores["bottom"]
   end
 
-  def centre(selector)
-    r = rect(selector)
-    r["left"] + r["width"] / 2
-  end
-
-  # The "Room CODE" footer centres on the board, directly under the deck line, during play (§8, Deck).
-  def expect_footer_on_board
-    footer = rect("main > p")
-    deck = rect("[data-board] + p")
-    expect(centre("main > p")).to be_within(1).of(centre("[data-board] + p"))
-    expect(centre("main > p")).to be_within(1).of(centre("[data-board]"))
-    expect(footer["top"] - deck["bottom"]).to be_between(0, 8)
-  end
-
   def start_with(names, cards:)
     join_as(names.first, swatch: 0, code: game.code)
     names.drop(1).each { |name| create_player(game, name: name, last_seen_at: Time.current) }
@@ -197,19 +183,6 @@ RSpec.shared_examples "fits the computer screen" do |*names|
       expect(width).to be_within(3).of(106)
       expect(height).to be_within(3).of(148)
       expect(page).to have_no_css("header")
-    end
-  end
-end
-
-RSpec.shared_examples "centres the footer on the board" do |width, height|
-  ["idle", "claiming (mine)", "No Set countdown"].each do |name|
-    it "centres the footer on the board at #{width}x#{height} while #{name}" do
-      resize(width, height)
-      play_state(name)
-      visit game_controller_path(game.code)
-      expect(page).to have_css("[data-card-id]", count: 18)
-      expect_footer_on_board
-      expect(overflow).to eq([0, 0, 0])
     end
   end
 end

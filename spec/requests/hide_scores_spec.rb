@@ -93,6 +93,8 @@ RSpec.describe "Hide scores", type: :request do
       expect(s.text).to include("Scores are hidden until the game ends")
       expect(s.text).not_to include("Scores hidden")
       header = s.at_css("header")
+      # The room code (ticket 214) may hold digits: only the rest of the header is checked.
+      header.at_css("[data-top-room-code]").remove
       expect(header.text).not_to include("Score")
       expect(header.css("[data-score]")).to be_empty
       expect(header.text).not_to match(/\d/)
