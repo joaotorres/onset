@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 218: ready, design pass v23 covers it, no spec change, brief written (the host's player screen add-bot buttons sized to content, 32px tall in portrait and landscape and 36px on computer, the big screen tile unchanged), blocked by 212, 4 Decided lines; priority normal, feature Waiting room. Next: build after 212.
 - 2026-12-12  triage 217: ready, design pass v23 covers it, brief written (no ✓ on a bot's player roster row, the host's level control as a 40×24 / 52×32 raised button with the meter and a cycle arrow), blocked by 212, 3 Decided lines; priority normal, feature Waiting room. Next: build after 212.
 - 2026-12-12  triage 216: ready, design pass v23 covers it, brief written (no score slot or "Score" label in the Waiting header and the landscape and computer top row in a Hide scores room), blocked by 212, 3 Decided lines; priority normal, feature Waiting room. Next: build after 212.
 - 2026-12-12  triage 214: ready, design pass v24 covers it, the Design question settled in SPEC (the menu ends above SET! in portrait, a tap outside only closes it) and the stale footer lines reworded, brief written, blocked by 212, 213, 216, 217, 218, 5 Decided lines; priority normal, feature Settings button placement. Next: build after its blockers.
