@@ -22,7 +22,9 @@ RSpec.shared_context "waiting invite" do
 end
 
 RSpec.shared_context "waiting invite with a pointer and no Web Share" do
+  # A computer window under 720px tall, where Show QR and its sheet show (SPEC §8, The QR on screen; DESIGN v23).
   before do
+    resize(1400, 700)
     join_as("Bartholomew Ashworth", code: game.code)
     add_players(1)
     expect(page).to have_css("[data-roster] li", count: 2)

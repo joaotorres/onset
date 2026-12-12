@@ -1,9 +1,9 @@
 module GamesHelper
-  def join_qr_svg(game, size_class)
+  def join_qr_svg(game, size_class, **attributes)
     RQRCode::QRCode.new(join_game_players_url(game.code)).as_svg(
       offset: 0, color: "030712", shape_rendering: "crispEdges",
       module_size: 4, standalone: true, use_path: true,
-      viewbox: true, svg_attributes: {class: "block #{size_class}"}
+      viewbox: true, svg_attributes: {class: "block #{size_class}", **attributes}
     ).html_safe
   end
 

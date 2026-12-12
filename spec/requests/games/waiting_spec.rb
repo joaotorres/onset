@@ -33,6 +33,19 @@ RSpec.describe "Games" do
         expect(status.at_css("[data-action*='click->invite#open']").text).to include("Show QR")
       end
 
+      # SPEC §8 Player screen, state 1 Waiting, The QR on screen; DESIGN v23: the tile and Show QR are both in the
+      # markup, a media query showing one or the other, and the sheet stays.
+      it "holds the on-screen QR tile beside Show QR and the sheet" do
+        invite = status.at_css("[data-controller='invite']")
+        tile = invite.at_css("[data-qr-on-screen]")
+        expect(tile["role"]).to eq("img")
+        expect(tile["aria-label"]).to eq("QR code to join room #{game.code}")
+        expect(tile.at_css("svg")).to be_present
+        expect(tile.at_css("svg")["aria-hidden"]).to eq("true")
+        expect(invite.at_css("#show_qr_button")).to be_present
+        expect(invite.at_css("dialog[data-invite-target='sheet'] svg")).to be_present
+      end
+
       it "links to the big screen in a new tab" do
         link = status.css("a").find { |a| a.text.include?("Show on a big screen") }
         expect(link["href"]).to eq(game_path(game.code))

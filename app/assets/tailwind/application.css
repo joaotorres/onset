@@ -27,6 +27,10 @@
    (SPEC §8 Big screen, Fit). Declared after the height steps, which never
    apply at the same time. */
 @custom-variant tall-narrow (@media (min-height: 1080px) and (max-width: 1439px));
+/* The player screen's Waiting invite (SPEC §8 Player screen, state 1 Waiting,
+   The QR on screen; DESIGN v23): the computer layout on a window 720px tall and
+   up shows the QR above the room code in place of Show QR. */
+@custom-variant qr-on-screen (@media (min-width: 1024px) and (min-height: 720px));
 
 /* Themes (SPEC §10): dark is every class as written; `light:` gives an element
    its light value next to it. Keyed on <html> only, never on markup rendered per

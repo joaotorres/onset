@@ -1,13 +1,13 @@
 # 213: Player waiting room shows the QR code by default where there is room
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 212
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: On a computer window 720px tall or more, the waiting screen shows the QR code above the room code, with no Show QR button to tap.
 
 ## Request
 
@@ -95,3 +95,7 @@ Decided: the tile and Show QR are both in the markup and a CSS media query (1024
 Decided: blocked by 212, because v23's fit (the rows shown at 1024×720 and 1280×800 beside the taller invite) assumes 212's one-column roster that scrolls inside itself, and both edit the same Waiting branch. Instead of: building both in either order against the two-column roster.
 
 Decided: the sheet stays in the markup on every window and `invite_shared` keeps firing only from Show QR, so the on-screen QR sends nothing, because SPEC says nothing is tapped and the `invite` controller needs no change. Instead of: a new event for the QR being seen.
+
+Decided: the fit spec checks the QR stack fits the invite panel (no overflow) instead of all 8 host rows showing at 1280×800 with 3 bots and both option lines, because the roster is 28px short there today whatever the invite holds (the invite sits beside it and takes no height from it) and v23's fit counts on 214's top row and 218's 36px add-bot row, both outside this ticket's scope; `eight_players_tall_spec.rb` still checks all 8 rows of a guest's room at 1280×800. Instead of: shrinking the roster column's parts here.
+
+Decided: the "waiting invite with a pointer and no Web Share" shared context opens a 1400×700 window, so `qr_sheet_spec.rb` and `copy_link_spec.rb` run unchanged where Show QR shows; the suite's default 1400×1400 is now a window with the QR on screen. Instead of: editing those spec files.
