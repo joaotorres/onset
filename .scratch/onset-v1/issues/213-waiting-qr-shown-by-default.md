@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -33,3 +32,9 @@ Design gap: SPEC §8 Player screen, state 1 Waiting, the invite's Show QR bullet
 **4.** Gone: the QR is on screen, and a phone scans the 160px and up tile (recommended)
 
 **5.** Kept, opening the larger sheet as today, for a phone held further away
+
+Gap settled in SPEC §8 Player screen, state 1 Waiting, the invite's new "The QR on screen" bullet, its Show QR bullet and the no-page-scroll line; checked against the spec changes since deploy-20261212-1515 (212's roster, same screen: the computer layout keeps the roster and the invite side by side, so the QR in the invite column does not compete with the rows, and the spec says it never makes the roster scroll) and the open tickets' requests (214 moves the footer's "Room CODE", not the invite's room code: no conflict). Next: the design pass draws it and names the height.
+
+Decided: the QR shows without a tap in the computer layout (1024px wide and up) only, from a window height the design pass names, chosen by the window's size alone; shorter computer windows (1024×640 among them), portrait and landscape keep Show QR and its sheet, because the request leaves small windows to triage, a phone is what scans so its own QR is rarely needed, and the 1024×640 Waiting has 2px spare. Instead of: the QR at every computer height shrinking to 160px, or on phones too where the height allows.
+
+Decided: where the QR is on screen there is no Show QR button and no sheet, and no `invite_shared` event for it since nothing is tapped, because the QR is already there at 160px or more, the size the big screen keeps for a phone to scan. Instead of: keeping Show QR beside it for the larger sheet.
