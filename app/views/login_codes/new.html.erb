@@ -8,7 +8,7 @@
     <%= render "layouts/form_field", name: :login_code, label: "Login code", value: @code, error: @error,
           input: {type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 6},
           look: "font-display text-2xl font-bold tracking-[0.24em] tabular-nums" %>
-    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Log in</button>
+    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 pressed:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Log in</button>
   <% end %>
   <%# The way to a new code too, under the same limits: no resend button. %>
   <%= link_to "Use a different email", login_path(back: 1),

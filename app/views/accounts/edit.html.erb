@@ -26,7 +26,8 @@
         <% Player::PRESET_COLORS.each_with_index do |hex, i| %>
           <% place = @colors.index(hex) %>
           <% marked = !place.nil? %>
-          <label class="group grid h-14 cursor-pointer place-items-center rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500 has-checked:has-focus-visible:-outline-offset-4" style="background-color: <%= hex %>;">
+          <%# Pressed (DESIGN v25, Pressed look): a gray ring where the selected ring goes, on an unmarked swatch only. %>
+          <label class="group grid h-14 cursor-pointer place-items-center rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50 not-has-checked:pressed:ring-3 not-has-checked:pressed:ring-gray-500 not-has-checked:pressed:ring-offset-3 not-has-checked:pressed:ring-offset-gray-950 light:not-has-checked:pressed:ring-gray-400 light:not-has-checked:pressed:ring-offset-gray-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500 has-checked:has-focus-visible:-outline-offset-4" style="background-color: <%= hex %>;">
             <%# No name: the checkbox sends nothing. Its name is Color N, with its preference while marked. %>
             <%= check_box_tag nil, "1", marked, id: "color_preference_#{i + 1}", class: "sr-only",
                   aria: {label: "Color #{i + 1}#{", preference #{place + 1}" if marked}",
@@ -37,6 +38,6 @@
         <% end %>
       </div>
     </fieldset>
-    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Save</button>
+    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 pressed:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Save</button>
   <% end %>
 <% end %>

@@ -1,13 +1,13 @@
 # 220: The pressed look on every control
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 213, 214, 215, 216, 217, 218
 Priority: normal
 Feature: Tap feedback
 Model:
 Effort:
-Changelog:
+Changelog: Buttons and other controls darken the moment you press them, on every screen.
 
 ## Request
 
@@ -72,3 +72,13 @@ Decided: a passive empty `touchstart` listener on the document, because iOS Safa
 Decided: blocked by 213, 214, 215, 216, 217 and 218, because each rewrites controls or views whose classes this ticket changes (Show QR, the settings buttons, the roster, the level control as a button, the add-bot buttons). Instead of: building beside them and merging the class strings afterwards.
 
 Decided: Log out, styled as the account links, takes no pressed fill, because it reads as a plain text link, which SPEC gives hover and focus only. Instead of: a fill on a control that looks like a link.
+
+Decided: Delete account presses from its `red-600` rest to `red-700`, one step past rest, and DESIGN's Pressed look now says so, because the button rests at `red-600` with no hover, not the `red-700` DESIGN v25 assumed. Instead of: `red-800`, two steps past rest.
+
+Decided: How to play's borderless Join with a room code presses to dark `gray-600`, light `gray-400`, one step past its hover, with no border added, because it has no border to change. Instead of: the bordered gray buttons' border step.
+
+Decided: the bordered settings button (landing, join page, How to play, big screen) presses to its own open fill, dark `gray-800`, light `gray-100`, written into DESIGN, because SPEC gives its pressed look as the fill it shows open. Instead of: light `gray-200`, the borderless settings button's fill.
+
+Decided: the `transition` that came with each `active:scale-95`, and Submit's, is gone, so the pressed fill shows at once. Instead of: a 150 ms fade into the pressed fill.
+
+Decided: the tap feedback specs drive the pointer through Selenium actions with no move duration, because the default 250 ms per move put each spec file over 8 s. Instead of: splitting the files further.

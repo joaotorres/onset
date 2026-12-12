@@ -43,15 +43,16 @@
             <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] tall-narrow:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
             <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part data-pill-check>✓</span><% end %>
             <%# Then the level control and, last, the remove control, on a bot's pill, never a person's; 44px from 1080px tall,
-                36px under it, 28px on the small pill (DESIGN v20, Level control; v10, Remove control). %>
+                36px under it, 28px on the small pill (DESIGN v20, Level control; v10, Remove control). Pressed, one step
+                past their hover fill: gray-700, light gray-300 (DESIGN v25, Pressed look). %>
             <% if p.bot? %>
               <%# meter: :small holds both the word and the meter; small windows show the meter on P1 and L1 (DESIGN v22). %>
               <%= render "players/level_control", game: game, bot: p, meter: :small, glyph: "hidden size-4",
                     margin: "-my-1 h-under-1080:-my-0.5 tall-narrow:-my-0.5 #{"h-under-820:my-0" if crowded}",
-                    box: "h-11 rounded-[10px] px-3.5 text-[22px] h-under-1080:h-9 h-under-1080:rounded-[9px] h-under-1080:px-[11px] h-under-1080:text-lg tall-narrow:h-9 tall-narrow:rounded-[9px] tall-narrow:px-[11px] tall-narrow:text-lg #{"h-under-820:h-7 h-under-820:rounded-lg h-under-820:px-[9px] h-under-820:text-base" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900" %>
+                    box: "h-11 rounded-[10px] px-3.5 text-[22px] h-under-1080:h-9 h-under-1080:rounded-[9px] h-under-1080:px-[11px] h-under-1080:text-lg tall-narrow:h-9 tall-narrow:rounded-[9px] tall-narrow:px-[11px] tall-narrow:text-lg #{"h-under-820:h-7 h-under-820:rounded-lg h-under-820:px-[9px] h-under-820:text-base" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900 pressed:bg-gray-700 light:pressed:bg-gray-300" %>
               <%= render "players/remove_bot", game: game, bot: p,
                     margin: "-my-1 -mr-2.5 -ml-1 h-under-1080:-my-0.5 h-under-1080:-mr-2 tall-narrow:-my-0.5 tall-narrow:-mr-2 #{"h-under-820:my-0 h-under-820:-mr-1.5" if crowded}",
-                    box: "size-11 rounded-xl h-under-1080:size-9 h-under-1080:rounded-[10px] tall-narrow:size-9 tall-narrow:rounded-[10px] #{"h-under-820:size-7 h-under-820:rounded-lg" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900",
+                    box: "size-11 rounded-xl h-under-1080:size-9 h-under-1080:rounded-[10px] tall-narrow:size-9 tall-narrow:rounded-[10px] #{"h-under-820:size-7 h-under-820:rounded-lg" if crowded} hover:bg-gray-800 hover:text-white light:hover:bg-gray-200 light:hover:text-gray-900 pressed:bg-gray-700 light:pressed:bg-gray-300",
                     glyph: "size-6 h-under-1080:size-5 tall-narrow:size-5 #{"h-under-820:size-4" if crowded}" %>
             <% end %>
           </li>
@@ -97,7 +98,7 @@
 
     <%= button_to "Play again", restart_game_path(game.code), method: :post,
           form_class: "mt-14 @max-[90rem]:mt-11 h-under-1080:mt-10 h-under-900:mt-5", id: "play_again_button",
-          class: "h-20 h-under-900:h-14 rounded-2xl bg-green-700 text-white hover:bg-green-800 active:scale-95 transition px-14 font-display text-3xl font-bold" %>
+          class: "h-20 h-under-900:h-14 rounded-2xl bg-green-700 text-white hover:bg-green-800 pressed:bg-green-800 px-14 font-display text-3xl font-bold" %>
     <%# DESIGN v15, Back to the main screen link: 24px on a 40px box from 1010px tall, 20px on a 24px box under it; the gap above steps 24, 16, 8px. %>
     <%= link_to "Back to the main screen", root_path, id: "main_screen_link",
           data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "big_screen"},

@@ -47,6 +47,15 @@
   }
 }
 
+/* The pressed look (SPEC §8 Tap feedback, DESIGN v25 Components > Pressed look):
+   while a finger or the pointer is down on an enabled control. A disabled
+   control, or a submitter Turbo marks aria-disabled while it submits, takes
+   none. Its :not()s outrank hover, so a held control shows pressed under the
+   pointer too. A label's control matches :active with it, so a checkbox's box
+   presses with its row. iOS applies :active only with a touchstart listener
+   on the page (application.js). */
+@custom-variant pressed (&:active:not(:disabled):not([aria-disabled="true"]));
+
 :root {
   color-scheme: dark;
   @variant light {

@@ -3,10 +3,11 @@
     (the caller's "Room full" note, id add_bot_full) when every color is taken. The caller gives the size set for its
     place in the design table: box (height, radius, text size, gap and their responsive variants, plus w-full where
     the place needs it), glyph (the svg's size classes) and form_class (each button's form as a flex item: the big
-    screen's three equal buttons take the default, the player screen's buttons sized to their content flex-none, v23). %>
+    screen's three equal buttons take the default, the player screen's buttons sized to their content flex-none, v23).
+    Enabled, they take the gray buttons' pressed fill and border (DESIGN v25, Pressed look). %>
 <% full = game.full? %>
 <% form_class = local_assigns.fetch(:form_class, "min-w-0 flex-1") %>
-<% look = full ? "cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600" : "cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900" %>
+<% look = full ? "cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600" : "cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900 pressed:border-gray-500 pressed:bg-gray-600 light:pressed:border-gray-400 light:pressed:bg-gray-300" %>
 <% Player.bot_levels.each_key do |level| %>
   <%= button_to game_bots_path(game.code), method: :post, params: {level: level},
         form_class:, class: "#{box} flex items-center justify-center border font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{look}", disabled: full, id: "add_bot_#{level}",

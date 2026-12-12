@@ -23,7 +23,7 @@ RSpec.describe "The add-bot buttons on both screens" do
   let(:box_big) { %w[flex h-14 w-full items-center justify-center gap-1.5 rounded-[14px] border text-[22px]] }
   let(:box_player) { %w[flex h-8 items-center justify-center gap-1 rounded-lg border px-2.5 text-[13px] landscape:max-lg:px-1.5 lg:h-9 lg:gap-[5px] lg:rounded-[10px] lg:px-3 lg:text-[15px]] }
   let(:base) { %w[font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500] }
-  let(:on) { %w[cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900] }
+  let(:on) { %w[cursor-pointer border-gray-700 bg-gray-800 text-gray-50 light:border-gray-300 light:bg-gray-100 light:text-gray-900 pressed:border-gray-500 pressed:bg-gray-600 light:pressed:border-gray-400 light:pressed:bg-gray-300] }
   let(:off) { %w[cursor-not-allowed border-gray-800 bg-gray-800 text-gray-500 light:border-gray-200 light:bg-gray-200 light:text-gray-600] }
 
   def expected(box, look, full, form_class)

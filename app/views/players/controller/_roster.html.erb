@@ -21,14 +21,15 @@
       <%# Then the level control at the row's right end and, last, the remove control, on a bot's row on the host's own screen only
           (DESIGN v23, Level control, Roster variant: a raised bordered button, 40×24 with a 16px meter and a 12px arrow in portrait
           and landscape, 52×32 with a 20px meter and a 14px arrow on the computer; v10, Remove control: 28px, 26px, 32px, its left
-          margin -4px in every layout). %>
+          margin -4px in every layout). Pressed (DESIGN v25, Pressed look): the level control the gray buttons' fill and border,
+          the remove control one step past its hover fill. %>
       <% if p.bot? && remove %>
         <%= render "players/level_control", game: game, bot: p, margin: "ml-auto", meter: true,
-              box: "h-6 w-10 gap-0.5 rounded-md px-1 lg:h-8 lg:w-[52px] lg:rounded-lg lg:px-1.5 bg-gray-800 light:bg-gray-100 hover:border-gray-600 hover:bg-gray-700 light:hover:border-gray-300 light:hover:bg-gray-200",
+              box: "h-6 w-10 gap-0.5 rounded-md px-1 lg:h-8 lg:w-[52px] lg:rounded-lg lg:px-1.5 bg-gray-800 light:bg-gray-100 hover:border-gray-600 hover:bg-gray-700 light:hover:border-gray-300 light:hover:bg-gray-200 pressed:border-gray-500 pressed:bg-gray-600 light:pressed:border-gray-400 light:pressed:bg-gray-300",
               glyph: "size-4 shrink-0 lg:size-5", arrow: "size-3 lg:size-3.5" %>
         <%= render "players/remove_bot", game: game, bot: p,
               margin: "-mr-[7px] -ml-1 landscape:max-lg:-mr-1.5 lg:-mr-2",
-              box: "size-7 rounded-lg landscape:max-lg:size-[26px] lg:size-8 hover:bg-gray-800 hover:text-gray-50 light:hover:bg-gray-200 light:hover:text-gray-900",
+              box: "size-7 rounded-lg landscape:max-lg:size-[26px] lg:size-8 hover:bg-gray-800 hover:text-gray-50 light:hover:bg-gray-200 light:hover:text-gray-900 pressed:bg-gray-700 light:pressed:bg-gray-300",
               glyph: "size-3.5 landscape:max-lg:size-[13px] lg:size-4" %>
       <% end %>
     </li>

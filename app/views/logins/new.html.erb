@@ -8,6 +8,6 @@
     <%= hidden_field_tag :return_to, @return_to, id: nil %>
     <%= render "layouts/form_field", name: :email, label: "Email", value: @email, error: @error,
           input: {type: "email", autocomplete: "email"}, look: "text-lg" %>
-    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Send code</button>
+    <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-[1.375rem] font-bold text-white hover:bg-blue-500 pressed:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Send code</button>
   <% end %>
 <% end %>

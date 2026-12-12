@@ -883,10 +883,10 @@ ERB partials, no component library.
 
 v25, ticket 219 (Shared: Rules added in v25; `tap-sheet-dark`, `tap-sheet-light`). While a finger or the pointer is down on an enabled control, in both themes; nothing moves or changes size, and it replaces `active:scale-95`:
 
-- Meaning fills, both themes: `blue-600` to `blue-700` (SET!, Submit, Join, Start a game, the form pages' primary button, the checked checkbox), `green-700` to `green-800` (I'm ready, Start game, Play again), `purple-700` to `purple-800` (No Set, I agree, no Set), `violet-600` to `violet-700` (First to 5), `red-700` to `red-800` (Delete account)
+- Meaning fills, both themes: `blue-600` to `blue-700` (SET!, Submit, Join, Start a game, the form pages' primary button, the checked checkbox), `green-700` to `green-800` (I'm ready, Start game, Play again), `purple-700` to `purple-800` (No Set, I agree, no Set), `violet-600` to `violet-700` (First to 5), `red-600` to `red-700` (Delete account, one step past its `red-600` rest; ticket 220)
 - Gray buttons (Copy link, Show QR, the add-bot buttons, the level control's roster variant, Join with a room code): dark `gray-800` rest, `gray-700` hover, `gray-600` pressed, the border `gray-700` to `gray-500`; light `gray-100` rest, `gray-200` hover, `gray-300` pressed, the border `gray-300` to `gray-400`
 - No fill at rest, hover fills (the level word, the remove control): one step past hover, dark `gray-700`, light `gray-300`
-- No fill at rest, hover only changes the text (the settings button, the menu's close button, an unselected segment, an unchecked checkbox's box): the hover ladder's fill, dark `gray-800`, light `gray-200`, short of the selected or checked fill so a press never looks picked
+- No fill at rest, hover only changes the text (the settings button, the menu's close button, an unselected segment, an unchecked checkbox's box): the hover ladder's fill, dark `gray-800`, light `gray-200`, short of the selected or checked fill so a press never looks picked. The bordered settings button (landing, join page, How to play, big screen) takes its own open fill instead, dark `gray-800`, light `gray-100` (ticket 220)
 - Selected segment: dark `gray-700` to `gray-600`, light `gray-800` to `gray-700`
 - Outlined purple (There's a Set): dark `purple-400` at 15% fill, light `purple-100`; border and text unchanged
 - Swatch (join page, name and colors page): a 3px ring 3px out from the swatch, dark `gray-500`, light `gray-400`, never the selected ring

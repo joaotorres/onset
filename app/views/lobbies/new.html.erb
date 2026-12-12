@@ -21,15 +21,19 @@
       <% end %>
       <%# Set as a logged-in User last started a room, a guest gets the defaults (SPEC, Accounts, Last game options). %>
       <% options = current_user&.game_options || User::DEFAULT_GAME_OPTIONS %>
+      <%# Pressed (DESIGN v25, Pressed look): an unselected segment or an unchecked box takes the hover ladder's fill,
+          a selected segment one step past its fill, First to 5 violet-700, a checked box blue-700. %>
+      <% unselected_pressed = "pressed:bg-gray-800 light:pressed:bg-gray-200" %>
+      <% box_pressed = "#{unselected_pressed} checked:pressed:border-blue-700 checked:pressed:bg-blue-700" %>
       <%= form_with url: games_path, method: :post, class: "order-3 flex flex-col gap-3 lg:order-1" do %>
         <fieldset>
           <legend class="sr-only">Game mode</legend>
           <div class="grid grid-cols-2 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
-            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white">
+            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
               <%= radio_button_tag :mode, "standard", options[:mode] == "standard", class: "sr-only" %>
               Standard
             </label>
-            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-violet-600 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:text-white">
+            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-violet-600 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-violet-700">
               <%= radio_button_tag :mode, "quick", options[:mode] == "quick", class: "sr-only" %>
               First to <%= Game::QUICK_WIN_SCORE %>
             </label>
@@ -42,7 +46,7 @@
           <legend class="pb-1.5 text-sm font-semibold leading-[18px]">A bot</legend>
           <div class="grid grid-cols-4 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
             <% [["", "No bot"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]].each do |value, label| %>
-              <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white">
+              <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
                 <%= radio_button_tag :bot_level, value, (value.presence || "none") == options[:bot_level], id: "bot_level_#{value.presence || "none"}", class: "sr-only" %>
                 <%= label %>
               </label>
@@ -52,7 +56,7 @@
         <%# Hide scores (DESIGN v13, Components > Hide scores checkbox): a native checkbox, so the form works with no JavaScript. %>
         <label class="flex h-11 cursor-pointer items-center gap-3 px-1 font-medium">
           <span class="relative grid size-6 shrink-0 place-items-center">
-            <%= check_box_tag :hide_scores, "1", options[:hide_scores], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
+            <%= check_box_tag :hide_scores, "1", options[:hide_scores], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white #{box_pressed}" %>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute hidden size-4 peer-checked:block"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
           </span>
           Hide scores until the end
@@ -60,12 +64,12 @@
         <%# Deck levels (DESIGN v14, Components > Deck levels checkbox): the same row as Hide scores, directly under it. %>
         <label class="flex h-11 cursor-pointer items-center gap-3 px-1 font-medium">
           <span class="relative grid size-6 shrink-0 place-items-center">
-            <%= check_box_tag :deck_levels, "1", options[:deck_levels], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white" %>
+            <%= check_box_tag :deck_levels, "1", options[:deck_levels], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white #{box_pressed}" %>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute hidden size-4 peer-checked:block"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
           </span>
           Show the deck as levels
         </label>
-        <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-xl font-bold text-white hover:bg-blue-500 active:scale-95 transition lg:h-15 lg:text-[1.375rem]">Start a game</button>
+        <button type="submit" class="h-14 w-full cursor-pointer rounded-2xl bg-blue-600 font-display text-xl font-bold text-white hover:bg-blue-500 pressed:bg-blue-700 lg:h-15 lg:text-[1.375rem]">Start a game</button>
         <p class="text-center text-sm text-gray-400 light:text-gray-600">Play from this screen, then invite the others</p>
       <% end %>
 
@@ -79,7 +83,7 @@
                 aria: flash[:alert] ? {invalid: true, describedby: "room_code_error"} : {},
                 class: "h-13 min-w-0 flex-1 rounded-xl border-2 bg-gray-900 px-4 font-display text-[1.375rem] font-bold uppercase tracking-[0.18em] placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-muted light:placeholder:text-gray-500 focus:outline-none focus:ring-2 lg:bg-gray-950 light:bg-white lg:light:bg-white #{flash[:alert] ? "border-red-500 focus:ring-red-500 light:border-red-600" : "border-gray-500 focus:ring-blue-500"}" %>
           <%= f.submit "Join", name: nil,
-                class: "h-13 w-21 cursor-pointer rounded-xl border border-gray-700 bg-gray-800 font-semibold hover:bg-gray-700 active:scale-95 transition lg:w-24 light:border-gray-300 light:bg-gray-100 light:hover:bg-gray-200" %>
+                class: "h-13 w-21 cursor-pointer rounded-xl border border-gray-700 bg-gray-800 font-semibold hover:bg-gray-700 pressed:border-gray-500 pressed:bg-gray-600 lg:w-24 light:border-gray-300 light:bg-gray-100 light:hover:bg-gray-200 light:pressed:border-gray-400 light:pressed:bg-gray-300" %>
         </div>
         <% if flash[:alert] %>
           <p id="room_code_error" class="text-sm text-red-400 light:text-red-700"><%= flash[:alert] %></p>

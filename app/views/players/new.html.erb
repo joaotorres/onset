@@ -19,7 +19,7 @@
       <div class="mt-10 flex-1 flex flex-col">
         <div class="mt-auto flex flex-col">
           <p class="text-center text-[1.0625rem] font-medium">You're in this room as <span class="font-semibold text-white light:text-gray-900"><%= existing_player.name %></span></p>
-          <%= button_to "Continue as #{existing_player.name}", continue_game_players_path(@game.code), class: "mt-4 h-14 w-full cursor-pointer rounded-2xl bg-blue-600 px-4 text-white hover:bg-blue-500 active:scale-95 transition font-display text-[1.375rem] font-bold truncate", form: {class: "contents"} %>
+          <%= button_to "Continue as #{existing_player.name}", continue_game_players_path(@game.code), class: "mt-4 h-14 w-full cursor-pointer rounded-2xl bg-blue-600 px-4 text-white hover:bg-blue-500 pressed:bg-blue-700 font-display text-[1.375rem] font-bold truncate", form: {class: "contents"} %>
           <%= render "players/account_line", class: "mt-2" %>
         </div>
       </div>
@@ -52,7 +52,8 @@
                 <span class="font-display text-xl font-bold text-gray-300 light:text-gray-700"><%= owner.name.first.upcase %></span>
               </label>
             <% else %>
-              <label class="group h-14 grid place-items-center cursor-pointer rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50" style="background-color: <%= hex %>;">
+              <%# Pressed (DESIGN v25, Pressed look): a gray ring where the selected ring goes, on an unselected swatch only. %>
+              <label class="group h-14 grid place-items-center cursor-pointer rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50 not-has-checked:pressed:ring-3 not-has-checked:pressed:ring-gray-500 not-has-checked:pressed:ring-offset-3 not-has-checked:pressed:ring-offset-gray-950 light:not-has-checked:pressed:ring-gray-400 light:not-has-checked:pressed:ring-offset-gray-50" style="background-color: <%= hex %>;">
                 <%= f.radio_button :color, hex, id: "color_#{i}", class: "sr-only", aria: {label: "Color #{i + 1}"} %>
                 <span class="hidden text-2xl font-bold text-white group-has-checked:block">✓</span>
               </label>
@@ -71,7 +72,7 @@
         <% if full? %>
           <%= f.submit "Join", disabled: true, class: "h-14 w-full cursor-not-allowed rounded-2xl bg-gray-800 font-display text-[1.375rem] font-bold text-gray-500 light:bg-gray-200 light:text-gray-600" %>
         <% else %>
-          <%= f.submit "Join", class: "h-14 w-full cursor-pointer rounded-2xl bg-blue-600 text-white hover:bg-blue-500 active:scale-95 transition font-display text-[1.375rem] font-bold" %>
+          <%= f.submit "Join", class: "h-14 w-full cursor-pointer rounded-2xl bg-blue-600 text-white hover:bg-blue-500 pressed:bg-blue-700 font-display text-[1.375rem] font-bold" %>
         <% end %>
         <% if host?(@game) %>
           <%= link_to "Use this screen as the big screen instead", game_path(@game.code), class: "self-center px-1 py-1.5 text-[0.9375rem] text-blue-300 underline underline-offset-3 hover:text-blue-200 light:text-blue-700 light:hover:text-blue-800" %>
