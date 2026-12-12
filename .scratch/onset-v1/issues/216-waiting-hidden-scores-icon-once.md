@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -27,3 +26,9 @@ Design gap: the eye at the top right is the header's score on Waiting, which SPE
 **2.** The header keeps its placeholder and the line loses its eye, its words alone saying it; no SPEC change, the design pass alone
 
 **3.** The header's score goes on Waiting in every room, a 0 that tells nothing, so a Hide scores room needs no placeholder there; the line keeps its eye
+
+Answered by the owner: 1.
+
+Gap settled in SPEC §8 Player screen (the header paragraph) and Hide scores (What hides, The placeholder); checked against the spec changes since deploy-20261212-1515 (212's roster, 213's on-screen QR, 214's top row and 215's big screen settings button: none touches the Waiting header's score) and the open tickets' requests (212 to 215, 217 and 218: none touches the header or the hidden-score mark). Searched for the same doubled mark elsewhere: the Waiting header has two forms in the code, the portrait header and the dot, name and score row at the top of the landscape and computer panel, and the SPEC line covers both ("in every layout"); the big screen has no header score, and its waiting rail's row placeholders carry the "Scores hidden" note as their legend, a scoreboard the request does not name. Next: the design pass drops the header's score slot on the Hide scores Waiting boards, portrait, landscape and computer.
+
+Decided: in a Hide scores room the player screen's header on Waiting has no score slot, dot and name alone in every layout, the "Scores are hidden until the game ends" line keeping its eye as the one mark, while a room without Hide scores keeps the header's 0 and every placeholder during play stays, because the owner chose option 1. Instead of: dropping the line's eye, or the header's score in every room.
