@@ -41,4 +41,4 @@ Decided: the big screen keeps its settings button bottom right, under the rail, 
 
 Decided: the big screen's move is filed as a follow-up of its own (Deferred below), because the request expected the placement could apply there too and filing is undone with wontfix. Instead of: dropping it.
 
-Deferred: Big screen: the settings button moves from the bottom right to the top right, as on the player screen and every other page, in every layout (two columns and the small windows), keeping the 8-player rail fit and no page scroll.
+Deferred: Big screen: the settings button moves from the bottom right to the top right, as on the player screen and every other page, in every layout (two columns and the small windows), keeping the 8-player rail fit and no page scroll. Filed as 215.
