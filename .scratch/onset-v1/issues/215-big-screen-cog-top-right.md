@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -25,3 +24,9 @@ Design gap: SPEC places the button where the request moves it from. §8 Settings
 **2.** The top right in the two-column layout only (1280×720 and up); small windows keep it where ticket 205 put it until their layouts leave exploring
 
 **3.** Kept at the bottom right, as 214 decided; 215 closes as wontfix
+
+Answered by the owner: 1.
+
+Gap settled in SPEC §8 Big screen (a new The settings button paragraph, the Scoreboard and Small windows bullets) and §8 Settings menu (Opening it); checked against the spec changes since deploy-20261212-1515 (212's roster, 213's on-screen QR and 214's player-screen top row: none touches the big screen, and 214's line keeping the big screen's button at the bottom right is the one this replaces, by the owner's answer) and the open tickets' requests (216 to 218 are the player screen's waiting room; none moves the big screen's button, rail or room tile). Next: the design pass places the button at the top right of every big screen layout and refits the rail and the small windows around it.
+
+Decided: the big screen's settings button sits at the top right in every state and layout, the two columns and the small windows alike, and how it shares the corner with the room tile, the deck line and the right column is left to the design pass under the existing fit rules, because the owner chose option 1 and where it sits beside its neighbours is how it looks. Instead of: the two-column layout only, or keeping it at the bottom right.
