@@ -1,13 +1,13 @@
 # 223: All 8 host roster rows fit at 1280x800
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: a test now checks that all 8 host roster rows fit without scrolling at 1280x800.
 
 ## Request
 
@@ -53,3 +53,5 @@ Decided: no spec change, because SPEC §8 leaves at which windows the roster scr
 Decided: the check goes into `qr_on_screen_fit_spec.rb`'s 1280×800 pass, which already builds this exact room, beside `eight_players_tall_spec.rb` in `spec/system/waiting_invite/`, because a new example there would copy the room's setup a third time (CLAUDE.md Testing) and add a slow system example. Instead of: a new host example in `eight_players_tall_spec.rb`.
 
 Decided: Priority low, because the fit already holds (a probe at triage measured 352 of 352 at 1280×800, no page scroll) and this only adds its check, deferred from 213. Instead of: normal.
+
+Decided: no view trim, because the new `roster_scrolls?` check passed on its first run (the fit already held, as triage measured), so the test was never red. Instead of: trimming the roster column.

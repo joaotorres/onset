@@ -29,10 +29,11 @@ RSpec.describe "Player screen waiting QR on screen, fit and looks", type: :syste
       expect(page).to have_css(tile, visible: true)
       expect_no_page_scroll
       expect(outside_viewport(tile, "#invite_link_button", "#big_screen_link", "#ready_button")).to eq([]), "#{width}x#{height}"
-      # The QR stack fits the invite panel, so the taller invite takes no height from the roster beside it. All 8
-      # host rows showing at 1280x800 also needs 214's top row and 218's 36px add-bot row; eight_players_tall_spec.rb
-      # checks all 8 rows of a guest's room there.
+      # The QR stack fits the invite panel, so the taller invite takes no height from the roster beside it.
       expect(page.evaluate_script("(() => { const i = document.querySelector('section[aria-label=Invite]'); return i.scrollHeight - i.clientHeight; })()")).to eq(0)
+      # DESIGN v23's fit: at 1280x800 all 8 host rows show with no scroll inside the roster (ticket 223). 1024x720
+      # shows about 7, so it has no row check; eight_players_tall_spec.rb checks a guest's room at 1280x800.
+      expect(roster_scrolls?).to be(false), "roster scrolls at 1280x800" if [width, height] == [1280, 800]
     end
   end
 
