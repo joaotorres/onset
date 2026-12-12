@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261212-212-213-216-217-218
 Blocked by:
 Priority:
 Feature:
@@ -43,5 +42,9 @@ Decided: the big screen keeps its settings button bottom right, under the rail, 
 Decided: the big screen's move is filed as a follow-up of its own (Deferred below), because the request expected the placement could apply there too and filing is undone with wontfix. Instead of: dropping it.
 
 Decided: held for the next round, its brief folder 20261212-212-213-216-217-218, because the top row in every state and layout needs 9 boards (Waiting, play and game over in portrait, landscape and computer), over the 6-board round once 212 and 213 take 4. That round's Waiting boards keep the "Room CODE" footer as built, for this ticket to move. Instead of: briefing it in this round, over the cap.
+
+Decided: the built player screen boards `deck-play-p8-dark`, `deck-play-l-light`, `deck-play-c-dark`, `back-over-p-dark`, `back-over-l-light` and `back-over-c-dark` are left as they are and copied into new `top-*` boards, the code being the truth for the parts the brief does not touch, because the footer they draw has not changed since build 46 (2026-11-19, before v14 and v15 drew them) and no ticket since changed the parts this brief moves. Instead of: redrawing them from the code first.
+
+Decided: the Waiting boards are copied from the unbuilt `roster-wait-p8-dark`, `roster-wait-l7-light` and `roster-wait-c8-dark` (tickets 212, 213, 216, 217, 218, exploring) into new boards, never edited, because their bodies are the design those tickets build and this ticket only moves the footer they draw as built. Instead of: drawing Waiting from the built `bot-waiting-*` boards, which v23 replaces.
 
 Deferred: Big screen: the settings button moves from the bottom right to the top right, as on the player screen and every other page, in every layout (two columns and the small windows), keeping the 8-player rail fit and no page scroll. Filed as 215.

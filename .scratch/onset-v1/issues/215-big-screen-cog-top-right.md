@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261212-212-213-216-217-218
+Design held: 20261212-214
 Blocked by:
 Priority:
 Feature:
@@ -33,3 +33,5 @@ Gap settled in SPEC §8 Big screen (a new The settings button paragraph, the Sco
 Decided: the big screen's settings button sits at the top right in every state and layout, the two columns and the small windows alike, and how it shares the corner with the room tile, the deck line and the right column is left to the design pass under the existing fit rules, because the owner chose option 1 and where it sits beside its neighbours is how it looks. Instead of: the two-column layout only, or keeping it at the bottom right.
 
 Decided: held for the next round, its brief folder 20261212-212-213-216-217-218, because the big screen's button in the two columns and the small windows, waiting, playing and ended, needs more boards than the 2 left in a 6-board round after 212 and 213, over the 6-board round. Instead of: briefing it in this round, over the cap.
+
+Decided: held for the next round, its brief folder 20261212-214, because 214 alone takes 9 boards (Waiting, play and game over in portrait, landscape and computer), over the 6-board round. Instead of: briefing it with 214, over the cap.
