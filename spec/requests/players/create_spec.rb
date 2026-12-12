@@ -192,7 +192,7 @@ RSpec.describe "Players" do
         expect(response).to have_http_status(:unprocessable_content)
         expect(Nokogiri::HTML(response.body).at_css("[role=alert]").text).to include("This room is full")
         expect(checked_colors).to be_empty
-        expect(Nokogiri::HTML(response.body).at_css("input[type=submit]")["disabled"]).to be_present
+        expect(Nokogiri::HTML(response.body).at_css("form[action$='/players'] button[type=submit]")["disabled"]).to be_present
       end
 
       it "keeps a free color and draws the winner's taken when the race on the name is lost" do
@@ -224,7 +224,7 @@ RSpec.describe "Players" do
         expect(response).to have_http_status(:unprocessable_content)
         expect(Nokogiri::HTML(response.body).at_css("[role=alert]").text).to include("This room is full")
         expect(checked_colors).to be_empty
-        expect(Nokogiri::HTML(response.body).at_css("input[type=submit]")["disabled"]).to be_present
+        expect(Nokogiri::HTML(response.body).at_css("form[action$='/players'] button[type=submit]")["disabled"]).to be_present
       end
     end
 

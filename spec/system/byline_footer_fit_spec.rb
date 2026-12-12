@@ -44,7 +44,7 @@ RSpec.describe "Byline footer fit", type: :system do
         visit join_game_players_path(game.code)
         expect(page).to have_button("Join")
         expect_fits_screen
-        expect(page_rect("input[type=submit][value=Join]")["bottom"]).to be <= page_rect("body > main")["bottom"]
+        expect(page_rect("form[action$='/players'] button[type=submit]")["bottom"]).to be <= page_rect("body > main")["bottom"]
       end
 
       it "puts the footer directly after How to play's content" do

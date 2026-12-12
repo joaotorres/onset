@@ -2,9 +2,10 @@
     Icon-only, last after the checkmark. The tap sends the DELETE and bot_removed; the 204 changes nothing and the
     broadcast removes the bot. The id is named for the bot, so every other control keeps its focus through the redraw (SPEC §7).
     The caller gives the size set for its place in the design table: margin (on the form, the flex item), box (size,
-    radius and the hover look, which differs between the big screen and the player screen) and glyph. %>
+    radius and the hover look, which differs between the big screen and the player screen) and glyph.
+    Pending (DESIGN v25, Pending look), the spinner takes the ×'s place at its size, about 55% of the box at every place. %>
 <%= button_to game_bot_path(game.code, bot), method: :delete, form_class: "flex-none #{margin}", id: "remove_bot_#{bot.id}",
-      class: "flex cursor-pointer items-center justify-center text-gray-400 light:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{box}",
+      class: "[--pending-size:55%] flex cursor-pointer items-center justify-center text-gray-400 light:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{box}",
       aria: {label: "Remove #{bot.name}"},
       data: {action: "click->remove-bot#track", remove_bot_level_param: bot.bot_level, remove_bot_button: true},
       form: {data: {controller: "remove-bot"}} do %>

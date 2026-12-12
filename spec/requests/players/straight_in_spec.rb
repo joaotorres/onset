@@ -121,7 +121,7 @@ RSpec.describe "Joining straight in", type: :request do
       expect { join_page }.not_to change(Player, :count)
       expect(response).not_to be_redirect
       expect(doc.at_css("[role=alert]").text).to eq("This room is full")
-      expect(doc.at_css("input[type=submit][value=Join]")["disabled"]).to be_present
+      expect(doc.at_css("form[action$='/players'] button[type=submit]")["disabled"]).to be_present
     end
 
     it "shows that the game has already started, in the red box" do

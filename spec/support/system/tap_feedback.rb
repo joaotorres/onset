@@ -113,7 +113,7 @@ RSpec.shared_examples "pressed look on the pages around a game" do |theme|
     in_theme(theme)
     visit root_path
     expect_pressed(find_button("Start a game"), color("blue-700"))
-    expect_pressed(find("input[type=submit][value=Join]"), gray_button)
+    expect_pressed(find("form[action='/join'] button[type=submit]"), gray_button)
 
     expect_pressed(find("label", text: "Standard"), color(look[:selected]))
     quick = find("label", text: "First to 5")

@@ -9,12 +9,14 @@
     the meter and arrow the arrow; the caller's box gives the raised bordered fill and its hover. The id, the accessible
     name, the PATCH and the tracking are the same. With meter: :small (the big screen's pill) the button holds
     both, the word and the meter, so one markup serves every viewer and the stylesheet shows one (DESIGN v22: the meter
-    on the small windows' P1 and L1, application.css, Big screen, small windows); glyph then hides the meter by default. %>
+    on the small windows' P1 and L1, application.css, Big screen, small windows); glyph then hides the meter by default.
+    Pending (DESIGN v25, Pending look), the spinner takes the word's or the meter's place at its size: the word's font
+    size, or two thirds of the roster variant's box, the meter's height. %>
 <% meter = local_assigns.fetch(:meter, false) %>
 <% levels = Player.bot_levels.keys %>
 <% to = levels[(levels.index(bot.bot_level) + 1) % levels.size] %>
 <%= button_to game_bot_path(game.code, bot), method: :patch, params: {level: to}, form_class: "flex-none #{margin}", id: "bot-level-#{bot.id}",
-      class: "#{"group " if meter}flex cursor-pointer items-center justify-center whitespace-nowrap border border-gray-700 font-semibold leading-none text-gray-300 light:border-gray-300 light:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{box}",
+      class: "#{"group [--pending-size:66%] " if meter == true}#{"group " if meter == :small}flex cursor-pointer items-center justify-center whitespace-nowrap border border-gray-700 font-semibold leading-none text-gray-300 light:border-gray-300 light:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 #{box}",
       aria: {label: "Change #{bot.name} to #{to.capitalize}"},
       data: {action: "click->level-control#track", level_control_from_param: bot.bot_level, level_control_to_param: to, level_control: true},
       form: {data: {controller: "level-control"}} do %>

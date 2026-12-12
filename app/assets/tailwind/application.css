@@ -53,8 +53,73 @@
    none. Its :not()s outrank hover, so a held control shows pressed under the
    pointer too. A label's control matches :active with it, so a checkbox's box
    presses with its row. iOS applies :active only with a touchstart listener
-   on the page (application.js). */
-@custom-variant pressed (&:active:not(:disabled):not([aria-disabled="true"]));
+   on the page (application.js). The pending look holds the same fill on a
+   control pending_look.js marks data-pending (Pending look below). */
+@custom-variant pressed {
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    @slot;
+  }
+  &[data-pending]:not(:disabled) {
+    @slot;
+  }
+}
+
+/* The pending look (SPEC §8 Tap feedback, DESIGN v25 Components > Pending
+   look): once a tapped control's request has been out 100 ms, pending_look.js
+   marks it data-pending. Its label and icons go clear, the box keeping its size
+   and the control its accessible name (opacity, never visibility), and a spinner
+   shows centred in their place: a three-quarter arc the label's font size across,
+   or --pending-size on an icon-only control (a share of its box), its stroke 1/8
+   of that with a 2px minimum and round caps, one turn in 0.8 s, in the label's
+   color (the fill is cleared with text-fill-color, so currentColor keeps it).
+   The idle board's cards are claim form submitters too, but their face is
+   never hidden: their pending look is the card ring's (ticket 222). */
+[data-pending]:not([data-card-id]) {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+
+  & > * {
+    opacity: 0;
+  }
+
+  &::after {
+    /* Half the stroke, as a share of the spinner's own box: each cap's centre,
+       its radius the distance to the edge (closest-side; Chrome refuses a
+       max() in an ellipse's size). */
+    --pending-cap: calc(max(2px, 12.5%) / 2);
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: var(--pending-size, 1em);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background-color: currentColor;
+    mask-image:
+      radial-gradient(circle closest-side at 50% var(--pending-cap), #000 calc(100% - 0.5px), #0000),
+      radial-gradient(circle closest-side at var(--pending-cap) 50%, #000 calc(100% - 0.5px), #0000),
+      conic-gradient(#000 270deg, #0000 0),
+      radial-gradient(farthest-side, #0000 calc(100% - max(2px, 25%) - 0.5px), #000 calc(100% - max(2px, 25%)), #000 calc(100% - 0.5px), #0000);
+    mask-composite: add, add, intersect, add;
+    animation: pending-spin 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+      mask-image: none;
+      background: radial-gradient(ellipse 11% 11% at 17% 50%, currentColor calc(100% - 0.5px), #0000),
+        radial-gradient(ellipse 11% 11% at 50% 50%, currentColor calc(100% - 0.5px), #0000),
+        radial-gradient(ellipse 11% 11% at 83% 50%, currentColor calc(100% - 0.5px), #0000);
+    }
+  }
+}
+
+@keyframes pending-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 
 :root {
   color-scheme: dark;

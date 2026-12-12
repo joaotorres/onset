@@ -41,13 +41,13 @@ RSpec.describe "Players" do
       expect(checked_colors).to be_empty
       doc = Nokogiri::HTML(response.body)
       expect(doc.at_css(".border-red-700")&.text).to include("This room is full")
-      submit = doc.at_css("input[type=submit][value=Join]")
+      submit = doc.at_css("form[action$='/players'] button[type=submit]")
       expect(submit["disabled"]).to be_present
     end
 
     it "keeps Join enabled while a color is free" do
       get join_game_players_path(game.code)
-      submit = Nokogiri::HTML(response.body).at_css("input[type=submit][value=Join]")
+      submit = Nokogiri::HTML(response.body).at_css("form[action$='/players'] button[type=submit]")
       expect(submit["disabled"]).to be_nil
       expect(response.body).not_to include("This room is full")
     end

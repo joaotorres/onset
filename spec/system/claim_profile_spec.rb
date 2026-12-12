@@ -34,7 +34,7 @@ RSpec.describe "Claim profile", type: :system do
     expect(rect("#join_account_line p")["height"]).to be_within(0.5).of(20)
     expect(page).to have_css("#join_account_line p[title='#{long_email}']")
     expect(horizontal_scroll).to eq(0)
-    expect(rect("input[type=submit]")["bottom"]).to be < rect("#join_account_line")["top"]
+    expect(rect("form[action$='/players'] button[type=submit]")["bottom"]).to be < rect("#join_account_line")["top"]
   end
 
   it "continues as the same Player from a second browser, in a playing room" do

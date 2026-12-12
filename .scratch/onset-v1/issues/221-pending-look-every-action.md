@@ -1,13 +1,13 @@
 # 221: The pending look on every form submit and game-screen action
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 220
 Priority: normal
 Feature: Tap feedback
 Model:
 Effort:
-Changelog:
+Changelog: A button you tap shows a spinner in place of its label when the answer takes more than a moment.
 
 ## Request
 
@@ -71,3 +71,9 @@ Decided: `data-turbo-submits-with: "…"` goes from the game buttons, because it
 Decided: the pending fill is 220's `pressed:` variant widened to `[data-pending]`, because the design system holds each control's pressed fill while pending. Instead of: a second fill per control.
 
 Decided: Log out shows the spinner with no fill, because it is a form submit SPEC names among the pending controls but looks like a text link, which has no pressed fill to hold. Instead of: no pending look on Log out.
+
+Decided: the landing's and the join page's Join became `<button>`s from `<input type=submit>`, same label and no `name`, because an input cannot hold the spinner's `::after`; the specs that found them by `input[type=submit]` now find the button. Instead of: a background-image spinner on inputs only.
+
+Decided: icon-only controls size the spinner as a share of their box through `--pending-size` (remove control 55%, the roster's level meter 66%), 1em elsewhere, because CSS cannot read an icon's size. Instead of: repeating each glyph's size per place.
+
+Decided: the arc's round caps are `circle closest-side` gradients placed by a `max(2px, 12.5%)` offset, because Chrome refuses a `max()` in an ellipse's size and drops the whole mask. Instead of: ellipse caps sized by `max()`.

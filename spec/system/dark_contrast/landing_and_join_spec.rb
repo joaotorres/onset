@@ -52,7 +52,7 @@ RSpec.describe "Dark muted text and field borders on the landing and join page",
     visit root_path
     theme_cookie!("dark")
     visit root_path
-    expect(style("input[type=submit]", "border-top-color")).to eq(color("gray-700"))
+    expect(style("form[action='/join'] button[type=submit]", "border-top-color")).to eq(color("gray-700"))
   end
 
   it "keeps the Game mode toggle track border gray-700 in dark" do
@@ -77,7 +77,7 @@ RSpec.describe "Dark muted text and field borders on the landing and join page",
     visit root_path
     theme_cookie!("dark")
     visit new_game_player_path(game.code)
-    join = find("input[type=submit][disabled]")
+    join = find("form[action$='/players'] button[type=submit][disabled]")
     expect(style_of(join, "color")).to eq(color("gray-500"))
     expect(style_of(join, "background-color")).to eq(color("gray-800"))
   end

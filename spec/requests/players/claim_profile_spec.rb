@@ -150,7 +150,7 @@ RSpec.describe "Claim profile", type: :request do
       reset!
       join_page
       expect(doc.at_css("[role=alert]").text).to include("This room is full")
-      expect(doc.at_css("input[type=submit][value=Join]")["disabled"]).to be_present
+      expect(doc.at_css("form[action$='/players'] button[type=submit]")["disabled"]).to be_present
     end
 
     it "gives the join page back to a guest, changing nothing" do

@@ -20,7 +20,7 @@ RSpec.describe "The pressed look, where it does not apply", type: :system do
     visit game_path(game.code)
     expect_unpressed(find("#room_tile button[aria-label='Add Easy bot'][disabled]"))
     visit join_game_players_path(game.code)
-    expect_unpressed(find("input[type=submit][value=Join][disabled]"))
+    expect_unpressed(find("form[action$='/players'] button[type=submit][disabled]"))
   end
 
   it "leaves SET!, No Set and Submit unchanged while held when disabled" do
