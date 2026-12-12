@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 212: ready, design pass v23 covers it, brief written (one numbered column scrolling inside itself), 3 Decided lines; priority normal, feature Waiting room. Next: build.
 - 2026-12-12  design-entry 215, 219: v25, 6 boards added (cog-big-wait720-dark, cog-big-play720-light, cog-small-wait-p-dark, cog-small-play-l-light, tap-sheet-dark, tap-sheet-light), none changed; all visual, 0 Design proposes, 0 questions, 0 conflicts; 4 Decided lines (the big screen's bottom-right rules retired; `active:scale-95` and the controls' "no pressed or pending look" lines retired; SET! takes the pressed look too; the pending look's end left to SPEC, not the return's "page update" wording); the handoff's 205 row marked built. Next: triage 215, 219.
 - 2026-12-12  design-brief 215, 219: brief 20261212-215-219 against v24, 6 boards (4 of the big screen's settings button at the top right: 1280×720 waiting and playing, P1 waiting, L1 playing; 2 tap feedback reference sheets, dark and light); none held; no built board redrawn (the code the truth for untouched parts). Next: the draw subagent draws it.
 - 2026-12-12  triage 219: design gap settled, SPEC adds Tap feedback to Views & UX (owner's answers 1, 4, 6: pressed look on every control, pending look after 100 ms until the answer, nothing shown before the server answers), glossary gains Pressed look and Pending look, six Decided lines; stays needs-triage. Next: design pass.
