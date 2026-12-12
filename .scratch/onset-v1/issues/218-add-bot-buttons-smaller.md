@@ -16,3 +16,5 @@ On the player screen's waiting room, the "+ Easy", "+ Medium" and "+ Hard" add-b
 Same screen as 212 to 214.
 
 ## Comments
+
+Decided: design-entry v23 replaces the v8 add-bot control's player screen sizes (Components > Add-bot control: 44px, 40px and 48px rows of three equal buttons) with buttons sized to their content, `flex: none`, 32px tall in portrait and landscape and 36px on computer, as the request asked. Instead of: asking first, since the request asked for it.

@@ -34,3 +34,7 @@ Gap settled in SPEC §8 Player screen, state 1 Waiting (the Bots sentence and th
 Decided: on the player screen's waiting roster a bot's row has no ✓ while a person's row keeps it once they vote, because the owner chose option 1. Instead of: dropping the ✓ on every row, or keeping it on every row with a clearer look.
 
 Decided: the big screen's waiting pills keep a bot's ✓, because the request and the answer name the player roster, and the big screen's pill fit rules (§8 Big screen, Fit and Small windows) are sized around the bot's ✓. Instead of: dropping it there too.
+
+Decided: design-entry v23 changes the v8, v10 and v20 bot row order on the player roster (no ✓; the level control takes the row's `margin-left: auto`, Components > Remove control, players/controller/_roster) and replaces the v21 level meter box (square, strong border, no fill at rest, 24×24 and 32×32) with a button in the raised bordered style holding the meter and a cycle arrow, 40×24 and 52×32 (Components > Level control, Roster variant), as the request asked. Instead of: asking first, since the request and the owner's answer asked for it.
+
+Decided: the big screen's small-window pills (v22, P1 and L1) keep the v21 meter box, unchanged, because the request names the player roster and the brief left the big screen out. Instead of: carrying the new button look to the big screen pills.

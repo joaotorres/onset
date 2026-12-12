@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  design-entry 212, 213, 216, 217, 218: v23, 5 boards added (roster-wait-*), none changed; all visual, 0 Design proposes, 0 questions, 0 conflicts; 7 Decided lines (retired rules named on each ticket; other players' part gap left to 203; big screen small pills keep the v21 meter box). Next: triage.
 - 2026-12-12  design-brief 212, 213, 216, 217, 218: brief 20261212-212-213-216-217-218 against v22, 5 boards of the player screen's Waiting; 214 and 215 held for it, over the 6-board round; no built board redrawn (the name-wait boards match the build). Next: the draw subagent draws it.
 - 2026-12-12  triage 217: design gap settled, SPEC drops the ✓ from bot rows in the player screen's waiting roster, people's rows keep it (owner's answer 1), two Decided lines; stays needs-triage. Next: design pass.
 - 2026-12-12  triage 216: design gap settled, SPEC drops the player screen's Waiting header score slot in a Hide scores room (owner's answer 1), one Decided line; stays needs-triage. Next: design pass.

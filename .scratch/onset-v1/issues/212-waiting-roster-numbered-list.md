@@ -40,3 +40,7 @@ Decided: one player per row in every layout, the rows scrolling inside the roste
 Decided: the number counts join order 1 to n, bots included, renumbering when a player leaves or a bot is removed, because the request wants the count plain at a glance and the last number then always is it. Instead of: a number fixed at join that leaves gaps.
 
 Decided: brief 20261212-212-213-216-217-218 redraws no built board from the code first: the player Waiting boards `name-wait-p8-dark`, `name-wait-l7-light` and `name-wait-c7-dark` (ticket 199) match the build, since no ticket has changed the Waiting screen after 199, so the new boards start from them, and the code is the truth for the parts the brief does not touch (the footer, which 214 moves next round, and other players' row gaps). Instead of: redrawing the Waiting boards from the code before the brief.
+
+Decided: design-entry v23 retires the v2 two-column roster (Components > players/controller/_roster) and the Waiting fit budgets' hold on the roster (Screens > Player screen, Waiting, v13, v14, v21) for one numbered row per player scrolling inside itself, as the request asked. Instead of: asking first, since the request and the brief asked for it.
+
+Decided: `roster-wait-p4-guest-light` draws other players' rows with the built 4px part gap, and v23 takes no rule from it: other players' part gap stays as built, for ticket 203 (held) to set, because the brief kept those gaps out of this round. Instead of: writing the board's 4px as the rule, which would contradict 203's request.
