@@ -1,13 +1,13 @@
 # 216: Player waiting room shows the hidden-scores eye once
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 212
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: In a room with hidden scores, the waiting screen shows the hidden-scores eye once, beside the line that explains it, not again next to your name.
 
 ## Request
 

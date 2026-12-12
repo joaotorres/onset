@@ -83,12 +83,22 @@ RSpec.describe "Hide scores", type: :request do
   end
 
   describe "the player screen while waiting" do
-    it "shows the hidden mark in the header and the waiting line, with no scoreboard note" do
+    # Ticket 216: the eye beside the waiting line is the one mark; the header and the top row drop the score slot.
+    it "shows the hidden mark once, in the waiting line, with no score in the header or the top row" do
       alice.update!(score: 0)
       s = status
-      expect(marks(s.at_css("header")).size).to eq(1)
+      expect(s.css("[data-hidden-score]").size).to eq(1)
+      expect(s.at_css("[data-option-line] [data-hidden-score]")).to be_present
+      expect(marks(s)).to be_empty
       expect(s.text).to include("Scores are hidden until the game ends")
       expect(s.text).not_to include("Scores hidden")
+      header = s.at_css("header")
+      expect(header.text).not_to include("Score")
+      expect(header.css("[data-score]")).to be_empty
+      expect(header.text).not_to match(/\d/)
+      top_row = s.at_css("[data-waiting-top-row]")
+      expect(top_row.text.squish).to eq("Alice")
+      expect(top_row.css("[data-score]")).to be_empty
     end
   end
 
