@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  triage 223: ready, no spec change, the host's 8 rows already fit at 1280x800 so the build adds the check, three Decided lines. Next: build.
 - 2026-12-12  request 225: Tap feedback records match what was built (deferred from 220). Next: triage.
 - 2026-12-12  request 224: Share the copied style and row spec helpers (deferred from 213). Next: triage.
 - 2026-12-12  request 223: All 8 host roster rows fit at 1280x800 (deferred from 213). Next: triage.
