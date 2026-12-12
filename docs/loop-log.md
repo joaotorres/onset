@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 212: filed, visual (waiting roster as a numbered vertical list). Next: design pass.
 - 2026-12-12  deploy deploy-20261212-1515: 204, 206, 207, 208, 209 deployed. Next: new requests.
 - 2026-12-11  request 211: held, deferred minor from 209 (SPEC Fit winner's name uncut only from 1280×720 up). Next: waits for --unhold.
 - 2026-12-11  request 210: held, deferred minor from 208 (SPEC and glossary level control meter on small windows). Next: waits for --unhold.
