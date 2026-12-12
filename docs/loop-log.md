@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 214: filed, visual (cog top right, room code top, across screens). Next: design pass.
 - 2026-12-12  request 213: filed, visual (QR shown above the room code on wide windows). Next: design pass.
 - 2026-12-12  request 212: filed, visual (waiting roster as a numbered vertical list). Next: design pass.
 - 2026-12-12  deploy deploy-20261212-1515: 204, 206, 207, 208, 209 deployed. Next: new requests.
