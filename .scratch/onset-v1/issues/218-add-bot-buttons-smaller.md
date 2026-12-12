@@ -1,13 +1,13 @@
 # 218: Add-bot buttons sized to their function
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 212
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: The host's add-a-bot buttons on the waiting screen are smaller, each sized to its level's word instead of a third of the row.
 
 ## Request
 
@@ -69,3 +69,7 @@ Decided: the shared `players/_add_bot_buttons` partial takes its form class from
 Decided: the buttons sit in a group of their own with v23's 6px and 8px gaps, the label column keeping its built gap to them (8px, 6px, 12px), because v23 gives only the gap between buttons and says the label column is unchanged. Instead of: one row gap for both, which would move the label column's spacing.
 
 Decided: blocked by 212, as 213, 216 and 217 are, because 212 rewrites the same Waiting screen's roster and its fit, and `spec/system/bots/host_player_screen_spec.rb`'s no-page-scroll examples measure both. Instead of: building beside 212 and merging the fit spec afterwards.
+
+Decided: in landscape the add-bot buttons take 6px side padding, a 10px "+" and 4px between them (DESIGN's Add-bot control entry notes it), because v23's 10px padding and 6px gap need 283px beside the label column and the roster column is 293px at 667×375 and 279px at 640×360, so they overflowed the smallest landscape phone SPEC designs for; portrait and computer take v23 as drawn. Instead of: v23's landscape sizes, overflowing at 640×360.
+
+Decided: the no-page-scroll and button-size examples moved to `spec/system/bots/host_player_screen_fit_spec.rb`, with a 640×360 case and 8 players at every size, because `host_player_screen_spec.rb` ran over 8 s. Instead of: one file over the limit.

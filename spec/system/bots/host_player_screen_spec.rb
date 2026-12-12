@@ -92,20 +92,5 @@ RSpec.describe "The add-bot row on the host's player screen", type: :system do
     expect(style_of(add_button("Easy"), "color")).to eq(color("gray-600"))
   end
 
-  describe "with the invite and no page scroll" do
-    [[375, 667, 8, 44], [667, 375, 7, 40], [1024, 640, 7, 48]].each do |width, height, players, button_height|
-      it "fits #{players} players at #{width}x#{height}" do
-        game = host_joins
-        (players - 1).times { game.add_bot!("medium") }
-        resize(width, height)
-        visit game_controller_path(game.code)
-        expect(page).to have_css("[data-roster] li", count: players)
-        expect(page).to have_css(row)
-        expect(page).to have_css("section[aria-label=Invite]")
-        expect(page).to have_button("I'm ready")
-        expect(rect("#{row} button")["height"]).to eq(button_height)
-        expect_no_page_scroll
-      end
-    end
-  end
+  # With the invite and no page scroll, and the buttons' sizes: host_player_screen_fit_spec.rb.
 end

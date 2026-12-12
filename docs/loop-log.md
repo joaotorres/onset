@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  build 218: the host's player-screen add-bot buttons are sized to their content, 32px (portrait, landscape) and 36px (computer) tall in a group of their own, the big screen tile unchanged; two Decided lines (landscape's tighter padding and gap to fit 640×360, the fit spec split). Next: build 214.
 - 2026-12-12  build 217: the player waiting roster drops a bot's ✓ (a person's kept once they vote, the big screen pills unchanged), and the host's bot level control becomes a 40×24 / 52×32 raised bordered button holding the meter and a refresh-cw arrow at the row's right end; no Decided lines. Next: build 214.
 - 2026-12-12  build 216: in a Hide scores room the player's Waiting header and the landscape and computer top row drop the score slot, the waiting line's eye the one mark; rooms without Hide scores and Game over unchanged; no Decided lines. Next: build 214.
 - 2026-12-12  build 213: the player waiting invite shows the QR on a 200px white tile above the room code on computer windows 720px tall and up, Show QR hidden there by a media query, shorter windows unchanged; 2 Decided lines (the host's 8-row fit at 1280×800 left to 214 and 218, the Show QR specs' shared context on a 1400×700 window). Next: build 214.

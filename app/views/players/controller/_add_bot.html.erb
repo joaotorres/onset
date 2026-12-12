@@ -1,11 +1,15 @@
-<%# The add-bot row on the host's own waiting screen (DESIGN v8, Components > Add-bot control, Player screen; SPEC, AI opponent > Adding a bot).
+<%# The add-bot row on the host's own waiting screen (DESIGN v8 and v23, Components > Add-bot control, Player screen; SPEC, AI opponent > Adding a bot).
     Rendered from host_player_id, never the viewer's cookie, since this partial is rendered for broadcasts. One tap adds one bot;
-    the 204 changes nothing and the broadcast shows the bot. Disabled with its reason under the label when every color is taken. %>
+    the 204 changes nothing and the broadcast shows the bot. Disabled with its reason under the label when every color is taken.
+    The buttons (v23, ticket 218) are sized to their content in a group of their own: 32px tall in portrait and landscape, 36px on computer;
+    landscape tightens the padding (6px), the gap (4px) and the "+" (10px) so the three fit the 279px roster column at 640×360. %>
 <% full = game.full? %>
 <section role="group" aria-label="Add a bot" data-controller="add-bot" class="flex shrink-0 items-center gap-2 landscape:max-lg:gap-1.5 lg:gap-3">
   <div class="w-[72px] shrink-0 landscape:max-lg:w-16 lg:w-22">
     <p class="text-sm font-semibold leading-tight landscape:max-lg:text-[13px] lg:text-base"><span aria-hidden="true">Add a bot</span></p>
     <% if full %><p id="add_bot_full" class="text-xs leading-tight text-gray-400 light:text-gray-600">Room full</p><% end %>
   </div>
-  <%= render "players/add_bot_buttons", game:, box: "w-full h-11 min-w-0 flex-1 gap-1 rounded-xl text-[15px] landscape:max-lg:h-10 landscape:max-lg:text-sm lg:h-12 lg:text-base", glyph: "size-3.5 shrink-0 landscape:max-lg:size-[13px] lg:size-4" %>
+  <div class="flex min-w-0 gap-1.5 landscape:max-lg:gap-1 lg:gap-2">
+    <%= render "players/add_bot_buttons", game:, form_class: "flex-none", box: "h-8 gap-1 rounded-lg px-2.5 text-[13px] landscape:max-lg:px-1.5 lg:h-9 lg:gap-[5px] lg:rounded-[10px] lg:px-3 lg:text-[15px]", glyph: "size-3 shrink-0 landscape:max-lg:size-2.5 lg:size-3.5" %>
+  </div>
 </section>
