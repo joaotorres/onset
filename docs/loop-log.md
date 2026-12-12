@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  design-brief 215, 219: brief 20261212-215-219 against v24, 6 boards (4 of the big screen's settings button at the top right: 1280×720 waiting and playing, P1 waiting, L1 playing; 2 tap feedback reference sheets, dark and light); none held; no built board redrawn (the code the truth for untouched parts). Next: the draw subagent draws it.
 - 2026-12-12  triage 219: design gap settled, SPEC adds Tap feedback to Views & UX (owner's answers 1, 4, 6: pressed look on every control, pending look after 100 ms until the answer, nothing shown before the server answers), glossary gains Pressed look and Pending look, six Decided lines; stays needs-triage. Next: design pass.
 - 2026-12-12  standard candidate: UI feedback: every control but plain text links gets a pressed look; a control whose request is out shows a pending look after 100 ms, ending when the request answers, a failure returning it to rest; no optimistic updates, the server's answer shows the result.
 - 2026-12-12  design-brief 219: spec gap, 3 questions (what shows before the server answers, which controls get a pressed look, the pending look's controls and timing); no brief this round, so 215 (big screen settings button, spec settled) waits for the next one. Next: triage 219, then design-brief 215.

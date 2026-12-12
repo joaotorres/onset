@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261212-214
 Blocked by:
 Priority:
 Feature:
@@ -35,3 +34,5 @@ Decided: the big screen's settings button sits at the top right in every state a
 Decided: held for the next round, its brief folder 20261212-212-213-216-217-218, because the big screen's button in the two columns and the small windows, waiting, playing and ended, needs more boards than the 2 left in a 6-board round after 212 and 213, over the 6-board round. Instead of: briefing it in this round, over the cap.
 
 Decided: held for the next round, its brief folder 20261212-214, because 214 alone takes 9 boards (Waiting, play and game over in portrait, landscape and computer), over the 6-board round. Instead of: briefing it with 214, over the cap.
+
+Decided: brief 20261212-215-219 draws 4 new boards for the button's place (cog-big-wait720-dark, cog-big-play720-light, cog-small-wait-p-dark, cog-small-play-l-light), copied from lvl-big-720-dark, deck-big-waiting-light, small-big-waiting-p-dark, small-big-noset-l-light and small-big-menu-l-dark, and leaves every built big screen board as it is, the code the truth for the parts the brief does not touch (hero, pills, band, cards, podium), because the move changes only the corner and what makes room for it, and the boards last changed with builds 206 to 209 match the corner as built. The small-big-* boards are marked exploring in the handoff doc, but tickets 206 to 209 built and deployed them, so no unfinished design work is at risk. Instead of: redrawing the built big screen boards from the code first.

@@ -60,3 +60,7 @@ Decided: the board's cards get the pressed look only where a tap on them does so
 Decided: a claim's picks, the settings menu's picks and Copy link get no pending look, because each already shows its result at once and sends no form. Instead of: a pending look on each pick request.
 
 Decided: a redraw that replaces a pending control ends its pending look, the new control at rest, because the redraw is the server's answer arriving. Instead of: carrying the pending look across a redraw.
+
+Decided: brief 20261212-215-219 draws the two looks as a reference sheet in dark and in light (tap-sheet-dark, tap-sheet-light), every control family at rest, pressed, pending and disabled at its built sizes, and changes no existing board, because the looks are one rule per family across every screen and a redraw of each screen would take dozens of boards. Instead of: redrawing each screen with the looks on it.
+
+Decided: brief 20261212-215-219 reads SPEC AI opponent's "the control does not change while the add is on its way" as no bot showing before the broadcast, the add-bot control taking the pending look meanwhile, because Tap feedback, the owner's newer decision, names the add-bot control among the pending ones. Instead of: holding 219 as a spec gap for that wording; triage may align the sentence.
