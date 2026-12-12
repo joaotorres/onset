@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design held: 20261212-212-213-216-217-218
 Blocked by:
 Priority:
 Feature:
@@ -40,5 +41,7 @@ Decided: on the player screen "Room CODE" and the settings button move to one to
 Decided: the big screen keeps its settings button bottom right, under the rail, and its room tile in the rail; the landing, join page, How to play, stats and form pages already have it top right, so the move applies to the player screen alone, because the big screen's top right holds the deck line and the rail's room tile, and its 8-player rail fit (tickets 67, 71) and small-window layouts (ticket 205) were built around the bottom-right corner, a refit of every big screen layout that is a ticket of its own. Instead of: moving the big screen's button to the top right in this ticket.
 
 Decided: the big screen's move is filed as a follow-up of its own (Deferred below), because the request expected the placement could apply there too and filing is undone with wontfix. Instead of: dropping it.
+
+Decided: held for the next round, its brief folder 20261212-212-213-216-217-218, because the top row in every state and layout needs 9 boards (Waiting, play and game over in portrait, landscape and computer), over the 6-board round once 212 and 213 take 4. That round's Waiting boards keep the "Room CODE" footer as built, for this ticket to move. Instead of: briefing it in this round, over the cap.
 
 Deferred: Big screen: the settings button moves from the bottom right to the top right, as on the player screen and every other page, in every layout (two columns and the small windows), keeping the 8-player rail fit and no page scroll. Filed as 215.
