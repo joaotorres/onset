@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  design-brief 215, 216, 217: spec gap, SPEC keeps the big screen's settings button bottom right (215, one question), requires the header's score placeholder on Waiting (216, one question) and the roster's ✓ marks (217, one question); 212, 213, 214 and 218 have no gap and wait for the same brief, in which 214 alone needs 9 boards. Next: triage settles the gaps.
 - 2026-12-12  request 218: filed, visual (add-bot buttons smaller). Next: design pass.
 - 2026-12-12  request 217: filed, visual (roster check mark and bot level control). Next: design pass.
 - 2026-12-12  request 216: filed, visual (hidden-scores eye shown once). Next: design pass.
