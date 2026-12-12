@@ -1,6 +1,6 @@
 # 208: The big screen's waiting state on small windows
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 206
 Priority: high

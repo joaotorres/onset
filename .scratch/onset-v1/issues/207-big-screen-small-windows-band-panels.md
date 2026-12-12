@@ -1,6 +1,6 @@
 # 207: The big screen's announcement band panels on small windows
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 206
 Priority: high

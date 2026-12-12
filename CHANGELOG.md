@@ -2,6 +2,14 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-12, deploy-20261212-1515
+
+- The big screen now fits phones and tablets while playing, in portrait and landscape, with no page scroll. (206)
+- On phones and tablets the big screen's announcement band now fits every call and result inside it, a long name cut short with an ellipsis. (207)
+- The big screen's waiting room fits phones and tablets: the QR code, room code, players, bot controls, Start game and Add a bot all show without scrolling, and no word breaks across lines. (208)
+- On a phone or a tablet the big screen's game over view fits: the winner's headline, the podium, Play again and Back to the main screen, with no scrolling. (209)
+- Behind the scenes: bin/screens photographs every screen in every state at phone and desktop sizes into one contact sheet. (204)
+
 ## 2026-12-11, deploy-20261211-0039
 
 - Logged in with a saved name and a preferred color, opening a room's link joins you straight in, and the settings menu has a Name and colors link to change them. (193)

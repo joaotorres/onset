@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  deploy deploy-20261212-1515: 204, 206, 207, 208, 209 deployed. Next: new requests.
 - 2026-12-11  request 211: held, deferred minor from 209 (SPEC Fit winner's name uncut only from 1280×720 up). Next: waits for --unhold.
 - 2026-12-11  request 210: held, deferred minor from 208 (SPEC and glossary level control meter on small windows). Next: waits for --unhold.
 - 2026-12-11  quick review 20261211-190225: 204, 206-209, no pending decisions, no standards breaches, two minor SPEC/glossary wording follow-ups on 208 and 209, no copy pass (no text changed). Next: auto files the deferred.

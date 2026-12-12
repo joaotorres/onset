@@ -1,6 +1,6 @@
 # 204: bin/screens: a screenshot matrix of every screen in every mode
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

@@ -1,6 +1,6 @@
 # 206: The big screen's small-window layouts, and playing on them
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: high
