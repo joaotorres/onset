@@ -1,11 +1,17 @@
-<%# Waiting roster: two columns, dot, name, "you", the bot mark on a bot and a ✓ once ready (a bot's from the start).
-    The host's own screen also gets a level control and a remove control on each bot, found through shows_bot_controls? as the add-bot row is. %>
+<%# Waiting roster (DESIGN v23): one row per player in join order, bots included, each starting with its number, 1 to n, then the dot,
+    the name, "you", the bot mark on a bot and a ✓ once ready (a bot's from the start).
+    The host's own screen also gets a level control and a remove control on each bot, found through shows_bot_controls? as the add-bot row is.
+    The list is the scroll box: it shrinks and scrolls inside itself where the rows do not fit, so the rest of the waiting screen stays
+    on screen. Its padding, offset by an equal negative margin, keeps a focused control's outline whole: 4px top and bottom, 8px left
+    and 12px right, as the remove control's box overhangs the row by up to 8px (v10) and its outline adds 4px; scroll-padding keeps a
+    focused row's outline in view. Capped at 456px wide on computer. %>
 <% remove = player.shows_bot_controls? %>
-<ul data-roster class="grid grid-cols-2 gap-x-3.5 gap-y-1.5 landscape:max-lg:gap-x-3 landscape:max-lg:gap-y-1 lg:gap-x-6 lg:gap-y-2">
-  <% game.players.each do |p| %>
+<ul data-roster class="-my-1 -ml-2 -mr-3 flex min-h-0 flex-[0_1_auto] flex-col gap-1.5 overflow-y-auto scroll-py-1 py-1 pl-2 pr-3 landscape:max-lg:gap-1 lg:max-w-[456px] lg:gap-2">
+  <% game.players.sort_by(&:id).each.with_index(1) do |p, number| %>
     <%# DESIGN v21: on the host's own screen the part gap is 4px in portrait and landscape and 8px on computer, on every row,
         a person's included; other players' screens keep v20's 6px and 10px. %>
-    <li class="flex h-7 min-w-0 items-center landscape:max-lg:h-[26px] lg:h-9 <%= remove ? "gap-1 lg:gap-2" : "gap-1.5 lg:gap-2.5" %>">
+    <li class="flex h-7 min-w-0 shrink-0 items-center landscape:max-lg:h-[26px] lg:h-9 <%= remove ? "gap-1 lg:gap-2" : "gap-1.5 lg:gap-2.5" %>">
+      <span data-roster-number class="w-4 shrink-0 text-right text-sm font-medium tabular-nums text-gray-400 light:text-gray-600 landscape:max-lg:w-3.5 landscape:max-lg:text-[13px] lg:w-[18px] lg:text-base"><%= number %></span>
       <span class="size-2.5 shrink-0 rounded-full lg:size-3" style="background-color: <%= p.color %>;"></span>
       <span class="min-w-0 truncate font-medium landscape:max-lg:text-[15px] lg:text-lg"><%= p.name %></span>
       <% if p.id == player.id %><span class="shrink-0 text-[13px] text-gray-400 landscape:max-lg:text-xs lg:text-sm light:text-gray-600">you</span><% end %>

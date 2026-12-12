@@ -44,13 +44,40 @@ RSpec.describe "Games" do
         expect(status.at_css("[data-controller='invite']")).to be_present
       end
 
-      it "shows I'm ready on green-700 and the roster in two columns" do
+      it "shows I'm ready on green-700 and the roster one numbered row per player" do
         s = status
         button = s.at_css("form[action='#{ready_game_path(game.code)}'] button")
         expect(button.text).to include("I'm ready")
         expect(button[:class]).to include("bg-green-700")
-        expect(s.at_css("[data-roster]")[:class]).to include("grid-cols-2")
+        roster = s.at_css("[data-roster]")
+        expect(roster[:class]).not_to include("grid-cols-2")
+        expect(roster[:class]).to include("flex-col", "overflow-y-auto", "min-h-0")
         expect(s.css("[data-roster] li").size).to eq(2)
+      end
+
+      # SPEC §8 Player screen, state 1 Waiting, the roster; DESIGN v23: join order 1 to n, bots included.
+      def rows = status.css("[data-roster] li").map { |li| [li.at_css("[data-roster-number]")&.text&.strip, li.text] }
+
+      it "numbers the rows 1 to n in join order, bots included" do
+        game.add_bot!("easy")
+        create_player(game, name: "Cleo")
+        numbered = rows
+        expect(numbered.map(&:first)).to eq(%w[1 2 3 4])
+        expect(numbered.map(&:last)).to match([/Alice/, /Bob/, /Easy bot/, /Cleo/])
+      end
+
+      it "sets each number in a fixed right-aligned tabular column in secondary text" do
+        number = status.at_css("[data-roster] li [data-roster-number]")
+        expect(number[:class]).to include("w-4", "text-right", "tabular-nums", "font-medium", "text-gray-400", "light:text-gray-600", "lg:w-[18px]", "lg:text-base")
+      end
+
+      it "renumbers the rest when a bot is removed" do
+        bot = game.add_bot!("easy")
+        create_player(game, name: "Cleo")
+        game.remove_bot!(bot.id)
+        numbered = rows
+        expect(numbered.map(&:first)).to eq(%w[1 2 3])
+        expect(numbered.last.last).to include("Cleo")
       end
 
       it "shows the voted line outlined on a green-700 tint" do

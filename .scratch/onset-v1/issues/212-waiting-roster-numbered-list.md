@@ -1,13 +1,13 @@
 # 212: Player waiting room lists players one under another, numbered
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: The waiting room on your phone lists players one under another, numbered, and scrolls the list when there are too many to fit.
 
 ## Request
 
@@ -94,3 +94,5 @@ Decided: the roster orders its rows by player id explicitly, the join order the 
 Decided: the number is plain visible text at the start of each row, read by a screen reader with the row ("1, Joao, you"), because the count should be as plain heard as seen. Instead of: an `aria-hidden` number or list-marker numbering, which drops it for some screen readers or can't take the v23 column.
 
 Decided: this build keeps the bot's ✓, the level control's look and the add-bot buttons as built, and tickets 217 and 218 change them, because each is its own request on the same screen and one build per ticket keeps them reviewable. Instead of: folding 217 and 218 into this build.
+
+Decided: the roster's scroll box takes 12px of right padding (offset by -12px), not v23's 8px, plus 4px scroll-padding top and bottom, because the remove control's box overhangs the row by up to 8px (v10) and its 4px focus outline would otherwise be clipped; nothing visible moves, and DESIGN v23 now says so. Instead of: 8px, which clips 3-4px of the outline.

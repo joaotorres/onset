@@ -44,7 +44,7 @@ RSpec.describe "The host's player screen with remove controls", type: :system do
       next unless w == 375
 
       names = page.evaluate_script(<<~JS)
-        [...document.querySelectorAll("[data-roster] li")].map(li => li.children[1])
+        [...document.querySelectorAll("[data-roster] li")].map(li => li.children[2])
           .filter(name => ["Easy bot", "Hard bot"].includes(name.textContent))
           .map(name => [name.textContent, name.scrollWidth <= name.clientWidth])
       JS

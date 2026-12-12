@@ -47,6 +47,21 @@ RSpec.shared_context "resizable window" do
     scroll_width - inner_width
   end
 
+  # The player screen's waiting roster scrolls inside itself (SPEC §8, state 1 Waiting; DESIGN v23).
+  def roster_scrolls? = page.evaluate_script("(() => { const r = document.querySelector('[data-roster]'); return r.scrollHeight > r.clientHeight; })()")
+
+  # The selectors whose element is missing or not wholly inside the viewport.
+  def outside_viewport(*selectors)
+    page.evaluate_script(<<~JS)
+      #{selectors.to_json}.filter(s => {
+        const el = document.querySelector(s)
+        if (!el) return true
+        const r = el.getBoundingClientRect()
+        return r.top < 0 || r.left < 0 || r.bottom > window.innerHeight || r.right > window.innerWidth
+      })
+    JS
+  end
+
   def expect_no_page_scroll
     scroll_height, inner_height, scroll_width, inner_width = page_scroll
     expect(scroll_height).to eq(inner_height)

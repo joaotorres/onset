@@ -16,6 +16,10 @@ RSpec.describe "Player screen waiting invite", type: :system do
         expect(page).to have_css("[data-roster] li", count: 8)
         expect(page).to have_button("I'm ready")
         expect_no_page_scroll
+        # SPEC §8, state 1 Waiting; DESIGN v23: 8 rows do not fit here, so the roster scrolls inside itself and the
+        # fixed parts stay on screen.
+        expect(roster_scrolls?).to be(true)
+        expect(outside_viewport("#controller_status h2", "#ready_button", "#invite_link_button")).to eq([])
 
         click_button "Show QR"
         expect(sheet_open?).to be(true)
