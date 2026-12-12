@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-12  request 217: filed, visual (roster check mark and bot level control). Next: design pass.
 - 2026-12-12  request 216: filed, visual (hidden-scores eye shown once). Next: design pass.
 - 2026-12-12  request 215: filed, visual, deferred from 214 (big screen settings button top right). Next: design pass.
 - 2026-12-12  triage 214: design gap settled in SPEC §8 Player screen and Settings menu (room code and settings button in a top row on the player screen, footer gone, big screen unchanged), three Decided lines, one Deferred (big screen button top right), still needs-triage. Next: file the Deferred, design pass.
