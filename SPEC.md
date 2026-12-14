@@ -530,8 +530,9 @@ Surfaces, dark theme: page `gray-950`, panels `gray-900`, borders `gray-700`/`gr
 
 - **Text** at least 4.5:1 on its ground, the page or the panel it sits on, whatever its size: body, secondary and muted text alike (the player screen's "Room CODE", the big screen's empty band text, "No one yet" and a locked player's entry on its scoreboard, the "/N" of a No Set vote count, the join page's hint under the colors, the tray slot numbers), and the placeholders in form fields, as the white-on-color rules in the meaning table below are. The labels of disabled controls are exempt, as WCAG makes them, and keep the disabled looks `docs/design-system.md` gives
 - **A form field's border at rest** at least 3:1 against the field's fill and against the surface around it, because a field sits on a surface close to its fill and its border is all that shows it. Today the room code field on the landing and the name field on the join page
+- **A selected segment's fill** at least 3:1 against its track, because the segment's radio is hidden and the fill is all that marks the choice; its label stays at least 4.5:1 on the fill, as text. Today the landing's mode toggle and A bot choice and the settings menu's Theme and Card colors (ticket 234)
 
-History: until ticket 46, dark muted text was `gray-500` (4.16:1 on `gray-950`, 3.67:1 on `gray-900`) and the dark field border at rest `gray-700` (1.72:1 on `gray-900`); ticket 40 left them so, since it kept dark as built, and deferred them to ticket 46, which raises them to `muted` and `gray-500`.
+History: until ticket 46, dark muted text was `gray-500` (4.16:1 on `gray-950`, 3.67:1 on `gray-900`) and the dark field border at rest `gray-700` (1.72:1 on `gray-900`); ticket 40 left them so, since it kept dark as built, and deferred them to ticket 46, which raises them to `muted` and `gray-500`. Until ticket 234, the dark selected segment was `gray-700` (1.95:1 on the `gray-950` track, 1.72:1 on `gray-900`); the design pass (v26) raises it to `gray-500`.
 
 Each color means one thing everywhere:
 
