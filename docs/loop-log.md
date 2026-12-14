@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  backlog triage: 20 held tickets parked in docs/tidy-backlog.md and 140 dropped, all wontfix, per the owner's triage. Next: file the three batch tickets.
 - 2026-12-14  deploy deploy-20261214-0046: 212, 213, 214, 215, 216, 217, 218, 220, 221, 222, 223 deployed. Next: new requests.
 - 2026-12-12  quick review 20261212-204022: 223 checked and correct, no findings, no pending decisions. Next: triage 224.
 - 2026-12-12  build 223: done, the host fit spec now checks all 8 roster rows fit at 1280x800 (green first run, no view change), 1957 examples pass. Next: triage 224.
