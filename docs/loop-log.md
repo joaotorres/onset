@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 230: ready, SPEC Shared 8 gains a Language paragraph, scope covers the application and mail layouts, four Decided lines. Next: build.
 - 2026-12-14  triage 229: ready, SPEC §10 gains the card text alternative, QR and mark names, brief written, nine Decided lines. Next: build.
 - 2026-12-14  triage 228: done, records only, SPEC, GLOSSARY and design system matched to the code for seven merged follow-ups, ten Decided lines. Next: deploy.
 - 2026-12-14  request 237: filed from a11y-20261214 §9, join colour picker focus and error association. Next: triage.
