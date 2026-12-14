@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 228: filed, the docs-only spec-doc-sync batch combining 170, 173, 184, 202, 210, 211 and 225, which close as merged. Next: triage.
 - 2026-12-14  request 227: filed, the game-state-tests batch combining 152, 190, 192 and 201, which close as merged. Next: triage.
 - 2026-12-14  request 226: filed, the auth-session batch combining 136, 141 and 146, which close as merged. Next: triage.
 - 2026-12-14  backlog triage: 20 held tickets parked in docs/tidy-backlog.md and 140 dropped, all wontfix, per the owner's triage. Next: file the three batch tickets.
