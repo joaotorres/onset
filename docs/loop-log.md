@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 234: filed from a11y-20261214 §6, dark selected segment contrast, visual. Next: design pass.
 - 2026-12-14  request 233: filed from a11y-20261214 §5, podium rank contrast, visual. Next: design pass.
 - 2026-12-14  request 232: filed from a11y-20261214 §4, status announcements. Next: triage.
 - 2026-12-14  request 231: filed from a11y-20261214 §3, screen titles and h1s. Next: triage.
