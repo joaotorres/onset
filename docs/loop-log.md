@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  design-brief 241: brief 20261214-241 against v26, six boards (the Forfeit control, the confirm, the Forfeited state, the Forfeited tag); 245 held for it, over the 6-board round. Next: draw.
 - 2026-12-14  request 245: announce a forfeit to the other players, deferred from 241, visual. Next: triage, with 241's design pass.
 - 2026-12-14  triage 241: still waits for the design pass; SPEC Forfeit written from the owner's answer (the forfeiter drops out with a frozen score, the game ends when one player is left), eleven Decided lines, one Deferred. Next: design brief.
 - 2026-12-14  triage 240: ready, a card tap calls SET! during a No Set countdown and again after a failed tap, in SPEC, six Decided lines. Next: build.
