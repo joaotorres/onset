@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 241: filed, visual, Forfeit the game. Next: design pass.
 - 2026-12-14  request 240: filed, behavioural, A card tap calls Set at once. Next: triage.
 - 2026-12-14  design-brief 233, 234, 235: brief 20261214-233-234-235 against v25, 6 boards (podium rank, dark selected segment, Color-blind blue and orange), existing boards left. Next: draw.
 - 2026-12-14  request 239: filed from 238's deferral, announce the Play again vote count. Next: triage.
