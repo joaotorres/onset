@@ -37,7 +37,7 @@ Decided: telemetry `game_forfeited` (`mode`, `player_count`, `ends_game`) on the
 
 Decided: `Model: fable`, because the build changes the round state machine under the game lock (a new end path, claim and No Set handling) that every other game action depends on. No `Security:`: it changes no auth, session or permission. Instead of: no model flag.
 
-Deferred: Announce a forfeit to the other players: a short "Alex forfeited" on the big screen's announcement band and the other player screens, read out by a screen reader through each screen's live region.
+Deferred: Announce a forfeit to the other players: a short "Alex forfeited" on the big screen's announcement band and the other player screens, read out by a screen reader through each screen's live region. Filed as 245.
 
 Decided: the announcement of a forfeit to the others is left for a request of its own, because the Forfeited tag already shows it and the request asks only for the forfeit. Instead of: building it here.
 
