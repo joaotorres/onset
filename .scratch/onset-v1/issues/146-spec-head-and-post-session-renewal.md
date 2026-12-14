@@ -1,6 +1,6 @@
 # 146: Spec the HEAD and POST branches of session renewal
 
-Status: held
+Status: wontfix
 Kind: behavioural
 Blocked by:
 Priority:
@@ -16,3 +16,5 @@ Deferred from 130. spec the HEAD branch of session renewal. Commit a27a85d made 
 ## Comments
 
 Decided: filed as its own ticket beside 136, because 136 changes which requests renew while this only pins the current HEAD and POST behaviour in specs; triage of whichever runs second folds in the other's result. Instead of: merging into 136.
+
+Closed 2026-12-14: merged into 226.
