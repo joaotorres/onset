@@ -27,7 +27,7 @@ A player's optional persistent identity: an email that logs in with a login code
 _Avoid_: Profile, member, user (in copy)
 
 **Account links**:
-The links at the top of a page, beside the settings button: Log in for a guest, Your stats and Log out for a logged-in browser. On every page but the game screens and the login pages.
+The links at the top of a page, beside the settings button: Log in for a guest, Your stats and Log out for a logged-in browser. On six pages: the landing, the join page, How to play, the stats page, the name and colors page and the delete account page.
 _Avoid_: Account line (the join page's line under Join), user menu
 
 **Preferred colors**:
@@ -67,11 +67,11 @@ The small mark the Color-blind card colors add to every card, one per color, so 
 _Avoid_: Color symbol, pattern (shading already means solid, striped, outline)
 
 **Pressed look**:
-The instant change a control shows while a finger or the mouse is down on it, on every control the app renders but plain text links.
+The instant change a control shows while a finger or the mouse is down on it, on every control the app renders but plain text links and a disabled control.
 _Avoid_: Active state, tap highlight
 
 **Pending look**:
-The look a tapped control takes once the request it sent has been out 100 ms, until the request answers. It never shows the tap's result: that waits for the server.
+The look a tapped control takes once the request it sent has been out 100 ms, until the request answers, the next page loads, a redraw replaces the control or the request fails. It never shows the tap's result: that waits for the server.
 _Avoid_: Loading state, busy state, optimistic update
 
 ### Game
@@ -93,7 +93,7 @@ The host's three buttons, Easy, Medium and Hard, each adding one bot at that lev
 _Avoid_: Bot picker, level picker
 
 **Level control**:
-The host's button on each bot showing its level (the word on the big screen, the level meter's one, two or three filled bars on the host's player screen roster), each tap moving it to the next (Easy, Medium, Hard, then Easy again) in a waiting room, the bot keeping its color and taking a name of its new level, on its pill on the big screen and on its row in the host's own player screen's roster. Never on a person, and gone once play starts.
+The host's button on each bot showing its level (the level meter's one, two or three filled bars on the host's player screen roster and on the big screen's smallest windows, the word on every other big screen), each tap moving it to the next (Easy, Medium, Hard, then Easy again) in a waiting room, the bot keeping its color and taking a name of its new level, on its pill on the big screen and on its row in the host's own player screen's roster. Never on a person, and gone once play starts.
 _Avoid_: Level picker, difficulty switch
 
 **Remove control**:

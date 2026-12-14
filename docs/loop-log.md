@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 228: done, records only, SPEC, GLOSSARY and design system matched to the code for seven merged follow-ups, ten Decided lines. Next: deploy.
 - 2026-12-14  request 237: filed from a11y-20261214 §9, join colour picker focus and error association. Next: triage.
 - 2026-12-14  request 236: filed from a11y-20261214 §8, shake under reduced motion. Next: triage.
 - 2026-12-14  request 235: filed from a11y-20261214 §7, colour-blind card palette contrast, visual. Next: design pass.
