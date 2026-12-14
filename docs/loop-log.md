@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 227: filed, the game-state-tests batch combining 152, 190, 192 and 201, which close as merged. Next: triage.
 - 2026-12-14  request 226: filed, the auth-session batch combining 136, 141 and 146, which close as merged. Next: triage.
 - 2026-12-14  backlog triage: 20 held tickets parked in docs/tidy-backlog.md and 140 dropped, all wontfix, per the owner's triage. Next: file the three batch tickets.
 - 2026-12-14  deploy deploy-20261214-0046: 212, 213, 214, 215, 216, 217, 218, 220, 221, 222, 223 deployed. Next: new requests.
