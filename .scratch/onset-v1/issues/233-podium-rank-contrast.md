@@ -16,3 +16,5 @@ Podium rank text fails contrast: white on light player colours is under 3:1 for 
 From the accessibility audit a11y-20261214 (WCAG 1.4.3, Level AA). The audit's §5 has the ratio for every preset in both themes. DESIGN v6 chose white text on meaning fills deliberately, so this goes through the design pass.
 
 ## Comments
+
+Decided: the design brief leaves the built ended boards (`back-big-ended-*`, `d-big-ended`, `bot-big-ended-dark`, `small-big-ended-p-light`) as they are and asks for new podium boards `rank-big-ended-light` and `rank-small-ended-p-dark`, which win for the rank. Ticket 215's top-right settings button sits outside the podium, so the code is the truth for that part. Instead of: redrawing the ended boards from the code first.

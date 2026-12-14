@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  design-brief 233, 234, 235: brief 20261214-233-234-235 against v25, 6 boards (podium rank, dark selected segment, Color-blind blue and orange), existing boards left. Next: draw.
 - 2026-12-14  request 239: filed from 238's deferral, announce the Play again vote count. Next: triage.
 - 2026-12-14  triage 235: gap settled, SPEC 10 Palette darkens the Color-blind blue and orange to 3:1 with shades from the design pass, three Decided lines, still needs-triage. Next: design brief 235.
 - 2026-12-14  triage 238: ready, blocked by 232, SPEC Announcements gains the start, the end and the player screen's waiting room, seven Decided lines and one Deferred. Next: build after 232.

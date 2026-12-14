@@ -24,3 +24,5 @@ Decided: the user chose on 2026-12-14 to darken the Color-blind blue and orange 
 Decided: SPEC describes the palette as IBM's colorblind-safe palette with blue and orange darkened, magenta keeps `#DC267F` (4.3:1), and the color words stay blue, orange and magenta everywhere (How to play captions, the Not a Set example, the GLOSSARY), so GLOSSARY does not change. Darker shades of the same hues are still blue and orange, and renaming them would only churn copy. Instead of: dropping the IBM name or renaming the colors.
 
 Decided: gate 5 found no conflict. None of the undeployed SPEC changes (tickets 226 to 238) touch the card palette, and 229's card names use the same color words. Instead of: asking.
+
+Decided: the design brief leaves `CardColorsSheet` and the `cb-*` boards as they are and asks for a new `cb-palette-sheet` and `cb-play-p8-light`, which win for the blue and orange values. Only two hex values change, and everything else on those boards is unchanged. Instead of: redrawing every `cb-*` board.
