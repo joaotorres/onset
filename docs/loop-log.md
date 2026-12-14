@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 237: ready, SPEC 8. Join page gains the swatches' focus outline and the hint or color error read with the group, eight Decided lines. Next: build.
 - 2026-12-14  triage 236: ready, SPEC Shared 8 gains a Reduced motion paragraph, the shake's guard goes beside the other three, seven Decided lines. Next: build.
 - 2026-12-14  design-brief 235: spec gap, SPEC §10 Palette keeps the IBM blue and orange at 2.91:1 on purpose; no brief this round, 233 and 234 have no gap and wait for the next one. Next: triage 235.
 - 2026-12-14  request 238: filed from 232's deferral, announce game start and end to screen readers. Next: triage.
