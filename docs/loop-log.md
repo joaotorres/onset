@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 235: ready, no further spec change, Color-blind blue #4F7BF7 and orange #D96800 briefed from DESIGN v26, six Decided lines. Next: build.
 - 2026-12-14  triage 234: ready, selected segment 3:1 rule in SPEC, dark selected fill gray-500 briefed from DESIGN v26, four Decided lines. Next: build.
 - 2026-12-14  triage 233: ready, no spec change, podium rank chip briefed from DESIGN v26, five Decided lines. Next: build.
 - 2026-12-14  design-entry 233, 234, 235: DESIGN v26 (podium rank chip, dark selected segment gray-500, Color-blind blue and orange at 3:1), six boards added, no proposals, questions or conflicts. Next: triage 233, 234, 235.
