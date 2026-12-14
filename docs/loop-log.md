@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 237: filed from a11y-20261214 §9, join colour picker focus and error association. Next: triage.
 - 2026-12-14  request 236: filed from a11y-20261214 §8, shake under reduced motion. Next: triage.
 - 2026-12-14  request 235: filed from a11y-20261214 §7, colour-blind card palette contrast, visual. Next: design pass.
 - 2026-12-14  request 234: filed from a11y-20261214 §6, dark selected segment contrast, visual. Next: design pass.
