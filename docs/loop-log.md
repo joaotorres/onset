@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 231: filed from a11y-20261214 §3, screen titles and h1s. Next: triage.
 - 2026-12-14  request 230: filed from a11y-20261214 §2, html lang. Next: triage.
 - 2026-12-14  request 229: filed from a11y-20261214 §1, card text alternatives. Next: triage.
 - 2026-12-14  triage 227: ready, SPEC Round flow, the `.found-set-flash` line and GLOSSARY Found Set corrected, scope widened to the No Set path and the specs' banner names, five Decided lines. Next: build.
