@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  design-brief 235: spec gap, SPEC §10 Palette keeps the IBM blue and orange at 2.91:1 on purpose; no brief this round, 233 and 234 have no gap and wait for the next one. Next: triage 235.
 - 2026-12-14  request 238: filed from 232's deferral, announce game start and end to screen readers. Next: triage.
 - 2026-12-14  triage 232: ready, SPEC Shared 8 gains an Announcements paragraph and §7 Hooks its bullet, one live region per game screen, ten Decided lines, one Deferred. Next: build.
 - 2026-12-14  triage 231: ready, SPEC Shared 8 gains a Page titles and headings paragraph, scope covers the landing, join page, player screen and big screen, eight Decided lines. Next: build.
