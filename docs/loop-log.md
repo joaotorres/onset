@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  design-entry 233, 234, 235: DESIGN v26 (podium rank chip, dark selected segment gray-500, Color-blind blue and orange at 3:1), six boards added, no proposals, questions or conflicts. Next: triage 233, 234, 235.
 - 2026-12-14  request 244: filed, visual, New cards outline differs from the claimed set. Next: design pass.
 - 2026-12-14  request 243: filed, behavioural, Shorter wait after a claim. Next: triage.
 - 2026-12-14  request 242: filed, behavioural, Win by two points in first-to-5 games. Next: triage.
