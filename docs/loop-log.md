@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 243: filed, behavioural, Shorter wait after a claim. Next: triage.
 - 2026-12-14  request 242: filed, behavioural, Win by two points in first-to-5 games. Next: triage.
 - 2026-12-14  request 241: filed, visual, Forfeit the game. Next: design pass.
 - 2026-12-14  request 240: filed, behavioural, A card tap calls Set at once. Next: triage.
