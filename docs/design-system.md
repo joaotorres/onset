@@ -472,7 +472,7 @@ Two themes, dark and light, on every page the app renders (Themes below). In the
 - `font-display`: Bricolage Grotesque (Google Fonts link in the layout). Only for display text: wordmark, room code, scores, SET!, headlines, countdown digits. Body copy stays on the default sans.
 - `animate-shake`: once, 0.4s. Locked-out player screen panel.
 - `animate-arrive`: green outline that holds 1.5s and fades by 3s. Cards dealt by the last replace (`Game#last_dealt`), on the big screen and the player screen board.
-- `.found-set-flash`: the big screen's Correct panel, shown for `Game::RESULT_TIME` (5s); how long it holds before it fades comes from the design pass. Until ticket 185 it held 1.5s and faded by 3s, on the player screen's found-set banner too.
+- `.found-set-flash`: the big screen's Correct panel and the player screen's Set found panel, shown for `Game::RESULT_TIME` (5s), holding 4s and fading over the last 1s (design pass v19). Until ticket 185 it held 1.5s and faded by 3s, on the player screen's found-set banner too.
 - `muted` (`#7C8390`): dark muted text and dark form placeholders, the one color outside the Tailwind default palette (ticket 46). Light muted text and placeholders stay `gray-500`.
 
 Surfaces, dark theme: page `gray-950`, panels `gray-900`, borders `gray-700`/`gray-800`. Secondary text `gray-400`. The light theme's surfaces, borders and text shades, and the dark muted text and field border shades, come from the design pass (`docs/design-system.md`). Both themes hold the same contrast:

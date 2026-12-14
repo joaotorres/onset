@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 227: ready, SPEC Round flow, the `.found-set-flash` line and GLOSSARY Found Set corrected, scope widened to the No Set path and the specs' banner names, five Decided lines. Next: build.
 - 2026-12-14  triage 226: ready, Security yes and Model fable, SPEC Accounts Login defines a page load and Privacy covers repeated slashes and the jt-telemetry known gap, five Decided lines. Next: build.
 - 2026-12-14  request 228: filed, the docs-only spec-doc-sync batch combining 170, 173, 184, 202, 210, 211 and 225, which close as merged. Next: triage.
 - 2026-12-14  request 227: filed, the game-state-tests batch combining 152, 190, 192 and 201, which close as merged. Next: triage.
