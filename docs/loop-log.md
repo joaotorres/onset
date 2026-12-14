@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 241: still waits for the design pass; SPEC Forfeit written from the owner's answer (the forfeiter drops out with a frozen score, the game ends when one player is left), eleven Decided lines, one Deferred. Next: design brief.
 - 2026-12-14  triage 240: ready, a card tap calls SET! during a No Set countdown and again after a failed tap, in SPEC, six Decided lines. Next: build.
 - 2026-12-14  triage 235: ready, no further spec change, Color-blind blue #4F7BF7 and orange #D96800 briefed from DESIGN v26, six Decided lines. Next: build.
 - 2026-12-14  triage 234: ready, selected segment 3:1 rule in SPEC, dark selected fill gray-500 briefed from DESIGN v26, four Decided lines. Next: build.

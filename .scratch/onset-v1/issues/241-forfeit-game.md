@@ -3,9 +3,9 @@
 Status: needs-triage
 Kind: visual
 Blocked by:
-Priority:
-Feature:
-Model:
+Priority: normal
+Feature: Forfeit
+Model: fable
 Effort:
 Changelog:
 
@@ -14,3 +14,31 @@ Changelog:
 Let a player forfeit the game so it ends right away.
 
 ## Comments
+
+Answered by the owner, 2026-12-14: "I'd say forfeiter drops out, if there's more than 1 player remaining the game continues and the forfeiter score is frozen but it doesn't necessarily place last if their score would place them higher." Option 2's drop-out, ranked by the frozen score, the game ending at once when one player is left.
+
+Decided: a forfeit takes only the forfeiter out of play, their score frozen and ranked by score like everyone's (a leader who forfeits may still win), and the room ends at once when fewer than two players are left in play, by the owner (SPEC Forfeit). Instead of: ending the game for everyone, or placing the forfeiter last.
+
+Decided: the room also ends when a forfeit leaves no person in play, bots alone, because a room of bots only is nobody's game. Instead of: letting bots play on to the deck's end.
+
+Decided: an additive migration adding `players.forfeited_at` (datetime, nullable), cleared for every player by `restart!`, so a forfeit lasts one game; `Player#forfeited?` and `#in_play?`, `Game#forfeit!`. Instead of: a boolean column, or a status kept on the game.
+
+Decided: the route is `POST /games/:code/forfeit`, answering `204` and ignored unless the room is playing and the player is a person in play, `404` from a browser that is no player of the room, with a rate limit of its own of 30 a minute per player, because it follows every in-game action's pattern (SPEC §5). Instead of: sharing the Ready or No Set count.
+
+Decided: the Forfeit control is on the player screen only, during play, with a confirm step ("Forfeit this game?", Forfeit and Keep playing) that sends nothing until confirmed, because one tap stops the player for the rest of the game and in a two-player room ends it. Instead of: one tap with no confirm, or a control on the big screen, which holds no player.
+
+Decided: forfeiting while holding the claim drops that claim unjudged, with no point lost and no lockout; any other claim, a found Set's showing and a No Set call run on, the call checked again at once against the active players still in play. A forfeit that ends the room clears the claim lock, the No Set call, the refusal and `flash_claim_id` in the same update, so no job acts on the ended room (SPEC §6 Key invariants), because the room's other end paths never leave a running timer behind. Instead of: refusing a forfeit while a claim runs or a found Set shows.
+
+Decided: the forfeiter's screen keeps updating as a read-only watcher, a Forfeited state ("You forfeited", "Your score stays at P") in place of SET! and the pill slot, read out once by the live region; everyone else sees a Forfeited tag on that player's scoreboard rows and game over standings, never on the podium, and no band panel or sentence. Instead of: sending the forfeiter to the landing, or an announcement panel on every screen.
+
+Decided: a forfeited game counts in stats like any finished game, the forfeiter's row written at the room's end with the sets found before forfeiting and a win only when they are the sole winner, because Stats counts every finished room (SPEC Accounts, Stats). Instead of: leaving forfeited games out of stats.
+
+Decided: telemetry `game_forfeited` (`mode`, `player_count`, `ends_game`) on the confirm's Forfeit tap, and `game_finished`'s `end_reason` gains `forfeit`, because a new user action gets a `jtTrack` event (CLAUDE.md). Instead of: no event.
+
+Decided: `Model: fable`, because the build changes the round state machine under the game lock (a new end path, claim and No Set handling) that every other game action depends on. No `Security:`: it changes no auth, session or permission. Instead of: no model flag.
+
+Deferred: Announce a forfeit to the other players: a short "Alex forfeited" on the big screen's announcement band and the other player screens, read out by a screen reader through each screen's live region.
+
+Decided: the announcement of a forfeit to the others is left for a request of its own, because the Forfeited tag already shows it and the request asks only for the forfeit. Instead of: building it here.
+
+Design waits: no design pass covers this ticket yet. Checked `docs/design-system.md` through 116f08e (design-entry 233, 234, 235: v26), which draws no Forfeit control, confirm step, Forfeited state or Forfeited tag. The next design round needs all four, on the player screen in portrait, landscape and computer, and the tag on the big screen's rail. SPEC Forfeit is written, so the round has no spec gap.

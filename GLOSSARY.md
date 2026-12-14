@@ -134,6 +134,10 @@ _Avoid_: Pass, skip
 A player's answer to a No Set call that there is a Set to find ("There's a Set"): it cancels the call and blocks No Set for everyone for 15 seconds. One per board, no penalty.
 _Avoid_: Veto, reject, objection
 
+**Forfeit**:
+A person stopping play before the game ends: they can no longer claim or vote in that game, their score is frozen and still ranked, and the others play on. The game ends at once when a forfeit leaves fewer than two players, or no person, in play. It lasts one game.
+_Avoid_: Concede, resign, quit, leave (leaving is the game over link, which changes nothing in the room)
+
 **Ready vote**:
 The vote each person casts to start a room (I'm ready), or to play again once it has ended (Play again). A bot casts none: it counts as voted to start from the moment it joins, so the room starts once every person has voted, and Play again waits on the active players only, which a bot never is.
 
