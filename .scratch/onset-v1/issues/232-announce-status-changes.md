@@ -83,4 +83,4 @@ Decided: Priority normal, because play still works for a sighted player and the 
 
 Decided: the game's start and end and the waiting room's changes are left for a request of its own, because the request names the status panels, the band and Copy link, and a sentence for each of those screens is a choice of its own. Instead of: adding them here.
 
-Deferred: Announce the game's start and end to screen readers on the player screen and the big screen through the live region of ticket 232: a sentence when the waiting screen gives way to play and the winner line ("Alex wins", "It's a tie") when the game ends, and decide whether joins and ready votes in the waiting room are read too
+Deferred: Announce the game's start and end to screen readers on the player screen and the big screen through the live region of ticket 232: a sentence when the waiting screen gives way to play and the winner line ("Alex wins", "It's a tie") when the game ends, and decide whether joins and ready votes in the waiting room are read too. Filed as 238.
