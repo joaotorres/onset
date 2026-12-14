@@ -1,6 +1,6 @@
 # 217: Player waiting roster: drop the pointless green check, make the bot level control distinct and clickable
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 212
 Priority: normal

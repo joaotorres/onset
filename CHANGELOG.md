@@ -2,6 +2,20 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-14, deploy-20261214-0046
+
+- The waiting room on your phone lists players one under another, numbered, and scrolls the list when there are too many to fit. (212)
+- On a computer window 720px tall or more, the waiting screen shows the QR code above the room code, with no Show QR button to tap. (213)
+- On the player screen the room code and the settings button now sit together at the top right instead of in a footer, and the settings menu opens below the button. (214)
+- On the big screen the settings button now sits at the top right, as on every other screen, with the room code beside it during a game and the add-a-bot tile under it while waiting. (215)
+- In a room with hidden scores, the waiting screen shows the hidden-scores eye once, beside the line that explains it, not again next to your name. (216)
+- In the waiting list on your player screen, bots no longer show a pointless ready check, and the host's bot level control now looks like a button with a cycle arrow. (217)
+- The host's add-a-bot buttons on the waiting screen are smaller, each sized to its level's word instead of a third of the row. (218)
+- Buttons and other controls change color the moment you press them, on every screen, instead of shrinking. (220)
+- A button you tap shows a spinner in place of its label when the answer takes more than a moment. (221)
+- Holding a card you can tap on your board draws a gray ring around it, and after tapping a card for SET! the ring pulses until your claim opens. (222)
+- Behind the scenes: a test now checks that all 8 host roster rows fit without scrolling at 1280x800. (223)
+
 ## 2026-12-12, deploy-20261212-1515
 
 - The big screen now fits phones and tablets while playing, in portrait and landscape, with no page scroll. (206)

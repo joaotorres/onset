@@ -1,6 +1,6 @@
 # 213: Player waiting room shows the QR code by default where there is room
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 212
 Priority: normal

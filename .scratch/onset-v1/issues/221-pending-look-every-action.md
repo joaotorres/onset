@@ -1,6 +1,6 @@
 # 221: The pending look on every form submit and game-screen action
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 220
 Priority: normal

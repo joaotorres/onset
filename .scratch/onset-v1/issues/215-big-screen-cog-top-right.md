@@ -1,6 +1,6 @@
 # 215: Big screen's settings button moves to the top right
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 214
 Priority: normal

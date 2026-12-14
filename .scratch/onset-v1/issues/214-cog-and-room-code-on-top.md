@@ -1,6 +1,6 @@
 # 214: Settings cog and room code move from the footer to the top
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 212, 213, 216, 217, 218
 Priority: normal

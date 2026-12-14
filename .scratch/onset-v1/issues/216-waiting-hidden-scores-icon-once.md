@@ -1,6 +1,6 @@
 # 216: Player waiting room shows the hidden-scores eye once
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 212
 Priority: normal

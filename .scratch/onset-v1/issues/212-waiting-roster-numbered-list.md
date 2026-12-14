@@ -1,6 +1,6 @@
 # 212: Player waiting room lists players one under another, numbered
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

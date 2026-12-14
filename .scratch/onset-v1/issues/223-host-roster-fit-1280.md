@@ -1,6 +1,6 @@
 # 223: All 8 host roster rows fit at 1280x800
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

@@ -1,6 +1,6 @@
 # 218: Add-bot buttons sized to their function
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 212
 Priority: normal

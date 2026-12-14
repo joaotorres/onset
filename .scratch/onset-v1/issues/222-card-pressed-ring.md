@@ -1,6 +1,6 @@
 # 222: The board cards' pressed ring and pending pulse
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 221
 Priority: normal

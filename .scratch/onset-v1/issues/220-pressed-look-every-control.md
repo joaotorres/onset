@@ -1,6 +1,6 @@
 # 220: The pressed look on every control
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 213, 214, 215, 216, 217, 218
 Priority: normal
