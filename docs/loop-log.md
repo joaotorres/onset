@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  request 239: filed from 238's deferral, announce the Play again vote count. Next: triage.
 - 2026-12-14  triage 235: gap settled, SPEC 10 Palette darkens the Color-blind blue and orange to 3:1 with shades from the design pass, three Decided lines, still needs-triage. Next: design brief 235.
 - 2026-12-14  triage 238: ready, blocked by 232, SPEC Announcements gains the start, the end and the player screen's waiting room, seven Decided lines and one Deferred. Next: build after 232.
 - 2026-12-14  triage 237: ready, SPEC 8. Join page gains the swatches' focus outline and the hint or color error read with the group, eight Decided lines. Next: build.

@@ -75,4 +75,4 @@ Decided: Priority low, as a follow-up from 232 that fixes no broken behaviour; B
 
 Decided: the Play again vote count on the game over screen is left for a request of its own, because the request names the waiting room's votes only. Instead of: reading it here.
 
-Deferred: Read the Play again vote count to screen readers on the player screen's game over through the live region of ticket 232: once the player has voted, "Ready, waiting for n more" as the voted line reads, so each further vote is read, as ticket 238 does for the waiting room
+Deferred: Read the Play again vote count to screen readers on the player screen's game over through the live region of ticket 232: once the player has voted, "Ready, waiting for n more" as the voted line reads, so each further vote is read, as ticket 238 does for the waiting room. Filed as 239.
