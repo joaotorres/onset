@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  triage 244: ready, design pass v28 covers the cyan arrival outline, SPEC §8 Big screen Playing aligned, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  triage 242: ready, design pass v28 covers it, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  design-entry 242, 244: v28, 6 boards added (win-landing-d-light, win-landing-p-dark, win-big-wait720-dark, win-wait-p8-light, arrive-p8-dark, arrive-big-light), none changed; the Win by 2 row and waiting line, the arrival outline cyan; 1 Design proposes (SPEC §8 big screen still says green), no question or conflict; 3 Decided lines. Next: triage 242, 244.
 - 2026-12-15  design-brief 242, 244: brief 20261215-242-244 against v27, six boards (Win by 2 on the landing and the three-option waiting lines; the arrival outline's own color), no board redrawn; 245 held for it, over the 6-board round. Next: draw.
