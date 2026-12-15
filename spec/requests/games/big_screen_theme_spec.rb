@@ -4,6 +4,8 @@ require "rails_helper"
 # same for every viewer, so none depends on the viewer's theme cookie, and the
 # settings button sits outside all of them.
 RSpec.describe "Big screen and the theme cookie" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:game) { Game.create! }
   let!(:alice) { create_player(game, name: "Alice", last_seen_at: Time.current) }
   let!(:bob) { create_player(game, name: "Bob", last_seen_at: Time.current) }
@@ -52,11 +54,14 @@ RSpec.describe "Big screen and the theme cookie" do
       game.update!(status: :ended)
     }
   }.each do |name, setup|
+    # Time is frozen: a found panel's animation delay is the time since the claim (ticket 191).
     it "renders every broadcast target the same with theme=light, theme=dark and none while #{name}" do
-      instance_exec(&setup)
-      none = targets_with(nil)
-      expect(targets_with("light")).to eq(none)
-      expect(targets_with("dark")).to eq(none)
+      freeze_time do
+        instance_exec(&setup)
+        none = targets_with(nil)
+        expect(targets_with("light")).to eq(none)
+        expect(targets_with("dark")).to eq(none)
+      end
     end
   end
 

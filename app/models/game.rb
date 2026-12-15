@@ -440,6 +440,7 @@ class Game < ApplicationRecord
       no_set_started_at: nil,
       no_set_voters: [],
       last_dealt: drawn,
+      last_dealt_at: Time.current,
       status: new_deck.empty? ? :ended : :playing,
       **CLEAR_REFUSAL
     )
@@ -466,6 +467,7 @@ class Game < ApplicationRecord
       deck: new_deck,
       discard: discard + ids,
       last_dealt: drawn,
+      last_dealt_at: Time.current,
       flash_claim_id: nil,
       status: ended ? :ended : :playing,
       **CLEAR_REFUSAL

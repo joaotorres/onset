@@ -236,6 +236,18 @@ RSpec.describe Game do
         expect(near_tie_lines { game.reload.try_claim!(bob) }).to be_empty
       end
 
+      it "stamps last_dealt_at at the deal that ends the showing, a deal of no cards included" do
+        freeze_time do
+          ClearClaimFlashJob.perform_now(game.reload.flash_claim)
+          expect(game.reload.last_dealt_at).to eq(Time.current)
+        end
+        game.update!(last_dealt_at: nil, board: (0..11).to_a, deck: [])
+        claim = game.claims.create!(player: player, result: :correct, card_ids: [0, 1, 2], started_at: Time.current, resolved_at: Time.current)
+        game.update!(flash_claim_id: claim.id)
+        game.deal_found_set!(claim)
+        expect(game.reload.last_dealt_at).to be_present
+      end
+
       it "claims again once the showing has ended" do
         ClearClaimFlashJob.perform_now(game.reload.flash_claim)
         expect(game.reload.try_claim!(bob)).to be_a(Claim)
@@ -390,6 +402,13 @@ RSpec.describe Game do
       game.resolve_no_set!
       game.reload
       expect(game.no_set_active?).to be false
+    end
+
+    it "stamps last_dealt_at with the time of the deal, beside last_dealt" do
+      freeze_time do
+        game.resolve_no_set!
+        expect(game.reload.last_dealt_at).to eq(Time.current)
+      end
     end
 
     it "records the added cards as just dealt" do

@@ -1,13 +1,13 @@
 # 191: Found panels' fade keeps the showing's clock on redraw
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 243
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: A found Set's panel, the arrival outline and the locked-out shake no longer restart when the screen refreshes, so they fade out on time.
 
 ## Request
 
@@ -70,3 +70,6 @@ Decided: the server renders a negative `animation-delay` through one helper, wit
 Decided: Blocked by 243, which rewrites the `.found-set-flash` length and its comment and the found-showing specs this ticket builds on, so the brief reads `Game::FOUND_SET_TIME`'s 3 seconds where the request says 5. Instead of: building both in parallel worktrees.
 
 Decided: Priority normal, not low as a follow-up usually is, because it fixes broken behaviour in built work seen on most found Sets and deals (a panel or outline cut off at full strength, a shake replayed). Instead of: low.
+
+Decided: the system spec reads the time into the fade as `currentTime` less the animation's delay, because a negative `animation-delay` shifts the effect's clock and leaves `currentTime` at 0 on a fresh animation, so the criterion's bare `currentTime` could never pass. Instead of: asserting `currentTime` alone.
+

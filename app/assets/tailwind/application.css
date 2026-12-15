@@ -312,6 +312,8 @@
   0%, 66.7% { opacity: 1; }
   100% { opacity: 0; }
 }
+/* The views start this fade, --animate-arrive and --animate-shake from the server's stamp (an inline
+   negative animation-delay, SPEC §10, Animations keep their clock), so a redraw does not restart them. */
 /* Game::FOUND_SET_TIME: opaque for 2 seconds, fading over the last 1 */
 .found-set-flash {
   animation: found-set-fade-out 3s ease-in-out forwards;
