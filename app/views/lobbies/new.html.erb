@@ -40,6 +40,16 @@
             </label>
           </div>
         </fieldset>
+        <%# Win by 2 (DESIGN v28): the v13 checkbox, shown only while First to 5 is checked, by CSS :has() with no JS
+            (application.css, Win by 2 row); display: none with Standard, so it is out of the tab order. -mt-3 takes the
+            form's gap off, so the row sits directly under the toggle (DESIGN v28, Components > Win by 2 checkbox). %>
+        <label data-win-by-two-row class="-mt-3 h-11 cursor-pointer items-center gap-3 px-1 font-medium">
+          <span class="relative grid size-6 shrink-0 place-items-center">
+            <%= check_box_tag :win_by_two, "1", options[:win_by_two], class: "peer size-6 cursor-pointer appearance-none rounded-md border-2 border-gray-500 bg-gray-950 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:bg-white #{box_pressed}" %>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute hidden size-4 peer-checked:block"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+          </span>
+          Win by 2 points
+        </label>
         <%# A bot (DESIGN v20, Components > A bot choice): the mode toggle's track with four segments and a shown legend,
             native radios, no JS. No bot submits an empty bot_level, which adds none (SPEC, AI opponent > Adding a bot from the landing).
             Checked as the User last started a room, No bot otherwise (Remembered). %>

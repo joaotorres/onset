@@ -34,10 +34,10 @@ RSpec.describe "Games" do
       it "stores the created room's three options, and an option turned off is remembered off" do
         log_in("ada@example.com")
         post games_path, params: {mode: "quick", hide_scores: "1", deck_levels: "1"}
-        expect(saved).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => true, "bot_level" => "none")
+        expect(saved).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => true, "win_by_two" => false, "bot_level" => "none")
 
         post games_path
-        expect(saved).to eq("mode" => "standard", "hide_scores" => false, "deck_levels" => false, "bot_level" => "none")
+        expect(saved).to eq("mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "bot_level" => "none")
       end
 
       # SPEC, AI opponent > Adding a bot from the landing, Remembered.
@@ -45,7 +45,7 @@ RSpec.describe "Games" do
         log_in("ada@example.com")
         %w[easy medium hard].each do |level|
           post games_path, params: {mode: "quick", hide_scores: "1", bot_level: level}
-          expect(saved).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => false, "bot_level" => level)
+          expect(saved).to eq("mode" => "quick", "hide_scores" => true, "deck_levels" => false, "win_by_two" => false, "bot_level" => level)
         end
 
         post games_path
@@ -96,7 +96,7 @@ RSpec.describe "Games" do
         post games_path, params: {mode: "quick", hide_scores: "1", deck_levels: "1", bot_level: "hard"}
         expect(response).to have_http_status(:too_many_requests)
         expect(User.find_by!(email_address: "ada@example.com").game_options)
-          .to eq(mode: "standard", hide_scores: false, deck_levels: false, bot_level: "none")
+          .to eq(mode: "standard", hide_scores: false, deck_levels: false, win_by_two: false, bot_level: "none")
       end
 
       it "returns 429 after 10 requests a minute" do

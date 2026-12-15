@@ -1,13 +1,13 @@
 # 242: Win by two points in first-to-5 games
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: A First to 5 game can now need a 2-point lead to win, with a Win by 2 points option on the landing page.
 
 ## Request
 
@@ -110,3 +110,9 @@ Decided: `TrackingHelper#end_reason` asks `Game#quick_win?` of `game.winner`, th
 Decided: no `Blocked by: 246`, because `quick_win?` counts every row of `players`, forfeited or not, and needs nothing 246 builds; whichever builds second keeps the other's branch in `end_reason`. Instead of: waiting for the forfeit build.
 
 Decided: Priority normal and Feature Game options, because it is the owner's request for a new room option, the same feature as Hide scores and Deck levels (109, 110). Instead of: high, or a feature of its own.
+
+Decided: additive migration `20261215120000_add_win_by_two_to_games_and_game_results`: `games.win_by_two` (boolean, default false, null false) holds the room option and `game_results.win_by_two` (same type) copies it so the stats row keeps which rule the game ran under, as the ticket's spec references name both.
+
+Decided: the landing Win by 2 row shows only with First to 5 by CSS `:has()` on the checked mode radio plus a `data-win-by-two-row` attribute in application.css, no JS, so it follows the toggle with no flash and the server still ignores `win_by_two` unless the mode is quick.
+
+Decided: the player Waiting lines count 1, 2 or 3 option lines and step the portrait body gap 14, 12 or 10px with the first line 4px under "You're in" and each next 2px under the one before; the big screen's three-line compact steps (4px line gaps, 20px scan, 52px code, 6px rules gap) apply on 1280px-wide windows 720 to 899px tall via `data-option-lines="3"`.

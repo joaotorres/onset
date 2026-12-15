@@ -26,14 +26,15 @@ module TrackingHelper
   end
 
   def game_event_props(game)
-    props = {mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
+    props = {mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, win_by_two: game.win_by_two, player_count: game.players.size, bot_count: game.players.to_a.count(&:bot?)}
     return props unless game.ended?
 
     props.merge(end_reason: end_reason(game), is_tie: game.winner.nil?)
   end
 
   def end_reason(game)
-    if game.quick? && game.standings.first.score >= Game::QUICK_WIN_SCORE
+    sole_leader = game.winner
+    if sole_leader && game.quick_win?(sole_leader)
       "quick_win"
     else
       "deck_exhausted"

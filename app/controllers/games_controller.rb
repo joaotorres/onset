@@ -9,13 +9,14 @@ class GamesController < ApplicationController
   before_action :set_game, only: [:show, :start, :restart, :ready]
 
   def create
-    game = Game.create!(mode: (params[:mode] == "quick") ? :quick : :standard, hide_scores: params[:hide_scores] == "1", deck_levels: params[:deck_levels] == "1")
+    quick = params[:mode] == "quick"
+    game = Game.create!(mode: quick ? :quick : :standard, hide_scores: params[:hide_scores] == "1", deck_levels: params[:deck_levels] == "1", win_by_two: quick && params[:win_by_two] == "1")
     # SPEC, AI opponent > Adding a bot from the landing: one bot, skipping the creator's preferred colors.
     bot = game.add_bot!(params[:bot_level], skip_colors: current_user&.preferred_colors || [])
     cookies.encrypted[:host_game] = {value: game.code, httponly: true, same_site: :lax}
     bot_level = bot&.bot_level || "none"
     current_user&.remember_game_options!(game, bot_level:)
-    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, bot_level:)
+    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, win_by_two: game.win_by_two, bot_level:)
     redirect_to join_game_players_path(game.code)
   end
 

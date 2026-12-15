@@ -1,0 +1,114 @@
+require "rails_helper"
+
+# SPEC Win by 2: a First to 5 room with the option ends only with a lead of Game::WIN_BY_MARGIN.
+RSpec.describe "Win by 2 rule" do
+  let(:game) { Game.create!(mode: :quick, win_by_two: true).tap(&:start!) }
+  let!(:alice) { create_player(game, name: "Alice") }
+  let!(:bob) { create_player(game, name: "Bob") }
+
+  it "has the columns, off by default" do
+    expect(Game.create!.win_by_two).to be false
+    expect(Game.columns_hash["win_by_two"]).to have_attributes(default: false, null: false)
+    expect(GameResult.columns_hash["win_by_two"]).to have_attributes(default: false, null: false)
+    expect(Game::WIN_BY_MARGIN).to eq(2)
+  end
+
+  describe "#quick_win?" do
+    def win?(player) = game.reload.quick_win?(player.reload)
+
+    def scores(a, b, **others)
+      alice.update!(score: a)
+      bob.update!(score: b)
+    end
+
+    it "is false in a Standard room at any score" do
+      game.update!(mode: :standard)
+      scores(9, 0)
+      expect(win?(alice)).to be false
+    end
+
+    it "is true at 5 whatever the others have without Win by 2" do
+      game.update!(win_by_two: false)
+      scores(5, 5)
+      expect(win?(alice)).to be true
+      scores(5, 4)
+      expect(win?(alice)).to be true
+      scores(4, 0)
+      expect(win?(alice)).to be false
+    end
+
+    it "needs 5 points and a 2-point lead with Win by 2" do
+      scores(5, 4)
+      expect(win?(alice)).to be false
+      scores(6, 5)
+      expect(win?(alice)).to be false
+      scores(6, 4)
+      expect(win?(alice)).to be true
+      scores(7, 5)
+      expect(win?(alice)).to be true
+      scores(5, 3)
+      expect(win?(alice)).to be true
+      scores(4, 2)
+      expect(win?(alice)).to be false
+    end
+
+    it "counts every other player, a bot included" do
+      bot = game.players.create!(name: "Bot", color: game.free_colors.first, bot_level: :easy, score: 5)
+      scores(6, 0)
+      expect(win?(alice)).to be false
+      bot.update!(score: 4)
+      expect(win?(alice)).to be true
+    end
+  end
+
+  describe "ending at the deal that follows a correct Set" do
+    def find_set_as(player, own_score, other_score)
+      player.update!(score: own_score - 1)
+      (game.players - [player]).each { |p| p.update!(score: other_score) }
+      game.update!(board: (0..11).to_a, deck: (12..80).to_a)
+      game.try_claim!(player).submit!(set_ids(game.reload))
+      ClearClaimFlashJob.perform_now(game.reload.flash_claim)
+      game.reload
+    end
+
+    it "plays on at 5-4 and ends at 6-4" do
+      expect(find_set_as(alice, 5, 4)).to be_playing
+      expect(find_set_as(alice, 6, 4)).to be_ended
+    end
+
+    it "plays on at 6-5 and ends at 7-5" do
+      expect(find_set_as(alice, 6, 5)).to be_playing
+      expect(find_set_as(alice, 7, 5)).to be_ended
+    end
+
+    it "does not end when a penalty opened the lead, until the leader's next Set" do
+      alice.update!(score: 5)
+      bob.update!(score: 3)
+      expect(game.reload).to be_playing
+      expect(find_set_as(bob, 4, 5)).to be_playing
+    end
+
+    it "ends at 5-4 in a First to 5 room without Win by 2" do
+      game.update!(win_by_two: false)
+      expect(find_set_as(alice, 5, 4)).to be_ended
+    end
+
+    it "lets the deck running out end it, a tie included" do
+      alice.update!(score: 4)
+      bob.update!(score: 4)
+      game.update!(board: (0..11).to_a, deck: [])
+      game.try_claim!(alice).submit!(set_ids(game.reload))
+      ClearClaimFlashJob.perform_now(game.reload.flash_claim)
+      expect(game.reload).to be_ended
+    end
+  end
+
+  describe "the result row" do
+    it "copies the room's win_by_two" do
+      user = User.create!(email_address: "ada@example.com")
+      alice.update!(user_id: user.id)
+      game.update!(status: :ended)
+      expect(user.game_results.sole.win_by_two).to be true
+    end
+  end
+end

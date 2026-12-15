@@ -62,7 +62,7 @@ class PlayersController < ApplicationController
       # sees the add-bot row; the bots route still checks the cookie.
       @game.update!(host_player_id: @player.id) if host?(@game)
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
-      track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels, auto: auto)
+      track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels, win_by_two: @game.win_by_two, auto: auto)
       redirect_to game_controller_path(@game.code)
     else
       # The User's own join from another browser may have committed a moment ago (the unique user index).

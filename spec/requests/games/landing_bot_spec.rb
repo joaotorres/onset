@@ -60,7 +60,7 @@ RSpec.describe "A bot from the landing", type: :request do
     it "carries the bot's level, and sends no bot_added" do
       create_room(bot_level: "medium")
       follow_redirect!
-      expect(tracked_events).to eq([["game_created", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "bot_level" => "medium"}]])
+      expect(tracked_events).to eq([["game_created", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "bot_level" => "medium"}]])
     end
 
     it "carries none without a bot" do

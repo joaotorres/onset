@@ -10,13 +10,13 @@ RSpec.describe TrackingHelper do
   it "names the end of a quick game won at #{Game::QUICK_WIN_SCORE} points" do
     alice.update!(score: Game::QUICK_WIN_SCORE)
     game.update!(status: :ended)
-    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "player_count" => 2, "bot_count" => 0, "end_reason" => "quick_win", "is_tie" => false)
   end
 
   it "counts the bots among the players, waiting, playing and ended" do
     game.add_bot!("easy")
     game.add_bot!("hard")
-    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "player_count" => 4, "bot_count" => 2)
+    expect(props).to eq("mode" => "quick", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "player_count" => 4, "bot_count" => 2)
     game.start!
     expect(props).to include("player_count" => 4, "bot_count" => 2)
     game.update!(status: :ended)
@@ -48,6 +48,28 @@ RSpec.describe TrackingHelper do
   it "carries hide_scores on the room's events" do
     game.update!(hide_scores: true)
     expect(props).to include("hide_scores" => true)
+  end
+
+  it "carries win_by_two on the room's events" do
+    expect(props).to include("win_by_two" => false)
+    game.update!(win_by_two: true)
+    expect(props).to include("win_by_two" => true)
+  end
+
+  it "names a Win by 2 game the deck ended at 6-5 deck_exhausted, and 6-4 quick_win" do
+    game.update!(win_by_two: true, status: :ended)
+    alice.update!(score: 6)
+    bob.update!(score: 5)
+    expect(props).to include("end_reason" => "deck_exhausted", "is_tie" => false)
+    bob.update!(score: 4)
+    expect(props).to include("end_reason" => "quick_win")
+  end
+
+  it "never names a tie quick_win" do
+    alice.update!(score: 5)
+    bob.update!(score: 5)
+    game.update!(status: :ended)
+    expect(props).to include("end_reason" => "deck_exhausted", "is_tie" => true)
   end
 
   it "carries deck_levels on the room's events" do

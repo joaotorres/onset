@@ -848,6 +848,10 @@
     width: 14px;
     height: 14px;
   }
+  [data-big-screen] [data-hero-option] > [data-win-by-two-mark] {
+    width: 14px;
+    height: 14px;
+  }
   [data-big-screen] [data-hero-option] > [data-deck-marker] {
     gap: 2px;
     width: 14px;
@@ -1252,4 +1256,21 @@
   .wm-dot { animation: none !important; }
   /* The locked-out panel holds still: its red fill and text carry the meaning */
   .animate-shake { animation: none; }
+}
+
+/* Win by 2 row (DESIGN v28, Components > Win by 2 checkbox): shown only while First to 5 is checked, no JS.
+   display: none with Standard takes it out of the tab order. */
+[data-win-by-two-row] { display: none; }
+form:has(input[name="mode"][value="quick"]:checked) [data-win-by-two-row] { display: flex; }
+
+/* Big screen waiting hero with three option lines (DESIGN v28, Shared: Rules added in v28): the option lines sit 4px
+   from the line above on windows 1280px wide and up, 720 to 899px tall; under 800px tall the scan line is 20px on 24px,
+   the code 52px and the rules line 6px under it. Smaller windows have their own compact hero above. */
+@media (width >= 1280px) and (height >= 720px) and (height < 900px) {
+  [data-big-screen] [data-hero-text][data-option-lines="3"] [data-hero-option] { margin-top: 4px; }
+}
+@media (width >= 1280px) and (height >= 720px) and (height < 800px) {
+  [data-big-screen] [data-hero-text][data-option-lines="3"] [data-hero-scan] { font-size: 20px; line-height: 24px; }
+  [data-big-screen] [data-hero-text][data-option-lines="3"] [data-room-code] { font-size: 52px; }
+  [data-big-screen] [data-hero-text][data-option-lines="3"] [data-hero-rules] { margin-top: 6px; }
 }

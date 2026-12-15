@@ -39,7 +39,7 @@ class GameResult < ApplicationRecord
       times = correct_claim_ms(game, player)
       won = sole_winner&.id == player.id
       create!(
-        user_id: player.user_id, mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels,
+        user_id: player.user_id, mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, win_by_two: game.win_by_two,
         player_count: everyone.size, bot_count: everyone.count(&:bot?),
         sets_found: times.size, won: won, tied: !won && sole_winner.nil? && player.score == top,
         fastest_claim_ms: times.min, finished_at: finished_at

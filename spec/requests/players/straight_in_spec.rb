@@ -6,7 +6,7 @@ RSpec.describe "Joining straight in", type: :request do
 
   let!(:ada) { User.create!(email_address: "ada@example.com", last_player_name: "Ada", preferred_colors: [presets[2], presets[0]]) }
   let(:player_screen) { game_controller_path(game.code) }
-  let(:shared_props) { {"mode" => "standard", "hide_scores" => false, "deck_levels" => false} }
+  let(:shared_props) { {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false} }
 
   def take(*hexes) = hexes.each_with_index { |hex, i| game.players.create!(name: "Other #{hex}#{i}", color: hex) }
 

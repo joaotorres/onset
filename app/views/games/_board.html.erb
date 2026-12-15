@@ -12,7 +12,7 @@
       <%# The code shrinks with this column so it never runs into the rail at laptop widths. %>
       <%# A room with an option line (Hide scores) steps the lines after the code to 16px on 22px at 1280x800 and shorter
           (DESIGN v13, Shared: Rules added in v13); a room without one keeps the built hero. %>
-      <% option_lines = [game.hide_scores, game.deck_levels].count(true) %>
+      <% option_lines = [game.hide_scores, game.deck_levels, game.win_by_two].count(true) %>
       <div class="@container min-w-0 flex-1" data-hero-text <%= "data-option-lines=#{option_lines}".html_safe if option_lines > 0 %>>
         <p data-hero-scan class="text-3xl h-under-900:text-2xl text-gray-300 light:text-gray-700">Scan to join, or open <span class="font-semibold text-white light:text-gray-900"><%= join_host %></span> and enter</p>
         <p class="mt-3 whitespace-nowrap font-display text-[length:min(10rem,17cqi)] h-under-1080:text-[length:min(8rem,17cqi)] h-under-1010:text-[length:min(6rem,17cqi)] h-under-900:text-[length:min(5rem,17cqi)] h-under-768:text-[length:min(4rem,17cqi)] font-bold leading-none tracking-[0.12em]" data-room-code><%= game.code %></p>
@@ -22,6 +22,10 @@
         <% end %>
         <% if game.deck_levels %>
           <p data-hero-option class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "games/deck_marker", level: nil, size: "scale_big" %>The deck shows as beginning, middle or end</p>
+        <% end %>
+        <% if game.win_by_two %>
+          <%# DESIGN v28, Win by 2 line: the last option line; three lines take the compact steps (application.css, Win by 2 hero). %>
+          <p data-hero-option class="mt-2 h-under-900:mt-1.5 flex items-center gap-2 text-2xl h-under-900:text-base h-under-900:leading-[22px] font-semibold text-white light:text-gray-900"><%= render "games/win_by_two_mark", size: "size-6 h-under-900:size-[18px]", stroke: "2.5" %>First to 5, and a win needs a 2-point lead</p>
         <% end %>
       </div>
     </div>

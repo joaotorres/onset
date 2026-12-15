@@ -13,6 +13,8 @@ class Game < ApplicationRecord
   enum :mode, {standard: 0, quick: 1}, default: :standard
 
   QUICK_WIN_SCORE = 5
+  # SPEC, Win by 2: the lead over every other player a Win by 2 room's winner needs.
+  WIN_BY_MARGIN = 2
 
   # SPEC, Deck levels: equal thirds of the 69 cards left after the first deal. The only place the cut-offs live.
   DECK_BEGINNING_MIN = 47
@@ -245,6 +247,16 @@ class Game < ApplicationRecord
     scores_visible? ? standings : players.order(:id).to_a
   end
 
+  # SPEC, Win by 2: the one place the First to 5 rule lives. A quick room, the player at 5 points or
+  # more and, with Win by 2, at least WIN_BY_MARGIN more than every other row of `players` (bots and
+  # forfeited players included). Reads fresh scores from the database.
+  def quick_win?(player)
+    return false unless quick? && player.score >= QUICK_WIN_SCORE
+    return true unless win_by_two
+
+    players.where.not(id: player.id).none? { |other| player.score - other.score < WIN_BY_MARGIN }
+  end
+
   # Nil on a tie for first place.
   def winner
     first, second = standings
@@ -403,7 +415,7 @@ class Game < ApplicationRecord
     remaining = board - ids
     drawn = deck.first([12 - remaining.size, 0].max)
     new_deck = deck.drop(drawn.size)
-    ended = new_deck.empty? || (quick? && claim.player.reload.score >= QUICK_WIN_SCORE)
+    ended = new_deck.empty? || quick_win?(claim.player.reload)
 
     # Each drawn card takes a removed card's slot, in board order; a removed slot with no
     # drawn card closes up and the cards after it shift, keeping their order (SPEC §2 Round flow).
