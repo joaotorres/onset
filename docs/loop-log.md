@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  triage 191: ready, normal, blocked by 243; SPEC says one-shot animations (found panels' fade, arrival outline, locked shake) run from the server's stamp via a negative animation-delay, games.last_dealt_at added, five Decided lines. Next: build.
 - 2026-12-15  triage 183: ready, low; bin/test-all and bin/screens stop with the step's output when the test database or tailwind build fails, four Decided lines. Next: build.
 - 2026-12-15  triage 244: still waits for the design pass; SPEC gives the arrival outline a color of its own (not green, yellow, red or another meaning-table color, 3:1 on the page), four Decided lines. Next: design brief.
 - 2026-12-15  triage 243: ready, the found Set shows for 3 seconds (new `Game::FOUND_SET_TIME`, wrong results keep 5) in SPEC and GLOSSARY, four Decided lines, blocked by 227. Next: build after 227.
