@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  triage 244: still waits for the design pass; SPEC gives the arrival outline a color of its own (not green, yellow, red or another meaning-table color, 3:1 on the page), four Decided lines. Next: design brief.
 - 2026-12-15  triage 243: ready, the found Set shows for 3 seconds (new `Game::FOUND_SET_TIME`, wrong results keep 5) in SPEC and GLOSSARY, four Decided lines, blocked by 227. Next: build after 227.
 - 2026-12-15  triage 242: still waits for the design pass; Kind now visual, SPEC Win by 2 written (First to 5 option, 2-point lead checked at a found Set's deal), GLOSSARY entry, ten Decided lines. Next: design brief.
 - 2026-12-14  triage 241: split into 246 (forfeit rule, control, confirm, Forfeited state, Model fable) and 247 (Forfeited tag on scoreboards); both Design proposes accepted into SPEC Forfeit, six Decided lines. Next: build 246 after 232 and 240.

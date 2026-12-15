@@ -14,3 +14,13 @@ Changelog:
 When a set is claimed, the outline of the selected cards is green, which is the same of the new cards which appear. Change the outline of the new cards to make it different from the successfully claimed set.
 
 ## Comments
+
+Decided: Kind stays visual, through the full design pass, because the outline needs a color DESIGN does not have, with a shade per theme, and the green was DESIGN's own choice (v19, the green border and the arrival outline told apart by form and time), so the built screen is not out of line with DESIGN. Instead of: behavioural, or a small visual fix.
+
+Decided: only the arrival outline's color changes; its 3px form against the card, its 1.5s hold and 3s fade, and the found Set's green border stay, because the request asks for the new cards' outline to differ from the claimed set's and the shared green is what makes them alike (SPEC §11, The result on the board, Arrival outline). Instead of: also changing the outline's form or timing, or recoloring the found border (green means correct, SPEC §10 meaning table).
+
+Decided: the outline's color is none of the claim borders' yellow, green or red nor any other color SPEC §10's meaning table gives a meaning, holds at least 3:1 against the page in both themes, and its shade is the design pass's, because each color means one thing everywhere and the light `green-600` already held 3.15:1. Instead of: naming the color in triage.
+
+Decided: the new color covers every arrival outline, on the big screen and every player screen layout, both themes and both card palettes, after a No Set draw as after a found Set, because both deals set `Game#last_dealt` and both screens draw the outline from it (`games/_board`, `players/controller/_board_strip`, the `arrive` keyframes in `application.css`), one color for one meaning. Instead of: the new color only after a found Set, green kept after a No Set draw.
+
+Waits for the design pass: no DESIGN changelog entry after this ticket covers the arrival outline's color (checked through a2144b5, design-entry 241: v27, and 116f08e, design-entry 233, 234, 235: v26). Missing: the arrival outline's own color, a dark and a light shade, at 3:1 or more against the page and read apart from the yellow, green and red claim borders and the blue focus outline; the Tokens `--animate-arrive` row, the Themes arrive outline row, the v19 rule on the green border and outline, the Claim border component's outline lines, and the boards that draw the outline (`result-p-mine-light`, `result-l-other-light`, the reference sheet on `result-big-correct-light`).
