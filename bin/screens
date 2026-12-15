@@ -8,12 +8,26 @@
 # first. Runs in the test environment with the system specs' headless Chrome, test database and helpers
 # (script/screens/screens_run.rb), so the development database is never touched and no server is needed.
 # Not part of bin/test-all. Takes a few minutes. Prints the sheet's path; exits non-zero when any shot
-# fails, naming it.
+# fails, naming it. When the test database or tailwind step fails first, it prints that step's output
+# and a line naming it, takes no shot and exits with the step's status.
 set -o pipefail
 cd "$(dirname "$0")/.."
 
-[ -f storage/test.sqlite3 ] || RAILS_ENV=test bin/rails db:prepare >/dev/null
-bin/rails tailwindcss:build >/dev/null 2>&1
+# A step that fails prints its own output and stops the script before rspec, with its status.
+if [ ! -f storage/test.sqlite3 ]; then
+  prep=$(RAILS_ENV=test bin/rails db:prepare 2>&1) || {
+    prep_status=$?
+    printf '%s\n' "$prep"
+    echo "bin/screens: the test database step failed (exit $prep_status): the screenshots did not run."
+    exit "$prep_status"
+  }
+fi
+prep=$(bin/rails tailwindcss:build 2>&1) || {
+  prep_status=$?
+  printf '%s\n' "$prep"
+  echo "bin/screens: the tailwind build failed (exit $prep_status): the screenshots did not run."
+  exit "$prep_status"
+}
 
 bundle exec rspec script/screens/screens_run.rb
 status=$?

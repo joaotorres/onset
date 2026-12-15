@@ -11,13 +11,28 @@
 # A smaller count passes through: bin/test-all -n 4 (CI's 4-core runner).
 # Extra arguments pass through; spec paths run those alone and leave the runtime log as it was.
 # Ends with the combined "N examples, M failures" line; exits non-zero on a failure.
+# That holds once the suite ran: when the database or tailwind step fails first, it prints that
+# step's output and a line naming it, runs no spec and exits with the step's status.
 set -o pipefail
 cd "$(dirname "$0")/.."
 
 # A fresh checkout (a worktree build) has neither: the test databases and the built CSS
 # are ignored files. The CSS build takes ~0.1 s and keeps it current with the views.
-[ -f storage/test8.sqlite3 ] || RAILS_ENV=test bin/rails 'parallel:create[8]' 'parallel:load_schema[8]' >/dev/null
-bin/rails tailwindcss:build >/dev/null 2>&1
+# A step that fails prints its own output and stops the script before rspec, with its status.
+if [ ! -f storage/test8.sqlite3 ]; then
+  prep=$(RAILS_ENV=test bin/rails 'parallel:create[8]' 'parallel:load_schema[8]' 2>&1) || {
+    prep_status=$?
+    printf '%s\n' "$prep"
+    echo "bin/test-all: the parallel test database step failed (exit $prep_status): the suite did not run."
+    exit "$prep_status"
+  }
+fi
+prep=$(bin/rails tailwindcss:build 2>&1) || {
+  prep_status=$?
+  printf '%s\n' "$prep"
+  echo "bin/test-all: the tailwind build failed (exit $prep_status): the suite did not run."
+  exit "$prep_status"
+}
 
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT

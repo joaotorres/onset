@@ -1,13 +1,13 @@
 # 183: bin/test-all stops when the CSS build fails
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Test tooling
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: bin/test-all and bin/screens stop with the failing step's output when the test database or CSS build fails.
 
 ## Request
 

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 183: done, bin/test-all and bin/screens stop with the failing step's output when the test database or tailwind build fails. Next: build.
 - 2026-12-15  build 191: done, found panels, locked-out shake and arrival outline start from the server's stamp (`animation_clock_style`, `games.last_dealt_at`), so a redraw keeps their place. Next: build.
 - 2026-12-15  build 247: done, the Forfeited tag on the big screen scoreboard and rail, the player screen's play scoreboard and the game over standings, greyed, in place of Locked. Next: build.
 - 2026-12-15  build 246: done, Forfeit control, confirm sheet and Forfeited state on the player screen, `Game#forfeit!`, `players.forfeited_at`, POST /games/:code/forfeit and the `game_forfeited` event. Next: build.
