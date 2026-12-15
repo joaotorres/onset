@@ -12,7 +12,7 @@ RSpec.describe "Someone else claiming keeps the computer's rectangles", type: :s
     emulate_color_scheme("dark")
     play_state("claiming (mine)")
     visit game_controller_path(game.code)
-    bar = "[data-status-slot] [role=status]"
+    bar = "[data-status-slot] [data-panel]"
     expect(page).to have_css(bar, text: "Your SET!")
     expect(style(bar, "background-color")).to eq(color("yellow-400"))
     page.execute_script("document.documentElement.dataset.theme = 'light'")

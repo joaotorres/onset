@@ -68,7 +68,7 @@ RSpec.describe "Hide scores", type: :request do
     it "reads Wrong! alone in the locked-out panel, with the usual lockout" do
       game.claims.create!(player: alice, started_at: 2.seconds.ago, resolved_at: Time.current, result: :wrong, penalized: true, card_ids: game.board.first(3))
       alice.update!(locked_until: 3.seconds.from_now)
-      panel = status.at_css("[data-status-slot] p[role=status]")
+      panel = status.at_css("[data-status-slot] p[data-panel]")
       expect(panel.text.strip).to eq("Wrong!")
     end
 

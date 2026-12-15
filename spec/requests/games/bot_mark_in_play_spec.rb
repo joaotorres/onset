@@ -65,7 +65,7 @@ RSpec.describe "The bot mark in play and game over" do
       entry = row_named(s.css("[data-scoreboard] li"), "Hard bot")
       expect(marks(entry).first["class"]).to include("text-gray-950")
       expect(marks(row_named(s.css("[data-scoreboard] li"), "Alice"))).to be_empty
-      panel = s.at_css("[role=status]")
+      panel = s.at_css("[data-panel]")
       expect(panel.text.squish).to include("Hard bot is calling SET!")
       expect(marks(panel).size).to eq(1)
     end

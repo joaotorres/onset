@@ -6,7 +6,7 @@ RSpec.describe "Light player screen panels", type: :system do
   include_context "player screen theme"
   include_context "player screen with 8 players and 18 cards", 375, 667
 
-  let(:panel) { "[data-status-slot] [role=status]" }
+  let(:panel) { "[data-status-slot] [data-panel]" }
 
   it "draws the No Set, locked-out and found-set panels light" do
     light!

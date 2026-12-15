@@ -9,6 +9,9 @@
   <%# Outside #controller_status, so every state carries it and no broadcast replaces it (SPEC Shared: 8. Views & UX,
       Page titles and headings). %>
   <h1 class="sr-only">Room <%= @game.code %></h1>
+  <%# The live region: outside #controller_status, so no broadcast replaces it, and empty at load (SPEC Shared:
+      8. Views & UX, Announcements). %>
+  <%= live_region_tag("controller_status") %>
   <%= render "players/controller_status", player: @player %>
   <%# The settings button sits at the top right, at the end of the top row each state renders with "Room CODE"
       (players/controller/_room_code; DESIGN v24, ticket 214), out of the flow so it adds no height: the portrait header or

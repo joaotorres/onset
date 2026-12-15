@@ -45,6 +45,6 @@ RSpec.shared_context "disabled pills" do
   include_context "player screen theme"
   include_context "player screen with 8 players and 18 cards", 375, 667
 
-  let(:panel) { "[data-status-slot] [role=status]" }
+  let(:panel) { "[data-status-slot] [data-panel]" }
   let(:pill) { "[data-pill-slot] button[disabled]" }
 end

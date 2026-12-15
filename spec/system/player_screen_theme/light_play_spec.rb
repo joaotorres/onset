@@ -20,7 +20,7 @@ RSpec.describe "Light player screen during play", type: :system do
     claim.update!(card_ids: [game.board.first])
     game.update!(last_dealt: [game.board.last])
     visit game_controller_path(game.code)
-    bar = "[data-status-slot] [role=status]"
+    bar = "[data-status-slot] [data-panel]"
     expect(page).to have_css(bar, text: "Your SET!")
     expect(style(bar, "background-color")).to eq(color("yellow-400"))
     expect(style(bar, "color")).to eq(color("gray-950"))

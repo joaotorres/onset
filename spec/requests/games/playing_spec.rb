@@ -183,7 +183,9 @@ RSpec.describe "Games" do
       s = status
       panel = s.at_css("[data-status-slot] [data-found-panel]")
       expect(panel.text.squish).to eq("Bob found a Set +1")
-      expect(panel["role"]).to eq("status")
+      # Read out through the screen's live region, not a role of its own (SPEC Shared: 8. Views & UX, Announcements).
+      expect(panel["role"]).to be_nil
+      expect(panel["data-announce"]).to eq("Bob found a Set, +1")
       expect(panel["class"]).to include("found-set-flash", "bg-green-950", "border-green-500", "light:bg-green-50", "light:border-green-600")
       expect(s.at_css("[data-found-banner]")).to be_nil
       expect(s.css("[data-found-panel] svg")).to be_empty

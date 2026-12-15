@@ -5,12 +5,13 @@
     The data-band-* hooks size the compact panels on small windows, by CSS only (DESIGN v22): the same markup for every viewer. %>
 <% purple_panel = "h-full flex items-center gap-6 rounded-3xl bg-purple-500/10 px-8 ring-2 ring-inset ring-purple-500 light:bg-purple-50 light:ring-purple-600" %>
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
+<%# data-announce on each panel: the sentence the big screen's live region reads (SPEC Shared: 8. Views & UX, Announcements). %>
 <%# data-off-play: the empty box while waiting or once ended, which takes no room on small windows (DESIGN v22). %>
 <div id="announcement" data-version="<%= stream_version(game) %>" <%= "data-off-play" if empty && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
   <% if flash_claim %>
     <%# No panel carries cards: the board shows them, bordered green or red (SPEC §8, Announcement band). %>
     <% picked = flash_claim.card_ids&.size || 0 %>
-    <div data-band-panel="result" class="h-full flex items-center gap-8 rounded-3xl px-8 ring-2 ring-inset <%= flash_claim.correct? ? "bg-green-500/10 ring-green-500 found-set-flash light:bg-green-50 light:ring-green-600" : "bg-red-500/10 ring-red-500 light:bg-red-50 light:ring-red-600" %>">
+    <div data-band-panel="result" data-announce="<%= result_announcement(game, flash_claim) %>" class="h-full flex items-center gap-8 rounded-3xl px-8 ring-2 ring-inset <%= flash_claim.correct? ? "bg-green-500/10 ring-green-500 found-set-flash light:bg-green-50 light:ring-green-600" : "bg-red-500/10 ring-red-500 light:bg-red-50 light:ring-red-600" %>">
       <% if flash_claim.correct? %>
         <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-green-400 light:text-green-700"><%= flash_claim.player.name %></span><% if flash_claim.player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-green-400 light:text-green-700" %><% end %> found a Set</p>
         <% if game.scores_visible? %>
@@ -33,14 +34,14 @@
     </div>
 
   <% elsif game.playing? && game.claim_active? %>
-    <div data-band-panel="claiming" <%= caller_attributes(game.claiming_player.color) %> class="h-full flex items-center gap-6 rounded-3xl bg-(--caller-tint) px-8 ring-2 ring-inset ring-(--caller-ring)">
+    <div data-band-panel="claiming" data-announce="<%= game.claiming_player.name %> is calling SET!" <%= caller_attributes(game.claiming_player.color) %> class="h-full flex items-center gap-6 rounded-3xl bg-(--caller-tint) px-8 ring-2 ring-inset ring-(--caller-ring)">
       <%= render "games/ring", started_at: game.claim_started_at, duration: Game::CLAIM_TIMEOUT,
             stroke: "stroke-(--caller-strong)", digits: "text-(--caller-strong)" %>
       <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-(--caller-strong)"><%= game.claiming_player.name %></span><% if game.claiming_player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-(--caller-strong)" %><% end %> is calling SET!</p>
     </div>
 
   <% elsif game.playing? && game.no_set_active? %>
-    <div data-band-panel="no-set" class="<%= purple_panel %>">
+    <div data-band-panel="no-set" data-announce="<%= game.no_set_caller.name %> called No Set" class="<%= purple_panel %>">
       <%= render "games/ring", started_at: game.no_set_started_at, duration: Game::NO_SET_TIMEOUT, **purple_ring %>
       <div data-band-text class="min-w-0 flex-1">
         <p data-band-headline class="font-display text-5xl font-bold"><span data-band-name class="text-purple-400 light:text-purple-700"><%= game.no_set_caller.name %></span> called No Set</p>
@@ -54,7 +55,7 @@
 
   <% elsif game.playing? && game.no_set_blocked? %>
     <%# Refused: the No Set panel's tint, the ring counting the block down, nothing on the right. %>
-    <div data-band-panel="refused" class="<%= purple_panel %>">
+    <div data-band-panel="refused" data-announce="<%= game.no_set_refuser.name %> says there's a Set" class="<%= purple_panel %>">
       <%= render "games/ring", started_at: game.no_set_refused_at, duration: Game::NO_SET_TIMEOUT, **purple_ring %>
       <div data-band-text class="min-w-0 flex-1">
         <p data-band-headline class="font-display text-5xl font-bold text-balance"><span data-band-name class="inline-block max-w-full truncate align-bottom text-purple-400 light:text-purple-700"><%= game.no_set_refuser.name %></span> says there's a Set</p>

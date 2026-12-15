@@ -99,7 +99,7 @@ RSpec.describe "Players" do
 
         it "shows the refused panel with the refuser's dot and name" do
           show
-          panel = status_slot.at_css("[role=status]")
+          panel = status_slot.at_css("[data-panel]")
           expect(panel["class"]).to include("bg-gray-900", "border-purple-500")
           expect(panel.text.squish).to include("Cat says there's a Set")
           expect(panel.at_css("[style*='#{cat.color}']")).to be_present
@@ -110,7 +110,7 @@ RSpec.describe "Players" do
         it "says You say there's a Set on the refuser's own screen" do
           game.update!(no_set_refuser_id: me.id)
           show
-          panel = status_slot.at_css("[role=status]")
+          panel = status_slot.at_css("[data-panel]")
           expect(panel.text.squish).to include("You say there's a Set")
           expect(panel.at_css("[style*='#{me.color}']")).to be_present
         end

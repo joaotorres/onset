@@ -112,7 +112,7 @@ RSpec.describe "The SET! call in the caller's color" do
     it "keeps the claimer's own screen yellow, with no caller color" do
       game.try_claim!(alice)
       s = status
-      expect(s.at_css("[data-status-slot] [role=status]")["class"]).to include("bg-yellow-400")
+      expect(s.at_css("[data-status-slot] [data-panel]")["class"]).to include("bg-yellow-400")
       expect(s.at_css("[data-claim-block]")["class"]).to include("bg-yellow-400")
       expect(s.css("[data-caller]")).to be_empty
       expect(s.to_html).not_to include("--caller")

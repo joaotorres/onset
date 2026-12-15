@@ -1,13 +1,13 @@
 # 232: Announce game status changes to screen readers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers now read out who is calling SET!, No Set calls, found Sets and wrong claims as they happen, and confirm when the invite link is copied.
 
 ## Request
 
@@ -84,3 +84,9 @@ Decided: Priority normal, because play still works for a sighted player and the 
 Decided: the game's start and end and the waiting room's changes are left for a request of its own, because the request names the status panels, the band and Copy link, and a sentence for each of those screens is a choice of its own. Instead of: adding them here.
 
 Deferred: Announce the game's start and end to screen readers on the player screen and the big screen through the live region of ticket 232: a sentence when the waiting screen gives way to play and the winner line ("Alex wins", "It's a tie") when the game ends, and decide whether joins and ready votes in the waiting room are read too. Filed as 238.
+
+Decided: the sentence sits in `data-announce` on the panel element itself, which also gains a `data-panel` hook that the moved specs select by (the claimer's portrait bar carries it; the landscape and computer claim block, the panel's second drawing, carries none), because one attribute per state keeps "one sentence per render". Instead of: a separate hidden element per state.
+
+Decided: when the region takes the empty sentence of a state with none (idle), it empties its text too, so a returning sentence is a real change the reader announces, not the same text written again. Instead of: leaving the last sentence in the region while idle.
+
+Decided: the region listens for `turbo:before-stream-render` on its hook root and reads the sentence after the render, so a stream the version check drops leaves the sentence as it was; Copy link reaches it through an `announcer:say` event. Instead of: a MutationObserver on the page.

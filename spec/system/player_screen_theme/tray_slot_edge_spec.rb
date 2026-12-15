@@ -12,7 +12,7 @@ RSpec.describe "Light tray slot card edge", type: :system do
     light!
     game.try_claim!(me)
     visit game_controller_path(game.code)
-    expect(page).to have_css(bar = "[data-status-slot] [role=status]", text: "Your SET!")
+    expect(page).to have_css(bar = "[data-status-slot] [data-panel]", text: "Your SET!")
     expect(page).to have_css(slot, count: 3)
     card = find("[data-board] [data-card-id='#{game.board.first}']")
 

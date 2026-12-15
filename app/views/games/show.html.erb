@@ -9,6 +9,8 @@
 <main data-big-screen class="relative h-dvh overflow-hidden bg-gray-950 text-white p-10 grid grid-cols-[minmax(0,1fr)_26rem] gap-10 light:bg-gray-50 light:text-gray-900">
   <%# Outside every hook root, so no broadcast replaces it (SPEC Shared: 8. Views & UX, Page titles and headings). %>
   <h1 class="sr-only">Room <%= @game.code %></h1>
+  <%# The live region, reading the band's sentence (SPEC Shared: 8. Views & UX, Announcements). %>
+  <%= live_region_tag("announcement") %>
   <div data-play-column class="min-h-0 flex flex-col gap-6">
     <%= render "board", game: @game %>
     <%= render "announcement", game: @game, flash_claim: @game.flash_claim %>

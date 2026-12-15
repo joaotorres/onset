@@ -22,7 +22,7 @@ RSpec.shared_examples "bots in play fit" do |width, height|
     expect(page).to have_css("[data-scoreboard] li", count: 8)
     expect(page).to have_css("[data-card-id]", count: 18)
     expect(page).to have_css("[data-scoreboard] svg[aria-label=bot]", count: 3)
-    expect(find("[role=status]", text: "is calling SET!")).to have_css("svg[aria-label=bot]")
+    expect(find("[data-panel]", text: "is calling SET!")).to have_css("svg[aria-label=bot]")
     expect(overflow).to eq([0, 0, 0])
 
     BotSubmitJob.perform_now(game.reload.current_claim)

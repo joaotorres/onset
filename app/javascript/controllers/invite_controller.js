@@ -29,9 +29,16 @@ export default class extends Controller {
       await navigator.clipboard.writeText(this.urlValue)
       window.jtTrack?.("invite_shared", { method: "copy" })
       this.flash("Copied ✓")
+      this.announce("Link copied")
     } catch {
       this.flash("Couldn't copy")
+      this.announce("Couldn't copy the link")
     }
+  }
+
+  // The screen's live region (announcer controller; SPEC Shared: 8. Views & UX, Announcements).
+  announce(text) {
+    this.dispatch("say", { prefix: "announcer", detail: { text } })
   }
 
   open() {
