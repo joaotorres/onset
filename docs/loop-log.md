@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  design-brief 245: brief 20261215-245 against v28, six boards (the band's Forfeited panel at 1280, 1920 and the small windows; the status-slot notice in portrait, landscape and computer, on an idle and a forfeited screen), no board redrawn; the hold on 20261215-242-244 ended. Next: draw.
 - 2026-12-15  triage 244: ready, design pass v28 covers the cyan arrival outline, SPEC §8 Big screen Playing aligned, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  triage 242: ready, design pass v28 covers it, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  design-entry 242, 244: v28, 6 boards added (win-landing-d-light, win-landing-p-dark, win-big-wait720-dark, win-wait-p8-light, arrive-p8-dark, arrive-big-light), none changed; the Win by 2 row and waiting line, the arrival outline cyan; 1 Design proposes (SPEC §8 big screen still says green), no question or conflict; 3 Decided lines. Next: triage 242, 244.

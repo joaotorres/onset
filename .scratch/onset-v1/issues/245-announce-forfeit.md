@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261215-242-244
 Blocked by:
 Priority:
 Feature:
@@ -39,3 +38,7 @@ Decided: the band's Forfeited panel takes no red, green or purple and no bot mar
 Waits for the design pass: no DESIGN changelog entry after this ticket covers the forfeit notice (checked through a2144b5, design-entry 241: v27, whose Forfeit parts are the control, the confirm, the Forfeited state and the Forfeited tag only). Missing: the big screen band's Forfeited panel ("Alex forfeited", its tint in both themes, at 1280×800, 1920×1080 and the small windows' compact band, a 20-character name truncated within two lines) and the player screen's forfeit notice in the status slot with the forfeiter's dot, in portrait, landscape and computer, both themes, on an in-play screen in idle and on a forfeited player's screen beside the Forfeited state. SPEC Forfeit, The notice, is written, so the round has no spec gap.
 
 Decided: held for the next design round, over the 6-board round: brief 20261215-242-244 takes 242's four boards (the landing's Win by 2 checkbox and the three-option waiting lines) and 244's two (the arrival outline's own color), tickets taken in number order, and this ticket's band panel and status-slot notice need about six boards of their own. Brief 20261214-241 has returned, so the old hold on it ends. Instead of: briefing all three in one round over the cap.
+
+Decided: no longer held: brief 20261215-242-244 has returned (its return.md is saved and design-entry made v28), so this round, brief 20261215-245, takes this ticket alone in six boards (`notice-big-light`, `notice-big1080-dark`, `notice-small-big-p-dark`, `notice-p8-dark`, `notice-l-light`, `notice-c-dark`). Instead of: keeping the hold.
+
+Decided: the built big screen and player screen play boards are left as they are and the notice gets six new boards, the code the truth for every part the notice does not touch (`cog-big-play720-light` and `small-big-*` from 215 and 205, `top-play-*` from 214, `result-p8-found-dark` from 185, `arrive-big-light` from 244), because the notice fills only the empty band and the idle status slot, which nothing since those boards has changed; the `forfeit-*` boards (241, exploring, unbuilt) are built on, not redrawn. Instead of: redrawing those boards from the code first.
