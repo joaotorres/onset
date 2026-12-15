@@ -1,4 +1,4 @@
-<%# The board during play, with the deck line. mode: :tap (idle, a card tap calls SET!, §8), :select (claiming, mine, needs claim:) or read-only.
+<%# The board during play, with the deck line. mode: :tap (idle and the No Set countdown, a card tap calls SET!, §8), :select (claiming, mine, needs claim:) or read-only.
     In every layout the cards take the largest size at which cards / 3 columns fit the board's width and 3 rows
     its height (§10), with a 5px gap on phones and 12px on computer, so the board never scrolls sideways.
     The tap and select cards wear the card pressed ring while held, and an idle card pending its SET! the ring
@@ -16,7 +16,8 @@
 <div class="<%= local_assigns[:class] %> flex min-h-0 min-w-0 flex-1 flex-col lg:col-start-1 lg:row-span-2 lg:row-start-1">
   <div data-board class="min-h-0 flex-1 [container-type:size] [--gap:5px] lg:[--gap:12px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">
     <% if mode == :tap %>
-      <%= form_with url: game_claims_path(game.code), method: :post, class: grid, data: {controller: "card-tap"} do %>
+      <%= form_with url: game_claims_path(game.code), method: :post, class: grid,
+            data: {controller: "card-tap", action: "turbo:submit-end->card-tap#ended"} do %>
         <% game.board_cards.each do |card| %>
           <button type="submit" id="board_card_<%= card.id %>" <%= claim_border_attributes(card.id, border) %> class="<%= size %> <%= arrive.call(card) %> card-press cursor-pointer"
                   data-card-id="<%= card.id %>"

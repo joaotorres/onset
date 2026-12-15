@@ -1,13 +1,13 @@
 # 240: A card tap calls Set at once
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Tapping a card during a No Set countdown now calls SET! as the SET! button does, and a card tap that fails for lack of connection no longer blocks the next one.
 
 ## Request
 

@@ -73,11 +73,49 @@ RSpec.describe "Players" do
         expect(leftover.reload).to be_pending
       end
 
-      it "keeps the board read-only during a No Set countdown" do
-        game.call_no_set!(bob)
-        show
-        expect(shown_status.text).to include("No Set called by")
-        expect_read_only_board
+      def expect_tap_board
+        buttons = shown_status.css("button[data-card-id]")
+        expect(buttons.map { |b| b["data-card-id"].to_i }).to eq(game.board)
+        buttons.each do |b|
+          expect(b["id"]).to eq("board_card_#{b["data-card-id"]}")
+          expect(b["type"]).to eq("submit")
+          expect(b["data-action"]).to include("click->card-tap#tap")
+          expect(b["class"]).to include("card-press")
+          expect(b.ancestors("form").first["action"]).to eq(game_claims_path(game.code))
+        end
+      end
+
+      context "during a No Set countdown" do
+        let!(:carol) { game.players.create!(name: "Carol", color: "#F1C40F", last_seen_at: Time.current) }
+
+        it "makes the board tappable for a player not locked out" do
+          game.call_no_set!(bob)
+          show
+          expect(shown_status.text).to include("No Set called by")
+          expect_tap_board
+        end
+
+        it "makes the board tappable for the caller" do
+          game.call_no_set!(me)
+          show
+          expect_tap_board
+        end
+
+        it "makes the board tappable for a player who agreed" do
+          game.call_no_set!(bob)
+          game.join_no_set!(me)
+          show
+          expect(game.reload).to be_no_set_active
+          expect_tap_board
+        end
+
+        it "keeps the board read-only for a locked-out player" do
+          me.update!(locked_until: 5.seconds.from_now)
+          game.call_no_set!(bob)
+          show
+          expect(shown_status.text).to include("No Set called by")
+          expect_read_only_board
+        end
       end
     end
   end

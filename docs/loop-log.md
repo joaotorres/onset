@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 240: done, the No Set countdown's board is tappable for a player not locked out and a failed card tap's request gives the board back (`turbo:submit-end->card-tap#ended`); Verification passed, offline toggle reached the fetch. Next: auto.
 - 2026-12-15  build 229: done, every card carries a palette-aware hidden name (CardsHelper#card_name), drawings and the tray hidden, QR tiles named, ready ✓ as img "ready", stars hidden; Verification passed on a rerun (pre-existing flaky big screen fit sweeps), 3 Decided lines. Next: auto.
 - 2026-12-15  triage 245: ready low, blocked by 246 and 191, design pass v29 covers the forfeit notice, SPEC §10 and §8 Reduced motion name `.forfeit-notice-fade`, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  design-entry 245: v29, 6 boards added (notice-big-light, notice-big1080-dark, notice-small-big-p-dark, notice-p8-dark, notice-l-light, notice-c-dark), none changed; the forfeit notice in the empty band and the idle status slot, the Notice pair with a gray flag circle on the big screen, 4 s hold and 1 s fade from forfeited_at; 1 Design proposes (SPEC §10 animations and Reduced motion to name the fade), no question or conflict; 2 Decided lines. Next: triage 245.

@@ -197,10 +197,11 @@
     </div>
 
   <% elsif game.no_set_active? %>
-    <%# No Set countdown: the status panel, then SET! in its idle slot (the lockout countdown while locked out), then the agree pill. %>
+    <%# No Set countdown: the status panel, then SET! in its idle slot (the lockout countdown while locked out), then the agree pill.
+        A card tap calls SET! here as on idle, unless locked out (§8, state 5). %>
     <div class="<%= body %>">
       <%= render "players/controller/scoreboard", game: game, player: player %>
-      <%= render "players/controller/board_strip", game: game %>
+      <%= render "players/controller/board_strip", game: game, mode: (:tap unless locked) %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :no_set %>
         <% if locked %>
