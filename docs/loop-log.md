@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  request 248: login_spec email check flakes on a hex digest, behavioural. Next: triage.
 - 2026-12-15  deploy deploy-20261215-1747: 183, 191, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247 deployed. Next: new requests.
 - 2026-12-15  build 245: done, "Alex forfeited" shows for 5 s in the big screen band and the other players' status slot, read by screen readers. Next: build.
 - 2026-12-15  build 239: done, game over on the player screen reads "Ready, waiting for n more" after the player's own Play again vote. Next: build.
