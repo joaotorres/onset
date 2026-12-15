@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  triage 183: ready, low; bin/test-all and bin/screens stop with the step's output when the test database or tailwind build fails, four Decided lines. Next: build.
 - 2026-12-15  triage 244: still waits for the design pass; SPEC gives the arrival outline a color of its own (not green, yellow, red or another meaning-table color, 3:1 on the page), four Decided lines. Next: design brief.
 - 2026-12-15  triage 243: ready, the found Set shows for 3 seconds (new `Game::FOUND_SET_TIME`, wrong results keep 5) in SPEC and GLOSSARY, four Decided lines, blocked by 227. Next: build after 227.
 - 2026-12-15  triage 242: still waits for the design pass; Kind now visual, SPEC Win by 2 written (First to 5 option, 2-point lead checked at a found Set's deal), GLOSSARY entry, ten Decided lines. Next: design brief.
