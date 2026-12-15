@@ -32,9 +32,20 @@ module TrackingHelper
     props.merge(end_reason: end_reason(game), is_tie: game.winner.nil?)
   end
 
+  # The props of the game_forfeited event, fired as the player taps Forfeit (SPEC, Forfeit):
+  # ends_game is whether the forfeit leaves fewer than two in play or no person.
+  def game_forfeited_props(game, player)
+    others = game.players.select { |p| p.in_play? && p.id != player.id }
+    {mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, player_count: game.players.size,
+     ends_game: others.size < 2 || others.none? { |p| !p.bot? }}
+  end
+
   def end_reason(game)
     sole_leader = game.winner
-    if sole_leader && game.quick_win?(sole_leader)
+    in_play = game.players.select(&:in_play?)
+    if in_play.size < 2 || in_play.none? { |p| !p.bot? }
+      "forfeit"
+    elsif sole_leader && game.quick_win?(sole_leader)
       "quick_win"
     else
       "deck_exhausted"

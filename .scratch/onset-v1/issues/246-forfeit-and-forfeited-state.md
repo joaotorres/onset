@@ -1,13 +1,13 @@
 # 246: Forfeit a game: the rule, the control, the confirm and the Forfeited state
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 232, 240
 Priority: normal
 Feature: Forfeit
 Model: fable
 Effort:
-Changelog:
+Changelog: You can forfeit a game from your player screen: you stop playing, your score is kept, and the game ends if only one player is left.
 
 ## Request
 
@@ -89,3 +89,15 @@ Tests first:
 ## Comments
 
 Design: `docs/design-system.md` v27 (design-entry 241, a2144b5) covers this ticket, filed as 241's child after it.
+
+Decided: migration `20261215130000_add_forfeited_at_to_players` adds `players.forfeited_at` (datetime, null), additive, because Scope item 1 requires the column; `restart!` clears it with the score.
+
+Decided: a forfeiter's status panels stay but carry no `data-announce` (the attribute is left off, never empty), and the Forfeited state carries `data-announce="You forfeited"`, so the screen's live region, which reads the first `[data-announce]`, says "You forfeited".
+
+Decided: `game_forfeited` carries `mode`, `hide_scores`, `deck_levels`, `player_count` (all players in the room) and `ends_game` (true when the forfeit leaves fewer than two in play or no person); `end_reason` is "forfeit" for a room that ended that way.
+
+Decided: in landscape the Forfeit control sits in a row floating over the board's top-left corner (absolute, so nothing moves) and the room code stays in the scores column; portrait and computer keep the row with the control left and the code right. Not checked against a screenshot of every viewport.
+
+Decided: the confirm closes when its request fails or is refused (`turbo:submit-end` without success); a redraw of the player screen while it is open (any room change) replaces it, as the QR sheet does today.
+
+Decided: a non-player posting to forfeit gets 404, as No Set does, and a forfeit the room ignores (waiting, ended, already forfeited, a bot) answers 204.

@@ -63,7 +63,7 @@ class Game < ApplicationRecord
       return nil unless ended?
 
       shuffled = (0..80).to_a.shuffle
-      players.each { |p| p.update!(score: 0, locked_until: nil) }
+      players.each { |p| p.update!(score: 0, locked_until: nil, forfeited_at: nil) }
       update!(
         status: :playing,
         started_at: Time.current,
@@ -320,8 +320,42 @@ class Game < ApplicationRecord
   end
 
   def can_refuse_no_set?(player)
-    no_set_active? && no_set_refused_at.nil? && player.active? &&
+    no_set_active? && no_set_refused_at.nil? && player.active? && player.in_play? &&
       player.id != no_set_caller_id && !no_set_voters.include?(player.id)
+  end
+
+  # The people who count in a vote: active and still in play (SPEC, Forfeit).
+  def active_players_in_play = players.select { |p| p.active? && p.in_play? }
+
+  # A person stops playing for the rest of the game, under the lock; nil when ignored (SPEC, Forfeit).
+  # Their own running claim is dropped unjudged, their No Set vote is removed, and the room ends in
+  # the same update when fewer than two players or no person remain in play. The game's updated_at
+  # is written either way, so the broadcast carries a newer version.
+  def forfeit!(player)
+    with_lock do
+      return nil unless playing?
+
+      forfeiter = players.reset.find { |p| p.id == player.id }
+      return nil if forfeiter.nil? || forfeiter.bot? || forfeiter.forfeited?
+
+      forfeiter.update!(forfeited_at: Time.current)
+      remaining = players.reset.select(&:in_play?)
+      attrs = {updated_at: Time.current}
+      if claim_player_id == forfeiter.id
+        attrs[:claim_player_id] = nil
+        attrs[:claim_started_at] = nil
+      end
+      attrs[:no_set_voters] = no_set_voters - [forfeiter.id] if no_set_active?
+
+      if remaining.size < 2 || remaining.none? { |p| !p.bot? }
+        update!(attrs.merge(status: :ended, ended_at: Time.current, claim_player_id: nil, claim_started_at: nil,
+          no_set_caller_id: nil, no_set_started_at: nil, no_set_voters: [], flash_claim_id: nil, **CLEAR_REFUSAL))
+      else
+        update!(attrs)
+        resolve_no_set! if no_set_active? && all_active_players_voted?
+      end
+      self
+    end
   end
 
   # arrived_at: when the call reached the app, for the near-tie log (§6 Lost races are logged).
@@ -330,6 +364,7 @@ class Game < ApplicationRecord
       return nil unless playing?
       return nil if found_set_showing?
       return nil if player.locked?
+      return nil if forfeited_in_db?(player)
       return log_near_tie(player, arrived_at) if claim_active?
 
       cancel_no_set! if no_set_active?
@@ -354,6 +389,7 @@ class Game < ApplicationRecord
       return nil if claim_active?
       return nil if no_set_active?
       return nil if no_set_blocked?
+      return nil if forfeited_in_db?(player)
 
       update!(no_set_caller_id: player.id, no_set_started_at: Time.current, no_set_voters: [player.id])
       ExpireNoSetJob.set(wait: NO_SET_TIMEOUT.seconds).perform_later(self)
@@ -365,6 +401,7 @@ class Game < ApplicationRecord
   def refuse_no_set!(player)
     with_lock do
       return nil unless can_refuse_no_set?(player)
+      return nil if forfeited_in_db?(player)
 
       update!(no_set_caller_id: nil, no_set_started_at: nil, no_set_voters: [],
         no_set_refuser_id: player.id, no_set_refused_at: Time.current)
@@ -376,6 +413,7 @@ class Game < ApplicationRecord
   def join_no_set!(player)
     with_lock do
       return nil unless no_set_active?
+      return nil if forfeited_in_db?(player)
       return self if no_set_voters.include?(player.id)
 
       new_voters = no_set_voters + [player.id]
@@ -528,8 +566,13 @@ class Game < ApplicationRecord
   end
 
   def all_active_players_voted?
-    active_ids = players.select(&:active?).map(&:id)
+    active_ids = active_players_in_play.map(&:id)
     active_ids.any? && (active_ids - no_set_voters).empty?
+  end
+
+  # Read inside the lock, so a stale in-memory player cannot slip past a forfeit.
+  def forfeited_in_db?(player)
+    Player.where(id: player.id).where.not(forfeited_at: nil).exists?
   end
 
   def generate_code

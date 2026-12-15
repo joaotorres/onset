@@ -17,17 +17,34 @@
   set_ring = "relative flex size-[100px] flex-col items-center justify-center rounded-full bg-gray-800 cursor-not-allowed light:bg-gray-200"
   # During the block after a refusal the refused panel takes the status slot (§8, Player screen 2 and 6).
   blocked = game.playing? && game.no_set_blocked?
+  # Forfeit (SPEC, Forfeit): the control shows to anyone still in play; a forfeiter sees the Forfeited state instead of SET! and the pill.
+  forfeited = game.playing? && player.forfeited?
+  can_forfeit = game.playing? && !player.bot? && !player.forfeited?
 %>
-<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" class="relative flex-1 min-h-0 flex flex-col">
+<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" class="relative flex-1 min-h-0 flex flex-col"
+     <% if can_forfeit %>data-controller="forfeit" data-forfeit-props-value="<%= game_forfeited_props(game, player).to_json %>"<% end %>>
   <%= game_events_tag(game, player) %>
   <% if game.waiting? || game.ended? %>
     <%= render "players/controller/header", player: player, game: game %>
   <% else %>
     <%# During play, portrait and computer (DESIGN v24, ticket 214): a row under the color strip holding only "Room CODE",
         the settings button over its right end; 28px in portrait, 32px across the computer screen. Landscape has it atop the scores column. %>
-    <div class="-mt-3.5 flex h-7 shrink-0 items-center justify-end pr-9 landscape:max-lg:hidden lg:-mt-1 lg:mb-1 lg:h-8 lg:pr-12">
-      <%= render "players/controller/room_code", game: game, size: "text-xs lg:text-[13px]" %>
-    </div>
+    <%# With the Forfeit control (SPEC, Forfeit) the row holds it at the left and the code at the right; in landscape the
+        row floats over the board's top left corner, so nothing moves, and the code stays in the scores column. %>
+    <% if can_forfeit %>
+      <div class="-mt-3.5 flex h-7 shrink-0 items-center justify-between pl-2 pr-9 landscape:max-lg:absolute landscape:max-lg:left-0 landscape:max-lg:top-0 landscape:max-lg:z-10 landscape:max-lg:mt-0 lg:-mt-1 lg:mb-1 lg:h-8 lg:pl-4 lg:pr-12">
+        <button type="button" id="forfeit_button" data-forfeit-target="button" data-action="click->forfeit#open"
+                class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:text-gray-200 pressed:text-gray-100 light:text-gray-500 light:hover:text-gray-800 light:pressed:text-gray-900 lg:text-[13px]">
+          <%= render "players/controller/flag_icon", size: "size-3.5" %>Forfeit
+        </button>
+        <%= render "players/controller/room_code", game: game, size: "text-xs lg:text-[13px]", class: "landscape:max-lg:hidden" %>
+      </div>
+      <%= render "players/controller/forfeit_sheet", game: game, player: player %>
+    <% else %>
+      <div class="-mt-3.5 flex h-7 shrink-0 items-center justify-end pr-9 landscape:max-lg:hidden lg:-mt-1 lg:mb-1 lg:h-8 lg:pr-12">
+        <%= render "players/controller/room_code", game: game, size: "text-xs lg:text-[13px]" %>
+      </div>
+    <% end %>
   <% end %>
 
   <% if game.waiting? %>
@@ -152,14 +169,18 @@
       <%= render "players/controller/board_strip", game: game %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :found %>
-        <% if locked %>
-          <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+        <% if forfeited %>
+          <%= render "players/controller/forfeited", game: game, player: player %>
         <% else %>
-          <div data-set-slot class="<%= slot %>">
-            <button type="button" id="set_button" disabled aria-label="SET! unavailable, a Set was found" class="<%= set_ring %> font-display text-[22px] font-extrabold tracking-widest text-gray-400 light:text-gray-600">SET!</button>
-          </div>
+          <% if locked %>
+            <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+          <% else %>
+            <div data-set-slot class="<%= slot %>">
+              <button type="button" id="set_button" disabled aria-label="SET! unavailable, a Set was found" class="<%= set_ring %> font-display text-[22px] font-extrabold tracking-widest text-gray-400 light:text-gray-600">SET!</button>
+            </div>
+          <% end %>
+          <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player, disabled: true %></div>
         <% end %>
-        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player, disabled: true %></div>
       </div>
     </div>
 
@@ -198,17 +219,21 @@
       <%= render "players/controller/board_strip", game: game %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :other %>
-        <div data-set-slot <%= caller_attributes(game.claiming_player.color) %> class="<%= slot %>"
-             data-controller="countdown"
-             data-countdown-started-at-value="<%= game.claim_started_at.iso8601 %>"
-             data-countdown-duration-value="<%= Game::CLAIM_TIMEOUT %>">
-          <%= render "players/controller/button_ring", stroke: "stroke-(--caller-strong)" %>
-          <button type="button" id="set_button" disabled aria-label="SET! unavailable, <%= game.claiming_player.name %> is claiming" class="<%= set_ring %> gap-0.5 text-gray-200 light:text-gray-800">
-            <span data-countdown-target="display" class="font-display text-[38px] font-extrabold leading-none tabular-nums"><%= Game::CLAIM_TIMEOUT %></span>
-            <span class="text-[11px] font-semibold text-gray-400 light:text-gray-600">SET!</span>
-          </button>
-        </div>
-        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player, disabled: true %></div>
+        <% if forfeited %>
+          <%= render "players/controller/forfeited", game: game, player: player %>
+        <% else %>
+          <div data-set-slot <%= caller_attributes(game.claiming_player.color) %> class="<%= slot %>"
+               data-controller="countdown"
+               data-countdown-started-at-value="<%= game.claim_started_at.iso8601 %>"
+               data-countdown-duration-value="<%= Game::CLAIM_TIMEOUT %>">
+            <%= render "players/controller/button_ring", stroke: "stroke-(--caller-strong)" %>
+            <button type="button" id="set_button" disabled aria-label="SET! unavailable, <%= game.claiming_player.name %> is claiming" class="<%= set_ring %> gap-0.5 text-gray-200 light:text-gray-800">
+              <span data-countdown-target="display" class="font-display text-[38px] font-extrabold leading-none tabular-nums"><%= Game::CLAIM_TIMEOUT %></span>
+              <span class="text-[11px] font-semibold text-gray-400 light:text-gray-600">SET!</span>
+            </button>
+          </div>
+          <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player, disabled: true %></div>
+        <% end %>
       </div>
     </div>
 
@@ -217,18 +242,22 @@
         A card tap calls SET! here as on idle, unless locked out (§8, state 5). %>
     <div class="<%= body %>">
       <%= render "players/controller/scoreboard", game: game, player: player %>
-      <%= render "players/controller/board_strip", game: game, mode: (:tap unless locked) %>
+      <%= render "players/controller/board_strip", game: game, mode: (:tap unless locked || forfeited) %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :no_set %>
-        <% if locked %>
-          <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+        <% if forfeited %>
+          <%= render "players/controller/forfeited", game: game, player: player %>
         <% else %>
-          <div data-set-slot class="<%= slot %>">
-            <%= button_to "SET!", game_claims_path(game.code), method: :post,
-                  form_class: "contents", id: "set_button", class: set_idle %>
-          </div>
+          <% if locked %>
+            <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+          <% else %>
+            <div data-set-slot class="<%= slot %>">
+              <%= button_to "SET!", game_claims_path(game.code), method: :post,
+                    form_class: "contents", id: "set_button", class: set_idle %>
+            </div>
+          <% end %>
+          <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
         <% end %>
-        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
       </div>
     </div>
 
@@ -240,8 +269,12 @@
       <%= render "players/controller/board_strip", game: game %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: blocked ? :refused : :locked %>
-        <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
-        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
+        <% if forfeited %>
+          <%= render "players/controller/forfeited", game: game, player: player %>
+        <% else %>
+          <%= render "players/controller/locked_set", player: player, slot: slot, set_ring: set_ring %>
+          <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
+        <% end %>
       </div>
     </div>
 
@@ -249,14 +282,18 @@
     <%# Idle: a card tap calls SET! (§8); the status slot stays empty, or holds the refused panel during the block. %>
     <div class="<%= body %>">
       <%= render "players/controller/scoreboard", game: game, player: player %>
-      <%= render "players/controller/board_strip", game: game, mode: :tap %>
+      <%= render "players/controller/board_strip", game: game, mode: (:tap unless forfeited) %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: (:refused if blocked) %>
-        <div data-set-slot class="<%= slot %>">
-          <%= button_to "SET!", game_claims_path(game.code), method: :post,
-                form_class: "contents", id: "set_button", class: set_idle %>
-        </div>
-        <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
+        <% if forfeited %>
+          <%= render "players/controller/forfeited", game: game, player: player %>
+        <% else %>
+          <div data-set-slot class="<%= slot %>">
+            <%= button_to "SET!", game_claims_path(game.code), method: :post,
+                  form_class: "contents", id: "set_button", class: set_idle %>
+          </div>
+          <div data-pill-slot class="<%= pill_slot %>"><%= render "players/controller/secondary_action", game: game, player: player %></div>
+        <% end %>
       </div>
     </div>
   <% end %>

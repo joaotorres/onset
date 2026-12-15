@@ -18,6 +18,25 @@ RSpec.describe Player do
     end
   end
 
+  # SPEC Forfeit, §4 `Player`: `forfeited_at`, `forfeited?`, `in_play?`.
+  describe "#forfeited? and #in_play?" do
+    it "is in play with no forfeited_at and out of play once it is set" do
+      person = create_player(game, name: "Alice")
+      expect(person).not_to be_forfeited
+      expect(person).to be_in_play
+      person.update!(forfeited_at: Time.current)
+      expect(person).to be_forfeited
+      expect(person).not_to be_in_play
+    end
+
+    it "keeps a bot in play always" do
+      bot = game.add_bot!("easy")
+      expect(bot).to be_in_play
+      bot.forfeited_at = Time.current
+      expect(bot).to be_in_play
+    end
+  end
+
   describe "session token generation" do
     it "generates a session token on create" do
       player = create_player(game, name: "Alice")

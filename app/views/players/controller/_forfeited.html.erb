@@ -1,0 +1,10 @@
+<%# The Forfeited state (SPEC, Forfeit; DESIGN v27): in the SET! slot and the pill slot's place once the player forfeited.
+    A flag in a gray circle, "You forfeited" and where the score stays; Hide scores never shows the number. The sentence
+    is the screen's live-region text, as the status panels carry none for a forfeiter. %>
+<div data-forfeited data-announce="You forfeited" class="flex h-44 shrink-0 flex-col items-center justify-center gap-1.5 self-center text-center portrait:max-lg:w-full landscape:max-lg:h-36 lg:h-44 lg:w-full">
+  <span class="grid size-14 place-items-center rounded-full bg-gray-800 text-gray-300 landscape:max-lg:size-12 light:bg-gray-200 light:text-gray-700">
+    <%= render "players/controller/flag_icon", size: "size-6" %>
+  </span>
+  <p class="font-display text-xl font-bold leading-tight">You forfeited</p>
+  <p class="text-[13px] leading-[18px] text-gray-400 light:text-gray-600"><%= game.scores_visible? ? "Your score stays at #{player.score}" : "Your score stays as it is." %></p>
+</div>

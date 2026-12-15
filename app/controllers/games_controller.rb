@@ -5,8 +5,9 @@ class GamesController < ApplicationController
   }
   # Before the room lookup, so a refused request loads nothing and an unknown room code is counted (§5).
   rate_limit to: 30, within: 1.minute, only: :ready, by: :player_limit_key, name: "ready", with: :refuse_over_limit
+  rate_limit to: 30, within: 1.minute, only: :forfeit, by: :player_limit_key, name: "forfeit", with: :refuse_over_limit
   rate_limit to: 30, within: 1.minute, only: [:start, :restart], by: :host_limit_key, name: "host", with: :refuse_over_limit
-  before_action :set_game, only: [:show, :start, :restart, :ready]
+  before_action :set_game, only: [:show, :start, :restart, :ready, :forfeit]
 
   def create
     quick = params[:mode] == "quick"
@@ -42,6 +43,14 @@ class GamesController < ApplicationController
 
     player.seen!
     @game.ended? ? @game.vote_play_again!(player) : @game.vote_start!(player)
+    head :no_content
+  end
+
+  # A person stops playing for the rest of the game (SPEC, Forfeit); a non-player gets 404, anything the room ignores 204.
+  def forfeit
+    player = @game.players.find_by!(session_token: cookies.encrypted[:player_token])
+    player.seen!
+    @game.forfeit!(player)
     head :no_content
   end
 

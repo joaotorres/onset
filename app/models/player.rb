@@ -72,6 +72,11 @@ class Player < ApplicationRecord
   # A bot is never active, so every vote that counts active players counts people only (SPEC §2 Edge cases).
   def active? = !bot? && last_seen_at.present? && last_seen_at > 30.seconds.ago
 
+  # A person who forfeited stopped playing for the rest of the game (SPEC, Forfeit); a bot never does.
+  def forfeited? = forfeited_at.present?
+
+  def in_play? = bot? || !forfeited?
+
   # Bookkeeping only: skips callbacks because a heartbeat broadcast would
   # show nothing new (SPEC §7).
   def seen! = update_column(:last_seen_at, Time.current)

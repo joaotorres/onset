@@ -1,0 +1,15 @@
+<%# The Forfeit confirm (SPEC, Forfeit; DESIGN v27): a bottom sheet in portrait, a centered card in landscape and
+    a 352px modal on computer, as the QR sheet. Keep playing is the focused, primary choice; Forfeit is the quiet one. %>
+<dialog data-forfeit-target="sheet" id="forfeit_sheet" aria-labelledby="forfeit_sheet_title" data-action="close->forfeit#closed turbo:submit-end->forfeit#submitted"
+        class="m-0 mt-auto w-full max-w-none rounded-t-3xl border-t border-gray-700 bg-gray-900 px-5 pt-6 pb-5 text-gray-50 backdrop:bg-gray-950/85 light:border-gray-300 light:bg-white light:text-gray-900 light:backdrop:bg-gray-950/45
+               landscape:max-lg:m-auto landscape:max-lg:w-[360px] landscape:max-lg:rounded-[22px] landscape:max-lg:border landscape:max-lg:p-4
+               lg:m-auto lg:w-[352px] lg:rounded-3xl lg:border lg:p-8">
+  <div class="flex flex-col gap-3.5">
+    <h2 id="forfeit_sheet_title" class="font-display text-[26px] font-extrabold leading-tight">Forfeit this game?</h2>
+    <p class="text-[15px] text-gray-300 light:text-gray-700">You stop playing. <%= game.scores_visible? ? "Your score stays at #{player.score}." : "Your score stays as it is." %></p>
+    <%= button_to "Forfeit", forfeit_game_path(game.code), method: :post, form_class: "contents", id: "forfeit_confirm_button",
+          data: {action: "click->forfeit#confirm"},
+          class: "h-[52px] w-full cursor-pointer rounded-[14px] border-2 border-gray-600 bg-transparent text-lg font-bold text-gray-100 hover:bg-gray-800 pressed:bg-gray-800 light:border-gray-400 light:text-gray-900 light:hover:bg-gray-100" %>
+    <button type="button" id="forfeit_keep_button" data-forfeit-target="keep" data-action="click->forfeit#close" class="h-[52px] w-full cursor-pointer rounded-[14px] bg-blue-600 text-lg font-bold text-white hover:bg-blue-500 pressed:bg-blue-700">Keep playing</button>
+  </div>
+</dialog>

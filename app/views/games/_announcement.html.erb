@@ -48,7 +48,7 @@
         <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700">Agree on your screen, or find one first</p>
       </div>
       <div data-band-count class="shrink-0 text-right">
-        <p class="font-display text-6xl font-bold leading-none tabular-nums"><%= game.no_set_voters.size %><span class="text-muted light:text-gray-500">/<%= game.players.select(&:active?).size %></span></p>
+        <p class="font-display text-6xl font-bold leading-none tabular-nums"><%= game.no_set_voters.size %><span class="text-muted light:text-gray-500">/<%= game.active_players_in_play.size %></span></p>
         <p class="mt-1 text-xl text-gray-400 light:text-gray-600">agreed</p>
       </div>
     </div>

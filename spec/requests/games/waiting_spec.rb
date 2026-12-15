@@ -117,7 +117,7 @@ RSpec.describe "Games" do
       it "drops the invite once playing" do
         game.start!
         expect(status.at_css("[data-controller='invite']")).to be_nil
-        expect(status.at_css("dialog")).to be_nil
+        expect(status.at_css("dialog[data-invite-target='sheet']")).to be_nil
       end
 
       it "drops the invite once ended" do

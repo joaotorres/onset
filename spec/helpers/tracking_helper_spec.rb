@@ -65,6 +65,22 @@ RSpec.describe TrackingHelper do
     expect(props).to include("end_reason" => "quick_win")
   end
 
+  it "names a game ended by forfeit forfeit, even at a winning score, and one the deck ended otherwise" do
+    game.start!
+    alice.update!(score: Game::QUICK_WIN_SCORE)
+    game.forfeit!(bob)
+    expect(props).to include("end_reason" => "forfeit")
+
+    room = Game.create!(mode: :standard).tap(&:start!)
+    carol = create_player(room, name: "Carol", last_seen_at: Time.current)
+    create_player(room, name: "Dave", last_seen_at: Time.current)
+    create_player(room, name: "Erin", last_seen_at: Time.current)
+    room.forfeit!(carol)
+    expect(room.reload).to be_playing
+    room.update!(status: :ended)
+    expect(helper.game_events_tag(room, carol)).not_to include("forfeit")
+  end
+
   it "never names a tie quick_win" do
     alice.update!(score: 5)
     bob.update!(score: 5)

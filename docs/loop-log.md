@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 246: done, Forfeit control, confirm sheet and Forfeited state on the player screen, `Game#forfeit!`, `players.forfeited_at`, POST /games/:code/forfeit and the `game_forfeited` event. Next: build.
 - 2026-12-15  build 244: done, arrival outline is cyan (`--color-arrive`, `--color-arrive-light`) on both boards and the keyframes. Next: build.
 - 2026-12-15  build 243: done, found Set shows 3s (`Game::FOUND_SET_TIME`), wrong and time's up keep `RESULT_TIME`. Next: build.
 - 2026-12-15  build 242: done, Win by 2 option on First to 5 games (landing checkbox, `games.win_by_two` and `game_results.win_by_two`, `Game#quick_win?`, waiting lines on both screens, telemetry property); new model, request and system specs; Verification passed. Next: auto.

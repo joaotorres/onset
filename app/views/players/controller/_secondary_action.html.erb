@@ -11,7 +11,7 @@
 <% if local_assigns[:disabled] %>
   <button type="button" id="no_set_button" disabled class="<%= disabled_pill %>">No Set</button>
 <% elsif game.no_set_active? %>
-  <% waiting_for = [game.players.select(&:active?).size - game.no_set_voters.size, 0].max %>
+  <% waiting_for = [game.active_players_in_play.size - game.no_set_voters.size, 0].max %>
   <% if game.no_set_caller == player %>
     <p class="<%= outlined %> border-purple-500 text-purple-200 light:border-purple-600 light:text-purple-700">You called No Set · waiting for <%= waiting_for %> more</p>
   <% elsif game.no_set_voters.include?(player.id) %>

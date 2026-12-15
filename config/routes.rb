@@ -8,6 +8,7 @@ Rails.application.routes.draw do
       post :start
       post :restart
       post :ready
+      post :forfeit
     end
     resources :players, only: [:new, :create] do
       collection do
