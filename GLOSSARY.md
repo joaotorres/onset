@@ -50,6 +50,10 @@ _Avoid_: Blind mode, secret scores (a room's mode is Standard or First to 5; Hid
 A game option, chosen with the game's mode when a room is created, that shows how far the game is through the deck as beginning, middle or end instead of the number of cards left. It is separate from Hide scores and from the mode, so any mix is allowed.
 _Avoid_: Hidden deck, deck mode (a room's mode is Standard or First to 5; Deck levels is a separate option)
 
+**Win by 2**:
+A game option for First to 5, chosen when a room is created, under which reaching 5 points wins only with a lead of at least 2 points over every other player, so a close game goes on past 5. It belongs to the First to 5 mode and is separate from Hide scores and Deck levels.
+_Avoid_: Deuce, tiebreak, overtime (a room's mode is Standard or First to 5; Win by 2 is an option of First to 5)
+
 **Settings menu**:
 The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player. For a logged-in browser it also links to the account's name and colors page, on the pages that carry the account links; that link stores nothing itself.
 _Avoid_: Preferences, options page
