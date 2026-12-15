@@ -94,14 +94,21 @@ RSpec.describe "Start and end announcements", type: :system do
     end
 
     # Play again votes leave the sentence; the restart reads the start again.
+    # Another player's vote before the player's own is not read; the player's own is, and each further one.
     watch_region
     room.vote_play_again!(bob)
-    click_button "Play again"
-    expect(page).to have_css("[data-ended-line], p", text: "Ready ✓ · waiting for 2 more")
+    expect(page).to have_css("#controller_status[data-version]", visible: :all)
+    sleep 0.5 # the vote's redraw is on its way; a write would show by then
     expect(writes).to eq(0)
     expect(region_text).to eq("Game over. You win with 9")
 
+    click_button "Play again"
+    expect(page).to have_css("p", text: "Ready ✓ · waiting for 2 more")
+    expect_region("Ready, waiting for 2 more")
+
     room.vote_play_again!(cat)
+    expect_region("Ready, waiting for 1 more")
+
     room.vote_play_again!(dan)
     expect_region("The game has started")
     on("big") { expect_region("The game has started") }

@@ -100,10 +100,35 @@ RSpec.describe "Start and end announcements", type: :request do
       expect(big_sentence).to eq("Game over. It's a tie")
     end
 
-    it "keeps the sentence after the player's Play again vote" do
+    it "keeps the sentence when another player votes Play again before the player's own" do
+      finish!(bob => 9, alice => 4)
+      game.update!(start_voters: [bob.id])
+      expect(player_sentence).to eq("Game over. Bob wins with 9")
+    end
+
+    it "reads the voted line after the player's own vote, as the line counts it" do
+      cat = create_player(game, name: "Cat", last_seen_at: Time.current)
+      create_player(game, name: "Dan", last_seen_at: Time.current)
+      finish!(bob => 9, alice => 4)
+      [[[alice], 3], [[alice, bob], 2], [[alice, bob, cat], 1]].each do |voters, left|
+        game.update!(start_voters: voters.map(&:id))
+        expect(player_sentence).to eq("Ready, waiting for #{left} more")
+        expect(doc.text).to include("waiting for #{left} more")
+      end
+    end
+
+    it "carries no check mark or score in a Hide scores room" do
+      game.update!(hide_scores: true)
       finish!(bob => 9, alice => 4)
       game.update!(start_voters: [alice.id])
-      expect(player_sentence).to eq("Game over. Bob wins with 9")
+      expect(player_sentence).to eq("Ready, waiting for 1 more")
+      expect(player_sentence).not_to match(/✓|\d+ (points|pts)|with/)
+    end
+
+    it "leaves the big screen's sentence after a Play again vote" do
+      finish!(bob => 9, alice => 4)
+      game.update!(start_voters: [alice.id])
+      expect(big_sentence).to eq("Game over. Bob wins")
     end
 
     it "names a bot winner as it is, without the bot mark" do

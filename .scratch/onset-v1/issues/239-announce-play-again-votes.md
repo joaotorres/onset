@@ -1,13 +1,13 @@
 # 239: Announce the Play again vote count to screen readers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 238
 Priority: low
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers hear "Ready, waiting for n more" on game over once you tap Play again, and each further vote.
 
 ## Request
 

@@ -37,8 +37,11 @@ module AnnouncementsHelper
     "#{total} players in the room"
   end
 
-  # The player screen's game over: the winner line as it reads, without the star and the bot mark.
+  # The player screen's game over: the winner line as it reads, without the star and the bot mark, until the
+  # player votes Play again; then the voted line's words (ticket 239).
   def game_over_announcement(game, player)
+    return "Ready, waiting for #{game.play_again_waiting_count} more" if game.start_voters.include?(player.id)
+
     winner = game.winner
     return "Game over. Tied for first at #{game.standings.first&.score}" unless winner
 
