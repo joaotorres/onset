@@ -27,7 +27,7 @@ RSpec.describe "Light player screen during play", type: :system do
     expect(style('[data-board] [aria-pressed="true"]', "box-shadow")).to include(color("yellow-700"))
     # Held at the animation's start, before the outline fades.
     page.execute_script("document.querySelector('[data-board] .animate-arrive').getAnimations().forEach(a => { a.pause(); a.currentTime = 0 })")
-    # The keyframes give it in oklab, as Tailwind's color-mix does.
-    expect(style("[data-board] .animate-arrive", "outline-color")).to eq(mix("green-600", 100))
+    # The keyframes give it as the hex token, in sRGB.
+    expect(style("[data-board] .animate-arrive", "outline-color")).to eq(rgb("#155E75"))
   end
 end

@@ -7,7 +7,7 @@
 <% grid = "h-full grid grid-rows-[repeat(3,auto)] grid-flow-col content-center justify-center gap-(--gap)" %>
 <% box = "aspect-[5/7] w-[min(calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]" %>
 <% size = "#{box} rounded-lg" %>
-<% arrive = ->(card) { "outline-3 outline-green-400 animate-arrive [--arrive-extent:3px] light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) } %>
+<% arrive = ->(card) { "outline-3 outline-arrive animate-arrive [--arrive-extent:3px] light:outline-arrive-light light:[--arrive-outline:var(--color-arrive-light)]" if game.just_dealt?(card.id) } %>
 <%# The claim border (SPEC §11): the running claim's picks yellow, on the claimer's own board too, a wrong or expired claim's red,
     in every mode, so a red card stays tappable. %>
 <% border = game.claim_border %>

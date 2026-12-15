@@ -126,7 +126,7 @@
     <div data-board-grid class="flex-1 min-h-0 [container-type:size] [--gap:24px]" style="--cols: <%= [game.board.size / 3, 1].max %>;">
     <div class="h-full grid grid-rows-[repeat(3,auto)] grid-flow-col auto-cols-max content-center justify-center gap-(--gap)">
       <% game.board_cards.each do |card| %>
-        <div data-board-card <%= claim_border_attributes(card.id, border) %> class="aspect-[5/7] w-[min(10.7143rem,calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]<%= " rounded-xl outline-4 outline-offset-4 outline-green-400 animate-arrive [--arrive-extent:8px] light:outline-green-600 light:[--arrive-outline:var(--color-green-600)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
+        <div data-board-card <%= claim_border_attributes(card.id, border) %> class="aspect-[5/7] w-[min(10.7143rem,calc((100cqw_-_(var(--cols)_-_1)_*_var(--gap))_/_var(--cols)),calc((100cqh_-_2_*_var(--gap))_*_5_/_21))]<%= " rounded-xl outline-4 outline-offset-4 outline-arrive animate-arrive [--arrive-extent:8px] light:outline-arrive-light light:[--arrive-outline:var(--color-arrive-light)]" if game.just_dealt?(card.id) %>"><span class="card-edge block size-full"><%= render "cards/card", card: card %></span></div>
       <% end %>
     </div>
     </div>

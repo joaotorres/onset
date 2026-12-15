@@ -1,13 +1,13 @@
 # 244: New cards outline differs from the claimed set
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: New cards that appear after a Set are outlined in cyan, no longer the green of the claimed Set.
 
 ## Request
 
