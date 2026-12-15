@@ -327,6 +327,15 @@ class Game < ApplicationRecord
   # The people who count in a vote: active and still in play (SPEC, Forfeit).
   def active_players_in_play = players.select { |p| p.active? && p.in_play? }
 
+  # Whose forfeit the screens announce (SPEC, Forfeit, The notice): while the room plays, the player with the
+  # latest forfeited_at less than RESULT_TIME ago. Read from the clock, so two forfeits and a redraw agree.
+  def forfeit_notice
+    return nil unless playing?
+
+    since = RESULT_TIME.seconds.ago
+    players.select { |p| p.forfeited_at && p.forfeited_at > since }.max_by(&:forfeited_at)
+  end
+
   # A person stops playing for the rest of the game, under the lock; nil when ignored (SPEC, Forfeit).
   # Their own running claim is dropped unjudged, their No Set vote is removed, and the room ends in
   # the same update when fewer than two players or no person remain in play. The game's updated_at
@@ -353,6 +362,7 @@ class Game < ApplicationRecord
       else
         update!(attrs)
         resolve_no_set! if no_set_active? && all_active_players_voted?
+        ClearForfeitNoticeJob.set(wait: RESULT_TIME.seconds).perform_later(self)
       end
       self
     end

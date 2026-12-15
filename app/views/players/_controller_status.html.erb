@@ -288,7 +288,9 @@
       <%= render "players/controller/scoreboard", game: game, player: player %>
       <%= render "players/controller/board_strip", game: game, mode: (:tap unless forfeited) %>
       <div data-action-column class="<%= column %>">
-        <%= render "players/controller/status_panel", game: game, player: player, variant: (:refused if blocked) %>
+        <%# The slot's idle, forfeited viewers' included: the refused panel first, then another player's forfeit notice (DESIGN v29). %>
+        <% notice = game.forfeit_notice %>
+        <%= render "players/controller/status_panel", game: game, player: player, variant: (blocked ? :refused : (:forfeit_notice if notice && notice != player)) %>
         <% if forfeited %>
           <%= render "players/controller/forfeited", game: game, player: player %>
         <% else %>

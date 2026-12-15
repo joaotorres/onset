@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 245: done, "Alex forfeited" shows for 5 s in the big screen band and the other players' status slot, read by screen readers. Next: build.
 - 2026-12-15  build 239: done, game over on the player screen reads "Ready, waiting for n more" after the player's own Play again vote. Next: build.
 - 2026-12-15  build 238: done, the live region reads the waiting room, "The game has started" and game over on both screens through `data-announce-status`. Next: build.
 - 2026-12-15  build 183: done, bin/test-all and bin/screens stop with the failing step's output when the test database or tailwind build fails. Next: build.

@@ -319,6 +319,17 @@
   animation: found-set-fade-out 3s ease-in-out forwards;
 }
 
+/* The forfeit notice (DESIGN v29, ticket 245): Game::RESULT_TIME, opaque for 4 seconds and fading over the last 1.
+   An animation of its own, its length never following Game::FOUND_SET_TIME. Opacity only, so reduced motion keeps it
+   (SPEC §8 Views & UX, Reduced motion). Started from forfeited_at by an inline negative animation-delay. */
+@keyframes forfeit-notice-fade-out {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.forfeit-notice-fade {
+  animation: forfeit-notice-fade-out 5s ease-in-out forwards;
+}
+
 /* Big screen, small windows (SPEC §8 Big screen, Small windows; DESIGN v22, Shared: Rules added in v22). Under
    1280px wide or 720px tall the viewport alone picks a portrait layout (the height at least the width) or a
    landscape one. CSS only, never markup per viewer: #board, #announcement, #room_tile and #scoreboard are shared
@@ -500,6 +511,11 @@
   [data-big-screen] [data-band-ring] {
     width: var(--swb-ring);
     height: var(--swb-ring);
+  }
+  /* The Forfeited panel's flag stands in the ring's circle at 40% of it: 32px of 80, 24px of 56 (DESIGN v29) */
+  [data-big-screen] [data-band-flag] svg {
+    width: calc(var(--swb-ring) * 0.4);
+    height: calc(var(--swb-ring) * 0.4);
   }
   [data-big-screen] [data-band-seconds] {
     font-size: var(--swb-seconds);

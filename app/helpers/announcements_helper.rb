@@ -21,6 +21,7 @@ module AnnouncementsHelper
     when :found
       finder = game.flash_claim.player
       "#{(finder == player) ? "You" : finder.name} found a Set#{", +1" if game.scores_visible?}"
+    when :forfeit_notice then "#{game.forfeit_notice.name} forfeited"
     when :locked
       claim = player.lockout_claim
       "#{claim&.expired? ? "Time's up!" : "Wrong!"}#{" −1" if claim&.penalized? && game.scores_visible?}"

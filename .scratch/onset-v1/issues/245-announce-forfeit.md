@@ -1,13 +1,13 @@
 # 245: Announce a forfeit to the other players
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 246, 191
 Priority: low
 Feature: Forfeit
 Model:
 Effort:
-Changelog:
+Changelog: The other players see "Alex forfeited" for 5 seconds on the big screen and on their own screens, read out by screen readers.
 
 ## Request
 
@@ -106,3 +106,7 @@ Decided: blocked by 246 (`players.forfeited_at`, `Game#forfeit!` and the Forfeit
 Decided: `ClearForfeitNoticeJob` is enqueued by `forfeit!` only when the room stays playing, and redraws with no write as `UnblockNoSetJob` does; two forfeits close together enqueue two jobs and the clock in `forfeit_notice` decides what shows. Instead of: one job rescheduled per room, which Solid Queue gives no cheap way to do.
 
 Decided: Priority low, Feature Forfeit, no Model, because it is a Deferred follow-up adding news, not fixing broken play, and the build is view work with a small query and a job, nothing logic-dense; no Security, it touches no auth or privacy. No split: one partial branch, one variant, one job, one CSS class.
+
+Decided: the notice on a forfeited viewer's status slot carries no `data-announce`, as their other panels carry none, so their screen keeps reading "You forfeited" and nothing more when the notice goes. Instead of: announcing "Alex forfeited" on a forfeited viewer's screen too, which would re-read "You forfeited" when the notice ended.
+
+Decided: the band's flag circle reuses `data-band-ring` for the compact sizes (80, 68 and 56 px) and the flag is 40% of it by one CSS rule. Instead of: three sizes of its own.

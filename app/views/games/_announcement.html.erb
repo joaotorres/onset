@@ -1,5 +1,5 @@
 <% flash_claim = local_assigns[:flash_claim] %>
-<% empty = !flash_claim && !(game.playing? && (game.claim_active? || game.no_set_active? || game.no_set_blocked?)) %>
+<% empty = !flash_claim && !(game.playing? && (game.claim_active? || game.no_set_active? || game.no_set_blocked? || game.forfeit_notice)) %>
 <%# Light panels (DESIGN v6, Shared: Themes): the 50 tint, a 600 ring, names in 700 or 800.
     Claiming takes the caller's shades instead (DESIGN v12, Caller shades): --caller on the panel, the shades from CSS.
     The data-band-* hooks size the compact panels on small windows, by CSS only (DESIGN v22): the same markup for every viewer. %>
@@ -63,6 +63,16 @@
         <p data-band-headline class="font-display text-5xl font-bold text-balance"><span data-band-name class="inline-block max-w-full truncate align-bottom text-purple-400 light:text-purple-700"><%= game.no_set_refuser.name %></span> says there's a Set</p>
         <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700">No Set is back when the ring runs out</p>
       </div>
+    </div>
+
+  <% elsif game.playing? && (forfeiter = game.forfeit_notice) %>
+    <%# Forfeited (DESIGN v29): the quietest panel, only where the empty-band text would be. The Notice pair, a gray flag circle
+        where the other panels have their ring (hooked as data-band-ring for the compact sizes), the headline alone, no live role. %>
+    <div data-band-panel="forfeited" data-announce="<%= forfeiter.name %> forfeited" <%= tag.attributes(style: animation_clock_style(forfeiter.forfeited_at)) %> class="h-full flex items-center gap-6 rounded-3xl bg-gray-900 px-8 ring-2 ring-inset ring-gray-800 forfeit-notice-fade light:bg-white light:ring-gray-200">
+      <span data-band-ring data-band-flag aria-hidden="true" class="grid size-18 shrink-0 place-items-center rounded-full bg-gray-800 text-gray-400 min-[1920px]:size-24 light:bg-gray-200 light:text-gray-600">
+        <%= render "players/controller/flag_icon", size: "size-8 min-[1920px]:size-10" %>
+      </span>
+      <p data-band-headline class="min-w-0 flex-1 line-clamp-2 text-balance font-display text-5xl/[1.05] font-bold min-[1920px]:text-6xl/[1.05]"><span data-band-name class="text-gray-50 light:text-gray-900"><%= forfeiter.name %></span> <span class="text-gray-300 light:text-gray-700">forfeited</span></p>
     </div>
 
   <% elsif game.playing? %>
