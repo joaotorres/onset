@@ -91,4 +91,19 @@ RSpec.describe "Games" do
       expect(line[:class]).to include("border-green-700", "bg-green-700/12", "text-green-300")
     end
   end
+
+  # Ticket 233, DESIGN v26: the podium rank sits on a chip inside the bar, not as white text on the bar itself.
+  describe "GET /games/:code once ended" do
+    let(:game) { Game.create! }
+
+    it "puts each bar's #N rank in a chip, with no text-white on the bar" do
+      [5, 9, 5].each { |score| create_player(game, score: score) }
+      game.update!(status: :ended)
+      get game_path(game.code)
+      bars = doc.css("[data-podium-bar]")
+      expect(bars.size).to eq(3)
+      expect(bars.map { |bar| bar.css("[data-podium-rank]").map { |chip| chip.text.strip } }).to eq([["#2"], ["#1"], ["#2"]])
+      bars.each { |bar| expect(bar[:class].split).not_to include("text-white") }
+    end
+  end
 end

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 233: done, the podium rank moves onto a `gray-950` chip with white text inside each bar (em padding and radius, line-height 1, the bar's built font size), the bar keeps the player's colour at 85%; new system spec for the chip in both themes and at three windows, request example for the chip markup; Verification and CHECK passed, two Decided lines. Next: auto.
 - 2026-12-15  build 232: done, one empty sr-only `role="status"` region per game screen outside the hook roots, an announcer controller taking each redraw's `data-announce` sentence when it changes, `role="status"` dropped from the status panels and claim block (specs moved to `data-panel`), Copy link writes "Link copied"; Verification and CHECK passed, three Decided lines. Next: auto.
 - 2026-12-15  build 231: done, titles on the landing, join page, player screen and big screen, the join page's two lines one h1, sr-only "Room CODE" h1s outside the hook roots, the big screen's Players label an h2 (stylesheet rule follows); the account links layout spec now selects the join page's h1 for its 68px check; Verification passed on a rerun (a telemetry system spec hit a browser read timeout under load, green alone), CHECK passed. Next: auto.
 - 2026-12-15  build 230: done, `lang="en"` on the application and mail layouts' `<html>`, theme and card colour attributes kept; Verification and CHECK passed. Next: auto.

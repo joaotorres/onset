@@ -1,13 +1,13 @@
 # 233: Podium rank text contrast on light player colours
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: The rank on each podium bar sits on a dark chip, so it reads clearly on every player colour in both themes.
 
 ## Request
 
@@ -71,3 +71,7 @@ Decided: the scope is the podium bar alone, because a search of the views for te
 Decided: Priority normal, because the owner filed the audit's findings and the rank is also told by the 2-1-3 slot heights and the ★, so it is unreadable but not lost. Instead of: high.
 
 Decided: Feature "Accessibility", shared with 229 to 232 and 236 to 238 from the same audit. Instead of: "Game lifecycle".
+
+Decided: the bar stays a flex box (now `items-start`, so the chip is not stretched to the bar's height and its top sits at the built 16px/8px offset), and the chip carries `inline-block`, which a flex item computes as `block`; the system spec checks the chip's look and place, not its `display`. Instead of: turning the bar into a text-centred block so the chip computes `inline-block`, which drops the chip onto the bar's line box and moves it off the built top offset.
+
+Decided: the system spec compares the chip's background with `gray-950` through the page's token probe (`color("gray-950")`), because Tailwind v4 computes it as `oklch(0.13 0.028 261.692)`, not the criterion's `rgb(3, 7, 18)`; it is the same colour, `#030712`. Instead of: a hex `bg-[#030712]` in the markup to make the computed string match.
