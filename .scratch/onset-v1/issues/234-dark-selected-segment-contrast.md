@@ -1,13 +1,13 @@
 # 234: Dark theme selected segment needs a 3:1 state indicator
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: In the dark theme, the selected option in the game mode, bot, theme and card colours choosers is lighter, so it stands out from the others.
 
 ## Request
 

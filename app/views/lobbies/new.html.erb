@@ -23,14 +23,14 @@
       <%# Set as a logged-in User last started a room, a guest gets the defaults (SPEC, Accounts, Last game options). %>
       <% options = current_user&.game_options || User::DEFAULT_GAME_OPTIONS %>
       <%# Pressed (DESIGN v25, Pressed look): an unselected segment or an unchecked box takes the hover ladder's fill,
-          a selected segment one step past its fill, First to 5 violet-700, a checked box blue-700. %>
+          a dark selected segment (gray-500, DESIGN v26) gray-600, First to 5 violet-700, a checked box blue-700. %>
       <% unselected_pressed = "pressed:bg-gray-800 light:pressed:bg-gray-200" %>
       <% box_pressed = "#{unselected_pressed} checked:pressed:border-blue-700 checked:pressed:bg-blue-700" %>
       <%= form_with url: games_path, method: :post, class: "order-3 flex flex-col gap-3 lg:order-1" do %>
         <fieldset>
           <legend class="sr-only">Game mode</legend>
           <div class="grid grid-cols-2 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
-            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
+            <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-500 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
               <%= radio_button_tag :mode, "standard", options[:mode] == "standard", class: "sr-only" %>
               Standard
             </label>
@@ -47,7 +47,7 @@
           <legend class="pb-1.5 text-sm font-semibold leading-[18px]">A bot</legend>
           <div class="grid grid-cols-4 gap-1 rounded-2xl border border-gray-700 bg-gray-900 p-1 lg:bg-gray-950 light:border-gray-300 light:bg-white lg:light:bg-gray-100">
             <% [["", "No bot"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]].each do |value, label| %>
-              <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
+              <label class="flex h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-gray-400 has-checked:bg-gray-500 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-blue-500 light:text-gray-600 light:has-checked:bg-gray-800 light:has-checked:text-white <%= unselected_pressed %> has-checked:pressed:bg-gray-600 light:has-checked:pressed:bg-gray-700">
                 <%= radio_button_tag :bot_level, value, (value.presence || "none") == options[:bot_level], id: "bot_level_#{value.presence || "none"}", class: "sr-only" %>
                 <%= label %>
               </label>
