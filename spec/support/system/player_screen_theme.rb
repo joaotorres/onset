@@ -29,7 +29,7 @@ RSpec.shared_context "player screen theme" do
   end
 
   # States played through on each layout.
-  def play_states = ["idle", "claiming (mine)", "someone else claiming", "No Set blocked", "found-set banner"]
+  def play_states = ["idle", "claiming (mine)", "someone else claiming", "No Set blocked", "Set found panel"]
 
   # Waiting and game over with the same 8 players.
   def waiting! = game.update!(status: :waiting, board: [], deck: [])

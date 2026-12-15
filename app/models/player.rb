@@ -113,13 +113,13 @@ class Player < ApplicationRecord
   end
 
   # A bot has no player screen (§7, Streams), so its stream gets nothing.
-  def broadcast_controller_status(game: nil, flash_claim: nil)
+  def broadcast_controller_status(game: nil)
     return if bot?
 
     broadcast_replace_to "player:#{id}",
       target: "controller_status",
       partial: "players/controller_status",
-      locals: {player: self, game: game, flash_claim: flash_claim}
+      locals: {player: self, game: game}
   end
 
   private

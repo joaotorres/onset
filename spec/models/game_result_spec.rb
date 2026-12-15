@@ -152,6 +152,44 @@ RSpec.describe GameResult do
       expect(GameResult.pluck(:user_id)).to contain_exactly(ada.id, bob.id)
     end
 
+    # Ticket 148's guard through the real ways a room ends (SPEC Accounts > Deleting an account).
+    describe "through the real ways a room ends" do
+      before { game.start! }
+
+      def found!(finder)
+        claim = game.try_claim!(finder)
+        claim.submit!(set_ids(game))
+        claim.reload
+      end
+
+      def expect_ended_with_live_rows_only
+        expect(game.reload).to be_ended
+        expect(GameResult.pluck(:user_id)).to contain_exactly(ada.id, bob.id)
+      end
+
+      it "ends at the found Set's deal that empties the deck" do
+        game.update!(board: (0..11).to_a, deck: [12, 13, 14])
+        claim = found!(ada_player)
+        expect { ClearClaimFlashJob.perform_now(claim) }.not_to raise_error
+        expect_ended_with_live_rows_only
+      end
+
+      it "ends at the deal after a quick-mode finder's fifth Set" do
+        game.update!(mode: :quick, board: (0..11).to_a, deck: (12..80).to_a)
+        ada_player.update!(score: 4)
+        claim = found!(ada_player)
+        expect { ClearClaimFlashJob.perform_now(claim) }.not_to raise_error
+        expect_ended_with_live_rows_only
+      end
+
+      it "ends at the No Set resolution that deals the deck's last cards" do
+        game.update!(board: (0..11).to_a, deck: [12, 13, 14])
+        game.call_no_set!(ada_player)
+        expect { game.resolve_no_set! }.not_to raise_error
+        expect_ended_with_live_rows_only
+      end
+    end
+
     it "writes nothing for the orphan and raises nothing" do
       game.start!
       game.update_column(:status, Game.statuses[:ended])

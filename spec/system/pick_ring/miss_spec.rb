@@ -72,6 +72,10 @@ RSpec.describe "Claim border after a wrong claim or a time's up", type: :system 
     expect(page).to have_css("#announcement", text: "No cards picked")
     expect(page).to have_no_css("#board [data-claim-border]")
     expect(room.reload.flash_claim_id).to eq(claim.id)
+
+    ClearClaimFlashJob.perform_now(claim)
+    expect(page).to have_no_css("#announcement", text: "No cards picked")
+    expect(room.reload.flash_claim_id).to be_nil
   end
 
   it "draws the red border in light too: red-600 on gray-50" do

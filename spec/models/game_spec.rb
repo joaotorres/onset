@@ -398,6 +398,13 @@ RSpec.describe Game do
       expect(game.reload.last_dealt).to eq(dealt)
     end
 
+    it "appends the drawn cards to the end of the board, in draw order" do
+      board = game.board.dup
+      drawn = game.deck.first(3)
+      game.resolve_no_set!
+      expect(game.reload.board).to eq(board + drawn)
+    end
+
     it "caps board at 18 cards" do
       game.update!(board: (0..17).to_a, deck: (18..80).to_a)
       game.resolve_no_set!

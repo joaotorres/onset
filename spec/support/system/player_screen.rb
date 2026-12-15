@@ -23,7 +23,7 @@ module PlayerScreenStates
     },
     "locked out, wrong" => proc { resolve(me, :wrong) },
     "locked out, time's up" => proc { resolve(me, :expired) },
-    "found-set banner" => proc {
+    "Set found panel" => proc {
       claim = game.claims.create!(player: other, result: :correct, card_ids: game.board.first(3), started_at: Time.current, resolved_at: Time.current)
       game.update!(flash_claim_id: claim.id, last_dealt: game.board.last(3))
     }
@@ -107,7 +107,7 @@ end
 # The Set found panel fills its status slot, clear of the board and of SET! (SPEC §8, state 7).
 RSpec.shared_examples "shows the Set found panel in its slot" do
   it "fits the status slot, with nothing over the board" do
-    play_state("found-set banner")
+    play_state("Set found panel")
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-status-slot] [data-found-panel]")
     panel = rect("[data-found-panel]")

@@ -4,8 +4,9 @@ class Game < ApplicationRecord
   CLAIM_TIMEOUT = 15
   SHORT_LOCKOUT = 3
   NO_SET_TIMEOUT = 15
-  # How long a claim's result shows: the found Set's banner, a wrong claim's or a time's up's
-  # red border, and the band's panels (SPEC §6, Server-side timers).
+  # How long a claim's result shows: the found Set's showing (its green border, the Correct panel
+  # and the Set found panel), a wrong claim's or a time's up's red border, and the band's panels
+  # (SPEC §6, Server-side timers).
   RESULT_TIME = 5
 
   enum :status, {waiting: 0, playing: 1, ended: 2}, default: :waiting
@@ -404,8 +405,8 @@ class Game < ApplicationRecord
     new_deck = deck.drop(drawn.size)
     ended = new_deck.empty? || (quick? && claim.player.reload.score >= QUICK_WIN_SCORE)
 
-    # Each drawn card takes a removed card's slot, in board order; a removed
-    # slot with no drawn card closes up. No other card moves (SPEC §2 Round flow).
+    # Each drawn card takes a removed card's slot, in board order; a removed slot with no
+    # drawn card closes up and the cards after it shift, keeping their order (SPEC §2 Round flow).
     replacements = drawn.dup
     new_board = board.filter_map { |id| ids.include?(id) ? replacements.shift : id }
 
@@ -426,7 +427,6 @@ class Game < ApplicationRecord
   end
 
   def broadcast_game_state
-    flash = flash_claim
     broadcast_replace_to "game:#{code}",
       target: "board",
       partial: "games/board",
@@ -438,7 +438,7 @@ class Game < ApplicationRecord
     broadcast_replace_to "game:#{code}",
       target: "announcement",
       partial: "games/announcement",
-      locals: {game: self, flash_claim: flash}
+      locals: {game: self, flash_claim: flash_claim}
     broadcast_replace_to "game:#{code}",
       target: "start_button",
       partial: "games/start_button",
@@ -447,19 +447,18 @@ class Game < ApplicationRecord
       target: "room_tile",
       partial: "games/room_tile",
       locals: {game: self}
-    players.each { |player| player.broadcast_controller_status(game: self, flash_claim: flash) }
+    players.each { |player| player.broadcast_controller_status(game: self) }
   end
 
   # A pick shows to every screen but the claimer's (SPEC §11, Everyone else sees the picks,
-  # live): the big screen's board and the other people's status, nothing else. The flash claim is
-  # passed as a room update passes it, so a found-set banner still showing is kept.
+  # live): the big screen's board and the other people's status, nothing else. The status is
+  # drawn as a room update draws it, so a Set found panel still showing is kept.
   def broadcast_picks
     broadcast_replace_to "game:#{code}",
       target: "board",
       partial: "games/board",
       locals: {game: self}
-    flash = flash_claim
-    players.where.not(id: claim_player_id).each { |player| player.broadcast_controller_status(game: self, flash_claim: flash) }
+    players.where.not(id: claim_player_id).each { |player| player.broadcast_controller_status(game: self) }
   end
 
   private

@@ -51,6 +51,14 @@ RSpec.describe ClearClaimFlashJob do
       expect(game.reload.board).to eq(board - claim.card_ids)
     end
 
+    it "keeps the other 15 in their order on an 18-card board" do
+      board = (0..17).to_a.reverse
+      game.update!(board: board, deck: (18..80).to_a)
+      claim = found!
+      described_class.perform_now(claim)
+      expect(game.reload.board).to eq(board - claim.card_ids)
+    end
+
     it "places the last cards of the deck into the Set's slots and ends the room" do
       a, b, c = set_ids(game)
       others = (0..11).to_a - [a, b, c]

@@ -72,9 +72,9 @@ RSpec.describe "The bot mark in play and game over" do
 
     it "marks the Set found panel" do
       bot_finds_a_set!
-      banner = status.at_css("[data-found-panel]")
-      expect(banner.text.squish).to include("Hard bot found a Set")
-      expect(marks(banner).size).to eq(1)
+      panel = status.at_css("[data-found-panel]")
+      expect(panel.text.squish).to include("Hard bot found a Set")
+      expect(marks(panel).size).to eq(1)
     end
 
     it "marks the winner line and the bot's standings row" do

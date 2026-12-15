@@ -73,6 +73,18 @@ RSpec.describe "Games" do
         expect(game.players.bots.pluck(:bot_level)).to eq(["hard"])
         expect(saved).to eq(before)
       end
+
+      it "is left as it was by a waiting bot's level changed" do
+        log_in("ada@example.com")
+        post games_path, params: {bot_level: "medium"}
+        game = Game.last
+        before = saved
+        bot = game.players.bots.sole
+        patch game_bot_path(game.code, bot), params: {level: "hard"}
+        expect(bot.reload.bot_level).to eq("hard")
+        expect(saved).to eq(before)
+        expect(saved["bot_level"]).to eq("medium")
+      end
     end
 
     context "when rate limited" do

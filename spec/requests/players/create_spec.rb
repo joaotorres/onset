@@ -57,6 +57,20 @@ RSpec.describe "Players" do
       expect(response).to redirect_to(game_controller_path(game.code))
     end
 
+    # SPEC Accounts > Deleting an account: a join racing the deletion joins as a guest.
+    it "joins as a guest when the User is deleted after current_user loads and before the insert" do
+      log_in
+      user = User.find_by!(email_address: "ada@example.com")
+      allow_any_instance_of(PlayersController).to receive(:save_player).and_wrap_original do |original, *args|
+        Session.where(user_id: user.id).delete_all
+        User.where(id: user.id).delete_all
+        original.call(*args)
+      end
+      expect { post game_players_path(game.code), params: valid_params }.to change(Player, :count).by(1)
+      expect(game.players.sole.user_id).to be_nil
+      expect(response).to redirect_to(game_controller_path(game.code))
+    end
+
     it "sets the player token cookie" do
       post game_players_path(game.code), params: valid_params
       expect(cookies[:player_token]).to be_present

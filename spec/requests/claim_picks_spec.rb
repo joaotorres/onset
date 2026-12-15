@@ -86,7 +86,7 @@ RSpec.describe "Picks shown live" do
       expect(ringed(doc.at_css("#board")).size).to eq(3)
     end
 
-    it "shows a found-set banner still on screen, as a room update keeps it" do
+    it "shows a Set found panel still on screen, as a room update keeps it" do
       claim
       game.reload
       claim.submit!(set_ids(game))

@@ -363,7 +363,7 @@ RSpec.describe Claim do
       expect(game.reload.flash_claim_id).to be_nil
     end
 
-    it "leaves a correct claim's flash for the found-set banner, no claim opening while it shows" do
+    it "leaves a correct claim's flash for the Set found panel, no claim opening while it shows" do
       judge(set_ids(game))
       found = claim
       expect(game.try_claim!(create_player(game, name: "Bob"))).to be_nil

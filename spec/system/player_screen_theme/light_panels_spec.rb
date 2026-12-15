@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # DESIGN v6 Shared: Themes (v6): the light tinted status panels and the
-# found-set banner. The disabled No Set pills: disabled_pills_spec.rb.
+# Set found panel. The disabled No Set pills: disabled_pills_spec.rb.
 RSpec.describe "Light player screen panels", type: :system do
   include_context "player screen theme"
   include_context "player screen with 8 players and 18 cards", 375, 667
@@ -21,7 +21,7 @@ RSpec.describe "Light player screen panels", type: :system do
     expect(page).to have_css(panel, text: "Wrong!")
     expect(style(panel, "background-color")).to eq(color("red-50"))
 
-    play_state!("found-set banner")
+    play_state!("Set found panel")
     visit game_controller_path(game.code)
     expect(page).to have_css("[data-found-panel]")
     expect(style("[data-found-panel]", "background-color")).to eq(color("green-50"))

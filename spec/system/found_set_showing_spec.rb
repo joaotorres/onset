@@ -31,10 +31,16 @@ RSpec.describe "A found Set showing", type: :system do
     _, _, ring, = gap_and_ring("#board [data-board-card]#{found}")
     expect_rgb(ring, page_rgb("green-500"))
 
+    slots = ids.map { |id| room.reload.board.index(id) }
     ClearClaimFlashJob.perform_now(claim)
     expect(page).to have_no_css("#board #{found}")
     expect(page).to have_css("#board [data-board-card]", count: 12)
     expect(room.reload.board).not_to include(*ids)
+
+    # The cards dealt into the Set's slots wear the arrival outline, and no other card does.
+    expect(page).to have_css("#board [data-board-card].animate-arrive", count: 3)
+    arrived = all("#board [data-board-card]").each_with_index.filter_map { |card, i| i if card[:class].include?("animate-arrive") }
+    expect(arrived).to match_array(slots)
   end
 
   it "borders the cards green on a player screen with SET! and No Set disabled, and on a page opened mid-showing" do
@@ -57,5 +63,11 @@ RSpec.describe "A found Set showing", type: :system do
     expect(page).to have_no_css("[data-board] #{found}")
     expect(page).to have_button("SET!")
     expect(page).to have_button("No Set")
+
+    # The cards dealt into the Set's slots wear the arrival outline, and no other card does.
+    expect(page).to have_css("[data-board] .animate-arrive", count: 3)
+    arrived = all("[data-board] .animate-arrive").map { |card| card["data-card-id"].to_i }
+    expect(arrived).to match_array(room.reload.last_dealt)
+    expect(room.last_dealt).to eq([12, 13, 14])
   end
 end

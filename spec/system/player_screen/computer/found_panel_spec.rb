@@ -6,7 +6,7 @@ RSpec.describe "Player screen during play, computer", type: :system do
   context "with 8 players and 18 cards" do
     include_context "player screen with 8 players and 18 cards", 1024, 640
 
-    include_examples "fits the computer screen", "found-set banner"
+    include_examples "fits the computer screen", "Set found panel"
     include_examples "shows the Set found panel in its slot"
   end
 end

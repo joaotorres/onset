@@ -1,13 +1,13 @@
 # 227: Game state tests: room end with a deleted User, found-set deal and bot level gaps, stale comments
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: tests for room ends with a deleted account, the found Set's deal, No Set deals and bot level changes, and stale comments and names dropped.
 
 ## Request
 
@@ -87,3 +87,5 @@ Decided: SPEC Round flow now says a removed slot with no new card closes up and 
 Decided: the specs' "found-set banner" play state and titles are renamed to the Set found panel too, as the same stale name the request fixes in comments. Instead of: leaving the old name in the spec suite.
 
 Decided: Priority normal, because the owner filed this combination; Feature Claiming a SET, which most of it concerns. Instead of: low as polish.
+
+Decided: the join racing the deletion is staged by wrapping `PlayersController#save_player` to delete the User (and its sessions, which reference it) just before the insert, because that is the one point between `current_user` loading and the insert. Instead of: stubbing `User.exists?`, which would skip the real guard.
