@@ -44,3 +44,11 @@ Decided: the announcement of a forfeit to the others is left for a request of it
 Design waits: no design pass covers this ticket yet. Checked `docs/design-system.md` through 116f08e (design-entry 233, 234, 235: v26), which draws no Forfeit control, confirm step, Forfeited state or Forfeited tag. The next design round needs all four, on the player screen in portrait, landscape and computer, and the tag on the big screen's rail. SPEC Forfeit is written, so the round has no spec gap.
 
 Decided: brief 20261214-241 leaves the built play, game over and big screen boards as drawn (`top-play-p8-dark`, `top-play-l-light`, `top-play-c-dark`, `top-over-p-dark`, `top-over-l-light`, `top-over-c-dark`, `cog-big-play720-light`, `cog-small-play-l-light`) and draws six new boards from them, because nothing shipped since them changes those screens' look (tickets 230, 231, 232, 236 and 238 add no visible part) and the Forfeit parts are new, so the code is the truth for every part the brief does not touch. Instead of: redrawing them from the code first.
+
+Design proposes: in a Hide scores room the Forfeited state's second line reads "Your score stays as it is.", the confirm's wording, where SPEC Forfeit says only that it shows no number (board `forfeit-p8-out-dark`, callout).
+
+Design proposes: Keep playing takes focus when the Forfeit confirm opens, so Enter or a stray tap on the focused button keeps the player in the game (boards `forfeit-p8-confirm-light`, `forfeit-c-dark`).
+
+Decided: DESIGN v27 adds the Forfeited tag and the big screen's Forfeited pill, extends the v9 greyed-entry rule to forfeited entries and puts the Forfeit control at the left end of the v24 top row, keeping the v17 one-red-button rule, because ticket 241's Request and brief 20261214-241 asked for each and no built screen breaks them. Instead of: asking first.
+
+Decided: `cog-big-play720-light`'s gray light Locked pill stays on the canvas as drawn and DESIGN's `red-100`/`red-700` Locked pill holds, because the Themes row is the truth and `forfeit-big-light` draws Locked red. Instead of: redrawing the older board now.
