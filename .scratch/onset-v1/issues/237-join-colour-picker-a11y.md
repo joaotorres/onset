@@ -1,13 +1,13 @@
 # 237: Join page colour picker: focus indicator and error association
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: On the join page, colour swatches show a focus outline for keyboard users, and screen readers hear the colour error or hint with the group.
 
 ## Request
 

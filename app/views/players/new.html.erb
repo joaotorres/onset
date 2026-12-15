@@ -44,7 +44,10 @@
         <% end %>
       </div>
 
-      <fieldset>
+      <% color_errors = @player.errors.full_messages_for(:color) %>
+      <% color_hint = color_errors.empty? && @color_owners.any? %>
+      <%# SPEC 8, Join page: the error or the hint, whichever shows, describes the group; each free swatch is invalid with the error. %>
+      <%= tag.fieldset aria: {describedby: color_errors.any? ? "player_color_error" : ("player_color_hint" if color_hint)} do %>
         <legend class="mb-3 text-sm font-medium text-gray-300 light:text-gray-700">Pick a color</legend>
         <div class="grid grid-cols-4 gap-3">
           <% Player::PRESET_COLORS.each_with_index do |hex, i| %>
@@ -57,20 +60,19 @@
               </label>
             <% else %>
               <%# Pressed (DESIGN v25, Pressed look): a gray ring where the selected ring goes, on an unselected swatch only. %>
-              <label class="group h-14 grid place-items-center cursor-pointer rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50 not-has-checked:pressed:ring-3 not-has-checked:pressed:ring-gray-500 not-has-checked:pressed:ring-offset-3 not-has-checked:pressed:ring-offset-gray-950 light:not-has-checked:pressed:ring-gray-400 light:not-has-checked:pressed:ring-offset-gray-50" style="background-color: <%= hex %>;">
-                <%= f.radio_button :color, hex, id: "color_#{i}", class: "sr-only", aria: {label: "Color #{i + 1}"} %>
+              <label class="group h-14 grid place-items-center cursor-pointer rounded-xl has-checked:ring-3 has-checked:ring-white has-checked:ring-offset-3 has-checked:ring-offset-gray-950 light:has-checked:ring-gray-900 light:has-checked:ring-offset-gray-50 not-has-checked:pressed:ring-3 not-has-checked:pressed:ring-gray-500 not-has-checked:pressed:ring-offset-3 not-has-checked:pressed:ring-offset-gray-950 light:not-has-checked:pressed:ring-gray-400 light:not-has-checked:pressed:ring-offset-gray-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500 has-checked:has-focus-visible:-outline-offset-4" style="background-color: <%= hex %>;">
+                <%= f.radio_button :color, hex, id: "color_#{i}", class: "sr-only", aria: {label: "Color #{i + 1}", invalid: (true if color_errors.any?)} %>
                 <span class="hidden text-2xl font-bold text-white group-has-checked:block">✓</span>
               </label>
             <% end %>
           <% end %>
         </div>
-        <% color_errors = @player.errors.full_messages_for(:color) %>
         <% if color_errors.any? %>
-          <p class="mt-3 text-sm text-red-400 light:text-red-700"><%= color_errors.to_sentence %></p>
-        <% elsif @color_owners.any? %>
-          <p class="mt-3 text-sm text-muted light:text-gray-500">Faded colors are taken. The letter shows by whom.</p>
+          <p id="player_color_error" class="mt-3 text-sm text-red-400 light:text-red-700"><%= color_errors.to_sentence %></p>
+        <% elsif color_hint %>
+          <p id="player_color_hint" class="mt-3 text-sm text-muted light:text-gray-500">Faded colors are taken. The letter shows by whom.</p>
         <% end %>
-      </fieldset>
+      <% end %>
 
       <div class="mt-auto flex flex-col gap-3.5">
         <%# Buttons, not inputs: the pending look draws its spinner in a ::after (DESIGN v25, Pending look). %>

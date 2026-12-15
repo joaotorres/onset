@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 237: done, join page colour fieldset gets the swatch focus outline, `aria-describedby` on the error or hint, `aria-invalid` on free radios with a colour error; new request and system specs; Verification passed. Next: auto.
 - 2026-12-15  build 236: done, `.animate-shake` is `animation: none` under `prefers-reduced-motion: reduce` in `application.css`, `reduce_motion!`/`allow_motion!` moved to `MotionPreference` in `spec/support/system/`, new system spec for Wrong and Time's up, design-system lines updated; Verification passed. Next: auto.
 - 2026-12-15  build 235: done, Color-blind blue `#648FFF` to `#4F7BF7` and orange `#FE6100` to `#D96800` in `application.css` (3.65:1 and 3.39:1 on the card face); helper and palette-hex spec updated, new spec computes each of the six card palette contrasts at 3:1 or more. Next: auto.
 - 2026-12-15  build 234: done, the dark selected segment fill `gray-700` to `gray-500` on the landing's Standard and A bot labels and the settings Theme and Card colors labels, view comments brought in line with DESIGN v26; new system spec for dark, light, First to 5 and no `has-checked:bg-gray-700` left; Verification passed. Next: auto.
