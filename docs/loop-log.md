@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 231: done, titles on the landing, join page, player screen and big screen, the join page's two lines one h1, sr-only "Room CODE" h1s outside the hook roots, the big screen's Players label an h2 (stylesheet rule follows); the account links layout spec now selects the join page's h1 for its 68px check; Verification passed on a rerun (a telemetry system spec hit a browser read timeout under load, green alone), CHECK passed. Next: auto.
 - 2026-12-15  build 230: done, `lang="en"` on the application and mail layouts' `<html>`, theme and card colour attributes kept; Verification and CHECK passed. Next: auto.
 - 2026-12-15  build 227: done, orphan Player room-end specs (found Set deal, quick fifth Set, No Set deal), join-racing-deletion request spec, miss clear, arrival outline after a showing, 18-card deal order, No Set append order and bot level change specs, all green against today's code; dead `flash_claim:` local dropped, stale banner comments and spec names fixed; Verification passed on a rerun (a big screen fit sweep flaked under load, passes alone), CHECK passed, 1 Decided line. Next: auto.
 - 2026-12-15  build 226: done, the session row and both login cookies are renewed only on a page load (GET or HEAD, HTML format), `/clock` and POSTs write nothing; `LoginLinkPathFilter` filters the token through repeated slashes; one `capture_log` helper in spec/support; Verification and CHECK passed, 1 Decided line, security review pending. Next: auto.

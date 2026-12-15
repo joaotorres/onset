@@ -204,7 +204,7 @@ RSpec.describe "Account links layout", type: :system do
   it "puts the join page's heading 68px under the top, clear of the 44px row, with the account line kept under Join" do
     emulate_viewport(375, 667)
     visit join_game_players_path(open_game.code)
-    expect(rect("main > div > p")["top"]).to be >= rect("#account_links")["bottom"]
+    expect(rect("main > div > h1")["top"]).to be >= rect("#account_links")["bottom"]
     expect(page).to have_css("#join_account_line a", text: "Log in to count this game in your stats")
     expect(rect("#account_links")["top"]).to be_within(0.5).of(16)
   end

@@ -1,13 +1,13 @@
 # 231: Page titles and an h1 for the landing, join page, player screen and big screen
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: The home page, join page, player screen and big screen each have their own browser tab title and a main heading for screen readers.
 
 ## Request
 

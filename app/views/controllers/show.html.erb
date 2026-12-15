@@ -3,8 +3,12 @@
 
 <%# Full-screen game view: no byline footer, it would make the page scroll. %>
 <% content_for :hide_byline, "true" %>
+<% content_for :title, "Room #{@game.code} · Onset" %>
 
 <main class="group/main relative h-dvh overflow-hidden bg-gray-950 text-white border-t-4 p-4 flex flex-col light:bg-gray-50 light:text-gray-900" style="border-color: <%= @player.color %>;">
+  <%# Outside #controller_status, so every state carries it and no broadcast replaces it (SPEC Shared: 8. Views & UX,
+      Page titles and headings). %>
+  <h1 class="sr-only">Room <%= @game.code %></h1>
   <%= render "players/controller_status", player: @player %>
   <%# The settings button sits at the top right, at the end of the top row each state renders with "Room CODE"
       (players/controller/_room_code; DESIGN v24, ticket 214), out of the flow so it adds no height: the portrait header or

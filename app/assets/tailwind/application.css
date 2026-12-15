@@ -349,7 +349,7 @@
 
   /* Players: the heading, the "Scores hidden" note on its line, compact rows, every name on one line */
   [data-big-screen] [data-players] { flex-shrink: 0; }
-  [data-big-screen] [data-players] > p {
+  [data-big-screen] [data-players] > h2 {
     margin-bottom: 4px;
     padding: 0 8px;
     font-size: var(--sw-heading);
