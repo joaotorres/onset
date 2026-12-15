@@ -1,10 +1,10 @@
 # 245: Announce a forfeit to the other players
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
-Blocked by:
-Priority:
-Feature:
+Blocked by: 246, 191
+Priority: low
+Feature: Forfeit
 Model:
 Effort:
 Changelog:
@@ -12,6 +12,54 @@ Changelog:
 ## Request
 
 Deferred from 241. Announce a forfeit to the other players: a short "Alex forfeited" on the big screen's announcement band and the other player screens, read out by a screen reader through each screen's live region.
+
+## Spec references
+
+- SPEC Forfeit > The notice (the rule this builds), The forfeiter's screen
+- SPEC 8. Big screen (`/games/:code`) > Announcement band, Forfeited
+- SPEC 8. Player screen (`/games/:code/controller`) > Forfeit
+- SPEC `## Shared: 8. Views & UX` > Announcements ("A forfeit is read on both screens"), Reduced motion
+- SPEC `## Shared: 10. Cards and visual system` > Visual system (`.forfeit-notice-fade`; Animations keep their clock)
+- SPEC `## Shared: 4. Data Model` > `Game` Methods (`forfeit_notice`); `## Shared: 6. Round State Machine` > Server-side timers; `## Shared: 7. Realtime` > Screens ignore broadcasts older than what they show (`ClearForfeitNoticeJob` rebroadcasts with no write); `## Shared: 12. Background Jobs` > `ClearForfeitNoticeJob`
+- DESIGN v29: Shared: Rules added in v29 (place, colors, flag, timing, boards); Components > Forfeit notice (the band panel's size table and the status slot panel per layout), `games/_announcement` (Forfeited), `players/controller/_status_panel` (idle, forfeit notice, while the viewer has forfeited), Forfeited state (v29 line); Screens > Big screen and Player screen, during play (the Forfeit notice lines). Boards `notice-big-light`, `notice-big1080-dark`, `notice-small-big-p-dark`, `notice-p8-dark`, `notice-l-light`, `notice-c-dark`
+
+## Scope
+
+1. **`Game#forfeit_notice`**: while the room is `playing`, the player with the latest `forfeited_at` less than `Game::RESULT_TIME` ago, nil otherwise (no forfeit, all older than 5 s, or the room waiting or ended). Read from the room's players, no new column
+2. **`ClearForfeitNoticeJob`**: enqueued with `wait: Game::RESULT_TIME` by `Game#forfeit!` (ticket 246) after a forfeit that leaves the room playing, never after one that ends it. `perform(game)` reloads and, if the room is still playing, calls `broadcast_game_state` with no write, as `UnblockNoSetJob` does; otherwise nothing. Two forfeits enqueue two jobs; the first one's redraw shows the later notice on, since `forfeit_notice` reads the clock
+3. **CSS** (`app/assets/tailwind/application.css`, beside `.found-set-flash`): `.forfeit-notice-fade`, 5 s, opaque for 4 s and fading to 0 over the last 1 s, opacity only, `forwards`. It may reuse `found-set-fade-out`'s keyframes or have its own; its length never follows `Game::FOUND_SET_TIME`. No `prefers-reduced-motion` rule turns it off (SPEC §8 Reduced motion)
+4. **Big screen band** (`games/_announcement`): a `data-band-panel="forfeited"` branch in place of the empty-band text only, when `game.forfeit_notice` is set: every existing branch (a flash claim's result, claiming, No Set, refused) still comes first, so the notice shows only where the idle text would. The band panel per DESIGN Components > Forfeit notice: the Notice pair fill and inset ring, the gray flag circle (`aria-hidden`, Lucide flag, the Forfeited state's) where the other panels have their ring, the headline "NAME forfeited" in Bricolage 700, the name in primary text and " forfeited" in body text, at most 2 lines (balanced, clamped) on the wide band, the 1280 and 1920 sizes of the table; the compact band's P1 and L1 sizes through the existing `data-band-*` hooks and small-window rules, the name an inline-block cut with an ellipsis as every compact headline's name (DESIGN v22), the 112 px step sized between them as for the other compact panels. No bot mark, no number, no subline
+5. **Player screen status slot** (`players/controller/_status_panel`, and where `players/_controller_status` picks the variant): a `:forfeit_notice` variant shown where the slot would render idle (empty), when `game.forfeit_notice` is set and is not the viewer. On a forfeited viewer's screen (ticket 246's Forfeited state) the same rule holds: the notice shows in the slot above the Forfeited state where the slot would otherwise be empty, and the Forfeited state does not move. Every other variant keeps the slot first: claim bar, someone else claiming, No Set, refused, Set found, the viewer's own locked out panel. The panel per DESIGN Components > Forfeit notice, Status slot panel: the Set found panel's layout and radius 14, the Notice pair with its 2px edge, the forfeiter's dot, the name bold in primary text cut with an ellipsis, "forfeited" in body text, per layout (portrait 64 px row, landscape 144×104 centred column, computer 248×76 row). No `role="status"` on it. SET!, the pill slot, the board and the Forfeit control stay exactly as the underlying state draws them
+6. **Both panels** carry `.forfeit-notice-fade` with 191's clock helper (`animation-delay` from the forfeiter's `forfeited_at`), so a redraw keeps the fade's place and a notice that waited behind another panel comes in part way through
+7. **Announcements** (ticket 232's live region): the band panel's and the status slot panel's sentence (`data-announce`) is "NAME forfeited"; nothing else changes in how the region reads
+8. Every place that renders the empty band or the empty slot gets the notice, none that shows a panel does: the band's one `data-band-idle` branch, and in `players/_controller_status` each call of `_status_panel` that can render with no variant (today the idle call, `variant: (:refused if blocked)`, when not blocked) plus the forfeited viewer's empty slot from 246
+9. Does not touch: `Game#forfeit!`'s rules, the Forfeited state and the Forfeit control and confirm (246), the Forfeited tag (247), `.found-set-flash` and `Game::FOUND_SET_TIME` (243), the scoreboards, game over, telemetry, the meaning colors, `docs/design-system.md`
+
+## Acceptance criteria
+
+1. `Game#forfeit_notice` returns the forfeiter for 5 s after a forfeit in a playing room; nil after 5 s, with no forfeit, and once the room has ended; with two forfeits 2 s apart it returns the later one until 5 s after its own `forfeited_at`
+2. A forfeit that leaves the room playing enqueues `ClearForfeitNoticeJob` to run 5 s later; one that ends the room enqueues none. The job broadcasts the game state without changing `updated_at` while the room plays, and does nothing for an ended room
+3. With no claim, call, block or result running, the big screen's band shows the Forfeited panel, "Alex forfeited", with the flag circle and no ring, bot mark or number; with a claim running it shows the Claiming panel, and once that claim's result ends within the 5 s, the Forfeited panel for what is left
+4. On every other player screen in the idle state, in portrait, landscape and computer, the status slot shows the notice with Alex's dot and "Alex forfeited"; SET!, the No Set pill, the board and the Forfeit control are as on idle. A viewer locked out sees their own locked out panel, not the notice
+5. A forfeited viewer whose slot is empty sees a later forfeiter's notice above their Forfeited state, which keeps its place; the forfeiter never sees a notice of their own forfeit
+6. A forfeit that ends the room shows game over at once on every screen, with no notice
+7. Both panels carry `forfeit-notice-fade` and `style="animation-delay: -N.NNNs"` for the seconds since `forfeited_at`; the CSS holds full opacity to 4 s and reaches 0 at 5 s, and under reduced motion the animation still runs
+8. Each screen's live region reads "Alex forfeited" when the notice appears, and nothing more when it goes; in a Hide scores room the notice and the sentence are the same
+9. Big screen at 1280×800 and 1920×1080 and the compact band at 375×667 and 667×375: a 20-character name keeps the headline within 2 lines and inside the band; the 1280×720 fit and the small windows' no page scroll hold as before
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Write first: `Game#forfeit_notice` examples in `spec/models/game_spec.rb` (criterion 1, with `travel`); `spec/jobs/clear_forfeit_notice_job_spec.rb` beside `unblock_no_set_job_spec.rb` (criterion 2); request or view specs for the band and the status slot's variants and their priority (criteria 3 to 7, `data-band-panel="forfeited"`, the `animation-delay` style, the sentence); one system spec file under `spec/system/big_screen/` or `spec/system/player_screen/` for the live region and the fit with a 20-character name (criteria 8 and 9). Keep each file under 8 s.
+
+## Out of scope
+
+- A notice on game over, or for a bot (which never forfeits)
+- A subline, a score, a ring or a sound
+- Any change to the Forfeit control, confirm, Forfeited state or tag, or to how a forfeit plays out
+- Redrawing any board on the canvas, or changing `docs/design-system.md`
+- Shortening or reusing `.found-set-flash`
 
 ## Comments
 
@@ -48,3 +96,13 @@ Design proposes: the notice holds 4 s and fades out over its last 1 s, opacity o
 Decided: design-entry 245 makes DESIGN v29 from the six `notice-*` boards, the canvas and the return agreeing (six boards added in row 30, none moved or changed). It amends, as the request and SPEC Forfeit, The notice ask, `players/controller/_status_panel`'s idle variant (empty, now giving way to the notice for 5 s), the v27 Forfeited state (another player's notice shows in the slot above it) and `games/_announcement` (the Forfeited panel in place of the empty-band text); the Notice pair of v17 gains its second use. No other rule or token changes. Instead of: asking first.
 
 Decided: the L1 callout draws the 20-character name "MAXIMILIANO WOLFGANG" whole at 17px, with no ellipsis, where the brief asked for its first line cut with one: the name fits the 80px band, so v29 keeps the compact band's inline-block ellipsis rule for a name that does not fit, as the canvas draws it. Instead of: a redraw that forces the ellipsis.
+
+Design pass done: DESIGN v29 (8f2258f, design-entry 245), after this ticket was filed, covers the big screen band's Forfeited panel at every size and the player screen's status slot notice in portrait, landscape and computer, light and dark. Its one Design proposes line is settled in SPEC below; no Design conflicts or questions. Gate 5: the SPEC changes since deploy-20261214-0046 (243's 3 s `.found-set-flash`, 191's Animations keep their clock, 236's Reduced motion, 246's Forfeit) agree with the notice's own 5 s fade, which is why it is an animation of its own.
+
+Decided: the Design proposes line is settled in SPEC: §10 Visual system names `.forfeit-notice-fade` (5 s, holds 4 s, fades over the last 1 s, opacity only, never following `Game::FOUND_SET_TIME`), Animations keep their clock adds the notice's fade from `forfeited_at`, §8 Reduced motion adds it to the fades that stay, and the big screen's Forfeited bullet states the fade in place of "if the design gives it one". Instead of: reusing `.found-set-flash`, which 243 shortens to 3 s.
+
+Decided: blocked by 246 (`players.forfeited_at`, `Game#forfeit!` and the Forfeited state this builds beside) and 191 (the animation clock helper the fade uses); not by 247, the tag, which touches neither partial's slot. No migration: the notice reads `forfeited_at`, which 246 adds.
+
+Decided: `ClearForfeitNoticeJob` is enqueued by `forfeit!` only when the room stays playing, and redraws with no write as `UnblockNoSetJob` does; two forfeits close together enqueue two jobs and the clock in `forfeit_notice` decides what shows. Instead of: one job rescheduled per room, which Solid Queue gives no cheap way to do.
+
+Decided: Priority low, Feature Forfeit, no Model, because it is a Deferred follow-up adding news, not fixing broken play, and the build is view work with a small query and a job, nothing logic-dense; no Security, it touches no auth or privacy. No split: one partial branch, one variant, one job, one CSS class.

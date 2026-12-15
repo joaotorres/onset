@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  triage 245: ready low, blocked by 246 and 191, design pass v29 covers the forfeit notice, SPEC §10 and §8 Reduced motion name `.forfeit-notice-fade`, brief written, 4 Decided lines. Next: build.
 - 2026-12-15  design-entry 245: v29, 6 boards added (notice-big-light, notice-big1080-dark, notice-small-big-p-dark, notice-p8-dark, notice-l-light, notice-c-dark), none changed; the forfeit notice in the empty band and the idle status slot, the Notice pair with a gray flag circle on the big screen, 4 s hold and 1 s fade from forfeited_at; 1 Design proposes (SPEC §10 animations and Reduced motion to name the fade), no question or conflict; 2 Decided lines. Next: triage 245.
 - 2026-12-15  design-brief 245: brief 20261215-245 against v28, six boards (the band's Forfeited panel at 1280, 1920 and the small windows; the status-slot notice in portrait, landscape and computer, on an idle and a forfeited screen), no board redrawn; the hold on 20261215-242-244 ended. Next: draw.
 - 2026-12-15  triage 244: ready, design pass v28 covers the cyan arrival outline, SPEC §8 Big screen Playing aligned, brief written, 4 Decided lines. Next: build.
