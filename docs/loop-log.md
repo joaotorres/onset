@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  design-brief 242, 244: brief 20261215-242-244 against v27, six boards (Win by 2 on the landing and the three-option waiting lines; the arrival outline's own color), no board redrawn; 245 held for it, over the 6-board round. Next: draw.
 - 2026-12-15  triage 245: still waits for the design pass; SPEC Forfeit, The notice: "Alex forfeited" for 5 seconds on the band and the others' status slots, only where nothing else shows, read by each live region, `ClearForfeitNoticeJob`, seven Decided lines. Next: design brief.
 - 2026-12-15  triage 239: ready, low, blocked by 238; SPEC Announcements reads the player screen's Play again voted line "Ready, waiting for n more" from the player's own vote on, four Decided lines. Next: build.
 - 2026-12-15  triage 191: ready, normal, blocked by 243; SPEC says one-shot animations (found panels' fade, arrival outline, locked shake) run from the server's stamp via a negative animation-delay, games.last_dealt_at added, five Decided lines. Next: build.

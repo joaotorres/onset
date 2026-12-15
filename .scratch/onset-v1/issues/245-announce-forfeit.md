@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Kind: visual
-Design held: 20261214-241
+Design held: 20261215-242-244
 Blocked by:
 Priority:
 Feature:
@@ -37,3 +37,5 @@ Decided: a forfeited player's own screen shows another player's later notice in 
 Decided: the band's Forfeited panel takes no red, green or purple and no bot mark, and any fade it gets runs from `forfeited_at` (SPEC §10 Animations keep their clock), the tint and the rest of its look left to the design pass, because those colors mean a claim's result and No Set (SPEC §10 meaning table) and a bot never forfeits. Instead of: naming a tint in triage.
 
 Waits for the design pass: no DESIGN changelog entry after this ticket covers the forfeit notice (checked through a2144b5, design-entry 241: v27, whose Forfeit parts are the control, the confirm, the Forfeited state and the Forfeited tag only). Missing: the big screen band's Forfeited panel ("Alex forfeited", its tint in both themes, at 1280×800, 1920×1080 and the small windows' compact band, a 20-character name truncated within two lines) and the player screen's forfeit notice in the status slot with the forfeiter's dot, in portrait, landscape and computer, both themes, on an in-play screen in idle and on a forfeited player's screen beside the Forfeited state. SPEC Forfeit, The notice, is written, so the round has no spec gap.
+
+Decided: held for the next design round, over the 6-board round: brief 20261215-242-244 takes 242's four boards (the landing's Win by 2 checkbox and the three-option waiting lines) and 244's two (the arrival outline's own color), tickets taken in number order, and this ticket's band panel and status-slot notice need about six boards of their own. Brief 20261214-241 has returned, so the old hold on it ends. Instead of: briefing all three in one round over the cap.
