@@ -1,6 +1,6 @@
 # 191: Found panels' fade keeps the showing's clock on redraw
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 243
 Priority: normal

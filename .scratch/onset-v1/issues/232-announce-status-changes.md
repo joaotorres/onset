@@ -1,6 +1,6 @@
 # 232: Announce game status changes to screen readers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

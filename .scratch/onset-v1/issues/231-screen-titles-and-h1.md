@@ -1,6 +1,6 @@
 # 231: Page titles and an h1 for the landing, join page, player screen and big screen
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

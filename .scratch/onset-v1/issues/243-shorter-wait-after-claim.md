@@ -1,6 +1,6 @@
 # 243: Shorter wait after a claim
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 227
 Priority: normal

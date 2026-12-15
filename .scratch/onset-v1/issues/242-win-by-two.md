@@ -1,6 +1,6 @@
 # 242: Win by two points in first-to-5 games
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

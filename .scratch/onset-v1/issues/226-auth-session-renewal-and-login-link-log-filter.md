@@ -1,6 +1,6 @@
 # 226: Auth session: renewal on page loads only, its specs, and the login-link log filter
 
-Status: done
+Status: deployed
 Security review: done 2026-12-15
 Kind: behavioural
 Blocked by:

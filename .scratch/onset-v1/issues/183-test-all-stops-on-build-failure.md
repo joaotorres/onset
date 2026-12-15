@@ -1,6 +1,6 @@
 # 183: bin/test-all stops when the CSS build fails
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

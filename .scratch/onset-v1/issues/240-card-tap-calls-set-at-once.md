@@ -1,6 +1,6 @@
 # 240: A card tap calls Set at once
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

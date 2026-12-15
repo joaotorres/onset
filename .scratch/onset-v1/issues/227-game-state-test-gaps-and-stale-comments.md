@@ -1,6 +1,6 @@
 # 227: Game state tests: room end with a deleted User, found-set deal and bot level gaps, stale comments
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

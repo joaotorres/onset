@@ -1,6 +1,6 @@
 # 229: Cards have no text alternative: name every card for screen readers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

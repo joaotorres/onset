@@ -1,6 +1,6 @@
 # 238: Announce the game's start and end to screen readers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 232
 Priority: low

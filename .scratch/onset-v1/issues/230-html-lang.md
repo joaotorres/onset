@@ -1,6 +1,6 @@
 # 230: Set lang on the html tag
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

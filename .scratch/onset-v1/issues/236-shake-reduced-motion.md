@@ -1,6 +1,6 @@
 # 236: Turn off the Wrong/Time's up shake under prefers-reduced-motion
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

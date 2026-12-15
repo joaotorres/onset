@@ -1,6 +1,6 @@
 # 244: New cards outline differs from the claimed set
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

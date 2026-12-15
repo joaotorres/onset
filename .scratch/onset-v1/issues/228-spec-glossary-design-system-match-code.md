@@ -1,6 +1,6 @@
 # 228: Spec and docs sync: SPEC, GLOSSARY and design-system.md match the code
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

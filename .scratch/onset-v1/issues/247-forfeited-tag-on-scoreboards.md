@@ -1,6 +1,6 @@
 # 247: The Forfeited tag on every scoreboard and the standings
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 246
 Priority: normal

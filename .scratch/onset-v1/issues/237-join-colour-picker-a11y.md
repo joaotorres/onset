@@ -1,6 +1,6 @@
 # 237: Join page colour picker: focus indicator and error association
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

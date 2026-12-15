@@ -1,6 +1,6 @@
 # 233: Podium rank text contrast on light player colours
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

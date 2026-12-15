@@ -1,6 +1,6 @@
 # 245: Announce a forfeit to the other players
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 246, 191
 Priority: low

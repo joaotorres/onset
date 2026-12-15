@@ -1,6 +1,6 @@
 # 235: Colour-blind card palette: blue and orange below 3:1 on the card face
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

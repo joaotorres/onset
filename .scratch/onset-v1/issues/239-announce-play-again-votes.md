@@ -1,6 +1,6 @@
 # 239: Announce the Play again vote count to screen readers
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by: 238
 Priority: low

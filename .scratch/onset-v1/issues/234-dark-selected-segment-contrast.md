@@ -1,6 +1,6 @@
 # 234: Dark theme selected segment needs a 3:1 state indicator
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal

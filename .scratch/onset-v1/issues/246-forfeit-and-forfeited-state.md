@@ -1,6 +1,6 @@
 # 246: Forfeit a game: the rule, the control, the confirm and the Forfeited state
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 232, 240
 Priority: normal

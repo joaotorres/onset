@@ -2,6 +2,32 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-15, deploy-20261215-1747
+
+- A found Set's panel, the arrival outline and the locked-out shake no longer restart when the screen refreshes, so they fade out on time. (191)
+- Screen readers now name every card ("two red striped ovals", in the card colors you picked), and read the QR codes and ready marks sensibly. (229)
+- Screen readers read every page with English pronunciation, whatever the device's language. (230)
+- The home page, join page, player screen and big screen each have their own browser tab title and a main heading for screen readers. (231)
+- Screen readers now read out who is calling SET!, No Set calls, found Sets and wrong claims as they happen, and confirm when the invite link is copied. (232)
+- The rank on each podium bar sits on a dark chip, so it reads clearly on every player colour in both themes. (233)
+- In the dark theme, the selected option in the game mode, bot, theme and card colours choosers is lighter, so it stands out from the others. (234)
+- The Color-blind card palette's blue and orange are a little darker, so card shapes stand out more against the card. (235)
+- The locked-out Wrong! and Time's up! panel no longer shakes when your device asks for reduced motion. (236)
+- On the join page, colour swatches show a focus outline for keyboard users, and screen readers hear the colour error or hint with the group. (237)
+- Screen readers now hear when the game starts and ends, who won, and how many players are in the waiting room. (238)
+- Screen readers hear "Ready, waiting for n more" on game over once you tap Play again, and each further vote. (239)
+- Tapping a card during a No Set countdown now calls SET! as the SET! button does, and a card tap that fails for lack of connection no longer blocks the next one. (240)
+- A First to 5 game can now need a 2-point lead to win, with a Win by 2 points option on the landing page. (242)
+- A found Set now shows for 3 seconds instead of 5 before the next cards arrive. (243)
+- New cards that appear after a Set are outlined in cyan, no longer the green of the claimed Set. (244)
+- The other players see "Alex forfeited" for 5 seconds on the big screen and on their own screens, read out by screen readers. (245)
+- You can forfeit a game from your player screen: you stop playing, your score is kept, and the game ends if only one player is left. (246)
+- A player who forfeits shows greyed with a Forfeited tag on every scoreboard and the final standings, keeping their place by score. (247)
+- Behind the scenes: bin/test-all and bin/screens stop with the failing step's output when the test database or CSS build fails. (183)
+- Behind the scenes: a login is renewed only when a page is opened, and a login link's token stays out of the server log even when its address has doubled slashes. (226)
+- Behind the scenes: tests for room ends with a deleted account, the found Set's deal, No Set deals and bot level changes, and stale comments and names dropped. (227)
+- Behind the scenes: the spec, the glossary and the design system say what the app does again, nothing changes for players. (228)
+
 ## 2026-12-14, deploy-20261214-0046
 
 - The waiting room on your phone lists players one under another, numbered, and scrolls the list when there are too many to fit. (212)
