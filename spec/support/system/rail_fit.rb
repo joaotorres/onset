@@ -46,6 +46,7 @@ RSpec.shared_context "rail fit" do
     game.start!
     game.update!(board: (0..17).to_a, deck: (18..80).to_a)
     game.players.second.update!(locked_until: 1.hour.from_now)
+    game.players.third.update!(forfeited_at: Time.current) if game.players.size > 3
     game.try_claim!(game.players.first)
     expect(page).to have_content("is calling SET!")
     expect(page).to have_css("#scoreboard li", text: "Locked")

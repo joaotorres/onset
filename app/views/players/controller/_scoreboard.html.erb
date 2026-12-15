@@ -20,7 +20,8 @@
   <% end %>
   <% game.scoreboard_players.each do |p| %>
     <% claiming = game.claim_player_id == p.id %>
-    <% locked = !claiming && p.locked? %>
+    <% forfeited = p.forfeited? %>
+    <% locked = !claiming && (forfeited || p.locked?) %>
     <% look = if claiming then "border-yellow-400 bg-yellow-400 text-gray-950"
               elsif p.id == player.id then "border-gray-500 bg-gray-800 light:bg-gray-100"
               else "border-gray-800 bg-gray-900 light:border-gray-200 light:bg-white"
@@ -37,7 +38,9 @@
         <span data-name class="min-w-0 truncate text-xs font-medium landscape:max-lg:text-[13px] lg:text-sm <%= dim %>"><%= p.name %></span>
         <% if p.bot? %><%= render "players/bot_mark", size: "size-[11px] [stroke-width:2.4] landscape:max-lg:size-[13px] landscape:max-lg:[stroke-width:2] lg:size-4 lg:[stroke-width:2]", color: ("text-gray-950" if claiming) %><% end %>
       </span>
-      <% if locked %>
+      <% if forfeited %>
+        <span data-forfeited-tag class="shrink-0 rounded-md bg-gray-600 px-[5px] py-px text-[9px] font-bold uppercase leading-tight tracking-wide text-white portrait:max-lg:absolute portrait:max-lg:-top-2 portrait:max-lg:right-1 landscape:max-lg:static landscape:max-lg:rounded-[5px] landscape:max-lg:px-[3px] lg:rounded-[5px] lg:px-1.5 lg:text-[10px]">Forfeited</span>
+      <% elsif locked %>
         <span data-locked-tag class="shrink-0 rounded-md bg-red-600 px-[5px] py-px text-[9px] font-bold uppercase leading-tight tracking-wide text-white portrait:max-lg:absolute portrait:max-lg:-top-2 portrait:max-lg:right-1 landscape:max-lg:static landscape:max-lg:rounded-[5px] landscape:max-lg:px-1 lg:rounded-[5px] lg:px-1.5 lg:text-[10px]">Locked</span>
       <% end %>
       <% if hidden %>

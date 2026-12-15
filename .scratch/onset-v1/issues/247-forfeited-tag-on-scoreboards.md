@@ -1,13 +1,13 @@
 # 247: The Forfeited tag on every scoreboard and the standings
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 246
 Priority: normal
 Feature: Forfeit
 Model:
 Effort:
-Changelog:
+Changelog: A player who forfeits shows greyed with a Forfeited tag on every scoreboard and the final standings, keeping their place by score.
 
 ## Request
 

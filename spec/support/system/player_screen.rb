@@ -93,6 +93,8 @@ RSpec.shared_context "player screen with 8 players and 18 cards" do |width, heig
   before do
     start_with(PlayerScreenStates::EIGHT_NAMES, cards: 18)
     game.players.where.not(id: [me.id, other.id]).first.update!(locked_until: 1.minute.from_now)
+    # The longest name with the Forfeited tag: the tag and score never truncate, the name's ellipsis goes first.
+    game.players.where.not(id: [me.id, other.id]).order(:id).second.update!(forfeited_at: Time.current)
     resize(width, height)
   end
 end

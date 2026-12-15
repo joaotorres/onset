@@ -11,14 +11,17 @@
   <% end %>
   <% players.each do |player| %>
     <% claiming = game.claim_player_id == player.id %>
-    <% locked = !claiming && player.locked? %>
+    <% forfeited = player.forfeited? %>
+    <% locked = !claiming && (forfeited || player.locked?) %>
     <li data-score-row class="flex items-center gap-4 rounded-2xl px-5 py-3 h-under-1000:px-4 h-under-1000:py-2 h-under-800:py-1.5 <%= "bg-yellow-400 text-gray-950" if claiming %> <%= "text-muted light:text-gray-500" if locked %>">
       <span data-score-dot class="size-5 shrink-0 rounded-full ring-2 ring-black/20 <%= "opacity-50" if locked %>" style="background-color: <%= player.color %>;"></span>
       <span data-score-who class="flex min-w-0 flex-1 items-center gap-3">
         <span data-score-name class="min-w-0 truncate text-3xl h-under-800:text-2xl font-semibold"><%= player.name %></span>
         <% if player.bot? %><%= render "players/bot_mark", size: "size-[26px]", color: ("text-gray-950" if claiming) %><% end %>
       </span>
-      <% if locked %>
+      <% if forfeited %>
+        <span data-forfeited-tag class="rounded-full bg-gray-800 px-3 py-1 h-under-800:py-0.5 text-lg h-under-800:text-base font-semibold text-gray-300 light:bg-gray-200 light:text-gray-700">Forfeited</span>
+      <% elsif locked %>
         <span data-locked-tag class="rounded-full bg-red-500/15 px-3 py-1 h-under-800:py-0.5 text-lg h-under-800:text-base font-semibold text-red-400 light:bg-red-100 light:text-red-700">Locked</span>
       <% end %>
       <% if hidden %>

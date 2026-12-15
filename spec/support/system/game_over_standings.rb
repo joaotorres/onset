@@ -10,6 +10,7 @@ RSpec.shared_context "game over standings" do
     ["Alexandria Pemberton", "Samuel Wainwright", "Priya Ramanathan", "Jonas Oppenheimer",
       "Mei Lin Takahashi", "Tomás Villanueva", "Leopold Fairweather"].each { |name| create_player(game, name: name) }
     game.players.order(:id).zip([6, 7, 4, 3, 2, 3, 1, 0]).each { |p, s| p.update!(score: s) }
+    game.players.order(:id).second.update!(forfeited_at: Time.current)
     game.update!(status: :ended, board: [], deck: [], discard: [])
   end
 
