@@ -1,6 +1,6 @@
 <% renew_display_cookies %>
 <!DOCTYPE html>
-<%= tag.html data: {theme: chosen_theme, card_colors: chosen_card_colors} do %>
+<%= tag.html lang: "en", data: {theme: chosen_theme, card_colors: chosen_card_colors} do %>
   <head>
     <title><%= content_for(:title) || "Onset" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">

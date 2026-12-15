@@ -1,13 +1,13 @@
 # 230: Set lang on the html tag
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers read every page with English pronunciation, whatever the device's language.
 
 ## Request
 
