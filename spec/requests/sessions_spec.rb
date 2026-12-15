@@ -42,6 +42,35 @@ RSpec.describe "Sessions", type: :request do
       expect(Session.sole.updated_at).to be_within(1.minute).of(Time.current)
     end
 
+    it "renews both on a HEAD of the page too" do
+      log_in
+      travel 30.days
+      head how_to_play_path
+      expect(cookie_expiry("session_id")).to be_within(1.minute).of(1.year.from_now)
+      expect(Session.sole.updated_at).to be_within(1.minute).of(Time.current)
+    end
+
+    # The fetch a page makes behind the scenes, with the header it sends (server_clock.js).
+    it "renews nothing on the /clock fetch, and stays logged in" do
+      log_in
+      travel 30.days
+      expect { get "/clock", headers: {"Accept" => "application/json"} }.not_to(change { Session.sole.updated_at })
+      expect(response).to have_http_status(:ok)
+      expect(cookie_line("session_id")).to be_nil
+      get root_path
+      expect(account_links.text).to include("Your stats", "Log out")
+    end
+
+    it "renews nothing on a POST, and stays logged in" do
+      log_in
+      travel 30.days
+      expect { post "/display_preferences", params: {theme: "dark"} }.not_to(change { Session.sole.updated_at })
+      expect(response).to have_http_status(:no_content)
+      expect(cookie_line("session_id")).to be_nil
+      get root_path
+      expect(account_links.text).to include("Your stats", "Log out")
+    end
+
     it "keeps a session used within the year logged in" do
       log_in
       Session.sole.update_columns(updated_at: 1.year.ago + 1.hour)

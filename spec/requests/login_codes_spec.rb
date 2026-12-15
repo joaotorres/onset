@@ -196,21 +196,19 @@ RSpec.describe "Login, code step", type: :request do
 
   describe "what the logs keep" do
     it "holds neither the email nor the code at production's log level" do
-      log = StringIO.new
-      logger = ActiveSupport::Logger.new(log, level: :info)
-      Rails.logger.broadcast_to(logger)
-      request_code("ada@example.com")
-      code = emailed_code
-      try_code(wrong_code)
-      try_code(code)
-      follow_redirect!
-      post logout_path
+      code = nil
+      output = capture_log(level: :info) do
+        request_code("ada@example.com")
+        code = emailed_code
+        try_code(wrong_code)
+        try_code(code)
+        follow_redirect!
+        post logout_path
+      end
 
-      expect(log.string).to include("POST \"/login/code\"")
-      expect(log.string).not_to include("ada@example.com")
-      expect(log.string).not_to include(code)
-    ensure
-      Rails.logger.stop_broadcasting_to(logger)
+      expect(output).to include("POST \"/login/code\"")
+      expect(output).not_to include("ada@example.com")
+      expect(output).not_to include(code)
     end
   end
 end

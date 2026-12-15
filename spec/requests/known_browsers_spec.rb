@@ -55,6 +55,29 @@ RSpec.describe "Known browsers and per-IP login limits", type: :request do
       expect(known_browser["id"]).to eq(id)
     end
 
+    it "is renewed on a HEAD of the page too" do
+      log_in
+      travel 30.days
+      head how_to_play_path
+      expect(cookie_expiry("known_browser")).to be_within(1.minute).of(1.year.from_now)
+    end
+
+    it "is not written by the /clock fetch a page makes" do
+      log_in
+      travel 30.days
+      get "/clock", headers: {"Accept" => "application/json"}
+      expect(response).to have_http_status(:ok)
+      expect(cookie_line("known_browser")).to be_nil
+    end
+
+    it "is not written by a POST" do
+      log_in
+      travel 30.days
+      post "/display_preferences", params: {theme: "dark"}
+      expect(response).to have_http_status(:no_content)
+      expect(cookie_line("known_browser")).to be_nil
+    end
+
     it "is set on the next page for a browser logged in before it existed" do
       log_in
       cookies.delete(:known_browser)

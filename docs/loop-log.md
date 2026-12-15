@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-15  build 226: done, the session row and both login cookies are renewed only on a page load (GET or HEAD, HTML format), `/clock` and POSTs write nothing; `LoginLinkPathFilter` filters the token through repeated slashes; one `capture_log` helper in spec/support; Verification and CHECK passed, 1 Decided line, security review pending. Next: auto.
 - 2026-12-15  build 240: done, the No Set countdown's board is tappable for a player not locked out and a failed card tap's request gives the board back (`turbo:submit-end->card-tap#ended`); Verification passed, offline toggle reached the fetch. Next: auto.
 - 2026-12-15  build 229: done, every card carries a palette-aware hidden name (CardsHelper#card_name), drawings and the tray hidden, QR tiles named, ready ✓ as img "ready", stars hidden; Verification passed on a rerun (pre-existing flaky big screen fit sweeps), 3 Decided lines. Next: auto.
 - 2026-12-15  triage 245: ready low, blocked by 246 and 191, design pass v29 covers the forfeit notice, SPEC §10 and §8 Reduced motion name `.forfeit-notice-fade`, brief written, 4 Decided lines. Next: build.

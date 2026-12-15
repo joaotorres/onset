@@ -1,6 +1,6 @@
 # Who is logged in (SPEC, Accounts, Login): Rails' authentication generator without its password parts. A
 # signed, httponly, SameSite Lax cookie names a `sessions` row; both last a year from last use, renewed on
-# each page a logged-in browser loads. Nothing here requires a login: every page and action stays open to a
+# each page load of a logged-in browser. Nothing here requires a login: every page and action stays open to a
 # guest, and a controller that needs an account says so itself.
 module Authentication
   extend ActiveSupport::Concern
@@ -26,7 +26,7 @@ module Authentication
     known_browser&.then { |cookie| cookie["id"] if cookie["email"] == email }
   end
 
-  # Set at every login and renewed on each page a logged-in browser loads, for a year from then. The id stays
+  # Set at every login and renewed on each page load of a logged-in browser, for a year from then. The id stays
   # with the browser whatever the email, and is random on the first login.
   def write_known_browser_cookie(email)
     id = known_browser&.dig("id") || SecureRandom.hex(16)
@@ -40,10 +40,16 @@ module Authentication
     Current.session = Session.active.find_by(id: session_id)
     return cookies.delete(:session_id) unless Current.session
 
-    renew_session if request.get? || request.head?
+    renew_session if page_load?
   end
 
-  # A page load, never a game action: a tap in play writes no session row.
+  # A page load (SPEC, Accounts, Login): a GET or HEAD that asks for an HTML page, a redirect answer included.
+  # HEAD is named beside GET so no GET-only check treats it apart (Brakeman's VerbConfusion check).
+  def page_load? = (request.get? || request.head?) && request.format.html?
+
+  # On a page load only, never a request a page makes behind the scenes (the `/clock` fetches) nor a POST,
+  # PATCH or DELETE: those resume the session and write neither the row nor a cookie, so a tap in play
+  # writes no session row.
   def renew_session
     Current.session.touch
     write_session_cookie

@@ -1,6 +1,7 @@
 # 226: Auth session: renewal on page loads only, its specs, and the login-link log filter
 
-Status: ready-for-agent
+Status: done
+Security review: pending
 Kind: behavioural
 Blocked by:
 Priority: normal
@@ -8,7 +9,7 @@ Feature: Accounts
 Model: fable
 Security: yes
 Effort:
-Changelog:
+Changelog: Behind the scenes: a login is renewed only when a page is opened, and a login link's token stays out of the server log even when its address has doubled slashes.
 
 ## Request
 
@@ -79,3 +80,7 @@ Decided: one ticket, no split, because each part is a few lines of code with its
 Decided: the same single-slash match in jt-telemetry's `Redactor` (`redact_paths`, for PostHog and Sentry) is recorded as a known gap in SPEC Privacy and left to that repo, because the gem is shared by every app and Onset cannot change it here; the owner sends it to jt-telemetry. Instead of: an Onset-side redirect of the mangled path, which still leaves the redirecting request's URL in a sampled Sentry trace.
 
 Decided: Model fable and Security yes, because the build changes when the session row and login cookies are written and what the logs keep of a login token. Instead of: the default model.
+
+Decided: "asks for an HTML page" is read as `request.format.html?`, which also holds for a GET with no `Accept` header or `Accept: */*` (curl, a HEAD probe), because Rails answers those with the HTML page and the one background GET, the `/clock` fetch, sends `Accept: application/json`; the renewal specs send that header as the page does. Instead of: matching the `Accept` header for `text/html` by hand, a second rule beside the one Rails renders by.
+
+Auth note for the security review: `Authentication#page_load?` now gates `renew_session` (GET or HEAD and HTML format); resuming, expiry after a year unused and logout are unchanged. `LoginLinkPathFilter::TOKEN_PATH` is `\A/+login/+link/+[^/?]+`.
