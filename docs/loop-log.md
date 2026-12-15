@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-14  triage 241: split into 246 (forfeit rule, control, confirm, Forfeited state, Model fable) and 247 (Forfeited tag on scoreboards); both Design proposes accepted into SPEC Forfeit, six Decided lines. Next: build 246 after 232 and 240.
 - 2026-12-14  design-entry 241: v27, six forfeit boards entered, 2 Design proposes, no question or conflict. Next: triage 241.
 - 2026-12-14  design-brief 241: brief 20261214-241 against v26, six boards (the Forfeit control, the confirm, the Forfeited state, the Forfeited tag); 245 held for it, over the 6-board round. Next: draw.
 - 2026-12-14  request 245: announce a forfeit to the other players, deferred from 241, visual. Next: triage, with 241's design pass.

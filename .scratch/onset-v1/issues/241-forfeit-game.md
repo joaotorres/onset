@@ -1,6 +1,6 @@
 # 241: Forfeit the game
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,6 +8,7 @@ Feature: Forfeit
 Model: fable
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -52,3 +53,19 @@ Design proposes: Keep playing takes focus when the Forfeit confirm opens, so Ent
 Decided: DESIGN v27 adds the Forfeited tag and the big screen's Forfeited pill, extends the v9 greyed-entry rule to forfeited entries and puts the Forfeit control at the left end of the v24 top row, keeping the v17 one-red-button rule, because ticket 241's Request and brief 20261214-241 asked for each and no built screen breaks them. Instead of: asking first.
 
 Decided: `cog-big-play720-light`'s gray light Locked pill stays on the canvas as drawn and DESIGN's `red-100`/`red-700` Locked pill holds, because the Themes row is the truth and `forfeit-big-light` draws Locked red. Instead of: redrawing the older board now.
+
+Design pass: DESIGN v27 (a2144b5, design-entry 241) covers this ticket; gate 2 passes.
+
+Decided: in a Hide scores room the Forfeited state's second line reads "Your score stays as it is.", the confirm's words, as Design proposed, written into SPEC Forfeit, because one wording for both keeps the number out of the page and says the same thing. Instead of: dropping the line in a Hide scores room.
+
+Decided: Keep playing takes the focus when the Forfeit confirm opens, Escape closes the confirm as Keep playing does, and closing it gives the focus back to the Forfeit control, as Design proposed, written into SPEC Forfeit, because a stray Enter or tap must never forfeit. Instead of: focusing the Forfeit button, or leaving the focus where it was.
+
+Decided: `game_finished`'s `end_reason` is `forfeit` when the ended room has fewer than two players in play or no person in play, a state only a forfeit leaves, written into SPEC Forfeit, Telemetry, because it needs no column. Instead of: a column on the game recording why it ended.
+
+Decided: `Game#forfeit!` writes the game's `updated_at` in its transaction, as removing a bot does, written into SPEC Forfeit, because a forfeit that changes only the player row would otherwise broadcast a `#board` and `#announcement` version no newer than the page's. Instead of: relying on the player's `updated_at` alone.
+
+Decided: split into 246 (the rule, the route, the Forfeit control and confirm, the Forfeited state and the telemetry, `Model: fable`) and 247 (the Forfeited tag on every scoreboard and the standings, blocked by 246), published without asking, because the whole build (migration, state machine, route, dialog, Stimulus controller, three layouts of tags and their specs) is more than one fresh session holds and the second half only reads `forfeited?`. Instead of: one ticket.
+
+Decided: 246 is blocked by 232 (the live region its "You forfeited" sentence goes through) and 240 (which makes the No Set countdown's board tappable, a board 246 keeps read-only for a forfeiter), because both change the same player screen paths first. Instead of: no blockers.
+
+Split into 246, 247.
