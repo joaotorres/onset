@@ -59,6 +59,46 @@ RSpec.describe "cards/_card", type: :view do
     end
   end
 
+  # SPEC §10 Component, Text alternative (ticket 229).
+  describe "text alternative" do
+    def fragment_for(card) = Nokogiri::HTML5.fragment(render(partial: "cards/card", locals: {card: card}))
+
+    def name_under(fragment, palette)
+      name = fragment.at_css(".sr-only").dup
+      name.css((palette == :classic) ? ".cc-colorblind" : ".cc-classic").each(&:remove)
+      name.text
+    end
+
+    it "hides the drawing and puts the name beside it, both color words in their spans" do
+      fragment = fragment_for(Card.new(0))
+      expect(fragment.at_css("svg")["aria-hidden"]).to eq("true")
+      name = fragment.at_css(".sr-only")
+      expect(name.name).to eq("span")
+      expect(name.at_css(".cc-classic").text).to eq("red")
+      expect(name.at_css(".cc-colorblind").text).to eq("blue")
+      expect(name_under(fragment, :classic)).to eq("one red solid oval")
+      expect(name_under(fragment, :colorblind)).to eq("one blue solid oval")
+    end
+
+    {
+      0 => "one red solid oval",
+      28 => "two red striped ovals",
+      56 => "three red outline ovals",
+      3 => "one red solid squiggle",
+      31 => "two red striped squiggles",
+      59 => "three red outline squiggles",
+      6 => "one red solid diamond",
+      34 => "two red striped diamonds",
+      62 => "three red outline diamonds",
+      13 => "one green striped squiggle",
+      80 => "three purple outline diamonds"
+    }.each do |id, words|
+      it "names card #{id} #{words}" do
+        expect(name_under(fragment_for(Card.new(id)), :classic)).to eq(words)
+      end
+    end
+  end
+
   # DESIGN v6 cards/_card, Color mark: top-left and again turned 180° bottom-right.
   {0 => 3, 1 => 12, 2 => 10}.each do |color, points|
     it "always holds the two color marks of color #{color}, a #{%w[triangle plus star][color]}" do

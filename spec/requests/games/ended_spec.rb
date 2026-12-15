@@ -60,6 +60,14 @@ RSpec.describe "Games" do
       expect(status.at_css("[data-rank]").text.strip).to eq("2nd")
     end
 
+    # SPEC §10 Visual system, Marks (ticket 229).
+    it "hides the winner line's star from screen readers" do
+      status = end_with([3, 9, 1])
+      star = status.at_css("[data-winner-line] span")
+      expect(star.text).to eq("★")
+      expect(star["aria-hidden"]).to eq("true")
+    end
+
     it "says You win when the viewer is the sole winner" do
       status = end_with([9, 3, 1])
       expect(status.at_css("[data-winner-line]").text.squish).to eq("★ You win with 9")

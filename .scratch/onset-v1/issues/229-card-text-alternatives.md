@@ -1,13 +1,13 @@
 # 229: Cards have no text alternative: name every card for screen readers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers now name every card ("two red striped ovals", in the card colors you picked), and read the QR codes and ready marks sensibly.
 
 ## Request
 
@@ -83,3 +83,9 @@ Decided: Priority high, because a screen reader user cannot tell the cards apart
 Decided: Feature "Accessibility", a new name the other audit tickets (230 to 237) can share. Instead of: "Card colors", which covers only the palette part.
 
 Decided: no glossary change, because "text alternative" is a WCAG term the spec uses, not a domain term. Instead of: a glossary entry.
+
+Decided: the QR tiles' existing `data-qr-tile` divs carry `role="img"` and the label, not a new wrapper, because the big screen's CSS styles `[data-qr-tile] > svg` and the fit specs measure the tile. Instead of: a new wrapper element around each QR.
+
+Decided: two existing specs changed with the name: How to play's readable text now reads each card's name before its caption, and the claim border spec ignores the card drawing's own `aria-hidden`, because both follow from §10 Text alternative and the borders still add no aria attribute. Instead of: keeping the name off How to play's cards.
+
+Decided: the big screen waiting fit sweeps (`spec/system/big_screen_fit/waiting_sweep_*`) fail intermittently on the base commit too (6 and 8 failed with this ticket stashed), so they are not this ticket's; the Verification command passed on a rerun. Instead of: fixing their timing here, out of scope.

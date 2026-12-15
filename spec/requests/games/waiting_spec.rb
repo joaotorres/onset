@@ -46,6 +46,21 @@ RSpec.describe "Games" do
         expect(invite.at_css("dialog[data-invite-target='sheet'] svg")).to be_present
       end
 
+      # SPEC §10 Visual system, QR codes and Marks (ticket 229).
+      it "names the QR sheet's QR as one image and hides its drawing" do
+        tile = status.at_css("dialog[data-invite-target='sheet'] [data-qr-tile]")
+        expect(tile["role"]).to eq("img")
+        expect(tile["aria-label"]).to eq("QR code to join room #{game.code}")
+        expect(tile.at_css("svg")["aria-hidden"]).to eq("true")
+      end
+
+      it "names the roster's ready check ready" do
+        post ready_game_path(game.code)
+        check = status.css("[data-roster] li span").find { |s| s.text.strip == "✓" }
+        expect(check["role"]).to eq("img")
+        expect(check["aria-label"]).to eq("ready")
+      end
+
       it "links to the big screen in a new tab" do
         link = status.css("a").find { |a| a.text.include?("Show on a big screen") }
         expect(link["href"]).to eq(game_path(game.code))

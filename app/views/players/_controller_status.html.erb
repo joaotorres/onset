@@ -101,7 +101,7 @@
         <p class="text-xs uppercase tracking-[0.3em] text-gray-400 landscape:max-lg:mt-1 lg:text-sm light:text-gray-600">Game over</p>
         <p data-rank class="font-display text-[64px] font-extrabold leading-none landscape:max-lg:text-6xl lg:text-[120px] lg:leading-[0.95]"><%= rank.ordinalize %></p>
         <p class="text-[15px] text-gray-400 landscape:max-lg:text-sm lg:text-lg light:text-gray-600">of <%= game.players.size %> players · <%= pluralize(player.score, "point") %></p>
-        <p data-winner-line class="text-[17px] font-semibold lg:text-[22px]"><span class="text-yellow-400 light:text-yellow-700">★</span> <% if winner %><% if winner == player %>You win<% else %><%= winner.name %><% if winner.bot? %> <%= render "players/bot_mark", inline: true, size: "size-4" %><% end %> wins<% end %> with <%= winner.score %><% else %>Tied for first at <%= game.standings.first&.score %><% end %></p>
+        <p data-winner-line class="text-[17px] font-semibold lg:text-[22px]"><span aria-hidden="true" class="text-yellow-400 light:text-yellow-700">★</span> <% if winner %><% if winner == player %>You win<% else %><%= winner.name %><% if winner.bot? %> <%= render "players/bot_mark", inline: true, size: "size-4" %><% end %> wins<% end %> with <%= winner.score %><% else %>Tied for first at <%= game.standings.first&.score %><% end %></p>
       </div>
 
       <%# Landscape: "Room CODE" in a 32px row atop the standings column, 6px above the list, the settings button over its right end (DESIGN v24). %>
@@ -157,7 +157,7 @@
       <%= render "players/controller/board_strip", game: game, mode: :select, claim: my_claim %>
       <div data-action-column class="<%= column %>">
         <%= render "players/controller/status_panel", game: game, player: player, variant: :claim, class: "landscape:max-lg:hidden lg:hidden" %>
-        <div data-tray class="landscape:max-lg:hidden lg:hidden flex h-32 shrink-0 items-center justify-center gap-3.5">
+        <div data-tray aria-hidden="true" class="landscape:max-lg:hidden lg:hidden flex h-32 shrink-0 items-center justify-center gap-3.5">
           <% 3.times do |i| %>
             <div data-card-selection-target="slot" class="w-[72px] aspect-[5/7] grid place-items-center overflow-hidden rounded-[7px] border-2 border-dashed border-gray-700 font-display text-2xl font-bold text-muted light:text-gray-500 light:border-gray-400"><%= i + 1 %></div>
           <% end %>

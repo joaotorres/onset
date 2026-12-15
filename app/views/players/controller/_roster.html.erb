@@ -17,7 +17,7 @@
       <span class="min-w-0 truncate font-medium landscape:max-lg:text-[15px] lg:text-lg"><%= p.name %></span>
       <% if p.id == player.id %><span class="shrink-0 text-[13px] text-gray-400 landscape:max-lg:text-xs lg:text-sm light:text-gray-600">you</span><% end %>
       <% if p.bot? %><%= render "players/bot_mark", size: "size-3.5 landscape:max-lg:size-[13px] lg:size-4" %><% end %>
-      <% if !p.bot? && game.ready?(p) %><span aria-label="ready" class="ml-auto shrink-0 font-bold text-green-400 light:text-green-700 landscape:max-lg:text-[15px] lg:text-lg">✓</span><% end %>
+      <% if !p.bot? && game.ready?(p) %><span role="img" aria-label="ready" class="ml-auto shrink-0 font-bold text-green-400 light:text-green-700 landscape:max-lg:text-[15px] lg:text-lg">✓</span><% end %>
       <%# Then the level control at the row's right end and, last, the remove control, on a bot's row on the host's own screen only
           (DESIGN v23, Level control, Roster variant: a raised bordered button, 40×24 with a 16px meter and a 12px arrow in portrait
           and landscape, 52×32 with a 20px meter and a 14px arrow on the computer; v10, Remove control: 28px, 26px, 32px, its left

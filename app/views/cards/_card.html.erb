@@ -16,7 +16,7 @@
   sw = [0, 2, 5][card.shading]  # stroke-width per shading
   mark = CardsHelper::COLOR_MARKS[card.color]
 %>
-<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" class="card-c<%= card.color %> w-full h-full drop-shadow-sm">
+<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="card-c<%= card.color %> w-full h-full drop-shadow-sm">
   <defs>
     <pattern id="<%= pattern_id %>" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(40)">
       <rect width="3.5" height="7" class="card-ink"/>
@@ -65,4 +65,4 @@
                points="<%= cx %>,<%= cy - hh %> <%= cx + hw %>,<%= cy %> <%= cx %>,<%= cy + hh %> <%= cx - hw %>,<%= cy %>"/>
     <% end %>
   <% end %>
-</svg>
+</svg><%# §10 Text alternative: the drawing is hidden, the name read as text beside it. %><span class="sr-only"><%= card_name(card) %></span>

@@ -43,7 +43,8 @@ RSpec.describe "Card colors on the landing and How to play", type: :system do
     expect(page).to have_text("two red, one green")
     expect(page).to have_no_text("two blue, one orange")
     text = readable_text
-    expect(text).to include("red green purple", "two red, one green")
+    # Each card's name (§10 Text alternative), then its caption.
+    expect(text).to include("two red striped squiggles red two green striped squiggles green two purple striped squiggles purple", "two red, one green")
     %w[blue orange magenta].each { |w| expect(text).not_to match(/\b#{w}\b/) }
   end
 
@@ -57,7 +58,7 @@ RSpec.describe "Card colors on the landing and How to play", type: :system do
     expect(page).to have_text("two blue, one orange")
     expect(page).to have_no_text("two red, one green")
     text = readable_text
-    expect(text).to include("blue orange magenta", "two blue, one orange")
+    expect(text).to include("two blue striped squiggles blue two orange striped squiggles orange two magenta striped squiggles magenta", "two blue, one orange")
     %w[red green purple].each { |w| expect(text).not_to match(/\b#{w}\b/) }
   end
 end

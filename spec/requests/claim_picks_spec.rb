@@ -60,7 +60,9 @@ RSpec.describe "Picks shown live" do
       expect(ringed_positions(status, "[data-card-id]")).to eq([0, 5])
       [board, status].each do |node|
         expect(ringed(node).map { |w| w["style"] }).to all(be_nil)
-        expect(ringed(node).flat_map { |w| w.xpath(".//@*[starts-with(name(), 'aria-')] | @*[starts-with(name(), 'aria-')]") }).to be_empty
+        # The card drawing's own aria-hidden (§10 Text alternative) is not the border's.
+        aria = ringed(node).flat_map { |w| w.xpath(".//@*[starts-with(name(), 'aria-')] | @*[starts-with(name(), 'aria-')]") }
+        expect(aria.reject { |a| a.name == "aria-hidden" && a.parent.name == "svg" }).to be_empty
         expect(ringed(node).map { |w| w["title"] }).to all(be_nil)
       end
       expect(status.css("[aria-pressed]")).to be_empty

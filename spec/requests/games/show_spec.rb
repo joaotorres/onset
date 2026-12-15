@@ -32,6 +32,32 @@ RSpec.describe "Games" do
       expect(qr_svgs.first.parent["class"]).to include("bg-white")
     end
 
+    # SPEC §10 Visual system, QR codes and Marks (ticket 229).
+    it "names the hero QR as one image and hides its drawing" do
+      get game_path(game.code)
+      tile = qr_svgs.first.parent
+      expect(tile["role"]).to eq("img")
+      expect(tile["aria-label"]).to eq("QR code to join room #{game.code}")
+      expect(qr_svgs.first["aria-hidden"]).to eq("true")
+    end
+
+    it "names a waiting pill's ready check ready" do
+      alice = create_player(game, name: "Alice")
+      game.update!(start_voters: [alice.id])
+      get game_path(game.code)
+      check = Nokogiri::HTML(response.body).at_css("[data-pill-check]")
+      expect(check["role"]).to eq("img")
+      expect(check["aria-label"]).to eq("ready")
+    end
+
+    it "hides the podium star from screen readers" do
+      alice = create_player(game, name: "Alice")
+      alice.update_column(:score, 3)
+      game.update!(status: :ended, board: [], deck: [], discard: [])
+      get game_path(game.code)
+      expect(Nokogiri::HTML(response.body).at_css("[data-podium-star]")["aria-hidden"]).to eq("true")
+    end
+
     def join_link(html = response.body) = Nokogiri::HTML(html).css("a").find { |a| a.text.include?("Join from this computer") }
 
     it "links to the join page in a new tab while waiting" do

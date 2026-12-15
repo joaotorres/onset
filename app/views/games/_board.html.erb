@@ -4,7 +4,7 @@
         pills and start row through the data-* hooks (application.css, Big screen, small windows, waiting). %>
     <div data-hero class="flex items-center gap-14 h-under-900:gap-10">
       <div data-qr-column class="shrink-0 flex flex-col items-center gap-4 h-under-900:gap-2">
-        <div class="rounded-3xl bg-white p-6 h-under-900:p-4 light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]" data-qr-tile><%= join_qr_svg(game, "size-72 h-under-1080:size-60 h-under-1010:size-52 h-under-900:size-44 h-under-768:size-40") %></div>
+        <div class="rounded-3xl bg-white p-6 h-under-900:p-4 light:shadow-[inset_0_0_0_1px_var(--color-gray-200)]" data-qr-tile role="img" aria-label="QR code to join room <%= game.code %>"><%= join_qr_svg(game, "size-72 h-under-1080:size-60 h-under-1010:size-52 h-under-900:size-44 h-under-768:size-40", "aria-hidden": "true") %></div>
         <%= link_to "Join from this computer →", join_game_players_path(game.code),
               target: "_blank", rel: "noopener", id: "join_here_link",
               class: "whitespace-nowrap text-2xl leading-8 h-under-1080:text-[20.8px] h-under-1010:text-[18.5px] h-under-1010:leading-7 h-under-900:text-[15px] h-under-900:leading-6 h-under-768:text-[13.8px] h-under-768:leading-5 font-semibold text-blue-400 hover:text-blue-300 light:text-blue-700 light:hover:text-blue-800", data: {join_here: true, turbo_prefetch: false} %>
@@ -41,7 +41,7 @@
             <span class="flex-none size-5 h-under-1080:size-4 <%= "tall-narrow:size-4" if squeeze %> <%= "h-under-820:size-3.5" if crowded %> rounded-full" style="background-color: <%= p.color %>;" data-pill-part data-pill-dot></span>
             <span class="min-w-0 truncate" data-pill-name><%= p.name %></span>
             <% if p.bot? %><%= render "players/bot_mark", size: "size-[26px] h-under-1080:size-[22px] tall-narrow:size-[22px] #{"h-under-820:size-[18px]" if crowded}" %><% end %>
-            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" data-pill-part data-pill-check>✓</span><% end %>
+            <% if ready %><span class="flex-none text-2xl h-under-1080:text-xl <%= "tall-narrow:text-xl" if squeeze %> <%= "h-under-820:text-lg" if crowded %> text-green-400 light:text-green-700" role="img" aria-label="ready" data-pill-part data-pill-check>✓</span><% end %>
             <%# Then the level control and, last, the remove control, on a bot's pill, never a person's; 44px from 1080px tall,
                 36px under it, 28px on the small pill (DESIGN v20, Level control; v10, Remove control). Pressed, one step
                 past their hover fill: gray-700, light gray-300 (DESIGN v25, Pressed look). %>
@@ -80,7 +80,7 @@
           <% next unless player %>
           <div data-podium-column class="w-56 flex flex-col items-center">
             <% if player == winner %>
-              <span data-podium-star class="text-6xl h-under-1080:text-5xl h-under-900:text-3xl leading-none text-yellow-400 light:text-yellow-700">★</span>
+              <span data-podium-star aria-hidden="true" class="text-6xl h-under-1080:text-5xl h-under-900:text-3xl leading-none text-yellow-400 light:text-yellow-700">★</span>
             <% end %>
             <% if slot == 1 %>
               <p data-podium-line class="mt-2 flex max-w-full items-center gap-2 text-4xl h-under-900:text-3xl font-bold"><span class="min-w-0 truncate" data-podium-name><%= player.name %></span><% if player.bot? %><%= render "players/bot_mark", size: "size-[30px] h-under-900:size-[26px]" %><% end %></p>
