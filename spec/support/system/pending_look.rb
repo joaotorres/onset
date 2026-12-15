@@ -55,6 +55,8 @@ PENDING_PROBE_JS = <<~JS
 JS
 
 RSpec.shared_context "pending look" do
+  include MotionPreference
+
   include_context "theme"
   include_context "resizable window"
 
@@ -79,13 +81,5 @@ RSpec.shared_context "pending look" do
     expect(look["pending"]).to be(false)
     expect(look["spinner"]).to eq("none")
     expect(look["fill"]).not_to eq("rgba(0, 0, 0, 0)")
-  end
-
-  def reduce_motion!
-    page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "", features: [{name: "prefers-reduced-motion", value: "reduce"}])
-  end
-
-  def allow_motion!
-    page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "", features: [{name: "prefers-reduced-motion", value: ""}])
   end
 end

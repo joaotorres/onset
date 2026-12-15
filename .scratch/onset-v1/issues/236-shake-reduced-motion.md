@@ -1,13 +1,13 @@
 # 236: Turn off the Wrong/Time's up shake under prefers-reduced-motion
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: The locked-out Wrong! and Time's up! panel no longer shakes when your device asks for reduced motion.
 
 ## Request
 

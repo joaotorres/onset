@@ -11,7 +11,7 @@ From `app/assets/tailwind/application.css` (`@theme`), on top of the Tailwind de
 | Token | Value | Use |
 |---|---|---|
 | `--font-display` | Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif | Display text only |
-| `--animate-shake` | `shake 0.4s ease-in-out 1`, ±8px | Locked-out player screen panel |
+| `--animate-shake` | `shake 0.4s ease-in-out 1`, ±8px | Locked-out player screen panel. Not played under `prefers-reduced-motion: reduce` |
 | `--animate-arrive` | `arrive 3s ease-out forwards`, the arrival outline (`#67E8F9` dark, `#155E75` light; v28, was green-400) to transparent from 50% | Cards dealt by the last replace |
 | `.found-set-flash` | `found-set-fade-out 5s`, opaque until 80% (v19: holds 4s, fades over the last 1s of `Game::RESULT_TIME`; was 3s, opaque until 50%) | The big screen's Correct panel and the player screen's Set found panel |
 | `muted` (v7, dark only) | `#7C8390`, on the gray hue a third of the way from `gray-500` to `gray-400`, outside the Tailwind palette | Dark muted text and dark form placeholders (Shared: Themes (v6), Text). Light muted stays `gray-500` |
@@ -416,7 +416,7 @@ The big screen's settings button at the top right (ticket 215; SPEC §8 Big scre
 - Pressed only, no pending look: Submit (its own Submitted look and freeze stand), a card during your own claim, Copy link, Show QR, the QR sheet's Done (it closes the sheet with no request), and every choice: the landing's mode toggle and A bot choice, the settings menu's segments, the checkboxes, the settings button, the menu's close button, the join page's and the name and colors page's swatches. The settings button pressed takes its own open fill: the bordered button (pages and the big screen) dark `gray-800`, light `gray-100`; the player screen's borderless one dark `gray-800`, light `gray-200` (ticket 220, Components > Pressed look)
 - SET! takes the pressed look and the pending look: `blue-700` with its glow and ring kept, its press and its pending the same fill (the return drew it pending only, its press left out; SPEC gives every button a pressed look, and with `active:scale-95` gone it would have none)
 - A card's looks sit on its wrapper as an overlay ring, the face never restyled: pressed on an idle board and during your own claim, pending on an idle board (the tap calls SET!) as the ring pulsing (Components > Card pressed ring)
-- Reduced motion (`prefers-reduced-motion: reduce`): the spinner is a still three-dot glyph of the same size and color, the card ring steady. The pressed and pending fills are unchanged
+- Reduced motion (`prefers-reduced-motion: reduce`): the spinner is a still three-dot glyph of the same size and color, the card ring steady. The pressed and pending fills are unchanged. The locked-out panel's shake (`--animate-shake`) does not play either: the panel holds still, red with its text
 - Boards `cog-big-wait720-dark` (1280×720, waiting, the button above the add-bot tile), `cog-big-play720-light` (1280×720, playing, the 344px room tile beside the button, a callout of the open menu and of the 1920 tile), `cog-small-wait-p-dark` (375×667, P1 waiting, the top row above Players), `cog-small-play-l-light` (L1 playing, the 180px room tile beside the 36px button, the open menu), and the reference sheets `tap-sheet-dark` and `tap-sheet-light` (every control family at rest, pressed, pending and disabled at its built sizes), self-contained, imported by none. They win over every older big screen board for the settings button, the room tile's width, the add-bot tile's place and the menu's place, and over every board for the pressed and pending looks; for everything else those boards stand
 
 ## Shared: Rules added in v26
@@ -995,7 +995,7 @@ v25, ticket 219. Once the tapped control's request has been out 100 ms with no a
 
 - The pressed fill holds; the label and icon go `color: transparent`, so the box keeps its size and the control its accessible name; the spinner shows centred in the box. The focus outline (`blue-500`, 2px, offset 2) stays drawn
 - Spinner: a three-quarter arc, its diameter the label's font size (the icon's size on an icon-only control), its stroke 1/8 of the diameter with a 2px minimum, round cap, one turn in 0.8 s linear, in the label's color
-- Reduced motion: a still three-dot glyph of the same size and color in the spinner's place
+- Reduced motion: a still three-dot glyph of the same size and color in the spinner's place. The locked-out panel's shake does not play (`.animate-shake` is `animation: none`)
 - SET!: `blue-700` with its glow and ring kept. A card on an idle board: the Card pressed ring pulsing
 - Not pending: Submit, a card during your own claim, Copy link, Show QR, the QR sheet's Done, the settings button and menu, every choice and swatch (Shared: Rules added in v25), the Forfeit control and the confirm's Keep playing (v27). The confirm's Forfeit button is pending
 

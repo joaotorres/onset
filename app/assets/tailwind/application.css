@@ -1250,4 +1250,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wm-dot { animation: none !important; }
+  /* The locked-out panel holds still: its red fill and text carry the meaning */
+  .animate-shake { animation: none; }
 }
