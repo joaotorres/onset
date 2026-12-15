@@ -89,11 +89,11 @@ RSpec.describe "Announcements", type: :request do
   end
 
   describe "the player screen's sentence" do
-    it "is none while waiting and at game over" do
-      expect(player_sentence).to eq("")
+    it "has no play sentence while waiting and at game over (ticket 238 gives them their own)" do
+      expect(player_sentence).to eq("2 players in the room").or(eq("3 players in the room"))
       game.start!
       game.update!(status: :ended)
-      expect(player_sentence).to eq("")
+      expect(player_sentence).to start_with("Game over.")
     end
 
     context "while playing" do
@@ -149,11 +149,11 @@ RSpec.describe "Announcements", type: :request do
   end
 
   describe "the big screen's sentence" do
-    it "is none while waiting and once ended" do
+    it "is none while waiting and the game over sentence once ended (ticket 238)" do
       expect(band_sentence).to eq("")
       game.start!
       game.update!(status: :ended)
-      expect(band_sentence).to eq("")
+      expect(band_sentence).to start_with("Game over.")
     end
 
     context "while playing" do

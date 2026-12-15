@@ -21,9 +21,13 @@
   forfeited = game.playing? && player.forfeited?
   can_forfeit = game.playing? && !player.bot? && !player.forfeited?
 %>
-<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" class="relative flex-1 min-h-0 flex flex-col"
+<%# data-announce-status: the room's status, from which the live region tells a redraw that starts the game (SPEC Shared: 8. Views & UX, Announcements). %>
+<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" data-announce-status="<%= game.status %>" class="relative flex-1 min-h-0 flex flex-col"
      <% if can_forfeit %>data-controller="forfeit" data-forfeit-props-value="<%= game_forfeited_props(game, player).to_json %>"<% end %>>
   <%= game_events_tag(game, player) %>
+  <%# The waiting room's and game over's sentence, on a hidden element that takes no room. %>
+  <% if game.waiting? %><span hidden data-announce="<%= waiting_announcement(game, player) %>"></span><% end %>
+  <% if game.ended? %><span hidden data-announce="<%= game_over_announcement(game, player) %>"></span><% end %>
   <% if game.waiting? || game.ended? %>
     <%= render "players/controller/header", player: player, game: game %>
   <% else %>

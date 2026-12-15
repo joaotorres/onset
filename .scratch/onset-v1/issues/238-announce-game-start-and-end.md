@@ -1,13 +1,13 @@
 # 238: Announce the game's start and end to screen readers
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 232
 Priority: low
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: Screen readers now hear when the game starts and ends, who won, and how many players are in the waiting room.
 
 ## Request
 

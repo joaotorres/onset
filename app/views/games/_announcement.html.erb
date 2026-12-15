@@ -7,7 +7,9 @@
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
 <%# data-announce on each panel: the sentence the big screen's live region reads (SPEC Shared: 8. Views & UX, Announcements). %>
 <%# data-off-play: the empty box while waiting or once ended, which takes no room on small windows (DESIGN v22). %>
-<div id="announcement" data-version="<%= stream_version(game) %>" <%= "data-off-play" if empty && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
+<div id="announcement" data-version="<%= stream_version(game) %>" data-announce-status="<%= game.status %>" <%= "data-off-play" if empty && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
+  <%# Game over's sentence (ticket 238), on a hidden element that takes no room. %>
+  <% if game.ended? %><span hidden data-announce="<%= big_game_over_announcement(game) %>"></span><% end %>
   <% if flash_claim %>
     <%# No panel carries cards: the board shows them, bordered green or red (SPEC §8, Announcement band). %>
     <% picked = flash_claim.card_ids&.size || 0 %>

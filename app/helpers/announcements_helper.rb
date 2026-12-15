@@ -27,6 +27,30 @@ module AnnouncementsHelper
     end
   end
 
+  # The player screen's waiting room (ticket 238): the room's size until the player votes, then the voted
+  # line's words, as the screen's own line counts them. Alone, the vote is not offered.
+  def waiting_announcement(game, player)
+    total = game.players.size
+    return "Waiting for more players to join" if total < 2
+    return "Ready, waiting for #{game.ready_waiting_count} more" if game.start_voters.include?(player.id)
+
+    "#{total} players in the room"
+  end
+
+  # The player screen's game over: the winner line as it reads, without the star and the bot mark.
+  def game_over_announcement(game, player)
+    winner = game.winner
+    return "Game over. Tied for first at #{game.standings.first&.score}" unless winner
+
+    "Game over. #{(winner == player) ? "You win" : "#{winner.name} wins"} with #{winner.score}"
+  end
+
+  # The big screen's game over: the headline's words.
+  def big_game_over_announcement(game)
+    winner = game.winner
+    "Game over. #{winner ? "#{winner.name} wins" : "It's a tie"}"
+  end
+
   # The big screen's band for a resolved claim: headline, reason and point.
   def result_announcement(game, claim)
     name = claim.player.name
