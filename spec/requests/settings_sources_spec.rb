@@ -41,8 +41,25 @@ RSpec.describe "One source for the palette, the marks and the theme colors" do
     def where(text) = files.flat_map { |f| [f] * File.read(f).upcase.scan(text.upcase).size }
 
     it "writes each palette hex once, in application.css" do
-      %w[#C1121F #198A1E #5E2CA5 #648FFF #FE6100 #DC267F].each do |hex|
+      %w[#C1121F #198A1E #5E2CA5 #4F7BF7 #D96800 #DC267F].each do |hex|
         expect(where(hex)).to eq(["app/assets/tailwind/application.css"]), hex
+      end
+      %w[#648FFF #FE6100].each { |hex| expect(where(hex)).to be_empty, hex }
+    end
+
+    it "keeps each card palette color at 3:1 or more against the card face (WCAG 1.4.11)" do
+      css = File.read("app/assets/tailwind/application.css")
+      value = ->(name) { css[/#{Regexp.escape(name)}:\s*#(\h{6})/, 1] }
+      luminance = lambda do |hex|
+        r, g, b = hex.scan(/../).map { |c| c.hex / 255.0 }.map { |c| (c <= 0.03928) ? c / 12.92 : ((c + 0.055) / 1.055)**2.4 }
+        0.2126 * r + 0.7152 * g + 0.0722 * b
+      end
+      face = luminance.call(value.call("--card-face"))
+      names = (0..2).flat_map { |i| ["--card-classic-#{i}", "--card-colorblind-#{i}"] }
+      expect(names.size).to eq(6)
+      names.each do |name|
+        ratio = (face + 0.05) / (luminance.call(value.call(name)) + 0.05)
+        expect(ratio).to be >= 3.0, "#{name} is #{ratio.round(2)}:1"
       end
     end
 

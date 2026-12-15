@@ -4,7 +4,7 @@ RSpec.shared_context "card colors" do
   include_context "settings menu"
 
   def classic = %w[#C1121F #198A1E #5E2CA5].map { |h| rgb(h) }
-  def colorblind = %w[#648FFF #FE6100 #DC267F].map { |h| rgb(h) }
+  def colorblind = %w[#4F7BF7 #D96800 #DC267F].map { |h| rgb(h) }
 
   # Per card color in scope: the computed colors of every shape's stroke, solid
   # fill and hatch line, and of every color mark shown (nil for a hidden one).

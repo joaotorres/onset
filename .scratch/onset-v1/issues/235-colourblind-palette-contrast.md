@@ -1,13 +1,13 @@
 # 235: Colour-blind card palette: blue and orange below 3:1 on the card face
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog:
+Changelog: The Color-blind card palette's blue and orange are a little darker, so card shapes stand out more against the card.
 
 ## Request
 
