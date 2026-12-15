@@ -306,12 +306,12 @@
 }
 
 @keyframes found-set-fade-out {
-  0%, 80% { opacity: 1; }
+  0%, 66.7% { opacity: 1; }
   100% { opacity: 0; }
 }
-/* Game::RESULT_TIME: opaque for 4 seconds, fading over the last 1 (DESIGN v19) */
+/* Game::FOUND_SET_TIME: opaque for 2 seconds, fading over the last 1 */
 .found-set-flash {
-  animation: found-set-fade-out 5s ease-in-out forwards;
+  animation: found-set-fade-out 3s ease-in-out forwards;
 }
 
 /* Big screen, small windows (SPEC §8 Big screen, Small windows; DESIGN v22, Shared: Rules added in v22). Under

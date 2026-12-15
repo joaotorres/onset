@@ -1,13 +1,13 @@
 # 243: Shorter wait after a claim
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by: 227
 Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog:
+Changelog: A found Set now shows for 3 seconds instead of 5 before the next cards arrive.
 
 ## Request
 

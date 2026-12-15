@@ -358,7 +358,7 @@ A round is the period between deals. Transitions are owned by the `Game` model a
    │                 │                              │ submit (3 picks) or 15s timeout: judge the picks
    │                 │                              ↓
    │                 │                          ┌────┐
-   │                 │                          │ ✓  │ 3 picks, a Set → score+1, found Set shows 5s (frozen), deal
+   │                 │                          │ ✓  │ 3 picks, a Set → score+1, found Set shows 3s (frozen), deal
    │                 │                          │ ✗  │ 3 picks, no Set → score-1, lockout
    │                 │                          │ ⏰ │ timeout, fewer than 3 → score-1, lockout
    │                 │                          └────┘

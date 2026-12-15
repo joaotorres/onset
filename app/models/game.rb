@@ -4,9 +4,10 @@ class Game < ApplicationRecord
   CLAIM_TIMEOUT = 15
   SHORT_LOCKOUT = 3
   NO_SET_TIMEOUT = 15
-  # How long a claim's result shows: the found Set's showing (its green border, the Correct panel
-  # and the Set found panel), a wrong claim's or a time's up's red border, and the band's panels
-  # (SPEC §6, Server-side timers).
+  # How long the found Set shows: its green border, the frozen board, the Correct and Set found
+  # panels, then the deal at its end (SPEC §6, Server-side timers).
+  FOUND_SET_TIME = 3
+  # How long a wrong claim's or a time's up's red border and band panel show.
   RESULT_TIME = 5
 
   enum :status, {waiting: 0, playing: 1, ended: 2}, default: :waiting

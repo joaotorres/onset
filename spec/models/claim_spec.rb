@@ -46,10 +46,10 @@ RSpec.describe Claim do
       expect(game.claim_border).to eq([:found, claim.reload.card_ids])
     end
 
-    it "enqueues the end of the showing after RESULT_TIME" do
+    it "enqueues the end of the showing after FOUND_SET_TIME" do
       freeze_time
       expect { judge(set_ids(game)) }
-        .to have_enqueued_job(ClearClaimFlashJob).with(claim).at(Game::RESULT_TIME.seconds.from_now)
+        .to have_enqueued_job(ClearClaimFlashJob).with(claim).at(Game::FOUND_SET_TIME.seconds.from_now)
     end
 
     it "enqueues no deal outline to clear" do
@@ -298,10 +298,18 @@ RSpec.describe Claim do
   end
 
   describe "the result's time on the board (SPEC §6, Server-side timers)" do
-    it "clears the flash after Game::RESULT_TIME for a correct, a wrong and an expired claim" do
+    it "clears the flash after Game::FOUND_SET_TIME for a correct claim" do
+      expect(Game::FOUND_SET_TIME).to eq(3)
+      travel_to(Time.current.change(usec: 0)) do
+        expect { game.try_claim!(player).tap { |c| c.pick!(set_ids(game)) }.expire! }
+          .to have_enqueued_job(ClearClaimFlashJob).at(Game::FOUND_SET_TIME.seconds.from_now)
+      end
+    end
+
+    it "clears the flash after Game::RESULT_TIME for a wrong and an expired claim" do
       expect(Game::RESULT_TIME).to eq(5)
       travel_to(Time.current.change(usec: 0)) do
-        [set_ids(game), non_set_ids(game), [0, 4]].each do |ids|
+        [non_set_ids(game), [0, 4]].each do |ids|
           game.reload.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: nil, board: (0..11).to_a, deck: (12..80).to_a)
           player.update!(locked_until: nil)
           expect { game.try_claim!(player).tap { |c| c.pick!(ids) }.expire! }

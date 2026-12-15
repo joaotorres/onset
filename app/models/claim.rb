@@ -76,12 +76,12 @@ class Claim < ApplicationRecord
   end
 
   def resolve_correct!(submitted_ids)
-    # The point counts at once; the three cards stay on the frozen board for RESULT_TIME, then
+    # The point counts at once; the three cards stay on the frozen board for FOUND_SET_TIME, then
     # ClearClaimFlashJob deals and may end the room (SPEC §6, Game#deal_found_set!).
     update!(result: :correct, card_ids: submitted_ids, resolved_at: Time.current)
     player.increment!(:score)
     game.update!(claim_player_id: nil, claim_started_at: nil, flash_claim_id: id)
-    ClearClaimFlashJob.set(wait: Game::RESULT_TIME.seconds).perform_later(self)
+    ClearClaimFlashJob.set(wait: Game::FOUND_SET_TIME.seconds).perform_later(self)
   end
 
   def resolve_expired!
