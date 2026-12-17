@@ -101,3 +101,5 @@ Also move `pill(name)` and `row(name)`, copied in `spec/requests/bot_level_spec.
 
 `spec/system/waiting_invite/qr_on_screen_spec.rb:34` copies `style(selector, property)` from the "theme" shared context (`spec/support/system/theme.rb:69`): include that context instead.
 `spec/system/bots/host_player_screen_spec.rb:9` and `host_player_screen_fit_spec.rb:9` both define `row` (the add-bot group's selector): move it into a shared context in `spec/support/system/`.
+- 2026-12-17, from 249: SPEC Win by 2's Telemetry bullet to say a game its rule ends reports `quick_win` only with cards left in its deck, a win at the deal that empties it reporting `deck_exhausted`, as §17 says.
+- 2026-12-17, from 249: a helper spec example for a First to 5 room that plays on after one person forfeits, then ends by a quick win with cards left, reporting `quick_win`.
