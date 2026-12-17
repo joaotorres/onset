@@ -66,3 +66,5 @@ Decided: a new constant `Game::FOUND_SET_TIME` (3) times only a correct claim's 
 Decided: the Correct and Set found panels hold 2 seconds and fade over the last 1, keeping design pass v19's 1-second fade, with no design pass since no token, component or state is new (Kind behavioural); the build updates `docs/design-system.md`'s timing lines as records. Instead of: keeping v19's 80% hold, a 2.4-second hold and a 0.6-second fade.
 
 Decided: Blocked by 227, which rewrites the `RESULT_TIME` comment in `app/models/game.rb` and the result specs this ticket changes. Instead of: building both in parallel worktrees.
+
+Deferred (batch records): Mark docs/design-system.md's v19 history entry (around line 1304, "hold 4 s and fade over the last 1 s (`.found-set-flash` 5 s)") as "(until 243)", as SPEC marks superseded timings, so no line of it gives the found Set's showing 5 seconds or a 4-second hold, as this ticket's acceptance criterion 6 asks.

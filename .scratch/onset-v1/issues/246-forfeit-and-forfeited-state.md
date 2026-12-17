@@ -101,3 +101,5 @@ Decided: in landscape the Forfeit control sits in a row floating over the board'
 Decided: the confirm closes when its request fails or is refused (`turbo:submit-end` without success); a redraw of the player screen while it is open (any room change) replaces it, as the QR sheet does today.
 
 Decided: a non-player posting to forfeit gets 404, as No Set does, and a forfeit the room ignores (waiting, ended, already forfeited, a bot) answers 204.
+
+Deferred (batch spec-helpers): Drop the zero-argument `set_ids` in spec/models/forfeit_spec.rb, which shadows spec/support/set_board.rb's `set_ids(game)` with another signature, and call the support helper (with `game.reload` where the spec needs fresh cards) (CLAUDE.md, Testing: never a second copy).

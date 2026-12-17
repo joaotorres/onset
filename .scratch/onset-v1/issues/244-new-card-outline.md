@@ -7,7 +7,7 @@ Priority: normal
 Feature: Claiming a SET
 Model:
 Effort:
-Changelog: New cards that appear after a Set are outlined in cyan, no longer the green of the claimed Set.
+Changelog: New cards dealt to the board, after a found Set or a No Set, are outlined in cyan, no longer the green of a found Set.
 
 ## Request
 
