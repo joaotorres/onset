@@ -63,4 +63,4 @@ Decided: SPEC Win by 2, Forfeit and Join page quote the new wording, each marked
 
 Decided: no other place carries the same flaws, because a search of `app/` for "quick game", "by whom" and "Your score stays" finds only these lines and the confirm, and How to play is the one view saying "quick game"; the accounts name and colors page has its own hint, unaffected. Instead of: widening the scope.
 
-Deferred (park): the forfeit screen request spec's scores-shown check (`spec/requests/players/forfeit_screen_spec.rb:38`) to compare the Forfeited line's own text exactly, "Your score stays at 0", as the Hide scores check does, instead of `include`.
+Deferred (park): the forfeit screen request spec's scores-shown check (`spec/requests/players/forfeit_screen_spec.rb:38`) to compare the Forfeited line's own text exactly, "Your score stays at 0", as the Hide scores check does, instead of `include`. Parked in docs/tidy-backlog.md.
