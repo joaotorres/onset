@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  triage 253: ready, SPEC Win by 2, Forfeit and Join page take the three new strings, three Decided lines. Next: build.
 - 2026-12-17  request 253: Copy fixes from quick review 20261217-031030, behavioural. Next: triage.
 - 2026-12-17  quick review 20261217-035208: tickets 249-250, no hard breach or user-visible bug, two parked follow-ups on 249, 249's Changelog corrected, three copy decisions carried forward. Next: file the parked follow-ups.
 - 2026-12-17  build 250: done, three Win by 2 examples with a forfeit via forfeit! (quick_win? with a sweep of frozen scores, play on at 6 then end at 7, a finder forfeiting in their own showing), passed on today's code and shown red against broken code, suite and standardrb green. Next: review.
