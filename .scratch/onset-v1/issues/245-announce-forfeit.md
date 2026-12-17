@@ -111,6 +111,6 @@ Decided: the notice on a forfeited viewer's status slot carries no `data-announc
 
 Decided: the band's flag circle reuses `data-band-ring` for the compact sizes (80, 68 and 56 px) and the flag is 40% of it by one CSS rule. Instead of: three sizes of its own.
 
-Deferred (batch spec-helpers): Move `later(seconds, &)`, the `travel_to(Time.current + seconds, with_usec: true)` helper defined twice in spec/models/forfeit_notice_spec.rb and spec/requests/forfeit_notice_spec.rb, into spec/support, and use it wherever a spec copies it (CLAUDE.md, Testing: never a second copy).
+Deferred (batch spec-helpers): Move `later(seconds, &)`, the `travel_to(Time.current + seconds, with_usec: true)` helper defined twice in spec/models/forfeit_notice_spec.rb and spec/requests/forfeit_notice_spec.rb, into spec/support, and use it wherever a spec copies it (CLAUDE.md, Testing: never a second copy). Filed as 251.
 
 Deferred (batch records): Make SPEC say what the Decided line above built: SPEC Forfeit, The notice and Shared: 8. Views & UX, Announcements say the notice is read out "on every other player screen, a forfeited one's included", but a forfeited viewer's notice carries no sentence and their screen keeps reading "You forfeited". Reword both so a forfeited viewer sees the notice and hears nothing new.
