@@ -1,13 +1,13 @@
 # 250: Test quick_win? with a forfeited third player
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: low
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: tests pin that a forfeited player's frozen score counts in the Win by 2 lead.
 
 ## Request
 
@@ -58,3 +58,7 @@ Decided: No spec change, because SPEC Win by 2 > The rule already counts forfeit
 Decided: the scope covers every place a forfeit meets the First to 5 rule, `quick_win?` itself and the found Set's deal that calls it, including a finder who forfeits during their own showing, because a fix covers the whole flaw (loop-rules section 11) and the deal is where the rule ends a room. `end_reason` is left to 249, which already tests it with a forfeit. Instead of: the one `quick_win?` unit example the request names.
 
 Decided: Priority low and Feature Game options, because it is a follow-up from 242 that adds tests for built, working behaviour, and 242's feature is Game options. Instead of: normal.
+
+Decided: the three examples passed on today's code, so red was shown by breaking the code for a run and restoring it (quick_win? skipping forfeited rows failed examples 1 and 2; deal_found_set! skipping a forfeited finder failed example 3), because a characterization test has no missing code to be red against. Instead of: no red run.
+
+Decided: `scores` moved up to the file's top and its `**others` sets each named player's score by its let (`carol: 5`), and `find_set_as` split off `find_set(player)`, which yields during the showing, because the forfeit examples need Carol's score kept and a forfeit between the claim and the deal. Instead of: dropping `**others` and setting Carol's score inline.
