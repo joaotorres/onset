@@ -3,7 +3,7 @@ require "rails_helper"
 # SPEC.md §8 Join page, first paragraph: the color hint or error is the group's description, invalid on each free swatch.
 RSpec.describe "The join page's color group description" do
   let(:game) { Game.create! }
-  let(:hint) { "Faded colors are taken. The letter shows by whom." }
+  let(:hint) { "Faded colors are taken; each one's letter shows who has it." }
 
   def page = Nokogiri::HTML(response.body)
 

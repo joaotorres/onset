@@ -1,13 +1,13 @@
 # 253: Copy fixes from quick review 20261217-031030
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: App copy
 Model:
 Effort:
-Changelog:
+Changelog: Clearer wording in How to play's end-of-game rule, on the Forfeited screen and in the join page's color hint.
 
 ## Request
 

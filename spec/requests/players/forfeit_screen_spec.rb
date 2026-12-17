@@ -57,7 +57,7 @@ RSpec.describe "The player screen and Forfeit" do
     expect(screen.at_css("#forfeit_sheet").text).to include("Your score stays as it is.")
     expect(screen.at_css("#forfeit_sheet").text).not_to match(/stays at/)
     game.forfeit!(me.reload)
-    expect(screen.at_css("[data-forfeited]").text).to include("Your score stays as it is.")
+    expect(screen.at_css("[data-forfeited] p:last-child").text.strip).to eq("Your score stays as it is")
     expect(screen.at_css("[data-forfeited]").text).not_to match(/stays at/)
   end
 

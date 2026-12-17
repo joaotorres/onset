@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  build 253: How to play's game-end line, the Forfeited line's full stop and the join color hint reworded, verification passed. Next: review.
 - 2026-12-17  triage 253: ready, SPEC Win by 2, Forfeit and Join page take the three new strings, three Decided lines. Next: build.
 - 2026-12-17  request 253: Copy fixes from quick review 20261217-031030, behavioural. Next: triage.
 - 2026-12-17  quick review 20261217-035208: tickets 249-250, no hard breach or user-visible bug, two parked follow-ups on 249, 249's Changelog corrected, three copy decisions carried forward. Next: file the parked follow-ups.

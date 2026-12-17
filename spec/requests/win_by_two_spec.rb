@@ -108,7 +108,8 @@ RSpec.describe "Win by 2", type: :request do
   describe "How to play" do
     it "tells the rule" do
       get how_to_play_path
-      expect(response.body).to include("The game ends when the deck runs out, or when someone reaches 5 points in a quick game (with Win by 2, 5 points and a 2-point lead). Most points wins.")
+      expect(response.body).to include("The game ends when the deck runs out, or in First to 5 when someone reaches 5 points (with Win by 2, 5 points and a lead of 2). Most points wins.")
+      expect(response.body).not_to include("quick game")
     end
   end
 end

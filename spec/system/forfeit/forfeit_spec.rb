@@ -74,6 +74,6 @@ RSpec.describe "Forfeit", type: :system do
     find("#forfeit_button").click
     expect(page).to have_content("Your score stays as it is.")
     click_button "forfeit_confirm_button"
-    expect(page).to have_css("[data-forfeited]", text: "Your score stays as it is.")
+    expect(page).to have_css("[data-forfeited] p:last-child", exact_text: "Your score stays as it is")
   end
 end
