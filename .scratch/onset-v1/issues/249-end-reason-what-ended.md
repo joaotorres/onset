@@ -7,7 +7,7 @@ Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog: Behind the scenes: game analytics now record a Win by 2 game whose deck runs out as ended by the deck, not as a quick win.
+Changelog: Behind the scenes: game analytics now record a First to 5 game whose deck runs out as ended by the deck, not as a quick win, whatever the scores.
 
 ## Request
 
@@ -63,3 +63,7 @@ Decided: Priority normal, because it fixes a wrong value in built telemetry, in 
 Decided: the telemetry system spec's `game_finished` step ends the room by a real deal too, because the request asks every end path tested for real, and a status set by hand on a full deck is a room the game never reaches. Instead of: leaving it to set `ended` by hand.
 
 Decided: the deck-end helpers (`leave_in_deck!`, `end_by_no_set_deal!`) live in `spec/support/deck_end.rb`, used by the helper spec and the telemetry system spec; the claim drivers (`find_set!`, `wrong_claim!`) stay in the helper spec, its only user. Instead of: a copy in each file.
+
+Deferred (park): SPEC Win by 2's Telemetry bullet to say a game its rule ends reports `quick_win` only with cards left in its deck, a win at the deal that empties it reporting `deck_exhausted`, as §17 says.
+
+Deferred (park): a helper spec example for a First to 5 room that plays on after one person forfeits, then ends by a quick win with cards left, reporting `quick_win`.
