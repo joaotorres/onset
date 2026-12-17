@@ -7,7 +7,7 @@ Priority: normal
 Feature: Forfeit
 Model:
 Effort:
-Changelog: A player who forfeits shows greyed with a Forfeited tag on every scoreboard and the final standings, keeping their place by score.
+Changelog: A player who forfeits shows grayed with a Forfeited tag on every scoreboard and the final standings, keeping their place by score.
 
 ## Request
 

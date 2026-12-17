@@ -7,7 +7,7 @@ Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog: The rank on each podium bar sits on a dark chip, so it reads clearly on every player colour in both themes.
+Changelog: The rank on each podium bar sits on a dark chip, so it reads clearly on every player color in both themes.
 
 ## Request
 

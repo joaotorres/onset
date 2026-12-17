@@ -7,7 +7,7 @@ Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog: In the dark theme, the selected option in the game mode, bot, theme and card colours choosers is lighter, so it stands out from the others.
+Changelog: In the dark theme, the selected option in the game mode, bot, theme and card colors choosers is lighter, so it stands out from the others.
 
 ## Request
 

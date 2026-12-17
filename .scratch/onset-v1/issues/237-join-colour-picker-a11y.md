@@ -7,7 +7,7 @@ Priority: normal
 Feature: Accessibility
 Model:
 Effort:
-Changelog: On the join page, colour swatches show a focus outline for keyboard users, and screen readers hear the colour error or hint with the group.
+Changelog: On the join page, color swatches show a focus outline for keyboard users, and screen readers hear the color error or hint with the group.
 
 ## Request
 

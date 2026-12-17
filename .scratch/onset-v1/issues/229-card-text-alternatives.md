@@ -7,7 +7,7 @@ Priority: high
 Feature: Accessibility
 Model:
 Effort:
-Changelog: Screen readers now name every card ("two red striped ovals", in the card colors you picked), and read the QR codes and ready marks sensibly.
+Changelog: Screen readers now name every card ("two red striped ovals", in the card colors you picked), and name the QR codes and ready marks.
 
 ## Request
 
