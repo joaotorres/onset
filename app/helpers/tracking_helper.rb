@@ -40,12 +40,14 @@ module TrackingHelper
      ends_game: others.size < 2 || others.none? { |p| !p.bot? }}
   end
 
+  # What ended the room, told from its ended state, never from the final scores (SPEC §17): a forfeit
+  # leaves fewer than two or no person in play; else only the quick-win rule ends a room whose deck
+  # still holds cards; else the deck ran out, a win at the very deal that empties it included.
   def end_reason(game)
-    sole_leader = game.winner
     in_play = game.players.select(&:in_play?)
     if in_play.size < 2 || in_play.none? { |p| !p.bot? }
       "forfeit"
-    elsif sole_leader && game.quick_win?(sole_leader)
+    elsif game.quick? && game.deck.any?
       "quick_win"
     else
       "deck_exhausted"

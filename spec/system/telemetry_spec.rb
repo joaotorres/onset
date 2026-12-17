@@ -32,7 +32,7 @@ RSpec.describe "Telemetry", type: :system do
     on("phone2") { expect(page).to have_button("SET!") }
     on("phone1") { expect(tracked.last).to eq(["game_started", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "player_count" => 2, "bot_count" => 0}]) }
 
-    game.reload.update!(status: :ended)
+    end_by_no_set_deal!(game)
     on("phone1") do
       expect(page).to have_button("Play again")
       name, props = tracked.last

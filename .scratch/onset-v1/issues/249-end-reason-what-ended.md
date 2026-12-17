@@ -1,13 +1,13 @@
 # 249: game_finished end_reason says what ended the room
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Game options
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: game analytics now record a Win by 2 game whose deck runs out as ended by the deck, not as a quick win.
 
 ## Request
 
@@ -61,3 +61,5 @@ Decided for you: a First to 5 win at the very deal that empties the deck reports
 Decided: Priority normal, because it fixes a wrong value in built telemetry, in rare games only. Instead of: low.
 
 Decided: the telemetry system spec's `game_finished` step ends the room by a real deal too, because the request asks every end path tested for real, and a status set by hand on a full deck is a room the game never reaches. Instead of: leaving it to set `ended` by hand.
+
+Decided: the deck-end helpers (`leave_in_deck!`, `end_by_no_set_deal!`) live in `spec/support/deck_end.rb`, used by the helper spec and the telemetry system spec; the claim drivers (`find_set!`, `wrong_claim!`) stay in the helper spec, its only user. Instead of: a copy in each file.
