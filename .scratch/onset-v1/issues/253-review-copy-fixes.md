@@ -7,7 +7,7 @@ Priority: normal
 Feature: App copy
 Model:
 Effort:
-Changelog: Clearer wording in How to play's end-of-game rule, on the Forfeited screen and in the join page's color hint.
+Changelog: How to play's end-of-game rule now says First to 5 instead of quick game, and the join page's color hint says each faded color's letter shows who has it.
 
 ## Request
 
