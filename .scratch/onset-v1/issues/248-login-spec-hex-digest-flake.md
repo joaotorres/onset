@@ -1,13 +1,13 @@
 # 248: login_spec email check flakes on a hex digest
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Accounts
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: a sign-in test no longer fails now and then on a random digest.
 
 ## Request
 
@@ -47,3 +47,5 @@ No new test first: the change is to the test itself. Before editing, confirm the
 Decided: the check becomes "every key_digest is 64 hex characters and none holds `ada@example.com`", because hex-only text cannot hold the email's `@` and `.`, so it can never match by chance, and it mirrors the IP example beside it. Instead of: seeding the digest, or retrying the example.
 
 Decided: the fix stays in this one example, because a search of `spec/` for substring checks on digests or random values found no other that can match by chance (login_spec.rb:311 compares whole array elements, login_links_spec.rb:236 searches a 64-character digest for a 40-plus-character token, system/login_spec.rb:41 searches event JSON that holds no digests). Instead of: rewriting those checks too.
+
+Decided: retried the Verification command after two full runs failed only in unrelated system specs under load (pick_ring/dark, tap_feedback, tap_card_claim), each passing alone; the third run passed, because this ticket touches only a model spec. Instead of: parking the ticket.

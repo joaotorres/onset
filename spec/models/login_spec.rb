@@ -126,8 +126,10 @@ RSpec.describe Login do
 
     it "keeps the email out of the counts' table" do
       send_code
-      expect(LoginRequest.pluck(:key_digest)).to include(LoginKey.email(email))
-      expect(LoginRequest.pluck(:key_digest).join).not_to include("ada")
+      digests = LoginRequest.pluck(:key_digest)
+      expect(digests).to include(LoginKey.email(email))
+      expect(digests).to all(match(/\A\h{64}\z/))
+      expect(digests).to all(satisfy { |digest| !digest.include?(email) })
     end
   end
 

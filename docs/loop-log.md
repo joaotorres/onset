@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  build 248: done, the email check now asserts 64-hex digests that hold no email, so it cannot flake. Next: review.
 - 2026-12-17  triage 248: ready, test-only fix to one login_spec example, two Decided lines. Next: build.
 - 2026-12-15  request 248: login_spec email check flakes on a hex digest, behavioural. Next: triage.
 - 2026-12-15  deploy deploy-20261215-1747: 183, 191, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247 deployed. Next: new requests.
