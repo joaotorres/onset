@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  request 252: Records: SPEC forfeit notice wording and the v19 timing entry, behavioural, held (batch records). Next: unhold.
 - 2026-12-17  request 251: Spec helpers into spec/support, behavioural, held (batch spec-helpers). Next: unhold.
 - 2026-12-17  request 250: Test quick_win? with a forfeited third player, behavioural. Next: triage.
 - 2026-12-17  request 249: game_finished end_reason says what ended the room, behavioural. Next: triage.
