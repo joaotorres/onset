@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  quick review 20261217-085429: ticket 253, criteria met, no hard breach or user-visible bug, one parked test tidy-up on 253, the three carried copy decisions settled. Next: file the parked follow-up.
 - 2026-12-17  copy pass 20261217-085429: 253's Changelog reworded (E13), its three strings left as the user chose them, nothing flagged. Next: quick review.
 - 2026-12-17  build 253: How to play's game-end line, the Forfeited line's full stop and the join color hint reworded, verification passed. Next: review.
 - 2026-12-17  triage 253: ready, SPEC Win by 2, Forfeit and Join page take the three new strings, three Decided lines. Next: build.

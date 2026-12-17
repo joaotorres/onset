@@ -62,3 +62,5 @@ Decided: only the Forfeited state's line loses its full stop, the confirm's "You
 Decided: SPEC Win by 2, Forfeit and Join page quote the new wording, each marked ticket 253, and DESIGN is left as it is, because its Forfeited state entry quotes only the scores-shown line and its join hint wording lives in old briefs, not the design system. Instead of: a DESIGN changelog entry for a copy change.
 
 Decided: no other place carries the same flaws, because a search of `app/` for "quick game", "by whom" and "Your score stays" finds only these lines and the confirm, and How to play is the one view saying "quick game"; the accounts name and colors page has its own hint, unaffected. Instead of: widening the scope.
+
+Deferred (park): the forfeit screen request spec's scores-shown check (`spec/requests/players/forfeit_screen_spec.rb:38`) to compare the Forfeited line's own text exactly, "Your score stays at 0", as the Hide scores check does, instead of `include`.
