@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  triage 250: ready, no spec change, three Win by 2 examples with a forfeit (quick_win?, the deal, a finder forfeiting in their own showing), three Decided lines. Next: build.
 - 2026-12-17  triage 249: ready, end_reason told by the deck left, SPEC §17 and Win by 2 aligned, four Decided lines. Next: build.
 - 2026-12-17  request 252: Records: SPEC forfeit notice wording and the v19 timing entry, behavioural, held (batch records). Next: unhold.
 - 2026-12-17  request 251: Spec helpers into spec/support, behavioural, held (batch spec-helpers). Next: unhold.
