@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-17  request 250: Test quick_win? with a forfeited third player, behavioural. Next: triage.
 - 2026-12-17  request 249: game_finished end_reason says what ended the room, behavioural. Next: triage.
 - 2026-12-17  quick review 20261217-031030: no user-visible bug; 2 Deferred on 242 (end_reason, quick_win? test), 5 batched (spec-helpers, records), 244's Changelog corrected, 3 copy decisions pending. Next: file the follow-ups.
 - 2026-12-17  copy pass: 5 Changelog fixes (US spelling, one vague word), 3 pinned UI lines flagged. Next: quick review.
