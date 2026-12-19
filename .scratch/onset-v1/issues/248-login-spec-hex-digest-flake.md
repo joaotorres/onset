@@ -1,6 +1,6 @@
 # 248: login_spec email check flakes on a hex digest
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

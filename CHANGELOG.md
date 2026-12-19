@@ -2,6 +2,13 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-19, deploy-20261219-0402
+
+- How to play's end-of-game rule now says First to 5 instead of quick game, and the join page's color hint says each faded color's letter shows who has it. (253)
+- Behind the scenes: a sign-in test no longer fails now and then on a random digest. (248)
+- Behind the scenes: game analytics now record a First to 5 game whose deck runs out as ended by the deck, not as a quick win, whatever the scores. (249)
+- Behind the scenes: tests pin that a forfeited player's frozen score counts in the Win by 2 lead. (250)
+
 ## 2026-12-15, deploy-20261215-1747
 
 - A found Set's panel, the arrival outline and the locked-out shake no longer restart when the screen refreshes, so they fade out on time. (191)

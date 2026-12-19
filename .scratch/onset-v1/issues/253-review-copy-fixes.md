@@ -1,6 +1,6 @@
 # 253: Copy fixes from quick review 20261217-031030
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

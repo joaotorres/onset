@@ -1,6 +1,6 @@
 # 250: Test quick_win? with a forfeited third player
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: low

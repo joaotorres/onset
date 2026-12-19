@@ -1,6 +1,6 @@
 # 249: game_finished end_reason says what ended the room
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal
