@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-19  quick review 20261219-230358: ticket 254 and two security gem bumps, no hard breach or user-visible bug, one parked helper tidy-up on 254. Next: file the parked follow-up.
 - 2026-12-19  build 254: CI flake fixed, the resize helper now waits for the viewport to reach its size (waiting_sweep_7 failed under parallel load). Next: review.
 - 2026-12-19  deploy deploy-20261219-0402: 248, 249, 250, 253 deployed. Next: new requests.
 - 2026-12-17  quick review 20261217-085429: ticket 253, criteria met, no hard breach or user-visible bug, one parked test tidy-up on 253, the three carried copy decisions settled. Next: file the parked follow-up.

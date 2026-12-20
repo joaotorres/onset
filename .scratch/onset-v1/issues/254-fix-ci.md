@@ -42,3 +42,5 @@ Retries, skipped or deleted tests, and loosened assertions.
 gh could not fetch the log: the build reads it with gh run view RUN --log-failed, or at the run's URL above.
 
 ## Comments
+
+Deferred (park): in `resize` (`spec/support/system/window.rb`), drop the 50 ms sleep or skip it on the first padding pass if the sweep specs (`big_screen_fit/waiting_sweep_*`, `ended_sweep`) run near the 8 s per-file limit, and reword the under-500px comment to say it pads until the height matches, the width staying at Chrome's 500px minimum.
