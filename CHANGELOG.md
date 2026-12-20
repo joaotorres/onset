@@ -2,6 +2,10 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-20, deploy-20261220-1242
+
+- Behind the scenes: system specs wait for the browser window to reach its set size before measuring. (254)
+
 ## 2026-12-19, deploy-20261219-0402
 
 - How to play's end-of-game rule now says First to 5 instead of quick game, and the join page's color hint says each faded color's letter shows who has it. (253)
