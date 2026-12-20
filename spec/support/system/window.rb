@@ -28,8 +28,18 @@ RSpec.shared_context "resizable window" do
   def resize(width, height)
     page.driver.browser.manage.window.resize_to(width, height)
     # Headless Chrome sizes the window, not the viewport: pad until the viewport matches.
-    inner = page.evaluate_script("[window.innerWidth, window.innerHeight]")
-    page.driver.browser.manage.window.resize_to(2 * width - inner[0], 2 * height - inner[1])
+    # Under load the first read can still be the old size, so read again until the viewport is the target.
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
+    # Chrome will not open a window under 500px wide: a smaller target gets the one padding pass, as before.
+    reachable = width >= 500
+    loop do
+      inner = page.evaluate_script("[window.innerWidth, window.innerHeight]")
+      break if inner == [width, height] || (!reachable && inner[1] == height)
+      raise "viewport stayed #{inner.join("x")}, not #{width}x#{height}" if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+      outer = page.driver.browser.manage.window.size
+      page.driver.browser.manage.window.resize_to(outer.width + width - inner[0], outer.height + height - inner[1])
+      sleep 0.05
+    end
   end
 
   def rect(selector)

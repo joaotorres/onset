@@ -1,13 +1,13 @@
 # 254: Fix CI: CI
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 CI run: 50458816801
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: system specs wait for the browser window to reach its set size before measuring.
 
 ## Request
 
