@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  request 255: Unsupported-browser page says what to do instead, behavioural. Next: triage.
 - 2026-12-20  deploy deploy-20261220-1242: 254 deployed. Next: new requests.
 - 2026-12-19  quick review 20261219-230358: ticket 254 and two security gem bumps, no hard breach or user-visible bug, one parked helper tidy-up on 254. Next: file the parked follow-up.
 - 2026-12-19  build 254: CI flake fixed, the resize helper now waits for the viewport to reach its size (waiting_sweep_7 failed under parallel load). Next: review.
