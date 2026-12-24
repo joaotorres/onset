@@ -1,6 +1,6 @@
 # 255: Unsupported-browser page says what to do instead
 
-Status: ready-for-agent
+Status: held
 Kind: behavioural
 Blocked by:
 Priority: normal
@@ -62,3 +62,5 @@ Decided: every browser gets the same text, because the page is a static file and
 Decided: SPEC §10 Themes quotes the new message and the design system's Static error pages entry points to it, with no design changelog entry, because both said the five pages keep the scaffold's messages and nothing about the look changes. Instead of: a design pass.
 
 Decided: no other page carries the same dead end, because a search of the views, the static pages and the docs for browser-update advice finds only this one. Instead of: widening the scope.
+
+On hold at the owner's request: ticket 257, Big screen for old TVs, carries the 406 message with new words. Do not build this one. If it is released, close it as `wontfix` once 257 is built.

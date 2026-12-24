@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  request 257: Big screen for old TVs, un-parked, visual; 255 held, its 406 message folded in. Next: triage.
 - 2026-12-24  triage 255: ready, SPEC §10 Themes takes the unsupported-browser page's new message, four Decided lines. Next: build.
 - 2026-12-24  request 255: Unsupported-browser page says what to do instead, behavioural. Next: triage.
 - 2026-12-20  deploy deploy-20261220-1242: 254 deployed. Next: new requests.
