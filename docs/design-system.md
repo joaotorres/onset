@@ -1221,7 +1221,7 @@ Drawn for v2. Sizes are the boards': portrait 375×667, landscape 667×375, comp
 
 ### Static error pages (ticket 42)
 
-- The five pages in `public/` (400, 404, 406 unsupported browser, 422, 500) keep the Rails scaffold's layout, sizes, font, header graphic and messages; only their colors change, to Onset's in each theme. No settings menu, no byline footer, no link, no wordmark (SPEC §10 Themes). Boards: `err-404-p-dark`, `err-404-p-light` (phone 375×667), `err-500-d-dark`, `err-500-d-light` (computer 1280×800, the line break after the first sentence shown); 400, 406 and 422 take the same values
+- The five pages in `public/` (400, 404, 406 unsupported browser, 422, 500) keep the Rails scaffold's layout, sizes, font, header graphic and messages, but for the 406 page's message, worded in SPEC §10 Themes (ticket 255); otherwise only their colors change, to Onset's in each theme. No settings menu, no byline footer, no link, no wordmark (SPEC §10 Themes). Boards: `err-404-p-dark`, `err-404-p-light` (phone 375×667), `err-500-d-dark`, `err-500-d-light` (computer 1280×800, the line break after the first sentence shown); 400, 406 and 422 take the same values
 - Layout as the scaffold: one column centred in the viewport (`min-height: 100dvh`), text centred, 2em padding, 1em gaps; the header graphic at most 12em wide (SVG, viewBox 480×172); one paragraph at most 30em wide at 75% of the body size, its first sentence bold; body the system sans stack at `clamp(1rem, 2.5vw, 2rem)`, line height 1.4
 - The scaffold's one text color splits in two: the bold first sentence in primary, the rest of the paragraph in body
 
