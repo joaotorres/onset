@@ -78,6 +78,20 @@ A join URL with `?spectate=1` that skips the name form.
 So until then:
 - Nothing
 
+## Big screen for old TVs (parked)
+
+`allow_browser versions: :modern` turns away smart TV browsers on an old
+Chromium with the 406 page. Seen on a Samsung TV with Samsung Internet 3 on
+Tizen, about Chrome 69-76 going by its age (not read off the TV). Chrome that
+old has no import maps, cascade layers, `:has()`, container queries or
+`oklch()`, so lowering the limit would only show a broken screen. The way in
+would be a separate, simpler big screen with its own CSS and JavaScript, a
+second version of the screen to maintain.
+
+So until then:
+- `allow_browser` stays `:modern`, with no exception for TVs
+- The big screen on an old TV comes from a laptop, by HDMI or mirroring
+
 ## Out of scope
 
 Cross-room matchmaking and native apps (§1 Non-goals). No section above covers
