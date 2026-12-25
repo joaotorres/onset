@@ -1,13 +1,13 @@
 # 269: A game screen that missed a live update catches up by itself
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
 Feature: Live sync
 Model:
 Effort:
-Changelog:
+Changelog: A phone or computer that loses its connection for a moment, or is still connecting when the game starts, now catches up by itself, so you never stay on the waiting screen without SET! while the game runs.
 
 ## Request
 
@@ -43,26 +43,26 @@ Wanted: whenever a game screen's stream connects or reconnects, it shows the roo
 
 Player screen:
 
-- [ ] Room with a bot, I'm ready tapped before the streams are confirmed: once they are, the screen shows SET!, No Set and the board, with no tap and no reload
-- [ ] The creator is ready, the connection drops, the other player taps I'm ready, the connection comes back: the creator's screen shows SET!, No Set and the board
-- [ ] After a drop during which it happened, the screen shows: a join or a vote while waiting; another player's claim with its picks; the Set found panel; this player's own claim judged after Submit (no longer frozen on "Judging…"); the end of this player's lockout, SET! back; game over; Play again's new board
-- [ ] Mid-claim, the claimer's picks on the page stay picked through a catch-up
-- [ ] The Game options sheet, open when the connection drops, stays open if the room still waits, with the options the room has, and goes if play started
+- [x] Room with a bot, I'm ready tapped before the streams are confirmed: once they are, the screen shows SET!, No Set and the board, with no tap and no reload
+- [x] The creator is ready, the connection drops, the other player taps I'm ready, the connection comes back: the creator's screen shows SET!, No Set and the board
+- [x] After a drop during which it happened, the screen shows: a join or a vote while waiting; another player's claim with its picks; the Set found panel; this player's own claim judged after Submit (no longer frozen on "Judging…"); the end of this player's lockout, SET! back; game over; Play again's new board
+- [x] Mid-claim, the claimer's picks on the page stay picked through a catch-up
+- [x] The Game options sheet, open when the connection drops, stays open if the room still waits, with the options the room has, and goes if play started
 
 Big screen:
 
-- [ ] After a drop, or before its stream is confirmed, a join, the game's start, a claim, a found Set and game over each show with no reload
+- [x] After a drop, or before its stream is confirmed, a join, the game's start, a claim, a found Set and game over each show with no reload
 
 Both:
 
-- [ ] The player screen sends one request per connection, not one per stream
-- [ ] A page load with nothing missed redraws no region (its elements are the same nodes after the catch-up), and the focused control keeps the focus when a region is redrawn
-- [ ] An answer older than the region shown changes nothing, and one of equal version does not undo a broadcast that landed while it was out
-- [ ] A failed or 5-second-late request is sent again 1 second later until one succeeds; a dropped connection stops it
-- [ ] A `404` leaves the screen as it is and stops. So does an answer for another player: the browser joined the room again in a second tab
-- [ ] Back from How to play to a player screen shows the room as it is now, never raw stream markup
-- [ ] A browser that is no player of the room gets `404` for the player screen's streams, as for the page
-- [ ] The game's start seen by a catch-up reads "The game has started" once, and the reporter's screen sends `game_started` once
+- [x] The player screen sends one request per connection, not one per stream
+- [x] A page load with nothing missed redraws no region (its elements are the same nodes after the catch-up), and the focused control keeps the focus when a region is redrawn
+- [x] An answer older than the region shown changes nothing, and one of equal version does not undo a broadcast that landed while it was out
+- [x] A failed or 5-second-late request is sent again 1 second later until one succeeds; a dropped connection stops it
+- [x] A `404` leaves the screen as it is and stops. So does an answer for another player: the browser joined the room again in a second tab
+- [x] Back from How to play to a player screen shows the room as it is now, never raw stream markup
+- [x] A browser that is no player of the room gets `404` for the player screen's streams, as for the page
+- [x] The game's start seen by a catch-up reads "The game has started" once, and the reporter's screen sends `game_started` once
 
 ## Verification
 
@@ -102,3 +102,11 @@ Decided: a region is redrawn only when something changed, because a redraw on ev
 Decided: a failed request is tried again every second while the streams are up, each given 5 seconds, because the TV screen does the same. Instead of: one try, which would leave the screen stale after a second hiccup.
 
 Decided: a screen whose browser has since joined as another player stays as it is, because its streams are still the first player's. Instead of: showing the new player's state on the old page.
+
+> *Added by the build.*
+
+Decided: the two pages answer streams only to a request that takes nothing else, because Turbo's join form lists streams first and keeps that through its redirect to the player screen, which must answer the page. Instead of: `respond_to`, which would have broken joining.
+
+Decided: the hook roots carry `data-timed` (which lockouts, No Set block and forfeit notice show) and `data-player` (whose status it is), added to SPEC §7's hooks, because equal versions and a second tab's player cannot be told apart otherwise.
+
+Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), which this build did not touch, so it is committed as it is. The importmap audit and Brakeman, run on their own, find nothing.

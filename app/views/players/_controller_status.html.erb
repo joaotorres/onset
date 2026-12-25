@@ -22,7 +22,8 @@
   can_forfeit = game.playing? && !player.bot? && !player.forfeited?
 %>
 <%# data-announce-status: the room's status, from which the live region tells a redraw that starts the game (SPEC Shared: 8. Views & UX, Announcements). %>
-<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" data-announce-status="<%= game.status %>" class="relative flex-1 min-h-0 flex flex-col"
+<%# data-player and data-timed: whose status this is and which parts it shows for a time, read by catch_up.js (SPEC §7). %>
+<div id="controller_status" data-version="<%= stream_version(game, *game.players, *[running].compact) %>" data-player="<%= player.id %>" <%= tag.attributes(data: {timed: timed_parts(game, :lockouts, :no_set, :forfeit)}) %> data-announce-status="<%= game.status %>" class="relative flex-1 min-h-0 flex flex-col"
      <% if can_forfeit %>data-controller="forfeit" data-forfeit-props-value="<%= game_forfeited_props(game, player).to_json %>"<% end %>>
   <%= game_events_tag(game, player) %>
   <%# The waiting room's and game over's sentence, on a hidden element that takes no room. %>

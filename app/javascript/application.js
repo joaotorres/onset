@@ -2,6 +2,7 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
 import "stream_versions"
+import "catch_up"
 import "pending_look"
 
 // A submitting button is marked aria-disabled, its clicks cancelled, rather than disabled: a disabled

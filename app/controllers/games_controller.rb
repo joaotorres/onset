@@ -1,5 +1,6 @@
 class GamesController < ApplicationController
   include CreatesRooms
+  include AnswersCatchUps
 
   rate_limit(**ROOM_CREATION_LIMIT, only: :create, with: -> {
     flash.now[:alert] = TOO_MANY_ROOMS
@@ -24,6 +25,14 @@ class GamesController < ApplicationController
   end
 
   def show
+    return unless catch_up?
+
+    answer_catch_up(
+      "board" => {partial: "games/board", locals: {game: @game}},
+      "scoreboard" => {partial: "games/scoreboard", locals: {game: @game}},
+      "announcement" => {partial: "games/announcement", locals: {game: @game, flash_claim: @game.flash_claim}},
+      "room_tile" => {partial: "games/room_tile", locals: {game: @game}}
+    )
   end
 
   def start
