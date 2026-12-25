@@ -17,13 +17,21 @@ RSpec.describe "TV screen", type: :request do
   end
 
   describe "the browser gate" do
-    old_browsers = {
+    old_tvs = {
       "a Samsung TV (Tizen 5.5, Chrome 69)" => "Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.5) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/3.0 Chrome/69.0.3497.106 TV Safari/537.36",
-      "an old desktop Chrome" => "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36"
+      "an old LG TV (webOS 5)" => "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.106 Safari/537.36 WebAppManager"
     }
-    current = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+    # Each word that names a TV, alone in its user agent.
+    one_word_tvs = %w[SMART-TV SmartTV Tizen Web0S].to_h do |word|
+      ["a TV that says only #{word}", "Mozilla/5.0 (#{word}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36"]
+    end
+    old_desktop = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36"
+    supported = {
+      "a current Chrome" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+      "a new Samsung TV" => "Mozilla/5.0 (SMART-TV; LINUX; Tizen 9.0) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/7.0 Chrome/120.0.6099.5 TV Safari/537.36"
+    }
 
-    old_browsers.merge("a current Chrome" => current).each do |name, agent|
+    old_tvs.merge("an old desktop Chrome" => old_desktop, **supported).each do |name, agent|
       it "opens /tv, /tv/:code, its state and /clock to #{name}" do
         [tv_path, tv_room_path(game.code), "/clock", tv_state_path(game.code)].each do |path|
           get path, headers: {"User-Agent" => agent}
@@ -33,19 +41,67 @@ RSpec.describe "TV screen", type: :request do
       end
     end
 
-    old_browsers.each do |name, agent|
-      it "still turns #{name} away from every other page" do
-        [root_path, game_path(game.code)].each do |path|
+    def expect_turned_away
+      expect(response).to have_http_status(:not_acceptable)
+      expect(response.body).to eq(Rails.public_path.join("406-unsupported-browser.html").read)
+    end
+
+    def other_pages
+      [root_path, join_by_code_path, how_to_play_path, login_path, login_code_path, stats_path,
+        join_game_players_path(game.code), new_game_player_path(game.code), game_controller_path(game.code)]
+    end
+
+    old_tvs.merge(one_word_tvs).each do |name, agent|
+      it "sends #{name} to the room's TV screen from its big screen, and to /tv from any other page" do
+        get game_path(game.code), headers: {"User-Agent" => agent}
+        expect(response).to have_http_status(:found)
+        expect(response).to redirect_to("/tv/#{game.code}")
+        other_pages.each do |path|
           get path, headers: {"User-Agent" => agent}
-          expect(response).to have_http_status(:not_acceptable), path
+          expect(response).to have_http_status(:found), path
+          expect(response).to redirect_to("/tv"), path
         end
       end
     end
 
-    it "lets a current Chrome into the other pages" do
-      [root_path, game_path(game.code)].each do |path|
-        get path, headers: {"User-Agent" => current}
-        expect(response).to have_http_status(:ok), path
+    old_tvs.each do |name, agent|
+      it "ends #{name} at the form for an unknown room" do
+        get game_path("NOPE99"), headers: {"User-Agent" => agent}
+        expect(response).to redirect_to("/tv/NOPE99")
+        follow_redirect!(headers: {"User-Agent" => agent})
+        expect(response).to redirect_to("/tv")
+        follow_redirect!(headers: {"User-Agent" => agent})
+        expect_room_not_found
+      end
+
+      it "turns #{name} away from anything but a page load, which changes nothing" do
+        agent_header = {"User-Agent" => agent}
+        post games_path, headers: agent_header
+        expect_turned_away
+        post game_players_path(game.code), params: {player: {name: "Alice", color: "#E74C3C"}}, headers: agent_header
+        expect_turned_away
+        expect([Game.count, Player.count]).to eq([1, 0])
+
+        [game_path(game.code), root_path].each do |path|
+          get path, headers: agent_header.merge("Accept" => "application/json")
+          expect_turned_away
+        end
+      end
+    end
+
+    it "turns an old desktop Chrome away from every other page" do
+      [game_path(game.code), *other_pages].each do |path|
+        get path, headers: {"User-Agent" => old_desktop}
+        expect_turned_away
+      end
+    end
+
+    supported.each do |name, agent|
+      it "lets #{name} into the other pages" do
+        [root_path, how_to_play_path, game_path(game.code), join_game_players_path(game.code)].each do |path|
+          get path, headers: {"User-Agent" => agent}
+          expect(response).to have_http_status(:ok), path
+        end
       end
     end
   end

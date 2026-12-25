@@ -13,7 +13,7 @@ class ApplicationController < ActionController::Base
   include Authentication
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern, unless: :open_to_old_browsers?
+  allow_browser versions: :modern, block: :turn_old_browser_away, unless: :open_to_old_browsers?
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
@@ -22,6 +22,16 @@ class ApplicationController < ActionController::Base
 
   # SPEC §5, 406: true in the TV screen's controller and in the clock its timers read, nowhere else.
   def open_to_old_browsers? = false
+
+  # SPEC §5, 406: an old TV browser's page load goes to the TV screen, for now only (302), since a TV can update.
+  # Everything else gets the 406 page as Rails serves it.
+  def turn_old_browser_away
+    return render(file: Rails.public_path.join("406-unsupported-browser.html"), layout: false, status: :not_acceptable) unless page_load? && old_tv?
+
+    redirect_to (controller_path == "games") ? tv_room_path(params[:code]) : tv_path
+  end
+
+  def old_tv? = request.user_agent.match?(/SMART-TV|SmartTV|Tizen|Web0S/)
 
   # SPEC.md §5, Rate limits: a refused in-game request answers 429 with no body.
   def refuse_over_limit

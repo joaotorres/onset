@@ -6,11 +6,6 @@ RSpec.describe "TV screen live updates", type: :system do
 
   let(:game) { Game.create! }
 
-  # Gone from the window after a load of any page.
-  def mark_page = page.execute_script("window.samePage = true")
-
-  def same_page? = page.evaluate_script("window.samePage === true")
-
   it "shows a join, a ready tap and the start with no reload, and nothing on it starts the room" do
     visit tv_room_path(game.code)
     mark_page

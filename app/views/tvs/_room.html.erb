@@ -6,6 +6,7 @@
     <div class="tv-status"><% if game.playing? %><%= render "tvs/deck_line", game: game %><% end %></div>
     <% if game.waiting? %><%= render "tvs/waiting", game: game %><% end %>
     <% if game.playing? %><%= render "tvs/board", game: game %><%= render "tvs/band", game: game %><% end %>
+    <% if game.ended? %><%= render "tvs/ended", game: game %><% end %>
   </div>
   <div class="tv-rail">
     <% unless game.waiting? %>

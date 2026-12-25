@@ -263,6 +263,40 @@ svg { display: block; flex: none; }
 .tv-band-agreed { color: #9CA3AF; font-size: 2.6vh; line-height: 3.4vh; }
 .tv-band-points { flex: none; margin-left: 2.4vh; color: var(--strong); font: 800 7vh/1 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
 
+/* Ended */
+
+.tv-ended { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 83.5vh; margin-top: 2vh; text-align: center; }
+.tv-over { color: #9CA3AF; font-size: 2.8vh; line-height: 3.6vh; letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; }
+.tv-ended-headline {
+  width: 100%;
+  margin-top: 1.2vh;
+  font: 800 10vh/10vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+.tv-ended-headline-long { font-size: 6.4vh; line-height: 6.8vh; letter-spacing: -0.01em; }
+.tv-ended-bot { display: inline-block; width: 0.75em; height: 0.75em; color: #9CA3AF; vertical-align: -0.1em; }
+.tv-podium { display: flex; align-items: flex-end; margin-top: 3vh; }
+.tv-podium-column { display: flex; flex-direction: column; align-items: center; width: 17vw; }
+.tv-podium-column + .tv-podium-column { margin-left: 1.2vw; }
+.tv-podium-star { height: 5.4vh; color: #FACC15; font-size: 5vh; line-height: 5vh; }
+.tv-podium-who { display: flex; align-items: center; max-width: 100%; height: 4.6vh; font-size: 3.2vh; font-weight: 600; }
+.tv-podium-first .tv-podium-who { font-size: 3.8vh; font-weight: 700; }
+.tv-podium-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-podium-who .tv-bot { width: 2.8vh; height: 2.8vh; margin-left: 0.8vh; }
+.tv-podium-points { margin-bottom: 1.2vh; color: #9CA3AF; font-size: 2.6vh; line-height: 3.4vh; }
+.tv-podium-bar {
+  width: 100%;
+  height: 14vh;
+  padding-top: 1.6vh;
+  border-radius: 1.8vh 1.8vh 0 0;
+  font: 700 3.8vh/1 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+.tv-podium-bar[data-slot="2"] { height: 21vh; }
+.tv-podium-bar[data-slot="1"] { height: 32vh; font-size: 4.6vh; }
+.tv-podium-rank { display: inline-block; padding: 0.12em 0.32em; border-radius: 0.3em; background: #030712; }
+.tv-ended .tv-vote { margin-top: 3.4vh; }
+
 /* The rail */
 
 .tv-tile { height: 16vh; margin-bottom: 2.4vh; padding: 1.6vh 1.8vh; border-radius: 2.4vh; background: #111827; }

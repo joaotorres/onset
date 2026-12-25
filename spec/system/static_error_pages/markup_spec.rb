@@ -30,7 +30,7 @@ RSpec.describe "Static error pages' metas and graphic", type: :system do
         expect(theme_color_metas).to eq([[dark, nil]])
       end
 
-      it "keeps the scaffold's title and message" do
+      it "has its title and message" do
         visit path
         expect(page.title).to eq(page_info[:title])
         expect(page.evaluate_script("document.querySelector('main article p').innerHTML")).to eq(page_info[:message])

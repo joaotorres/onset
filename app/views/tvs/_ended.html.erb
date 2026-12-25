@@ -1,0 +1,31 @@
+<%# What games/_board shows once ended, in the TV's own markup and with no control: they change together. One line
+    stands where Play again does (DESIGN v30, TV vote line). %>
+<% winner = game.winner %>
+<% standings = game.standings %>
+<% waiting_for = game.start_voters.any? ? game.play_again_waiting_count : 0 %>
+<div class="tv-ended">
+  <p class="tv-over">Game over</p>
+  <%# Two sizes, by the name's length, so the longest name still shows whole. %>
+  <h2 class="<%= class_names("tv-ended-headline", "tv-ended-headline-long": winner && winner.name.length > 8) %>"><% if winner %><%= winner.name %><% if winner.bot? %> <%= render "players/bot_mark", size: "tv-ended-bot", color: "" %><% end %> wins<% else %>It's a tie<% end %></h2>
+  <% if standings.any? %>
+    <div class="tv-podium">
+      <%# The slot sets the bar's height; the rank is the real one, so a tie reads #1 #1. %>
+      <% [[standings[1], 2], [standings[0], 1], [standings[2], 3]].each do |player, slot| %>
+        <% next unless player %>
+        <div class="<%= class_names("tv-podium-column", "tv-podium-first": slot == 1) %>">
+          <% if player == winner %><span class="tv-podium-star" aria-hidden="true">★</span><% end %>
+          <p class="tv-podium-who">
+            <span class="tv-podium-name"><%= player.name %></span>
+            <% if player.bot? %><%= render "players/bot_mark", size: "tv-bot", color: "" %><% end %>
+          </p>
+          <p class="tv-podium-points"><%= player.score %> pts</p>
+          <div class="tv-podium-bar" data-slot="<%= slot %>" style="background-color: <%= player.color %>D9;"><span class="tv-podium-rank">#<%= game.rank_of(player) %></span></div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="tv-vote">
+    <p class="tv-vote-count">Tap Play again on your screen</p>
+    <% if waiting_for > 0 %><p class="tv-vote-tap">waiting for <%= waiting_for %> more</p><% end %>
+  </div>
+</div>

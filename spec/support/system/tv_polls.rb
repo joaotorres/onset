@@ -39,6 +39,11 @@ RSpec.shared_context "tv polls" do
 
   after { page.driver.browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: @polls_script["identifier"]) }
 
+  # Gone from the window after a load of any page.
+  def mark_page = page.execute_script("window.samePage = true")
+
+  def same_page? = page.evaluate_script("window.samePage === true")
+
   def polls = page.evaluate_script("Number(document.documentElement.dataset.polls || 0)")
 
   # `count` more state requests finished, from now. What lets them finish goes in the block: after the count is read,

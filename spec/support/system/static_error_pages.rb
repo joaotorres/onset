@@ -4,8 +4,9 @@
 require_relative "theme" # ThemeHelpers.rgb, for the constants below
 
 module StaticErrorPages
-  # Each page: the code and name in the title's brackets, and the Rails
-  # scaffold's title and message (the paragraph's inner HTML), which stay as is.
+  # Each page: the code and name in the title's brackets, its title and its
+  # message (the paragraph's inner HTML). Both are the Rails scaffold's, which
+  # stay as is, but for the 406 page's message, which is Onset's (SPEC §5, 406).
   PAGES = {
     "/400.html" => {
       label: "400 Bad Request",
@@ -20,7 +21,7 @@ module StaticErrorPages
     "/406-unsupported-browser.html" => {
       label: "406 Not Acceptable",
       title: "Your browser is not supported (406 Not Acceptable)",
-      message: "<strong>Your browser is not supported.</strong><br> Please upgrade your browser to continue."
+      message: "<strong>Your browser is not supported.</strong><br> On a phone or computer, update your browser. On a TV, open onset.joaotorr.es/tv."
     },
     "/422.html" => {
       label: "422 Unprocessable Entity",

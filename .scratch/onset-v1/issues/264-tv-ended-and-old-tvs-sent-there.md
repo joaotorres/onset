@@ -1,13 +1,13 @@
 # 264: TV screen: the ended state, and old TVs sent there
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 263
 Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog:
+Changelog: The TV screen shows the winner and the podium when a game ends, and an old smart TV that opens Onset goes straight to the TV screen.
 
 ## Request
 
@@ -59,3 +59,21 @@ Tests first: request specs with the four user agents over the redirects and the 
 - Changing which browsers `allow_browser versions: :modern` accepts
 
 ## Comments
+
+**The old Chromium check, 2026-12-25.** Run in the container: HeadlessChrome 70.0.3508.0 with a Samsung Tizen 5.5 user agent, against a local development server with made-up rooms of 8 players with long names. Each state below was photographed and looked at, and measured for page scroll, parts outside the 5% margin and overlapping parts, at 1920×1080, 1920×980, 1536×780 and 1280×720. No fault at any size, so no TV file changed.
+
+- `/tv` at rest: the form whole, Room code focused with its ring. The same at all four sizes
+- `/tv` after "Room not found": red border and message, field empty and focused. The same at all four
+- Waiting, three option lines, 5 people and 3 bots: QR, code, option lines, 8 names and the vote line fit at all four
+- Playing, 12 and 18 cards, classic and color-blind: every card, stripe and corner mark drawn, the deck line and all 8 rows in view at all four
+- Band, over 18 cards: empty, Claiming, Correct, Wrong, Time's up, No Set, Refused, Forfeited. A 20-character name shows whole in each. In Claiming, No Set and Refused the words after it take a second line at 1920×1080 and 1280×720, and stay on one line at 1920×980 and 1536×780
+- Ended: a 20-letter-W winner whole on two lines, a short winner, a tie, with and without votes; podium, bot mark, vote line and 8 rows fit at all four
+
+What moves, each on one page that never reloaded:
+
+- Polling: a ready vote, each band panel, the game's end, the replay votes and the next game's board all arrived by themselves; a deleted room went to `/tv` with "Room not found"
+- Countdown: the ring went from 13 to 11 and from 15 to 13 over 2 s, its arc with it
+- Fade: the new cards' outline stayed at full opacity to 1.2 s, was at 0.59 at 1.9 s and 0 at 3 s
+- Redirect: `/` went to `/tv`, `/games/CODE` to `/tv/CODE`, and an unknown room through `/tv/CODE` to `/tv`, each hop a 302
+
+No script error on any page. Limits: headless Chromium on Linux, not a real TV, and the container's fallback text font is wider than most, so names in the scoreboard are cut sooner in the photographs.
