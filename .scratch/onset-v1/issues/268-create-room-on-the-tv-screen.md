@@ -1,7 +1,7 @@
 # 268: Create a room on the TV screen, hosted by the first person to join
 
 Status: done
-Security review: pending
+Security review: done 2026-12-25
 Kind: visual
 Blocked by: 267
 Priority: normal
