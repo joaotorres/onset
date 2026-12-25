@@ -1,13 +1,13 @@
 # 263: TV screen: the announcement band
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 262
 Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog:
+Changelog: The TV screen announces each call, found Set, wrong claim, No Set and forfeit under the board, with the countdown running.
 
 ## Request
 
@@ -55,3 +55,9 @@ Tests first: request or view specs for each panel's words against the big screen
 - A live region for the TV screen (SPEC: the announcements stay with the other screens)
 
 ## Comments
+
+Decided: which panel shows, its player and its words now live in `BandHelper`, which the big screen's partial reads too; its markup came out identical in all 32 states compared before and after. Instead of: copying the conditions and sentences into the TV's partial.
+
+Decided: the found Set's panel and the forfeit notice stay out of sight until the server's clock is read, a moment after the page opens, so one already over never flashes. Instead of: showing them by the TV's own clock until then.
+
+Decided: `bin/next-ticket --check` flags gem advisories only, so they are left to fix-check; Brakeman and the importmap audit, run on their own, found nothing. Instead of: updating gems here.

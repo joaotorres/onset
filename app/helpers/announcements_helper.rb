@@ -62,12 +62,6 @@ module AnnouncementsHelper
 
     point = (claim.penalized? && game.scores_visible?) ? ", −1" : ""
     locked = "locked out for #{claim.lockout_seconds} seconds"
-    if claim.expired?
-      picked = claim.card_ids&.size || 0
-      reason = picked.zero? ? "No cards picked" : "#{pluralize(picked, "card")} picked, not 3"
-      "#{name}, Time's up! #{reason}, #{locked}#{point}"
-    else
-      "#{name}, Wrong! Not a Set, #{locked}#{point}"
-    end
+    "#{name}, #{claim.expired? ? "Time's up!" : "Wrong!"} #{claim_miss_reason(claim)}, #{locked}#{point}"
   end
 end

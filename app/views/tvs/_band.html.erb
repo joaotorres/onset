@@ -1,0 +1,54 @@
+<%# The announcement band while playing (DESIGN v30, Screens > TV screen, The band): the big screen's panels and words
+    (BandHelper) at one fixed height. Nothing here changes from one request to the next: the ring and the fades carry
+    their moment and their length, which tv.js runs them from. No live region (SPEC, TV screen, How it updates). %>
+<%
+  claim = game.flash_claim
+  panel, player = band_panel(game, claim)
+  ms = ->(time) { (time.to_r * 1000).to_i }
+  ring_from, ring_for =
+    case panel
+    when :claiming then [game.claim_started_at, Game::CLAIM_TIMEOUT]
+    when :no_set then [game.no_set_started_at, Game::NO_SET_TIMEOUT]
+    when :refused then [game.no_set_refused_at, Game::NO_SET_TIMEOUT]
+    end
+  fade =
+    case panel
+    when :found then {fade: "tv-fade-found", fade_from: ms.(claim.resolved_at), fade_for: Game::FOUND_SET_TIME * 1000}
+    when :forfeited then {fade: "tv-fade-notice", fade_from: ms.(player.forfeited_at), fade_for: Game::RESULT_TIME * 1000}
+    end
+  subline = band_subline(panel, claim)
+  points = band_points(game, claim)
+%>
+<%= tag.div(class: ["tv-band", "tv-band-#{panel || "idle"}"], style: (tv_caller_shades(player.color) if panel == :claiming), data: fade) do %>
+  <% if panel %>
+    <% if ring_from %>
+      <div class="tv-ring" data-ring-from="<%= ms.(ring_from) %>" data-ring-for="<%= ring_for * 1000 %>">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g transform="rotate(-90 50 50)" fill="none" stroke-width="8">
+            <circle cx="50" cy="50" r="45" class="tv-ring-track"></circle>
+            <circle cx="50" cy="50" r="45" stroke-linecap="round" stroke-dasharray="282.74" class="tv-ring-left"></circle>
+          </g>
+        </svg>
+        <span class="tv-ring-seconds"><%= ring_for %></span>
+      </div>
+    <% elsif panel == :forfeited %>
+      <span class="tv-ring tv-flag" data-band-flag><%= render "players/controller/flag_icon", size: "tv-flag-icon" %></span>
+    <% end %>
+    <div class="tv-band-text">
+      <p class="tv-headline">
+        <span class="tv-band-who"><span class="tv-band-name"><%= player.name %></span><% if player.bot? && panel.in?([:found, :claiming]) %><%= render "players/bot_mark", size: "tv-band-bot", color: "" %><% end %></span>
+        <span class="tv-band-rest"><%= "· " if panel.in?([:wrong, :expired]) %><%= BandHelper::BAND_WORDS.fetch(panel) %></span>
+      </p>
+      <% if subline %><p class="tv-band-subline"><%= subline %></p><% end %>
+    </div>
+    <% if panel == :no_set %>
+      <div class="tv-band-count">
+        <p class="tv-band-votes"><%= game.no_set_voters.size %><span>/<%= game.active_players_in_play.size %></span></p>
+        <p class="tv-band-agreed">agreed</p>
+      </div>
+    <% end %>
+    <% if points %><p class="tv-band-points"><%= points %></p><% end %>
+  <% else %>
+    <p><%= BandHelper::BAND_IDLE %></p>
+  <% end %>
+<% end %>

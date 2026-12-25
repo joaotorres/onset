@@ -1,5 +1,7 @@
 <% flash_claim = local_assigns[:flash_claim] %>
-<% empty = !flash_claim && !(game.playing? && (game.claim_active? || game.no_set_active? || game.no_set_blocked? || game.forfeit_notice)) %>
+<%# Which panel, whose name and the words are BandHelper's, shared with the TV screen's band. %>
+<% panel, player = band_panel(game, flash_claim) %>
+<% words = BandHelper::BAND_WORDS[panel] %>
 <%# Light panels (DESIGN v6, Shared: Themes): the 50 tint, a 600 ring, names in 700 or 800.
     Claiming takes the caller's shades instead (DESIGN v12, Caller shades): --caller on the panel, the shades from CSS.
     The data-band-* hooks size the compact panels on small windows, by CSS only (DESIGN v22): the same markup for every viewer. %>
@@ -7,47 +9,39 @@
 <% purple_ring = {stroke: "stroke-purple-400 light:stroke-purple-600", digits: "text-purple-300 light:text-purple-800"} %>
 <%# data-announce on each panel: the sentence the big screen's live region reads (SPEC Shared: 8. Views & UX, Announcements). %>
 <%# data-off-play: the empty box while waiting or once ended, which takes no room on small windows (DESIGN v22). %>
-<div id="announcement" data-version="<%= stream_version(game) %>" data-announce-status="<%= game.status %>" <%= "data-off-play" if empty && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if empty %>">
+<div id="announcement" data-version="<%= stream_version(game) %>" data-announce-status="<%= game.status %>" <%= "data-off-play" if panel.nil? && !game.playing? %> class="h-36 shrink-0 <%= "grid place-items-center" if panel.nil? %>">
   <%# Game over's sentence (ticket 238), on a hidden element that takes no room. %>
   <% if game.ended? %><span hidden data-announce="<%= big_game_over_announcement(game) %>"></span><% end %>
   <% if flash_claim %>
     <%# No panel carries cards: the board shows them, bordered green or red (SPEC §8, Announcement band). %>
-    <% picked = flash_claim.card_ids&.size || 0 %>
+    <% points = band_points(game, flash_claim) %>
     <div data-band-panel="result" data-announce="<%= result_announcement(game, flash_claim) %>" <%= tag.attributes(style: animation_clock_style(flash_claim.resolved_at)) if flash_claim.correct? %> class="h-full flex items-center gap-8 rounded-3xl px-8 ring-2 ring-inset <%= flash_claim.correct? ? "bg-green-500/10 ring-green-500 found-set-flash light:bg-green-50 light:ring-green-600" : "bg-red-500/10 ring-red-500 light:bg-red-50 light:ring-red-600" %>">
       <% if flash_claim.correct? %>
-        <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-green-400 light:text-green-700"><%= flash_claim.player.name %></span><% if flash_claim.player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-green-400 light:text-green-700" %><% end %> found a Set</p>
-        <% if game.scores_visible? %>
-          <p data-band-points class="ml-auto font-display text-7xl font-extrabold text-green-400 light:text-green-700">+1</p>
-        <% end %>
+        <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-green-400 light:text-green-700"><%= player.name %></span><% if player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-green-400 light:text-green-700" %><% end %> <%= words %></p>
       <% else %>
         <div data-band-text class="min-w-0">
-          <% if flash_claim.expired? %>
-            <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-red-400 light:text-red-700"><%= flash_claim.player.name %></span> · Time's up!</p>
-            <p data-band-subline class="mt-1 text-2xl text-gray-300 light:text-gray-700"><%= (picked == 0) ? "No cards picked" : "#{pluralize(picked, "card")} picked, not 3" %> · locked out for <%= flash_claim.lockout_seconds %> seconds</p>
-          <% else %>
-            <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-red-400 light:text-red-700"><%= flash_claim.player.name %></span> · Wrong!</p>
-            <p data-band-subline class="mt-1 text-2xl text-gray-300 light:text-gray-700">Not a Set · locked out for <%= flash_claim.lockout_seconds %> seconds</p>
-          <% end %>
+          <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-red-400 light:text-red-700"><%= player.name %></span> · <%= words %></p>
+          <p data-band-subline class="mt-1 text-2xl text-gray-300 light:text-gray-700"><%= band_subline(panel, flash_claim) %></p>
         </div>
-        <% if flash_claim.penalized? && game.scores_visible? %>
-          <p data-band-points class="ml-auto font-display text-7xl font-extrabold text-red-400 light:text-red-700">−1</p>
-        <% end %>
+      <% end %>
+      <% if points %>
+        <p data-band-points class="ml-auto font-display text-7xl font-extrabold <%= flash_claim.correct? ? "text-green-400 light:text-green-700" : "text-red-400 light:text-red-700" %>"><%= points %></p>
       <% end %>
     </div>
 
-  <% elsif game.playing? && game.claim_active? %>
-    <div data-band-panel="claiming" data-announce="<%= game.claiming_player.name %> is calling SET!" <%= caller_attributes(game.claiming_player.color) %> class="h-full flex items-center gap-6 rounded-3xl bg-(--caller-tint) px-8 ring-2 ring-inset ring-(--caller-ring)">
+  <% elsif panel == :claiming %>
+    <div data-band-panel="claiming" data-announce="<%= player.name %> <%= words %>" <%= caller_attributes(player.color) %> class="h-full flex items-center gap-6 rounded-3xl bg-(--caller-tint) px-8 ring-2 ring-inset ring-(--caller-ring)">
       <%= render "games/ring", started_at: game.claim_started_at, duration: Game::CLAIM_TIMEOUT,
             stroke: "stroke-(--caller-strong)", digits: "text-(--caller-strong)" %>
-      <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-(--caller-strong)"><%= game.claiming_player.name %></span><% if game.claiming_player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-(--caller-strong)" %><% end %> is calling SET!</p>
+      <p data-band-headline class="font-display text-6xl font-bold"><span data-band-name class="text-(--caller-strong)"><%= player.name %></span><% if player.bot? %> <%= render "players/bot_mark", inline: true, align: "align-[-4px]", size: "size-11", color: "text-(--caller-strong)" %><% end %> <%= words %></p>
     </div>
 
-  <% elsif game.playing? && game.no_set_active? %>
-    <div data-band-panel="no-set" data-announce="<%= game.no_set_caller.name %> called No Set" class="<%= purple_panel %>">
+  <% elsif panel == :no_set %>
+    <div data-band-panel="no-set" data-announce="<%= player.name %> <%= words %>" class="<%= purple_panel %>">
       <%= render "games/ring", started_at: game.no_set_started_at, duration: Game::NO_SET_TIMEOUT, **purple_ring %>
       <div data-band-text class="min-w-0 flex-1">
-        <p data-band-headline class="font-display text-5xl font-bold"><span data-band-name class="text-purple-400 light:text-purple-700"><%= game.no_set_caller.name %></span> called No Set</p>
-        <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700">Agree on your screen, or find one first</p>
+        <p data-band-headline class="font-display text-5xl font-bold"><span data-band-name class="text-purple-400 light:text-purple-700"><%= player.name %></span> <%= words %></p>
+        <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700"><%= band_subline(panel, nil) %></p>
       </div>
       <div data-band-count class="shrink-0 text-right">
         <p class="font-display text-6xl font-bold leading-none tabular-nums"><%= game.no_set_voters.size %><span class="text-muted light:text-gray-500">/<%= game.active_players_in_play.size %></span></p>
@@ -55,27 +49,27 @@
       </div>
     </div>
 
-  <% elsif game.playing? && game.no_set_blocked? %>
+  <% elsif panel == :refused %>
     <%# Refused: the No Set panel's tint, the ring counting the block down, nothing on the right. %>
-    <div data-band-panel="refused" data-announce="<%= game.no_set_refuser.name %> says there's a Set" class="<%= purple_panel %>">
+    <div data-band-panel="refused" data-announce="<%= player.name %> <%= words %>" class="<%= purple_panel %>">
       <%= render "games/ring", started_at: game.no_set_refused_at, duration: Game::NO_SET_TIMEOUT, **purple_ring %>
       <div data-band-text class="min-w-0 flex-1">
-        <p data-band-headline class="font-display text-5xl font-bold text-balance"><span data-band-name class="inline-block max-w-full truncate align-bottom text-purple-400 light:text-purple-700"><%= game.no_set_refuser.name %></span> says there's a Set</p>
-        <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700">No Set is back when the ring runs out</p>
+        <p data-band-headline class="font-display text-5xl font-bold text-balance"><span data-band-name class="inline-block max-w-full truncate align-bottom text-purple-400 light:text-purple-700"><%= player.name %></span> <%= words %></p>
+        <p data-band-subline class="mt-2 text-2xl text-gray-300 light:text-gray-700"><%= band_subline(panel, nil) %></p>
       </div>
     </div>
 
-  <% elsif game.playing? && (forfeiter = game.forfeit_notice) %>
+  <% elsif panel == :forfeited %>
     <%# Forfeited (DESIGN v29): the quietest panel, only where the empty-band text would be. The Notice pair, a gray flag circle
         where the other panels have their ring (hooked as data-band-ring for the compact sizes), the headline alone, no live role. %>
-    <div data-band-panel="forfeited" data-announce="<%= forfeiter.name %> forfeited" <%= tag.attributes(style: animation_clock_style(forfeiter.forfeited_at)) %> class="h-full flex items-center gap-6 rounded-3xl bg-gray-900 px-8 ring-2 ring-inset ring-gray-800 forfeit-notice-fade light:bg-white light:ring-gray-200">
+    <div data-band-panel="forfeited" data-announce="<%= player.name %> <%= words %>" <%= tag.attributes(style: animation_clock_style(player.forfeited_at)) %> class="h-full flex items-center gap-6 rounded-3xl bg-gray-900 px-8 ring-2 ring-inset ring-gray-800 forfeit-notice-fade light:bg-white light:ring-gray-200">
       <span data-band-ring data-band-flag aria-hidden="true" class="grid size-18 shrink-0 place-items-center rounded-full bg-gray-800 text-gray-400 min-[1920px]:size-24 light:bg-gray-200 light:text-gray-600">
         <%= render "players/controller/flag_icon", size: "size-8 min-[1920px]:size-10" %>
       </span>
-      <p data-band-headline class="min-w-0 flex-1 line-clamp-2 text-balance font-display text-5xl/[1.05] font-bold min-[1920px]:text-6xl/[1.05]"><span data-band-name class="text-gray-50 light:text-gray-900"><%= forfeiter.name %></span> <span class="text-gray-300 light:text-gray-700">forfeited</span></p>
+      <p data-band-headline class="min-w-0 flex-1 line-clamp-2 text-balance font-display text-5xl/[1.05] font-bold min-[1920px]:text-6xl/[1.05]"><span data-band-name class="text-gray-50 light:text-gray-900"><%= player.name %></span> <span class="text-gray-300 light:text-gray-700"><%= words %></span></p>
     </div>
 
   <% elsif game.playing? %>
-    <p data-band-idle class="text-2xl text-muted light:text-gray-500">Spot a Set? Hit SET! on your screen.</p>
+    <p data-band-idle class="text-2xl text-muted light:text-gray-500"><%= BandHelper::BAND_IDLE %></p>
   <% end %>
 </div>

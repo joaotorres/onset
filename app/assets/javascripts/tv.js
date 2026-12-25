@@ -39,17 +39,41 @@
 
     room.innerHTML = body;
     startFades();
+    runRing();
   }
 
   // Runs each [data-fade-from]'s fade from that server moment, so a swap never starts one again and a late screen
-  // finds it over. Waits for the clock, as a TV's own can be hours off; a moment still to come counts as now.
+  // finds it over. Waits for the clock, as a TV's own can be hours off, with the element out of sight until then, so
+  // one already over never flashes; a moment still to come counts as now.
   function startFades() {
-    if (!clockReady) return;
-
     [].forEach.call(room.querySelectorAll("[data-fade-from]"), function (element) {
+      if (!clockReady) {
+        element.style.opacity = 0;
+        return;
+      }
+
       var gone = Math.max(0, window.tvNow() - element.getAttribute("data-fade-from"));
-      element.style.animation = "tv-fade " + element.getAttribute("data-fade-for") + "ms ease-out " + -gone + "ms both";
+      element.style.animation = element.getAttribute("data-fade") + " " + element.getAttribute("data-fade-for") + "ms " + -gone + "ms both";
     });
+  }
+
+  // Drains the band's countdown ring from its server moment, as the big screen's countdown_controller.js does, so a
+  // swap draws it where it already stood.
+  var RING_LENGTH = 2 * Math.PI * 45;
+  var frame = null;
+
+  function runRing() {
+    window.cancelAnimationFrame(frame);
+    var ring = room.querySelector("[data-ring-from]");
+    if (!ring) return;
+
+    var length = Number(ring.getAttribute("data-ring-for"));
+    var gone = Math.min(length, Math.max(0, window.tvNow() - ring.getAttribute("data-ring-from")));
+    var seconds = ring.querySelector(".tv-ring-seconds");
+    var left = String(Math.ceil((length - gone) / 1000));
+    if (seconds.textContent !== left) seconds.textContent = left;
+    ring.querySelector(".tv-ring-left").style.strokeDashoffset = RING_LENGTH * gone / length;
+    frame = window.requestAnimationFrame(runRing);
   }
 
   var failures = 0;
@@ -92,6 +116,8 @@
     });
   }
 
+  startFades();
+  runRing();
   setTimeout(poll, POLL_EVERY);
   syncClock(CLOCK_SAMPLES, null);
 })();

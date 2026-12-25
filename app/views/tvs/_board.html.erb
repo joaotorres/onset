@@ -16,7 +16,7 @@
       <%= render "cards/drawing", card: card, pattern_id: "stripes-#{card.id}" %>
       <% if arriving %>
         <%# 6 wide, against the card. %>
-        <%= tag.rect(**around.(3), "stroke-width": 6, class: "tv-arrival", data: {fade_from: (dealt_at.to_r * 1000).to_i, fade_for: 3000}) %>
+        <%= tag.rect(**around.(3), "stroke-width": 6, class: "tv-arrival", data: {fade: "tv-fade", fade_from: (dealt_at.to_r * 1000).to_i, fade_for: 3000}) %>
       <% end %>
       <% if bordered.include?(card.id) %>
         <%# 7 wide past 4 of the page, outside the outline when the card has both. %>
