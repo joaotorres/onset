@@ -37,6 +37,21 @@ RSpec.describe "Big screen waiting fit with Win by 2", type: :system do
     end
   end
 
+  # The host and the device's font set the scan line's width: production's host is wider than the test server's.
+  it "keeps the text column within the QR column's height for hosts of different widths" do
+    resize(1280, 720)
+    visit_big_screen
+    expect(page).to have_css("[data-hero-text] p", text: "First to 5, and a win needs a 2-point lead")
+    [[1280, 720], [1280, 800], [1366, 768], [1280, 899]].each do |w, h|
+      resize(w, h)
+      ["127.0.0.1:11111", "127.0.0.1:50000", "onset.joaotorr.es"].each do |host|
+        page.execute_script("document.querySelector('[data-hero-scan] span').textContent = arguments[0]", host)
+        cols = text_and_qr_columns
+        expect(cols["text"]["bottom"] - cols["text"]["top"]).to be <= (cols["qr"]["bottom"] - cols["qr"]["top"]) + 0.5, "#{host} at #{w}x#{h}"
+      end
+    end
+  end
+
   it "puts the option lines 4px from the line above at 1280x720 and 1280x800" do
     [[1280, 720], [1280, 800]].each do |w, h|
       resize(w, h)

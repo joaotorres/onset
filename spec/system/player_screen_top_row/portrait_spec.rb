@@ -13,11 +13,13 @@ RSpec.describe "Player screen top row, portrait", type: :system do
     expect(page).to have_content("You're in")
     expect(page).to have_css('[aria-label="Add a bot"]')
     expect_top_row("waiting", right: 8)
-    expect_score_after_name("waiting", truncated: false)
-    me.update!(name: "W" * 20)
-    visit game_controller_path(game.code)
-    expect(page).to have_css("header [data-header-name]", text: "W" * 20)
-    expect_score_after_name("waiting", truncated: true)
+    # At 375px the header leaves a name about 70 to 100px, by the room code's letters.
+    {"Ada" => false, "Bartholomew Ashworth" => true, "W" * 20 => true}.each do |name, truncated|
+      me.update!(name: name)
+      visit game_controller_path(game.code)
+      expect(page).to have_css("header [data-header-name]", text: name)
+      expect_score_after_name("waiting", truncated: truncated)
+    end
     expect(overflow).to eq([0, 0, 0])
     expect_menu_below("waiting")
   end

@@ -1,6 +1,6 @@
 # 256: Fix CI: spec/system/player_screen_top_row/portrait_spec.rb:10, spec/system/big_screen_fit/waiting_win_by_two_spec.rb[1:2
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: high
@@ -8,7 +8,7 @@ CI run: 50645885757
 CI follow-up of: 254
 Model:
 Effort:
-Changelog:
+Changelog: On a laptop-sized big screen with every room option on, the line telling players where to join is slightly smaller, so the text no longer runs past the QR code.
 
 ## Request
 
@@ -71,3 +71,19 @@ Tests Failed
 ```
 
 ## Comments
+
+Both failures were steady on Linux, not flaky. The phone-width spec ran at 500px on macOS, whose Chrome opens no narrower window, and at the real 375px on CI. The scan line wrapped at 1280×800 under Linux's wider sans, and on macOS too once the host is the real `onset.joaotorr.es`, so players got it as well.
+
+Decided for you: on a big screen 1280px wide or more and 720 to 899px tall, with all three option lines on, the scan line is 20px, because at 24px it wraps with the real address and pushes the text past the QR code. Instead of: changing only the test.
+
+Decided: the spec helper `resize` emulates any width under 500px, so macOS and CI lay out alike, and the waiting-screen name spec now expects "Bartholomew Ashworth" to be cut at the real 375px, with "Ada" expected whole. Instead of: keeping the expectation macOS's 500px gave.
+
+Decided: `resize` pads the window only once the page reports the new width, because a phone-width step before a larger one left it padding from the old size and asking for a negative width. Instead of: padding from whatever it reads first.
+
+Decided: the Linux check ran in a Debian container with two test processes, not CI's four, because four crashed a browser tab in Docker's shared 7.7 GB. All passed but `mail_spec.rb:37`, which reads `.kamal/secrets`, left out of the container; it passes on macOS. Instead of: waiting for CI to tell.
+
+Decided: `bin/next-ticket --check` flags gem advisories only (rdoc, rubyzip among them), not this ticket's code, so they are left to fix-check. Instead of: updating gems here.
+
+Decided: a 3px overflow with two option lines around 1280×820 is left for a request of its own, because no CI failure touches it. Instead of: fixing it here.
+
+Deferred: On the big screen's waiting room at about 1280×820, with Deck levels and Hide scores on, 8 long names and 3 bots, the content runs 3px past the play area at the top and bottom, because the scan line wraps with the real address onset.joaotorr.es

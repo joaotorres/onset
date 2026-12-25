@@ -19,25 +19,29 @@ RSpec.shared_context "resizable window" do
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end
 
-  # The viewport at exactly width x height, under the 500px that headless Chrome will not open a window at.
-  # `resize` cannot reach a phone's 375, 360 or 320: this does, and media queries answer to it.
+  # The viewport at exactly width x height, under the 500px that headless Chrome on macOS will not open a window at.
   def emulate_viewport(width, height)
     page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: width, height: height, deviceScaleFactor: 1, mobile: false)
   end
 
   def resize(width, height)
+    # macOS Chrome opens no window under 500px wide, Linux Chrome (CI) does: emulate a phone's width, so both lay out at it.
+    return emulate_viewport(width, height) if width < 500
+
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
     page.driver.browser.manage.window.resize_to(width, height)
     # Headless Chrome sizes the window, not the viewport: pad until the viewport matches.
     # Under load the first read can still be the old size, so read again until the viewport is the target.
     deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
-    # Chrome will not open a window under 500px wide: a smaller target gets the one padding pass, as before.
-    reachable = width >= 500
+    # The window reports its new size before the viewport does, and padding from such a read asks for a negative or
+    # runaway size: pad only once the two agree. A headless window has no side borders, so their widths then match.
     loop do
-      inner = page.evaluate_script("[window.innerWidth, window.innerHeight]")
-      break if inner == [width, height] || (!reachable && inner[1] == height)
+      *inner, outer_width, outer_height = page.evaluate_script("[window.innerWidth, window.innerHeight, window.outerWidth, window.outerHeight]")
+      break if inner == [width, height]
       raise "viewport stayed #{inner.join("x")}, not #{width}x#{height}" if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
-      outer = page.driver.browser.manage.window.size
-      page.driver.browser.manage.window.resize_to(outer.width + width - inner[0], outer.height + height - inner[1])
+      if inner[0] == outer_width && inner[1] <= outer_height
+        page.driver.browser.manage.window.resize_to(width, height + outer_height - inner[1])
+      end
       sleep 0.05
     end
   end

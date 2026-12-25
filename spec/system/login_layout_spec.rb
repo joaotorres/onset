@@ -10,7 +10,6 @@ RSpec.describe "Login layout", type: :system do
     page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).getPropertyValue(#{property.to_json})")
   end
 
-  # Headless Chrome opens no window under 500px wide, so the phone's box is measured against the window it got.
   [[375, 667, 16, 40], [1280, 800, 28, 96]].each do |width, height, top, gap|
     it "fits both login steps in the first screen at #{width}x#{height}, in the 448px box less the gutters" do
       resize(width, height)
