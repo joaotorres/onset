@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  request 270: a pick in the Game options sheet can flick back for a moment, held; three duplicate spec helpers from 267 and 268 added to 251, held. Next: end of the run.
 - 2026-12-25  quick review 20261225-193202: 267, 268 and 269 do what they asked with nothing pending, 2535 examples green; a rare flicker in the Game options sheet deferred low, three duplicate spec helpers batched as spec-helpers, one SPEC route line parked. Next: file the follow-ups.
 - 2026-12-25  copy pass 20261225-193202: 269's Changelog line reworded (H1), the new screens' words left as SPEC gives them, nothing flagged. Next: quick review.
 - 2026-12-25  build 269: the player screen and the big screen catch up each time their streams connect, 2534 examples green, CHECK failing on gem advisories only. Next: security review of 267 and 268.

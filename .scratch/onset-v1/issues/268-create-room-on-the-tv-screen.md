@@ -91,4 +91,4 @@ Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), wh
 
 > *Added by the quick review 20261225-193202.*
 
-Deferred (batch spec-helpers): move `focused` and `marked_colors`, written the same in `spec/requests/tv_create_spec.rb` and `spec/requests/tvs_spec.rb`, to `spec/support/`.
+Deferred (batch spec-helpers): move `focused` and `marked_colors`, written the same in `spec/requests/tv_create_spec.rb` and `spec/requests/tvs_spec.rb`, to `spec/support/`. Filed as 251.
