@@ -140,3 +140,19 @@ Decided: it is called the TV screen, titled "TV screen · Onset" and "TV screen 
 Decided: with scripts off the page shows the room as loaded with "This screen needs JavaScript to update.", it has no live region for screen readers, and it loads the display font as the other pages do, with the system sans as fallback. Instead of: an automatic page refresh, a live region of its own, or the system font alone.
 
 Decided: the brief draws new `tv-*` boards only and leaves every big screen board as it is, named there as a reference, because the big screen does not change. Instead of: redrawing `win-big-wait720-dark`, `claim-big-dark`, `back-big-ended-1920-dark` and the other dark ones from the code first.
+
+Design proposes: "Reconnecting…" and "This screen needs JavaScript to update." show in a place of their own, a row kept empty at the top left of the room, so they cover nothing. SPEC's TV screen says the line "shows over" the last screen.
+
+Design proposes: the room tile with the code and the address also shows once ended, above "Players", as on the big screen. SPEC's TV screen names the tile only while playing.
+
+Design question: does Room code take focus as `/tv` opens? The board draws it focused. Focused, a TV may open its on-screen keyboard at once, so the code can be typed straight away; not focused, the first press of the remote goes to it. SPEC is silent. The join page's name field does take focus.
+
+Decided: focus on the TV code form is a 0.6vh ring in a new token, `tv-focus` (`#93C5FD`), past a 0.5vh gap, on `:focus`, because 2px of `blue-500` does not read from across a room. It changes the focus outline rule on this page only. Instead of: the 2px `blue-500` outline.
+
+Decided: the marked Card colors option on the TV code form carries a tick, so marked and focused never read as one. Instead of: the plain `gray-500` segment, which every other segmented control keeps.
+
+Decided: on the TV screen the arrival outline touches the card and the borders are sized in card units, because they are drawn inside the board's one `<svg>` and must fit half the gap at every size. Instead of: the big screen's outline 4px off the card and its px widths, which stay there.
+
+Decided: the TV screen's caller shades are fixed hex and `rgba()`, any color outside the 8 presets mixed on the server at the same 70 to 30, because Chromium 69 has no `color-mix()`. Instead of: the big screen's `color-mix()`.
+
+Decided: waiting pills on the TV screen are always two columns at one size, and the ended headline has two sizes picked by the server from the name's length, because that layout has no steps by window size. Instead of: the big screen's steps by player count and window height.
