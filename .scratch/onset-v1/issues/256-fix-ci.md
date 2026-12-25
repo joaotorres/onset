@@ -86,4 +86,4 @@ Decided: `bin/next-ticket --check` flags gem advisories only (rdoc, rubyzip amon
 
 Decided: a 3px overflow with two option lines around 1280×820 is left for a request of its own, because no CI failure touches it. Instead of: fixing it here.
 
-Deferred: On the big screen's waiting room at about 1280×820, with Deck levels and Hide scores on, 8 long names and 3 bots, the content runs 3px past the play area at the top and bottom, because the scan line wraps with the real address onset.joaotorr.es
+Deferred: On the big screen's waiting room at about 1280×820, with Deck levels and Hide scores on, 8 long names and 3 bots, the content runs 3px past the play area at the top and bottom, because the scan line wraps with the real address onset.joaotorr.es. Filed as 258.

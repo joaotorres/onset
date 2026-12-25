@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  request 258: Waiting room overflows by 3px with two option lines, behavioural, from 256. Next: triage.
 - 2026-12-24  build 256: CI's two failures were steady, not flaky: a phone-width spec that macOS ran at 500px, and the big screen's scan line wrapping at 1280×800 with three option lines, which real players got too; both fixed and shown red on macOS first. Next: review.
 - 2026-12-24  request 257: Big screen for old TVs, un-parked, visual; 255 held, its 406 message folded in. Next: triage.
 - 2026-12-24  triage 255: ready, SPEC §10 Themes takes the unsupported-browser page's new message, four Decided lines. Next: build.
