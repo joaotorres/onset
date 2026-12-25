@@ -91,3 +91,4 @@ Decided: Priority normal and Feature Waiting room, because it fixes broken behav
 Decided: the scoreboard running off a landscape window 420px to about 495px tall is left for a request of its own, because it happens with no option on and its cause is the right column, not the hero. Instead of: fixing it here.
 
 Deferred: On the big screen in a landscape window 420px to about 495px tall, such as a large phone at 932×430, a waiting room with 8 long names and 3 bots runs the Players scoreboard off the bottom of the screen, by 66px at 430px tall and 16px at 480px, with no option on; while playing it is 2px at 932×430
+Filed as 259.
