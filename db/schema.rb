@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_180000) do
   create_table "claims", force: :cascade do |t|
     t.integer "game_id", null: false
     t.integer "player_id", null: false
@@ -71,6 +71,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_140000) do
     t.datetime "started_at"
     t.boolean "win_by_two", default: false, null: false
     t.datetime "last_dealt_at"
+    t.boolean "first_joiner_hosts", default: false, null: false
     t.index ["code"], name: "index_games_on_code", unique: true
   end
 

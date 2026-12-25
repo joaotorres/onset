@@ -1,4 +1,6 @@
 class PlayersController < ApplicationController
+  include CreatesRooms
+
   before_action :set_game
   before_action :set_color_owners, :set_free_colors, only: [:new, :join, :create, :continue]
   helper_method :full?, :existing_player
@@ -58,9 +60,16 @@ class PlayersController < ApplicationController
     @player.user_id = current_user&.id
     if save_player
       current_user&.update!(last_player_name: @player.name)
-      # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
-      # sees the add-bot row; the bots route still checks the cookie.
-      @game.update!(host_player_id: @player.id) if host?(@game)
+      if @game.host_player_id == @player.id
+        # SPEC, TV screen > Who hosts it: save_join made this the host of a room created on a TV, whose own browser
+        # sends no event, so this one sends the room's.
+        host_room(@game)
+        track_game_created(@game, bot_level: "none", created_from: "tv")
+      elsif host?(@game)
+        # SPEC.md, §8 Join page: the host browser's newest player is the host player. It only decides who
+        # sees the add-bot row; the bots route still checks the cookie.
+        @game.update!(host_player_id: @player.id)
+      end
       cookies.encrypted[:player_token] = {value: @player.session_token, httponly: true, same_site: :lax}
       track_event("player_joined", player_count: @game.players.count, is_creator: host?(@game), mode: @game.mode, hide_scores: @game.hide_scores, deck_levels: @game.deck_levels, win_by_two: @game.win_by_two, auto: auto)
       redirect_to game_controller_path(@game.code)
@@ -114,7 +123,7 @@ class PlayersController < ApplicationController
   # A join that loses the race at the (game_id, color) or (game_id, lower(name))
   # index: the winner is committed now, so the validations name what is taken.
   def save_player
-    @player.save
+    @game.save_join(@player)
   rescue ActiveRecord::RecordNotUnique
     @player.valid?
     @player.errors.add(:color, "has already been taken in this game") if @player.errors.empty?

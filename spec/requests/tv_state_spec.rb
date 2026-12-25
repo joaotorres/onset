@@ -105,7 +105,7 @@ RSpec.describe "TV screen state", type: :request do
 
       store.clear
       preload("display_preferences", "display_preferences", ip, 120)
-      preload("games", nil, ip, 10)
+      preload("room_creation", nil, ip, 10)
       post display_preferences_path, params: {card_colors: "classic"}
       expect(response).to have_http_status(:too_many_requests)
       post games_path

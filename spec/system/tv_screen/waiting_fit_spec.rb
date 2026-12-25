@@ -80,11 +80,14 @@ RSpec.describe "TV screen waiting fit", type: :system do
     expect(css(".tv-pill-name", "text-overflow")).to eq("ellipsis")
   end
 
-  it "fits a room with no players, which has no pills" do
+  # The line of a room made on the TV screen, the longer of the two an empty room can have.
+  it "fits a room with no players, which has no pills, its line on one line" do
+    game.update!(first_joiner_hosts: true)
     TV_SIZES.each do |width, height|
       resize(width, height)
       visit tv_room_path(game.code)
-      expect(page).to have_text("Need at least 2 players")
+      expect(page).to have_text("The first to join picks the game options")
+      expect(rect(".tv-vote-why")["height"]).to be < vh(5.1)
       expect_no_page_scroll
       expect(tv_misfits(parts - [".tv-pill", "[data-score-row]"])).to eq([]), "#{width}x#{height}"
       expect(faults).to eq([]), "#{width}x#{height}"

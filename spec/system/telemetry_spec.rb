@@ -13,7 +13,7 @@ RSpec.describe "Telemetry", type: :system do
       visit root_path
       click_button "Start a game"
       expect(page).to have_content("Joining room")
-      expect(tracked).to eq([["game_created", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "bot_level" => "none"}]])
+      expect(tracked).to eq([["game_created", {"mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "bot_level" => "none", "created_from" => "landing"}]])
       join_as("Alice", swatch: 0)
       expect(tracked.last).to eq(["player_joined", {"player_count" => 1, "is_creator" => true, "mode" => "standard", "hide_scores" => false, "deck_levels" => false, "win_by_two" => false, "auto" => false}])
     end

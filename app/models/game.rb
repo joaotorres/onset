@@ -86,9 +86,25 @@ class Game < ApplicationRecord
     end
   end
 
+  # Saves a joining person and says whether it did, as their own save would. In a room created on the TV screen
+  # nobody has joined yet, the join and its becoming the host are one write, under the lock: of two at once, the one
+  # that saves first (SPEC, TV screen > Who hosts it). The column only ever goes from true to false, so a stale
+  # false is never wrong and a stale true is read again under the lock.
+  def save_join(player)
+    return player.save unless first_joiner_hosts
+
+    with_lock do
+      next false unless player.save
+
+      update!(host_player_id: player.id, first_joiner_hosts: false) if first_joiner_hosts
+      true
+    end
+  end
+
   # The host adds a bot (SPEC, AI opponent > Adding a bot): only while waiting, checked under the
   # lock as starting is, at one of the three levels and with a preset color free. Nil when ignored,
-  # a lost race for the color or the name at its index included: a join takes no game lock.
+  # a lost race for the color or the name at its index included: a join takes no game lock but the first of a TV
+  # room (save_join).
   # `skip_colors`: the landing's bot passes its creator's preferred colors, so the bot takes the first
   # free preset not among them, the first free one when every free one is skipped (SPEC, AI opponent >
   # Adding a bot from the landing).

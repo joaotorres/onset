@@ -1,16 +1,28 @@
-<%# DESIGN v30, Components > TV code form. The error line keeps its height, so nothing moves when it shows. %>
+<%# DESIGN v31, Components > TV code form. Each error line keeps its height, so nothing moves when it shows. %>
 <% content_for :title, "TV screen · Onset" %>
 <% error = alert.presence %>
 <main class="tv-code">
   <div class="tv-intro">
     <h1>TV screen</h1>
-    <p class="tv-lead">Enter the code of a room. Create one on a phone or computer first.</p>
+    <p class="tv-lead">Create a room, or enter the code of one made on another device.</p>
   </div>
-  <%= form_with url: tv_path, method: :get, class: "tv-card" do %>
-    <label class="tv-label" for="room_code">Room code</label>
-    <input id="room_code" class="tv-field" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus <%= tag.attributes(aria: {invalid: true, describedby: "room_code_error"}) if error %>>
-    <p id="room_code_error" class="tv-error"><%= error %></p>
-    <div id="card_colors_label" class="tv-label">Card colors</div>
+  <%# One form, so the one Card colors choice goes with either button and no script is needed: it is the GET that
+      shows a room, and Create a room makes it a POST. %>
+  <%= form_with url: tv_path, method: :get, class: "tv-form" do %>
+    <%# First, so it is the form's default button: Enter in Room code or on a card color shows the room, never creates one. %>
+    <button type="submit" hidden></button>
+    <%# The button carries the CSRF token, not a hidden field, which the GET would put in the address. %>
+    <%= tag.button "Create a room", id: "create_room", class: "tv-button", type: "submit", formmethod: "post", formaction: tv_path,
+          name: "authenticity_token", value: form_authenticity_token(form_options: {action: tv_path, method: "post"}),
+          autofocus: !error, aria: {describedby: ("create_room_error" if @create_error)} %>
+    <p id="create_room_error" class="tv-error"><%= @create_error %></p>
+    <div class="tv-card">
+      <label class="tv-label" for="room_code">Room code</label>
+      <input id="room_code" class="tv-field" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" <%= tag.attributes(autofocus: true, aria: {invalid: true, describedby: "room_code_error"}) if error %>>
+      <p id="room_code_error" class="tv-error"><%= error %></p>
+      <button class="tv-button tv-show" type="submit">Show the room</button>
+    </div>
+    <div id="card_colors_label" class="tv-label tv-colors-label">Card colors</div>
     <div class="tv-track" role="radiogroup" aria-labelledby="card_colors_label">
       <% {"classic" => "Classic", "colorblind" => "Color-blind"}.each do |value, name| %>
         <label class="tv-choice">
@@ -19,6 +31,5 @@
         </label>
       <% end %>
     </div>
-    <button class="tv-button" type="submit">Show the room</button>
   <% end %>
 </main>

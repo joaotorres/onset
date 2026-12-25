@@ -1,8 +1,10 @@
 class GamesController < ApplicationController
-  rate_limit to: 10, within: 1.minute, only: :create, with: -> {
-    flash.now[:alert] = "Too many new games. Try again in a minute."
+  include CreatesRooms
+
+  rate_limit(**ROOM_CREATION_LIMIT, only: :create, with: -> {
+    flash.now[:alert] = TOO_MANY_ROOMS
     render "lobbies/new", status: :too_many_requests
-  }
+  })
   # Before the room lookup, so a refused request loads nothing and an unknown room code is counted (§5).
   rate_limit to: 30, within: 1.minute, only: :ready, by: :player_limit_key, name: "ready", with: :refuse_over_limit
   rate_limit to: 30, within: 1.minute, only: :forfeit, by: :player_limit_key, name: "forfeit", with: :refuse_over_limit
@@ -14,10 +16,10 @@ class GamesController < ApplicationController
     game = Game.create!(mode: quick ? :quick : :standard, hide_scores: params[:hide_scores] == "1", deck_levels: params[:deck_levels] == "1", win_by_two: quick && params[:win_by_two] == "1")
     # SPEC, AI opponent > Adding a bot from the landing: one bot, skipping the creator's preferred colors.
     bot = game.add_bot!(params[:bot_level], skip_colors: current_user&.preferred_colors || [])
-    cookies.encrypted[:host_game] = {value: game.code, httponly: true, same_site: :lax}
+    host_room(game)
     bot_level = bot&.bot_level || "none"
     current_user&.remember_game_options!(game, bot_level:)
-    track_event("game_created", mode: game.mode, hide_scores: game.hide_scores, deck_levels: game.deck_levels, win_by_two: game.win_by_two, bot_level:)
+    track_game_created(game, bot_level:, created_from: "landing")
     redirect_to join_game_players_path(game.code)
   end
 

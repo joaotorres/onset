@@ -6,6 +6,7 @@ RSpec.describe "TV screen", type: :request do
 
   def code_field = doc.at_css("input[name=code]")
   def error_line = doc.at_css("#room_code_error").text.strip
+  def focused = doc.css("[autofocus]").map { |control| control["id"] }
   def marked_colors = doc.css("input[name=card_colors][checked]").map { |input| input["value"] }
 
   def expect_room_not_found
@@ -107,17 +108,18 @@ RSpec.describe "TV screen", type: :request do
   end
 
   describe "the code form" do
-    it "is a plain GET form with its copy, no error and Classic marked" do
+    it "is a plain GET form with its copy, no message and Classic marked, under Create a room" do
       get tv_path
       expect(doc.css("h1").map(&:text)).to eq(["TV screen"])
-      expect(doc.text).to include("Enter the code of a room. Create one on a phone or computer first.")
+      expect(doc.text).to include("Create a room, or enter the code of one made on another device.")
       form = doc.at_css("form")
       expect([form["method"], form["action"]]).to eq(["get", "/tv"])
+      expect(form.css("button:not([hidden])").map { |button| button.text.strip }).to eq(["Create a room", "Show the room"])
       expect(doc.at_css("label[for=#{code_field["id"]}]").text.strip).to eq("Room code")
-      expect(code_field["autofocus"]).not_to be_nil
-      expect(doc.at_css("form button").text.strip).to eq("Show the room")
+      expect(focused).to eq(["create_room"])
       expect(marked_colors).to eq(["classic"])
       expect(error_line).to eq("")
+      expect(doc.at_css("#create_room_error").text.strip).to eq("")
       expect(code_field["aria-invalid"]).to be_nil
     end
 
@@ -144,7 +146,8 @@ RSpec.describe "TV screen", type: :request do
       it "comes back with Room not found for #{code.inspect}, the colors kept" do
         get tv_path(code: code, card_colors: "colorblind")
         expect_room_not_found
-        expect(code_field["autofocus"]).not_to be_nil
+        expect(focused).to eq(["room_code"])
+        expect(doc.at_css("#create_room_error").text.strip).to eq("")
         expect(marked_colors).to eq(["colorblind"])
 
         get tv_path(code: code, card_colors: "classic")

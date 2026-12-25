@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  build 268: Create a room on the TV screen's start page, hosted by the first person to join, 2504 examples green, CHECK failing on gem advisories only. Next: security review of 267 and 268.
 - 2026-12-25  build 267: the host changes a waiting room's options from a Game options sheet on their player screen, 2470 examples green, CHECK failing on gem advisories only. Next: build 268.
 - 2026-12-25  triage 266: split into 267 (the host's Game options while the room waits) and 268 (Create a room on the TV screen, blocked by 267), SPEC settles the five Design proposes as proposed. Next: build 267.
 - 2026-12-25  design-entry 266: v31, six boards added and none changed, five Design proposes (the names Game options and Done, focus, closing, closing while saving, the button on every window), no questions, no conflicts, six Decided lines. Next: triage.

@@ -37,6 +37,8 @@
     <% if game.startable? %>
       <p class="tv-vote-count"><%= game.ready_count %> of <%= players.size %> ready</p>
       <p class="tv-vote-tap">Tap I'm ready on your screen to start</p>
+    <% elsif game.first_joiner_hosts %>
+      <p class="tv-vote-why">The first to join picks the game options</p>
     <% else %>
       <p class="tv-vote-why"><%= (players.size >= 2) ? "Need a person to play" : "Need at least 2 players" %></p>
     <% end %>

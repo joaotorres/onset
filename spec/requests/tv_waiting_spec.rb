@@ -22,6 +22,13 @@ RSpec.describe "TV screen waiting", type: :request do
     expect(waiting.at_css(".tv-vote").text.squish).to eq("Need at least 2 players")
   end
 
+  it "says who picks the options in a room made on the TV screen, until the first join" do
+    game.update!(first_joiner_hosts: true)
+    expect(vote_line).to eq("The first to join picks the game options")
+    sign_in_player
+    expect(vote_line).to eq("Need at least 2 players")
+  end
+
   it "has the big screen's QR" do
     tile = tv.at_css("[role=img][aria-label='QR code to join room #{game.code}']")
     expect(tile.at_css("svg path")["d"]).to eq(big_screen.at_css("[data-qr-tile] svg path")["d"])

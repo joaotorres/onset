@@ -1,6 +1,7 @@
 # 268: Create a room on the TV screen, hosted by the first person to join
 
-Status: ready-for-agent
+Status: done
+Security review: pending
 Kind: visual
 Blocked by: 267
 Priority: normal
@@ -8,7 +9,7 @@ Feature: TV screen
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: You can create a room on the TV itself with one press of the remote, and the first person to join picks the game options on their phone.
 
 ## Request
 
@@ -77,3 +78,13 @@ Tests first: request specs for `POST /tv` (user agents, cookies, the shared limi
 - A new host when the first joiner leaves
 
 ## Comments
+
+Decided: the migration adds the one column the ticket names, `games.first_joiner_hosts` (boolean, default false, not null). Additive.
+
+Decided: the start page is one GET form whose Create a room button turns it into a POST (`formmethod`, `formaction`), so the one Card colors choice goes with either button without a script. A hidden first submit button is the form's default, so Enter in Room code or on a card color shows the room and never creates one. The CSRF token travels on Create a room itself, not in a hidden field, which the GET would put in the address.
+
+Decided: the first join and becoming the host are one model method, `Game#save_join`, added to SPEC §4 Methods. It takes the game lock only while `first_joiner_hosts` is true, so every other join saves as before.
+
+Decided: what the landing, the TV screen and the first join share (the limit on room creation, its message, the host cookie, `game_created`) is one concern, `CreatesRooms`, not a copy in each controller.
+
+Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), which this build did not touch, so it is committed as it is. The importmap audit and Brakeman, run on their own, find nothing.
