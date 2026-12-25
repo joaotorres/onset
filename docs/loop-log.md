@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  triage 271: design gap settled, SPEC gains Leaving a shared screen, a link out of the room in every state on the big screen and the TV screen that changes nothing in the room, six decisions marked for the owner. Next: the design brief.
 - 2026-12-25  design-brief 271: spec gap, SPEC gives a way out of a room only after the game and none on the TV screen; six questions in its Comments (which screen, what exiting does to the room, in which states, a confirm, the words, the TV remote's focus). Next: triage settles the gap.
 - 2026-12-25  request 271: a way to exit the current game from the big screen, back to the initial screen; which screen it means and what it does to the room left to triage. Next: its design pass.
 - 2026-12-25  request 270: a pick in the Game options sheet can flick back for a moment, held; three duplicate spec helpers from 267 and 268 added to 251, held. Next: end of the run.

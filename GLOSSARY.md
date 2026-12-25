@@ -15,7 +15,7 @@ An optional shared display of a game, such as a TV or laptop the whole table can
 _Avoid_: Board, TV, host screen
 
 **TV screen**:
-The big screen's simpler version, at `/tv`, for smart TV browsers too old for the big screen. Its start page creates a room with one press, or opens one by its code, and holds the card colors choice; the room it then shows has no controls. The TV is never the host: the first person to join is.
+The big screen's simpler version, at `/tv`, for smart TV browsers too old for the big screen. Its start page creates a room with one press, or opens one by its code, and holds the card colors choice; the room it then shows has no controls, only a link back to the start page. The TV is never the host: the first person to join is.
 _Avoid_: TV mode, lite big screen, Chromecast
 
 **Content page**:
@@ -148,7 +148,7 @@ _Avoid_: Veto, reject, objection
 
 **Forfeit**:
 A person stopping play before the game ends: they can no longer claim or vote in that game, their score is frozen and still ranked, and the others play on. The game ends at once when a forfeit leaves fewer than two players, or no person, in play. It lasts one game.
-_Avoid_: Concede, resign, quit, leave (leaving is the game over link, which changes nothing in the room)
+_Avoid_: Concede, resign, quit, leave (leaving is a link that takes one screen off the room, on game over screens and on the shared screens in every state, and changes nothing in the room)
 
 **Ready vote**:
 The vote each person casts to start a room (I'm ready), or to play again once it has ended (Play again). A bot casts none: it counts as voted to start from the moment it joins, so the room starts once every person has voted, and Play again waits on the active players only, which a bot never is.

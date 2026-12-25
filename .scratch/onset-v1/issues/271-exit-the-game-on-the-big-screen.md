@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -61,3 +60,21 @@ Design gap: SPEC gives a way out of a room only once the game has ended (Leaving
 **13.** The link has the focus from the start: one press leaves, by accident too, and its ring shows on the screen for the whole game.
 
 To write into SPEC with the answers, not asked: TV screen, What it shows (no control and no link) and the glossary's TV screen ("the room it then shows has no controls"), if the TV gets it; Leaving after the game ("Once a room has ended"), its Where and its How it opens ("since the game is over and nothing is lost"); §8 Big screen's Fit and Small windows, which must hold with the link in the states it is added to; and §17's `main_screen_opened`, whose `screen` means a game over screen today, the TV screen sending no telemetry.
+
+Gap settled in triage, 2026-12-25: SPEC gains a new section, Leaving a shared screen; §5, §8 Big screen (The way out, Fit, Small windows), TV screen (What it shows, Size), Leaving after the game, §17 and the glossary follow. No brief yet: the ticket waits for its design pass.
+
+Decided for you: both shared screens get a way out, the big screen to the landing and the TV screen to its start page, `/tv`, because neither has one during a game and a new room is one press away from each. Instead of: only one of the two.
+
+Decided for you: leaving changes nothing in the room, only this screen goes and the players carry on, because the link after the game works so and it needs no host check, so the TV can have it too. Instead of: ending the game for everyone, by the host only.
+
+Decided for you: the way out shows while waiting, while playing and once ended, because a game people walked away from would otherwise keep the screen; on the big screen the link under Play again stays the ended state's only one. Instead of: only while waiting and ended.
+
+Decided for you: no confirm step, because nothing is lost and Back, or the room's code on the TV, brings the room back. Instead of: "Leave this room?" while playing.
+
+Decided for you: the big screen says **Back to the main screen**, as after the game, and the TV screen **Back to the start page**, because "exit the game" would read as if the game stops. Instead of: **Exit the game** on both.
+
+Decided for you: the TV's room page opens with nothing focused and the first arrow or Tab reaches the link, because an OK pressed by accident then does nothing. Instead of: the link focused from the start.
+
+Decided: `tv.js` moves the focus to the link on the first arrow press, because a page with nothing focused may give a remote's arrows nowhere to go. Instead of: leaving it to each TV's browser.
+
+Decided: `main_screen_opened` gains `status` (`waiting`, `playing` or `ended`), because `screen` alone no longer says the game was over. Instead of: a new event. The TV screen still sends none.
