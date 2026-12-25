@@ -1,13 +1,14 @@
 # 266: Create a room from the TV screen with one press, hosted by the first person to join
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: TV screen
 Model:
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -139,3 +140,23 @@ Decided: v25's rule that no choice takes a pending look gets one exception, the 
 Decided: in the Game options sheet the Win by 2 row's 44px stay empty with Standard, because the sheet then never changes height under a finger. Instead of: the landing's rule, where the row is absent and what is below it moves; the landing keeps it.
 
 Decided: the handoff doc marks the `tv-*` boards of 257 built, because 260 to 264 are deployed. Instead of: leaving them as exploring until 266 is done.
+
+Triage, 2026-12-25: the five Design proposes above are settled in SPEC, Options while waiting, all as proposed, and the work is split.
+
+Decided for you: the button on the "You're in" line and the sheet it opens both read "Game options", and the sheet closes with "Done", because those are the glossary's word and Show QR's. Instead of: other words, or an icon.
+
+Decided for you: the options sit behind the Game options button on every window, computers included, because the host then finds them in one place and the roster keeps its rows. Instead of: laid open on a computer's waiting screen.
+
+Decided for you: Done and Escape close Game options and a tap outside does not, as Show QR works. Instead of: a tap outside closing it.
+
+Decided for you: Game options can be closed while a pick is still being saved, and the pick still applies, because it was already sent. Instead of: holding it open until the answer.
+
+Decided: opening Game options focuses the selected mode choice and closing it focuses the button, because a keyboard user then never loses their place. Instead of: focus on Done, as nothing there is risky to change.
+
+Decided: split into two, the host's Game options first and creating a room on the TV screen after it, because it is two screens and more than one session, and the TV's line promises the first to join a control that must be there. Instead of: one ticket, or the TV first.
+
+Decided: Security yes on both parts, because one lets the host cookie change a room and the other gives that cookie to a person who did not create the room. Instead of: only on the second.
+
+Decided: Priority normal, because rooms can already be made on another device and shown on the TV; the owner's requests build first anyway. Instead of: high.
+
+Split into 267, 268.
