@@ -115,3 +115,5 @@ Decided: `POST /tv` creates the room and `PATCH /games/:code/options` changes th
 Decided: a TV room's `game_created` is sent from its first person's player screen with their `player_joined`, with a new `created_from` property, and `game_option_changed` is a new event, because the TV loads no telemetry. Instead of: loading it there. A room nobody joins sends none.
 
 Decided: an option change is not read out by the live region, because the option lines are there to read and the host hears the tapped option's own state. Instead of: a new announcement.
+
+Decided: the brief `20261225-266` asks for six new boards and leaves the older ones of the same built screens as they are (`tv-code-1080-dark` and `tv-wait-720-dark`, built by 260 to 264; `top-wait-p8-dark`, `top-wait-l7-light`, `top-wait-c8-dark`, `roster-wait-c8-tall-light` and `win-wait-p8-light`), the code being the truth for the parts it does not touch, because the new boards draw those screens again with the change in place. Instead of: redrawing the older boards from the code first.
