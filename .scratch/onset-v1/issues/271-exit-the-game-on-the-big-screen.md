@@ -1,10 +1,10 @@
 # 271: Exit the current game from the big screen and go back to the initial screen
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: normal
+Feature: Game lifecycle
 Model:
 Effort:
 Changelog:
@@ -16,6 +16,67 @@ On the "big screen" there should be a way to exit the current game and go back t
 What exists today, checked at filing: the big screen (`/games/:code`) links to the landing only once the game has ended (**Back to the main screen**, SPEC.md, Leaving after the game), with nothing while the room waits or plays. The TV screen (`/tv/:code`) has no link or control in any state (SPEC.md, TV screen, What it shows), so nothing on it leads back to its start page, `/tv`.
 
 Left to triage: the request does not say whether it means the big screen, the TV screen or both, nor what exiting does to the room for the people still in it.
+
+## Spec references
+
+- SPEC.md, Leaving a shared screen (the whole section); Leaving after the game
+- SPEC.md, §8 Big screen: The way out, Fit, Small windows, The settings button
+- SPEC.md, TV screen: What it shows; How it updates (Swapped only when changed, Lost connection, Scripts off); How it is built and drawn (Not used in its CSS or script, Size)
+- SPEC.md, §7, Hooks that must survive any markup change (Keyboard focus survives a redraw)
+- SPEC.md, §17 Custom events, `main_screen_opened`
+- DESIGN (`docs/design-system.md`, v32): Shared: Rules added in v32; Components > Back to the main screen link, TV status row, Back to the start page link, Settings button placement; Screens > Big screen, TV screen. Boards `leave-big-wait720-dark`, `leave-big-play720-light`, `leave-small-p-dark`, `leave-small-l-light`, `leave-tv-play-720-dark`, `leave-tv-wait-1080-dark`
+
+## Scope
+
+**The big screen's link.** One `<a>` to `/`, "Back to the main screen", on `/games/:code` while the room waits and plays, on every big screen, the host's or not. It stands outside every hook root, so no room update replaces it, with an `id` of its own (`main_screen_link` stays the ended link's). It is gone once the game ends and back after Play again, both with no reload, following the state the page shows. One element in every layout, placed and sized by CSS as Components > Back to the main screen link gives for wide (under and from 1010px tall), P1, P2, L1, L2 and L3.
+
+**What moves for it, landscape small windows only.** While playing, the room tile goes under the settings button at the column's whole width (224px L1, 288px L2, 320px L3); once ended it stays beside the button. L2 windows under 520px tall take L1's scoreboard rows in every state (24px tall, 2px apart, L1's name, score and mark sizes); their heading, tiles, button and link stay L2's.
+
+**The TV screen's link.** One `<a>` to `/tv`, "Back to the start page", at the left end of the status row on `/tv/:code` in every state, outside `#tv_room`, so a poll never replaces it. "Reconnecting…" and the no-JavaScript line follow it, 3.2vh on and on its baseline, the second at 2.2vh. Its look and `tv-focus` ring as Components > Back to the start page link. Nothing is focused when the page opens; in `tv.js` the first arrow key pressed while nothing has the focus puts it on the link.
+
+**Telemetry.** `main_screen_opened` gains `status`: from the new link the state the page shows at the tap (`waiting` or `playing`), `ended` from both game over links. Nothing from the TV screen.
+
+The comments in the TV room's partial and in the `main-screen-link` controller that say there is no link, or two links only, are brought up to date.
+
+Must not touch: the ended link's look and place, the player screen but for `status` on its event, the portrait rows, the wide layout's 40px padding, the TV's board, band and rail, any route or controller action.
+
+## Acceptance criteria
+
+Big screen:
+
+- Waiting and playing, with and without the `host_game` cookie, the page shows exactly one "Back to the main screen" link, to `/`; ended, only the one under Play again
+- With the page open and no reload: the link stays from waiting to playing, goes when the game ends and is back after Play again
+- Focused by Tab, it keeps the focus through a join, a vote, the start of play, a claim and its result. The page opens with the focus not on it
+- Following it opens the landing in the same tab with no confirm, and the room's status, scores, votes and players are the same after. The browser's Back shows the room as it is by then, and in the host's browser Start game still works
+- `main_screen_opened` goes out once per tap, as a beacon: `big_screen` with `waiting`, `playing` and `ended`, `player` with `ended`
+- Measured at 1280×720, 1280×800, 1366×768 and 1920×1080, waiting with the three option lines and 8 players of 20-character names with 3 bots, and playing with 18 cards: the link has v32's place and size, the same in both states, and its focus outline ends above the play area; the play area, the rail and the settings button have not moved
+- The same at 375×667, 360×640, 390×844 and 768×1024, with and without "Scores hidden": the link is in the Players line, overlaps neither the label nor the note, and no row moves
+- The same at 667×375, 640×360, 844×390, 1280×600 and 1024×768: the link is at the head of the right column, centred on the settings button and clear of it, in one place waiting and playing. Playing, the room tile is under the button, 224, 288 and 320px wide; ended, beside it, 180, 224 and 256px
+- At 932×430, 1280×420, 1280×480 and 1280×519, 8 players with 3 bots, waiting, playing and ended: scoreboard rows are 24px tall and the last ends inside the window. At 1280×520 the rows are 36px
+- No page scroll and nothing overlapping at any size above, in both themes; the link's colors, hover and focus are v32's
+
+TV screen:
+
+- `/tv/:code` has one link, "Back to the start page", to `/tv`, waiting, playing and ended, and no other control. `/tv/:code/state` carries no link and is still the same body while nothing changes
+- The page opens with nothing focused, and Enter then does nothing. The first arrow key, any of the four, or Tab focuses the link with the `tv-focus` ring; Enter then opens `/tv`. It keeps the focus when a poll swaps the room
+- With scripts off, Tab reaches it and it works
+- "Reconnecting…" and the no-JavaScript line show after the link and move nothing, clear of the deck line at 1280×720 with "12 cards left in the deck" and with each deck level
+- At 1920×1080, 1920×980, 1536×780 and 1280×720, waiting with the three option lines, playing with 18 cards and ended, 8 players of 20-character names: the link is in one place, inside the 5% margins, its ring included; no page scroll, nothing overlapping
+- The banned-features spec passes on the changed CSS and script
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Tests first: request specs for which link shows in each state on both screens, then system specs for the state changes with no reload, the kept focus, the arrow keys, the event's `status` and the sizes above. Existing specs this changes: `spec/requests/tvs_spec.rb` ("has no link and no control on the room"), `spec/requests/games/main_screen_link_spec.rb`, `spec/system/telemetry_main_screen_spec.rb`, `spec/system/big_screen_small/top_row_spec.rb` (the tile beside the button while playing), `spec/system/tv_screen/lost_connection_spec.rb` (the line's place and the no-JavaScript size). `spec/system/keyboard_focus/`, `spec/system/big_screen_fit/`, `spec/system/big_screen_small/` and `spec/assets/tv_browser_features_spec.rb` must keep passing. Each new spec file stays under 8 s.
+
+## Out of scope
+
+- Ending the game, removing a player or telling anyone from either link
+- A way out on the player screen before the game is over
+- A confirm step, an icon or a button look
+- Any other control on the TV screen
+- Triaging or closing ticket 259, whose overflow the L2 rows above also cover
 
 ## Comments
 
@@ -94,3 +155,11 @@ Decided: the TV room's link takes the `tv-focus` ring, because the 2px outline i
 Decided: the room tile keeps the address and the deck line stays right-aligned, because the two `leave-small-*` boards draw a "Host:" line and a left-aligned deck line by mistake, not as a change the return lists. Instead of: following those boards there.
 
 Design conflicts with TV screen, How it updates: SPEC puts "Reconnecting…" "at the top left in a row of its own"; in v32 the link holds the left end of that row and the message follows it. Where it sits only: it still covers nothing and moves nothing. Triage rewords SPEC to "after the link, in the status row".
+
+Triage, 2026-12-25: v32 covers the request, so gate 2 holds, and the conflict above is settled.
+
+Decided: SPEC now puts "Reconnecting…" after the **Back to the start page** link in the status row (TV screen, How it updates), because v32 gives the link that row's left end and the line still covers and moves nothing. Instead of: the line at the left end, with the link elsewhere.
+
+Decided: one ticket for both screens, because it is one link on each and one build holds them. Instead of: a split into the big screen and the TV screen.
+
+Decided: the big screen's link is one element outside the parts room updates replace, because it then keeps the focus from waiting to playing. Instead of: a copy drawn inside the board in each state.
