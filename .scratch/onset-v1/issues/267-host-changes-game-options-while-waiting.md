@@ -1,7 +1,7 @@
 # 267: The host changes the game options while the room waits
 
 Status: done
-Security review: pending
+Security review: done 2026-12-25
 Kind: visual
 Blocked by:
 Priority: normal
