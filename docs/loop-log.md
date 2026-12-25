@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  design-entry 266: v31, six boards added and none changed, five Design proposes (the names Game options and Done, focus, closing, closing while saving, the button on every window), no questions, no conflicts, six Decided lines. Next: triage.
 - 2026-12-25  design-brief 266: brief 20261225-266 against v30, six new boards (the TV start page, the TV room nobody has joined, the host's options control at rest and open in portrait, open in landscape and on a computer), one Decided line. Next: draw.
 - 2026-12-25  triage 266: design gap settled, SPEC gains Create a room on the TV screen, the first person to join as host and Options while waiting for every room's host. Next: the design brief.
 - 2026-12-25  design-brief 266: spec gap, SPEC still has the TV screen control nothing, the creating browser as host and a room's options fixed for life; nine questions in its Comments (whose options change, how a pick applies, ready votes, what the others see, telling the host, the first joiner's page, card colors, a refused create, focus after an error). Next: triage settles the gap.

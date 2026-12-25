@@ -117,3 +117,25 @@ Decided: a TV room's `game_created` is sent from its first person's player scree
 Decided: an option change is not read out by the live region, because the option lines are there to read and the host hears the tapped option's own state. Instead of: a new announcement.
 
 Decided: the brief `20261225-266` asks for six new boards and leaves the older ones of the same built screens as they are (`tv-code-1080-dark` and `tv-wait-720-dark`, built by 260 to 264; `top-wait-p8-dark`, `top-wait-l7-light`, `top-wait-c8-dark`, `roster-wait-c8-tall-light` and `win-wait-p8-light`), the code being the truth for the parts it does not touch, because the new boards draw those screens again with the change in place. Instead of: redrawing the older boards from the code first.
+
+Design proposes: the button on the "You're in" line and the title of what it opens both read "Game options", and the button that closes it reads "Done".
+
+Design proposes: opening Game options puts the keyboard focus on the selected mode choice, and closing it puts the focus back on the button.
+
+Design proposes: Done and Escape close Game options, and a tap outside it does not, as Show QR works.
+
+Design proposes: the host can close Game options while a choice is still being saved; the choice still applies.
+
+Design proposes: the options sit behind the Game options button on every window, computers included, never laid open on the waiting screen. SPEC, Options while waiting, allows the button only "On a window with no room for it", so that sentence is reworded.
+
+Decided: v31 redraws the TV start page (`/tv` only): the field and its message end at 43.6vh (was 38vh) and both columns start 6.2vh down (were 14 and 17vh), because Create a room and its message line stand above the card. Instead of: keeping v30's 38vh, which leaves no room for them.
+
+Decided: v31 makes Create a room the start page's one `blue-600` button and turns Show the room gray and 9vh tall (was `blue-600`, 10vh), because the page now has two ways in and one is first. Instead of: two blue buttons.
+
+Decided: v31 moves the start page's Card colors out of the card, on a `gray-900` track (was `gray-950`), because the choice goes with both ways in. Instead of: leaving it in the card with the code, where it reads as part of that way only.
+
+Decided: v25's rule that no choice takes a pending look gets one exception, the choices in the Game options sheet, because they are saved on the server as they are picked. The landing's choices and the settings menu's stay as they are. Instead of: a pending look on every choice.
+
+Decided: in the Game options sheet the Win by 2 row's 44px stay empty with Standard, because the sheet then never changes height under a finger. Instead of: the landing's rule, where the row is absent and what is below it moves; the landing keeps it.
+
+Decided: the handoff doc marks the `tv-*` boards of 257 built, because 260 to 264 are deployed. Instead of: leaving them as exploring until 266 is done.
