@@ -1,10 +1,10 @@
 # 269: A game screen that missed a live update catches up by itself
 
-Status: needs-triage
+Status: ready-for-agent
 Kind: behavioural
 Blocked by:
-Priority:
-Feature:
+Priority: high
+Feature: Live sync
 Model:
 Effort:
 Changelog:
@@ -25,4 +25,80 @@ Found by investigation, reproduced in a browser at 1440x900:
 
 Wanted: whenever a game screen's stream connects or reconnects, it shows the room's current state with no tap and no reload, in every state of the room (waiting, playing, a claim, a found Set, game over).
 
+## Spec references
+
+- Shared: 7. Realtime: Action Cable + Turbo Streams: A screen that missed a broadcast catches up (new), Actions answer 204, Screens ignore broadcasts older than what they show, Hooks that must survive any markup change
+- Shared: 5. Routes: the rows of `GET /games/:code` and `GET /games/:code/controller`
+
+## Scope
+
+- The two pages with a `turbo_stream_from`: the player screen (`controllers/show`, streams `game:CODE` and `player:ID`) and the big screen (`games/show`, stream `game:CODE`). No other page subscribes to anything
+- Server: both `show` actions also answer Turbo Streams, `replace` streams of the same partials the broadcasts render (`#controller_status` for the player; `#board`, which holds `#start_button`, `#scoreboard`, `#announcement` and `#room_tile` for the big screen), with the page's own lookups and checks, `no-store` and `Vary: Accept`. The HTML answers do not change
+- Browser: one piece of shared code for both screens, told of a connection by the `connected` attribute turbo-rails sets on each `turbo-cable-stream-source` once the server confirms the subscription and removes when the connection drops. The page Back restores comes from Turbo's cache and may carry the attribute already. The confirmation comes after the server subscribed, so a state read after it misses nothing
+- The answer goes through Turbo's stream rendering, so `stream_versions.js`, the announcer, the focus and the Stimulus controllers see it as a broadcast
+- Telling "nothing changed" at equal versions: the card partial's pattern ids are random, so the markup cannot be compared. One way: the hook root also carries which of its timed parts show (locked, No Set blocked, forfeit notice), beside `data-version`. The version rule for broadcasts stays: an equal broadcast still renders
+- Must not touch: the TV screen and `tv.js`, what broadcasts are sent and when, the `204` answers, any layout or wording
+
+## Acceptance criteria
+
+Player screen:
+
+- [ ] Room with a bot, I'm ready tapped before the streams are confirmed: once they are, the screen shows SET!, No Set and the board, with no tap and no reload
+- [ ] The creator is ready, the connection drops, the other player taps I'm ready, the connection comes back: the creator's screen shows SET!, No Set and the board
+- [ ] After a drop during which it happened, the screen shows: a join or a vote while waiting; another player's claim with its picks; the Set found panel; this player's own claim judged after Submit (no longer frozen on "Judging…"); the end of this player's lockout, SET! back; game over; Play again's new board
+- [ ] Mid-claim, the claimer's picks on the page stay picked through a catch-up
+- [ ] The Game options sheet, open when the connection drops, stays open if the room still waits, with the options the room has, and goes if play started
+
+Big screen:
+
+- [ ] After a drop, or before its stream is confirmed, a join, the game's start, a claim, a found Set and game over each show with no reload
+
+Both:
+
+- [ ] The player screen sends one request per connection, not one per stream
+- [ ] A page load with nothing missed redraws no region (its elements are the same nodes after the catch-up), and the focused control keeps the focus when a region is redrawn
+- [ ] An answer older than the region shown changes nothing, and one of equal version does not undo a broadcast that landed while it was out
+- [ ] A failed or 5-second-late request is sent again 1 second later until one succeeds; a dropped connection stops it
+- [ ] A `404` leaves the screen as it is and stops. So does an answer for another player: the browser joined the room again in a second tab
+- [ ] Back from How to play to a player screen shows the room as it is now, never raw stream markup
+- [ ] A browser that is no player of the room gets `404` for the player screen's streams, as for the page
+- [ ] The game's start seen by a catch-up reads "The game has started" once, and the reporter's screen sends `game_started` once
+
+## Verification
+
+`bin/test-all && bundle exec standardrb`
+
+Tests first, the first two red before any code. Both were run red during the investigation, from files that are gone:
+
+1. "I'm ready tapped before the stream is confirmed, with a bot", a system spec at 1440x900. Hold the subscription back with the driver's CDP command `Page.addScriptToEvaluateOnNewDocument`, whose script replaces `window.WebSocket` with a subclass whose `send(data)` calls `super.send(data)` after 1500 ms. Then on the landing pick Easy, Start a game, join as Alice, wait for "You're in", check that no `turbo-cable-stream-source[connected]` is on the page (`visible: :all`), and tap I'm ready. Expect `#set_button` on the page and `#ready_button` gone, with no reload. Red today: the game is playing, both streams connect, `#ready_button` stays, and only a reload brings `#set_button`
+2. "A connection dropped while the game starts", a system spec at 1440x900. The host joins, Bob joins in a second session, the host taps I'm ready and its vote shows. In the host's page call `subscription.consumer.disconnect()` on every `turbo-cable-stream-source`, let Bob tap I'm ready and see SET!, then call `subscription.consumer.connect()` on them in the host's page. Expect `#set_button` in the host's page. Red today: it still reads "Ready, waiting for 1 more"
+3. The same drop on the big screen, and the other states of the criteria
+4. Request specs for both addresses asked for Turbo Streams: the targets, the headers, `404`, and the HTML answer unchanged
+
+Put the drop and reconnect steps, and the held socket, in `spec/support/system/`, waiting on the `connected` attribute rather than on a sleep. Specs near this: `spec/system/stale_broadcasts_spec.rb`, `spec/system/realtime_sync/`, `spec/system/picks_across_redraw_spec.rb`, `spec/system/keyboard_focus/`, `spec/system/announcements_start_end_spec.rb`, `spec/support/system/{host_room,window,page_version}.rb`.
+
+## Out of scope
+
+- A "Reconnecting…" line or any other sign of a lost connection on these two screens
+- Polling, or an update path for a network that blocks WebSockets altogether
+- Replaying the missed broadcasts one by one, a custom Action Cable channel, a new route or a stored event log
+- Sending again a pick tapped while the connection was down (§11 keeps its rules)
+- Finding another cause for the owner's report: the investigation tried the ordinary flow and it works
+
 ## Comments
+
+> *This was generated by AI during triage.*
+
+Bug, confirmed by the investigation's two reproductions and by the code: every action answers `204`, the redraw comes only from `broadcast_game_state` and its siblings, and no script does anything when a stream connects. The flaw lives on exactly two pages, the player screen and the big screen, and the scope covers both. That it is the path the owner met is likely, not proven.
+
+Decided for you: a screen that missed an update catches up silently, with no "Reconnecting…" line, because the request asks for the right state, not a new sign, and a line would need a design pass. Instead of: the TV screen's line on the player screen and the big screen too.
+
+Decided: the catch-up asks the page's own address for Turbo Streams, because it keeps the page's cookies and checks and gives nobody a new way in. Instead of: a new route like the TV screen's `/state`, or a reload, which would drop the streams again and close the settings menu and the Game options sheet.
+
+Decided: it runs on the first connection of every page load too, because the owner's likeliest case is a tap before the streams are up. Instead of: on reconnections only.
+
+Decided: a region is redrawn only when something changed, because a redraw on every page load could take a button away under a finger. Instead of: rendering every answer as an equal broadcast is.
+
+Decided: a failed request is tried again every second while the streams are up, each given 5 seconds, because the TV screen does the same. Instead of: one try, which would leave the screen stale after a second hiccup.
+
+Decided: a screen whose browser has since joined as another player stays as it is, because its streams are still the first player's. Instead of: showing the new player's state on the old page.
