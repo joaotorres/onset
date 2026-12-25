@@ -69,3 +69,5 @@ Decided: the specs that keep one source for the palette and one deck level marke
 Decided: fixed a race in 261's lost connection spec, which let an answer go before reading the count it waits on and failed on a busy machine. Instead of: rerunning until it passed.
 
 Decided: `bin/next-ticket --check` flags gem advisories only (bootsnap, kamal, rdoc, rubyzip), so they are left to fix-check; the importmap audit and Brakeman, run on their own, found nothing. Instead of: updating gems here.
+
+Deferred (batch tv-specs): keep one copy of two TV spec helpers: `rgb_of` in `spec/system/tv_screen/board_look_spec.rb` does what `ThemeHelpers.rgb` does, and `css` in `spec/support/system/tv_screen.rb` (from 260) what `style` in `spec/support/system/theme.rb` does. Also check in `spec/requests/tv_playing_spec.rb` that `/tv/:code/state` draws the Color-blind board when its cookie is there, not the page alone.

@@ -77,3 +77,5 @@ What moves, each on one page that never reloaded:
 - Redirect: `/` went to `/tv`, `/games/CODE` to `/tv/CODE`, and an unknown room through `/tv/CODE` to `/tv`, each hop a 302
 
 No script error on any page. Limits: headless Chromium on Linux, not a real TV, and the container's fallback text font is wider than most, so names in the scoreboard are cut sooner in the photographs.
+
+Deferred (batch tv-specs): move `vote_line`, written the same in `spec/requests/tv_ended_spec.rb` and `spec/requests/tv_waiting_spec.rb`, to `spec/support/`; add a bot to a room in the ended vote line's spec, so "waiting for n more" is shown to count people only; and add a HEAD request and a request with no user agent to the redirect's spec in `spec/requests/tvs_spec.rb`.

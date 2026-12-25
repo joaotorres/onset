@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  quick review 20261225-005255: 256, 258 and 260 to 264 do what they asked with no user-visible finding and nothing pending; duplicate helpers, one spec file over 8 s and three small test gaps deferred as one batch, tv-specs, on 262, 263 and 264. Next: file the batch.
 - 2026-12-25  copy pass 20261225-005255: five Changelog lines reworded (H1), the TV screen's words left as SPEC gives them, nothing flagged. Next: quick review.
 - 2026-12-25  build 258: the big screen's waiting room fits with one, two or three option lines and the real address at every swept window from 1280×720 up and on the small windows, by the 1280×800 text sizes on taller narrow windows and tighter lines on landscape phones. Next: review.
 - 2026-12-25  close 255: wontfix, 264 carries its 406 message. Next: build 258.
