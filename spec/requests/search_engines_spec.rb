@@ -19,7 +19,7 @@ RSpec.describe "Search engines", type: :request do
 
   it "keeps the game pages out of search results, with no canonical" do
     game = Game.create!
-    [game_path(game.code), join_game_players_path(game.code), new_game_player_path(game.code)].each do |path|
+    [game_path(game.code), join_game_players_path(game.code), new_game_player_path(game.code), tv_path, tv_room_path(game.code)].each do |path|
       get path
       expect(response.headers["X-Robots-Tag"]).to eq("noindex"), path
       expect(canonical).to be_nil

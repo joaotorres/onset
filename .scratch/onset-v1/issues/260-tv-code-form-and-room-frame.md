@@ -1,13 +1,13 @@
 # 260: TV screen: the code form and the room's frame
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog:
+Changelog: A room's code opens its scoreboard in a TV's own browser at /tv, old smart TVs included.
 
 ## Request
 
@@ -76,3 +76,11 @@ Tests first: request specs for the three user agents over `/tv`, `/tv/:code`, `/
 - Rows for the TV screen in `bin/screens`
 
 ## Comments
+
+Decided: the TV scoreboard has no Win by 2 mark, because the big screen's scoreboard has none (it is on the waiting hero and the player screen) and no board draws one. Instead of: the "Win by 2's mark" Scope lists for the rows.
+
+Decided: a submit whose Card colors value is missing or unknown leaves the cookie alone, as the settings menu's request does. Instead of: taking it as Classic and deleting the choice.
+
+Decided: `bin/next-ticket --check` flags gem advisories only (bootsnap, kamal, rdoc, rubyzip), so they are left to fix-check; the importmap audit and Brakeman, run on their own, found nothing. Instead of: updating gems here.
+
+Decided: `spec/requests/settings_sources_spec.rb`, which keeps the theme colors in one file, now excepts `tv.css`, because SPEC has the TV's colors as fixed values in its own file. Instead of: a second source for the page color hidden from the check.

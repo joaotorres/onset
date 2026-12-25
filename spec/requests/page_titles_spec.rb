@@ -84,6 +84,20 @@ RSpec.describe "Page titles and headings" do
     end
   end
 
+  describe "the TV screen" do
+    it "has its title and h1 on the code form" do
+      get tv_path
+      expect(title).to eq("TV screen · Onset")
+      expect(h1s.map(&:text)).to eq(["TV screen"])
+    end
+
+    it "has the room's title and hidden h1 on the room" do
+      get tv_room_path(game.code)
+      expect(title).to eq("TV screen · Room #{game.code} · Onset")
+      expect(h1s.map { |h1| [h1.text.squish, h1["class"]] }).to eq([["Room #{game.code}", "tv-sr-only"]])
+    end
+  end
+
   it "keeps h1 and title out of the partials the broadcasts render" do
     %w[games/_board games/_scoreboard games/_announcement games/_room_tile players/_controller_status].each do |partial|
       source = Rails.root.join("app/views/#{partial}.html.erb").read

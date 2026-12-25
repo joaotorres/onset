@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  build 260: `/tv` asks for a room's code in any browser, old TVs included, and `/tv/:code` shows its scoreboard; the TV has its own layout and `tv.css`, and a spec keeps what Chromium 69 lacks out of them; the fit held at the four sizes in real pages. Next: build 261.
 - 2026-12-24  triage 257: split into 260 to 264, each blocked by the one before (code form and scoreboard, waiting and live updates, board, band, ended with the redirects), SPEC settles the focus on Room code, the row for "Reconnecting…", the room tile once ended and the card names. Next: build 260.
 - 2026-12-24  design-entry 257: design system v30, the TV screen from six new boards (sizes, TV code form, status row, vote line, `tv-focus`), five Decided lines, two Design proposes and one Design question for triage, no conflicts. Next: triage.
 - 2026-12-24  design-brief 257: brief written against v29 for the TV screen, six new dark boards (code form, waiting, playing at 1280×720 and 1920×1080, the band sheet, ended), one Decided line. Next: draw.

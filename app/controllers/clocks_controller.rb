@@ -5,4 +5,8 @@ class ClocksController < ApplicationController
     response.headers["Cache-Control"] = "no-store"
     render json: {now: (Time.current.to_f * 1000).round}
   end
+
+  private
+
+  def open_to_old_browsers? = true
 end

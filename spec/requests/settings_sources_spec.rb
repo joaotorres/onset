@@ -69,9 +69,10 @@ RSpec.describe "One source for the palette, the marks and the theme colors" do
       end
     end
 
-    it "writes the theme colors only in ThemesHelper, the QR code, the manifest and the icon aside" do
+    it "writes the theme colors only in ThemesHelper, the QR code, the manifest, the icon and the TV stylesheet aside" do
+      # tv.css reads no variable of the app's and is always dark (SPEC, TV screen, How it is built and drawn).
       %w[#F9FAFB #030712].each do |hex|
-        expect(where(hex) - ["app/views/pwa/manifest.json.erb"]).to eq(["app/helpers/themes_helper.rb"]), hex
+        expect(where(hex) - ["app/views/pwa/manifest.json.erb", "app/assets/stylesheets/tv.css"]).to eq(["app/helpers/themes_helper.rb"]), hex
       end
       controller = File.read("app/javascript/controllers/settings_controller.js")
       expect(controller).not_to match(/#\h{3,6}\b/)

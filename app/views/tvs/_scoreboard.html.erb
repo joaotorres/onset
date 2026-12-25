@@ -1,0 +1,38 @@
+<%# The rows games/_scoreboard shows in the same state, in the TV's own markup: the two change together. %>
+<% players = game.scoreboard_players %>
+<% hidden = !game.scores_visible? %>
+<div class="tv-players">
+  <div class="tv-players-line">
+    <h2>Players</h2>
+    <% if hidden %>
+      <div class="tv-scores-note" data-scores-note><%= render "players/hidden_score", size: "tv-note-eye", decorative: true %>Scores hidden</div>
+    <% end %>
+  </div>
+  <ol>
+    <% players.each do |player| %>
+      <% claiming = game.claim_player_id == player.id %>
+      <% forfeited = player.forfeited? %>
+      <% greyed = !claiming && (forfeited || player.locked?) %>
+      <li data-score-row class="<%= class_names("tv-row", "tv-row-claiming": claiming, "tv-row-greyed": greyed) %>">
+        <span data-score-dot class="tv-dot" style="background-color: <%= player.color %>;"></span>
+        <span class="tv-who">
+          <span data-score-name class="tv-name"><%= player.name %></span>
+          <% if player.bot? %><%= render "players/bot_mark", size: "tv-bot", color: "" %><% end %>
+        </span>
+        <% if forfeited %>
+          <span data-forfeited-tag class="tv-tag tv-tag-forfeited">Forfeited</span>
+        <% elsif greyed %>
+          <span data-locked-tag class="tv-tag tv-tag-locked">Locked</span>
+        <% end %>
+        <% if hidden %>
+          <%= render "players/hidden_score", size: "tv-hidden-mark" %>
+        <% else %>
+          <span data-score-value class="tv-score"><%= player.score %></span>
+        <% end %>
+      </li>
+    <% end %>
+    <% if players.none? %>
+      <li class="tv-no-players">No one yet</li>
+    <% end %>
+  </ol>
+</div>

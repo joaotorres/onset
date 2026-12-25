@@ -1,0 +1,24 @@
+<%# DESIGN v30, Components > TV code form. The error line keeps its height, so nothing moves when it shows. %>
+<% content_for :title, "TV screen · Onset" %>
+<% error = alert.presence %>
+<main class="tv-code">
+  <div class="tv-intro">
+    <h1>TV screen</h1>
+    <p class="tv-lead">Enter the code of a room. Create one on a phone or computer first.</p>
+  </div>
+  <%= form_with url: tv_path, method: :get, class: "tv-card" do %>
+    <label class="tv-label" for="room_code">Room code</label>
+    <input id="room_code" class="tv-field" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus <%= tag.attributes(aria: {invalid: true, describedby: "room_code_error"}) if error %>>
+    <p id="room_code_error" class="tv-error"><%= error %></p>
+    <div id="card_colors_label" class="tv-label">Card colors</div>
+    <div class="tv-track" role="radiogroup" aria-labelledby="card_colors_label">
+      <% {"classic" => "Classic", "colorblind" => "Color-blind"}.each do |value, name| %>
+        <label class="tv-choice">
+          <%= radio_button_tag :card_colors, value, value == (chosen_card_colors || "classic") %>
+          <span class="tv-option"><svg class="tv-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><%= name %></span>
+        </label>
+      <% end %>
+    </div>
+    <button class="tv-button" type="submit">Show the room</button>
+  <% end %>
+</main>

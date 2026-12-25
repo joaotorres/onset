@@ -13,12 +13,15 @@ class ApplicationController < ActionController::Base
   include Authentication
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  allow_browser versions: :modern, unless: :open_to_old_browsers?
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
   private
+
+  # SPEC §5, 406: true in the TV screen's controller and in the clock its timers read, nowhere else.
+  def open_to_old_browsers? = false
 
   # SPEC.md §5, Rate limits: a refused in-game request answers 429 with no body.
   def refuse_over_limit

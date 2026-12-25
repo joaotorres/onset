@@ -1,0 +1,18 @@
+<%# The whole room in every state (DESIGN v30, Screens > TV screen), the same markup while nothing changes.
+    Nothing here is a link or a control: the TV only shows the game (SPEC, TV screen). %>
+<main class="tv-room">
+  <h1 class="tv-sr-only">Room <%= game.code %></h1>
+  <div class="tv-column">
+    <div class="tv-status"></div>
+  </div>
+  <div class="tv-rail">
+    <% unless game.waiting? %>
+      <div class="tv-tile">
+        <div class="tv-tile-label">Room</div>
+        <div class="tv-tile-code" data-room-tile-code><%= game.code %></div>
+        <div class="tv-tile-host" data-room-host><%= join_host %></div>
+      </div>
+    <% end %>
+    <%= render "tvs/scoreboard", game: game %>
+  </div>
+</main>

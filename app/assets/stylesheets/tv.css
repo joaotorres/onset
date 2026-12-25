@@ -1,0 +1,158 @@
+/* The TV screen (SPEC, TV screen; DESIGN v30): plain CSS for browsers as old as Chromium 69, dark only.
+   Sizes are in vh, so a row fits the TV's height whatever its resolution; a 5% margin covers TVs that crop.
+   spec/assets/tv_browser_features_spec.rb fails on what those browsers lack: space flex items with margins. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #030712; }
+body {
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.25;
+}
+h1, h2, p, ol { margin: 0; padding: 0; font: inherit; }
+ol { list-style: none; }
+svg { display: block; flex: none; }
+
+.tv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* The code form */
+
+.tv-code {
+  display: flex;
+  justify-content: space-between;
+  height: 100vh;
+  padding: 14vh 5vw 5vh;
+}
+.tv-intro { width: 41vw; padding-top: 3vh; }
+.tv-intro h1 {
+  font: 800 12vh/12vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.tv-lead { margin-top: 2.4vh; color: #D1D5DB; font-size: 3.6vh; line-height: 5vh; }
+.tv-card {
+  align-self: flex-start;
+  width: 44vw;
+  padding: 3.6vh;
+  border-radius: 2.4vh;
+  background: #111827;
+  box-shadow: inset 0 0 0 0.2vh #1F2937;
+}
+.tv-label { display: block; margin-bottom: 1vh; font-size: 3vh; font-weight: 600; line-height: 4vh; }
+.tv-field {
+  display: block;
+  width: 100%;
+  height: 11vh;
+  margin: 0;
+  padding: 0 2.6vh;
+  border: 0.4vh solid #6B7280;
+  border-radius: 1.8vh;
+  background: #030712;
+  color: #fff;
+  font: 700 6.4vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.tv-field[aria-invalid] { border-color: #EF4444; }
+.tv-error { height: 4.6vh; margin-bottom: 1vh; padding-top: 0.8vh; color: #F87171; font-size: 2.8vh; font-weight: 600; line-height: 3.8vh; }
+.tv-track {
+  display: flex;
+  height: 9.4vh;
+  padding: 1.3vh;
+  border-radius: 1.8vh;
+  background: #030712;
+  box-shadow: inset 0 0 0 0.2vh #374151;
+}
+.tv-choice { position: relative; flex: 1; }
+.tv-choice + .tv-choice { margin-left: 1.3vh; }
+.tv-choice input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.tv-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6.8vh;
+  border-radius: 1.1vh;
+  color: #9CA3AF;
+  font-size: 3vh;
+  font-weight: 600;
+}
+.tv-tick { display: none; width: 3vh; height: 3vh; margin-right: 1.1vh; }
+.tv-choice input:checked + .tv-option { background: #6B7280; color: #fff; }
+.tv-choice input:checked + .tv-option .tv-tick { display: block; }
+.tv-button {
+  display: block;
+  width: 100%;
+  height: 10vh;
+  margin: 3.4vh 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.8vh;
+  background: #2563EB;
+  color: #fff;
+  font: 700 4vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Token tv-focus: a gap in the ground's color, then the ring, on any focus. */
+.tv-field:focus, .tv-button:focus { outline: none; box-shadow: 0 0 0 0.5vh #111827, 0 0 0 1.1vh #93C5FD; }
+.tv-choice input:focus + .tv-option { box-shadow: 0 0 0 0.5vh #030712, 0 0 0 1.1vh #93C5FD; }
+
+/* The room */
+
+.tv-room {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 100vh;
+  padding: 5vh 5vw;
+}
+.tv-column { width: 61.5vw; }
+.tv-status { height: 4.5vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 4.5vh; }
+.tv-rail { width: 26vw; }
+
+.tv-tile { height: 16vh; margin-bottom: 2.4vh; padding: 1.6vh 1.8vh; border-radius: 2.4vh; background: #111827; }
+.tv-tile-label { color: #9CA3AF; font-size: 2.2vh; line-height: 2.8vh; letter-spacing: 0.1em; text-transform: uppercase; }
+.tv-tile-code { font: 700 6vh/6.6vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em; }
+.tv-tile-host { overflow: hidden; color: #9CA3AF; font-size: 2.4vh; line-height: 3.2vh; text-overflow: ellipsis; white-space: nowrap; }
+
+.tv-players-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4vh;
+  padding: 0 1.8vh;
+  color: #9CA3AF;
+  font-size: 2.4vh;
+  white-space: nowrap;
+}
+.tv-players-line h2 { letter-spacing: 0.1em; text-transform: uppercase; }
+.tv-scores-note { display: flex; align-items: center; }
+.tv-note-eye { width: 2.6vh; height: 2.6vh; margin-right: 0.9vh; }
+
+.tv-row { display: flex; align-items: center; height: 7.6vh; padding: 0 1.8vh; border-radius: 1.6vh; }
+.tv-row + .tv-row { margin-top: 0.7vh; }
+.tv-row > * + *, .tv-who > * + * { margin-left: 1.4vh; }
+.tv-row-claiming { background: #FACC15; color: #030712; }
+.tv-row-greyed { color: #7C8390; }
+.tv-dot { flex: none; width: 2.2vh; height: 2.2vh; border-radius: 50%; box-shadow: 0 0 0 0.25vh rgba(0, 0, 0, 0.2); }
+.tv-row-greyed .tv-dot { opacity: 0.45; }
+.tv-who { display: flex; flex: 1; align-items: center; min-width: 0; }
+.tv-name { min-width: 0; overflow: hidden; font-size: 3vh; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.tv-bot { width: 2.7vh; height: 2.7vh; color: #9CA3AF; }
+.tv-row-claiming .tv-bot { color: #030712; }
+.tv-tag { flex: none; height: 3.4vh; padding: 0 1.1vh; border-radius: 1.7vh; font-size: 2vh; font-weight: 600; line-height: 3.4vh; }
+.tv-tag-locked { background: rgba(239, 68, 68, 0.15); color: #F87171; }
+.tv-tag-forfeited { background: #1F2937; color: #D1D5DB; }
+.tv-score {
+  flex: none;
+  font: 700 4.5vh/1 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.tv-hidden-mark { width: 3.8vh; height: 3.8vh; }
+.tv-no-players { padding: 0 1.8vh; color: #7C8390; font-size: 3vh; line-height: 7.6vh; }

@@ -15,6 +15,8 @@ RSpec.describe "Display cookie renewal" do
     "How to play" => -> { get how_to_play_path },
     "join page" => -> { get join_game_players_path(game.code) },
     "big screen" => -> { get game_path(game.code) },
+    "TV code form" => -> { get tv_path },
+    "TV screen" => -> { get tv_room_path(game.code) },
     "player screen" => -> {
       join!
       get game_controller_path(game.code)

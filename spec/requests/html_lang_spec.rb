@@ -11,7 +11,9 @@ RSpec.describe "The page language" do
     "landing" => -> { root_path },
     "How to play" => -> { how_to_play_path },
     "big screen" => -> { game_path(game.code) },
-    "join page" => -> { join_game_players_path(game.code) }
+    "join page" => -> { join_game_players_path(game.code) },
+    "TV code form" => -> { tv_path },
+    "TV screen" => -> { tv_room_path(game.code) }
   }.each do |name, path|
     it "sets lang=en on the #{name}" do
       get instance_exec(&path)
