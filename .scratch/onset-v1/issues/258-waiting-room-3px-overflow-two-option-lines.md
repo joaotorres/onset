@@ -1,13 +1,13 @@
 # 258: Waiting room overflows by 3px with two option lines
 
-Status: ready-for-agent
+Status: done
 Kind: behavioural
 Blocked by:
 Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog:
+Changelog: The big screen's waiting room keeps everything inside its area with any game options on, on laptop windows and on phones held sideways.
 
 ## Request
 
@@ -92,3 +92,13 @@ Decided: the scoreboard running off a landscape window 420px to about 495px tall
 
 Deferred: On the big screen in a landscape window 420px to about 495px tall, such as a large phone at 932×430, a waiting room with 8 long names and 3 bots runs the Players scoreboard off the bottom of the screen, by 66px at 430px tall and 16px at 480px, with no option on; while playing it is 2px at 932×430
 Filed as 259.
+
+Decided: with three option lines the smaller hero text runs up to 1680px wide on windows 1080px tall or more, because at 1440×1080 a wider font such as Linux's still ran past. Instead of: 1440px, the limit for one and two lines.
+
+Decided: on phones held sideways, three option lines save their room in the margins above the code, the rules and the option lines and in 1px off the rules and option lines' heights, because a shorter scan line put its text outside the hero. Instead of: tightening the scan line too.
+
+Decided: the small-window spec with three lines does not check for words broken across lines, because the address breaks at its slash, which is out of scope, and "2-point" at its hyphen at 640×360. Instead of: failing on them.
+
+Decided: two option lines are swept at all four widths for the widest pair and at 1280px for the other two pairs, because lines wrap soonest there. Instead of: every pair at every width.
+
+Decided: the security check's advisories in dependencies (rubyzip and rdoc among them) are left, because this ticket touches no dependency. Instead of: updating them here.

@@ -20,7 +20,18 @@ RSpec.shared_context "play area fit" do
   def font_px(selector) = page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).fontSize")
 
   def height_of(selector) = rect(selector)["height"]
+
+  # The address players really open (SPEC §8 Big screen, Fit), wider than the test server's, in the waiting hero's
+  # scan and rules lines. A visit brings the server's own back.
+  def show_real_address(host = REAL_ADDRESS)
+    page.execute_script(<<~JS, host)
+      document.querySelector("[data-hero-scan] span").textContent = arguments[0]
+      document.querySelector("[data-hero-rules] span").textContent = `${arguments[0]}/how-to-play`
+    JS
+  end
 end
+
+REAL_ADDRESS = "onset.joaotorr.es"
 
 FIT_SIZES = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1280, 1024]].freeze
 
@@ -53,6 +64,9 @@ LONG_NAMES = ["Bartholomew Nakamura", "Alexandria Pemberton", "Konstantin Rasmus
 # Every height step the stylesheet declares (HeightSteps), 1px either side,
 # plus 720 to 1080 in steps of 10 (SPEC §8 Big screen, Fit: every height between the named windows).
 SWEEP_HEIGHTS = HeightSteps.sweep
+
+# The widths a room with option lines is swept at (SPEC §8 Big screen, Fit).
+OPTION_LINE_WIDTHS = [1280, 1366, 1440, 1536].freeze
 
 # Shared by big_screen_fit/waiting*_spec.rb: 8 players, 4 start votes in.
 # A spec sets player_names for another room, and bot_count to make its last players bots.
@@ -128,6 +142,29 @@ RSpec.shared_context "waiting fit" do
         })
         return out
       })()
+    JS
+  end
+
+  # The waiting room at every sweep height and 1100px, at each width, with the server's own address and then the real
+  # one: what does not fit, by window. Emulated windows, since a resize takes most of a sweep's time.
+  def option_line_misfits(lines:, widths: OPTION_LINE_WIDTHS)
+    visit_big_screen
+    expect(page).to have_css("[data-hero-option]", count: lines)
+    [nil, REAL_ADDRESS].flat_map do |address|
+      show_real_address if address
+      widths.product(SWEEP_HEIGHTS + [1100]).filter_map do |w, h|
+        emulate_viewport(w, h)
+        misfits = waiting_misfits + hero_text_misfits
+        "#{w}x#{h} #{address || "own address"}: #{misfits.join("; ")}" if misfits.any?
+      end
+    end
+  end
+
+  # SPEC §8 Big screen, Fit: from 1280x720 up, the rules line and the option lines never under 16px.
+  def hero_text_misfits
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll("[data-hero-rules], [data-hero-option]")]
+        .map(p => parseFloat(getComputedStyle(p).fontSize)).filter(size => size < 16).map(size => `hero text ${size}px`)
     JS
   end
 

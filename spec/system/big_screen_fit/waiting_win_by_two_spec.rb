@@ -45,7 +45,7 @@ RSpec.describe "Big screen waiting fit with Win by 2", type: :system do
     [[1280, 720], [1280, 800], [1366, 768], [1280, 899]].each do |w, h|
       resize(w, h)
       ["127.0.0.1:11111", "127.0.0.1:50000", "onset.joaotorr.es"].each do |host|
-        page.execute_script("document.querySelector('[data-hero-scan] span').textContent = arguments[0]", host)
+        show_real_address(host)
         cols = text_and_qr_columns
         expect(cols["text"]["bottom"] - cols["text"]["top"]).to be <= (cols["qr"]["bottom"] - cols["qr"]["top"]) + 0.5, "#{host} at #{w}x#{h}"
       end
