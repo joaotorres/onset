@@ -95,4 +95,4 @@ Deferred (low): in the Game options sheet, a pick the server has just taken can 
 
 Deferred (batch spec-helpers): move `options`, written the same in `spec/models/change_options_spec.rb` and `spec/requests/game_options_spec.rb`, to `spec/support/`.
 
-Deferred (park): SPEC §5's route block has `patch :options` among the room's member routes, while `config/routes.rb` has `resource :options, only: [:update]`, answered by `OptionsController`; write the block as the routes file has it.
+Deferred (park): SPEC §5's route block has `patch :options` among the room's member routes, while `config/routes.rb` has `resource :options, only: [:update]`, answered by `OptionsController`; write the block as the routes file has it. Parked in docs/tidy-backlog.md.
