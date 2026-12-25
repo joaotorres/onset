@@ -80,3 +80,19 @@ module ChromeStorageResetForAnyOrigin
   end
 end
 Capybara::Selenium::Driver::ChromeDriver.prepend ChromeStorageResetForAnyOrigin
+
+# A form posted without Turbo (the TV screen loads no script) swaps the page while Capybara may be reading the old
+# one. Chromedriver mostly answers "stale element reference", which Capybara retries, but at times an unknown error
+# with DevTools' own words for the same thing, which it raises. Name it stale, so it is retried too.
+module ChromeStaleNodeError
+  STALE = "Node with given id does not belong to the document"
+
+  private
+
+  def process_error
+    error, message, backtrace = super
+    error = "stale element reference" if error == "unknown error" && message.to_s.include?(STALE)
+    [error, message, backtrace] if error
+  end
+end
+Selenium::WebDriver::Remote::Response.prepend ChromeStaleNodeError

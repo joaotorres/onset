@@ -29,4 +29,11 @@ RSpec.describe "Test browser", type: :system do
     expect(page).to have_current_path("/?again=1")
     expect(page.evaluate_script("document.documentElement.clientWidth")).to eq(page.evaluate_script("window.innerWidth"))
   end
+
+  it "takes chromedriver's unknown error for a node of a page just left as stale, and no other" do
+    left = 'unhandled inspector error: {"code":-32000,"message":"Node with given id does not belong to the document"}'
+    answer = ->(message) { Selenium::WebDriver::Remote::Response.new(500, "value" => {"error" => "unknown error", "message" => message}) }
+    expect { answer.call(left) }.to raise_error(Selenium::WebDriver::Error::StaleElementReferenceError)
+    expect { answer.call("cannot determine loading status") }.to raise_error(Selenium::WebDriver::Error::UnknownError)
+  end
 end
