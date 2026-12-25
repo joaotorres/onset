@@ -80,3 +80,17 @@ Decided: `tv.js` moves the focus to the link on the first arrow press, because a
 Decided: `main_screen_opened` gains `status` (`waiting`, `playing` or `ended`), because `screen` alone no longer says the game was over. Instead of: a new event. The TV screen still sends none.
 
 Decided: the built big screen and TV boards (`win-big-wait720-dark`, `cog-big-*`, `cog-small-*`, `tv-wait-720-dark`, `tv-play-*`, `tv-ended-1080-dark`) stay as they are and six new boards draw the link, because what changed since (258's hero text, 262's TV card corners, 268's TV start page) sits in parts the link does not touch, where the code is the truth. Instead of: redrawing them from the code first.
+
+Design entry, 2026-12-25: v32 (`docs/design-system.md`, Shared: Rules added in v32). The return proposes no behaviour and leaves no question open.
+
+Decided: on the big screen's landscape small windows (L1, L2, L3) the room tile sits under the settings button at the column's whole width while playing, because the link takes the place beside the button and keeps it from waiting to playing. It changes v25's rule; once ended the tile stays beside the button. Instead of: the tile beside the button at 180, 224 and 256px.
+
+Decided: L2 windows under 520px tall take L1's scoreboard rows (24px, 2px apart) in every state, because the tile under the button would push 8 players off the bottom of a window such as 932×430 while playing, by about 66px, as ticket 259 reports for waiting. By the built sizes the column is then 366px of the 380px a 420px window has. It covers 259's waiting room too, so once this is built 259 has only its check left. Instead of: L2's 36px rows, which the drawing checked at 1280×600 only.
+
+Decided: the TV screen's status row holds the link at its left end in every state, the message follows it 3.2vh on, and "This screen needs JavaScript to update." is 2.2vh, because that row is the one place that moves nothing. It changes v30's rule for waiting, playing and ended. Instead of: the message at the left end, 2.7vh.
+
+Decided: the TV room's link takes the `tv-focus` ring, because the 2px outline is too thin from across a room. It changes v30's "on the code form only". Instead of: the 2px `blue-500` outline.
+
+Decided: the room tile keeps the address and the deck line stays right-aligned, because the two `leave-small-*` boards draw a "Host:" line and a left-aligned deck line by mistake, not as a change the return lists. Instead of: following those boards there.
+
+Design conflicts with TV screen, How it updates: SPEC puts "Reconnecting…" "at the top left in a row of its own"; in v32 the link holds the left end of that row and the message follows it. Where it sits only: it still covers nothing and moves nothing. Triage rewords SPEC to "after the link, in the status row".
