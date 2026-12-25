@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  deploy deploy-20261225-1615: 256, 258, 260, 261, 262, 263, 264 deployed. Shipped on a y: CHECK failing. Next: new requests.
 - 2026-12-25  request 265: held, TV screen spec cleanups from the review of 262, 263 and 264. Next: waits for spare allowance.
 - 2026-12-25  quick review 20261225-005255: 256, 258 and 260 to 264 do what they asked with no user-visible finding and nothing pending; duplicate helpers, one spec file over 8 s and three small test gaps deferred as one batch, tv-specs, on 262, 263 and 264. Next: file the batch.
 - 2026-12-25  copy pass 20261225-005255: five Changelog lines reworded (H1), the TV screen's words left as SPEC gives them, nothing flagged. Next: quick review.

@@ -1,6 +1,6 @@
 # 263: TV screen: the announcement band
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 262
 Priority: high

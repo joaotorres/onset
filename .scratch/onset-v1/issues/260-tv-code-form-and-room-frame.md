@@ -1,6 +1,6 @@
 # 260: TV screen: the code form and the room's frame
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: high

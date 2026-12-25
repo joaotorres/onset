@@ -1,6 +1,6 @@
 # 258: Waiting room overflows by 3px with two option lines
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: normal

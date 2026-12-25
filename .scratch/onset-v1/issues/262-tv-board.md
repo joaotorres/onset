@@ -1,6 +1,6 @@
 # 262: TV screen: the board
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 261
 Priority: high

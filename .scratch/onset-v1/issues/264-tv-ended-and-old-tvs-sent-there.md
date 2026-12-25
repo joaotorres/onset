@@ -1,6 +1,6 @@
 # 264: TV screen: the ended state, and old TVs sent there
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 263
 Priority: high

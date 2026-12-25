@@ -1,6 +1,6 @@
 # 261: TV screen: the waiting room and live updates
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by: 260
 Priority: high

@@ -1,6 +1,6 @@
 # 256: Fix CI: spec/system/player_screen_top_row/portrait_spec.rb:10, spec/system/big_screen_fit/waiting_win_by_two_spec.rb[1:2
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

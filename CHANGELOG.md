@@ -2,6 +2,16 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-25, deploy-20261225-1615
+
+- With every game option on, the big screen's line telling players where to join is slightly smaller in laptop-sized windows, so the text no longer runs past the QR code. (256)
+- With any game options on, the big screen's waiting room now fits laptop windows and phones held sideways. (258)
+- Open onset.joaotorr.es/tv in a TV's own browser, old smart TVs included, and enter a room's code to see its scoreboard. (260)
+- The TV screen shows the QR code, the room code and who is ready while a room waits, and updates by itself. (261)
+- The TV screen shows the cards while you play, marks the picked, found and wrong ones, outlines new ones and says how much of the deck is left. (262)
+- The TV screen announces each call, found Set, wrong claim, No Set and forfeit under the board, with the countdown running. (263)
+- The TV screen shows the winner and the podium when a game ends, and an old smart TV that opens Onset goes straight to the TV screen. (264)
+
 ## 2026-12-20, deploy-20261220-1242
 
 - Behind the scenes: system specs wait for the browser window to reach its set size before measuring. (254)
