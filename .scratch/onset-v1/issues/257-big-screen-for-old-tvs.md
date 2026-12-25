@@ -1,13 +1,14 @@
 # 257: Big screen for old TVs
 
-Status: needs-triage
+Status: split
 Kind: visual
 Blocked by:
-Priority:
-Feature:
+Priority: high
+Feature: TV screen
 Model:
 Effort:
 Changelog:
+Split: yes
 
 ## Request
 
@@ -156,3 +157,21 @@ Decided: on the TV screen the arrival outline touches the card and the borders a
 Decided: the TV screen's caller shades are fixed hex and `rgba()`, any color outside the 8 presets mixed on the server at the same 70 to 30, because Chromium 69 has no `color-mix()`. Instead of: the big screen's `color-mix()`.
 
 Decided: waiting pills on the TV screen are always two columns at one size, and the ended headline has two sizes picked by the server from the name's length, because that layout has no steps by window size. Instead of: the big screen's steps by player count and window height.
+
+Triage, 2026-12-24: the two Design proposes and the Design question above are settled in SPEC, TV screen, and the work is split.
+
+Decided for you: Room code takes focus as `/tv` opens, also after "Room not found", because the code can then be typed at once and the join page's name field does the same. On some TVs the on-screen keyboard may open by itself. Instead of: the first press of the remote going to the field.
+
+Decided: "Reconnecting…" and "This screen needs JavaScript to update." have a row of their own at the top left, kept empty otherwise, as the design proposes, because they then cover nothing and move nothing. Instead of: showing over the last screen.
+
+Decided: the room tile also shows once ended, above "Players", as the design proposes, because the big screen shows it there. Instead of: only while playing.
+
+Decided: each card on the TV screen has its name for a screen reader, in the words of the card colors shown, because SPEC §10 gives one to every card. Instead of: an unnamed drawing.
+
+Decided: Priority high, because the big screen does not work at all on these TVs and the owner un-parked it mid-run. Instead of: normal.
+
+Decided: split into five, each built on the one before (code form and scoreboard, waiting and live updates, board, band, ended), because it is more than one session can hold and they share one CSS file and one script. Instead of: one ticket, or parts built side by side.
+
+Decided: old TVs are redirected, and the 406 message changes, only in the last part, because no one should be sent to a half-built screen. Instead of: the redirects first, in the request's order.
+
+Split into 260, 261, 262, 263, 264.
