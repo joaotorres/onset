@@ -62,4 +62,4 @@ Decided: the found Set's panel and the forfeit notice stay out of sight until th
 
 Decided: `bin/next-ticket --check` flags gem advisories only, so they are left to fix-check; Brakeman and the importmap audit, run on their own, found nothing. Instead of: updating gems here.
 
-Deferred (batch tv-specs): split `spec/system/tv_screen/band_fit/results_spec.rb`, which takes 8.4 to 8.8 s on its own, so each file stays under CLAUDE.md's 8 s.
+Deferred (batch tv-specs): split `spec/system/tv_screen/band_fit/results_spec.rb`, which takes 8.4 to 8.8 s on its own, so each file stays under CLAUDE.md's 8 s. Filed as 265.
