@@ -7,7 +7,7 @@ Priority: high
 Feature: Live sync
 Model:
 Effort:
-Changelog: A phone or computer that loses its connection for a moment, or is still connecting when the game starts, now catches up by itself, so you never stay on the waiting screen without SET! while the game runs.
+Changelog: A phone or computer that loses its connection for a moment, or is still connecting when the game starts, now catches up by itself, so you no longer get stuck on the waiting screen once the game is on.
 
 ## Request
 
