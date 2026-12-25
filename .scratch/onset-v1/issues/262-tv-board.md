@@ -7,7 +7,7 @@ Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog: The TV screen shows the cards while you play, with the picked, found and wrong ones marked, new cards outlined and how much of the deck is left.
+Changelog: The TV screen shows the cards while you play, marks the picked, found and wrong ones, outlines new ones and says how much of the deck is left.
 
 ## Request
 

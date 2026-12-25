@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  copy pass 20261225-005255: five Changelog lines reworded (H1), the TV screen's words left as SPEC gives them, nothing flagged. Next: quick review.
 - 2026-12-25  build 258: the big screen's waiting room fits with one, two or three option lines and the real address at every swept window from 1280×720 up and on the small windows, by the 1280×800 text sizes on taller narrow windows and tighter lines on landscape phones. Next: review.
 - 2026-12-25  close 255: wontfix, 264 carries its 406 message. Next: build 258.
 - 2026-12-25  build 264: the TV screen shows the winner, the podium and the replay vote when a game ends, old TV browsers are redirected to it and the 406 page names it; every TV state held at the four sizes in a real Chromium 70, with polling, countdown, fade and redirect working. Next: review.

@@ -7,7 +7,7 @@ Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog: The TV screen shows the QR code, the room code and who is ready while a room waits, and follows the room by itself.
+Changelog: The TV screen shows the QR code, the room code and who is ready while a room waits, and updates by itself.
 
 ## Request
 

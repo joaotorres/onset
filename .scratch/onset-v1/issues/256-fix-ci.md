@@ -8,7 +8,7 @@ CI run: 50645885757
 CI follow-up of: 254
 Model:
 Effort:
-Changelog: On a laptop-sized big screen with every room option on, the line telling players where to join is slightly smaller, so the text no longer runs past the QR code.
+Changelog: With every game option on, the big screen's line telling players where to join is slightly smaller in laptop-sized windows, so the text no longer runs past the QR code.
 
 ## Request
 

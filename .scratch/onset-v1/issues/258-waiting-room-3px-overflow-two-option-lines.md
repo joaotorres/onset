@@ -7,7 +7,7 @@ Priority: normal
 Feature: Waiting room
 Model:
 Effort:
-Changelog: The big screen's waiting room keeps everything inside its area with any game options on, on laptop windows and on phones held sideways.
+Changelog: With any game options on, the big screen's waiting room now fits laptop windows and phones held sideways.
 
 ## Request
 

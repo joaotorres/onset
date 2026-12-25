@@ -7,7 +7,7 @@ Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog: A room's code opens its scoreboard in a TV's own browser at /tv, old smart TVs included.
+Changelog: Open onset.joaotorr.es/tv in a TV's own browser, old smart TVs included, and enter a room's code to see its scoreboard.
 
 ## Request
 
