@@ -138,3 +138,5 @@ Decided: the state route takes 300 requests a minute per IP, a count of its own,
 Decided: it is called the TV screen, titled "TV screen · Onset" and "TV screen · Room CODE · Onset", because the address is `/tv` and it must read apart from the big screen. Instead of: calling both the big screen.
 
 Decided: with scripts off the page shows the room as loaded with "This screen needs JavaScript to update.", it has no live region for screen readers, and it loads the display font as the other pages do, with the system sans as fallback. Instead of: an automatic page refresh, a live region of its own, or the system font alone.
+
+Decided: the brief draws new `tv-*` boards only and leaves every big screen board as it is, named there as a reference, because the big screen does not change. Instead of: redrawing `win-big-wait720-dark`, `claim-big-dark`, `back-big-ended-1920-dark` and the other dark ones from the code first.

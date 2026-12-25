@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  design-brief 257: brief written against v29 for the TV screen, six new dark boards (code form, waiting, playing at 1280×720 and 1920×1080, the band sheet, ended), one Decided line. Next: draw.
 - 2026-12-24  triage 257: design gap settled, SPEC has a TV screen section (code form, redirects, states, polling, lost connection, sizes), a glossary term and the new 406 message, twelve Decided lines. Next: design brief.
 - 2026-12-24  request 259: held, the big screen scoreboard off the bottom of large landscape phones, deferred from 258. Next: waits for spare allowance.
 - 2026-12-24  triage 258: ready, the overflow measured on far more windows than filed (up to 75px with three option lines at 1280×900), SPEC §8 Big screen, Waiting and Fit cover them all, five Decided lines, one Deferred (scoreboard on large landscape phones). Next: build.
