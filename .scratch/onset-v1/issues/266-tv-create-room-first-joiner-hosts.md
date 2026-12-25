@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -82,3 +81,37 @@ Design gap: SPEC still describes the TV screen, the host and the game options as
 **18.** Create a room takes it on every load: one rule, but a mistyped code costs extra presses on the remote.
 
 Also for triage, with no effect on the drawing: the new words for the line under the "TV screen" heading, which sends people to a phone or computer to create a room; whether Enter in the code field could press Create a room, if both buttons share a form; whether the options a host changes while waiting become their last game options (Accounts); and how `game_created` (§17) is sent for a room created on a TV, whose pages load no telemetry.
+
+Gap settled in triage, 2026-12-25: SPEC gains TV screen, The start page, Creating a room and Who hosts it, and a new section, Options while waiting; §4, §5, §6, §7, §8, §10, §17, the three options, Accounts and the glossary follow. No brief yet: the ticket waits for its design pass.
+
+Decided for you: the host of every waiting room can change its options on their own player screen, rooms started on the landing included, because it is one rule and one screen, and a wrong pick on the landing can be fixed. Instead of: only in rooms created on a TV.
+
+Decided for you: each option applies the moment it is tapped and every screen shows it; Win by 2 shows only under First to 5 and goes off with Standard; a TV room starts as Standard with everything off. Instead of: a Save button, with which a game could start with the picks unsaved.
+
+Decided for you: ready votes stay when an option changes, because adding a bot keeps them too. Instead of: clearing them, so the whole room taps again.
+
+Decided for you: the waiting screens show the same three option lines as today, coming and going with the picks, and a First to 5 room without Win by 2 still says nothing, because it adds nothing to fit. Instead of: a line for First to 5 as well.
+
+Decided for you: a TV room nobody has joined says "The first to join picks the game options" where "Need at least 2 players" stands, until the first join, because that is when the room needs to know it. Instead of: saying nothing, or both lines.
+
+Decided for you: the first person whose join is saved becomes host, by the form or straight in, and their join page is the ordinary one that says nothing about hosting, because opening the page and leaving then never takes the host's place. Instead of: the first browser to open the join page. Nobody else becomes host if they leave, as in a landing room today.
+
+Decided for you: the options control is on the host's player screen only, because the Request puts it on their phone. Instead of: on the big screen too, as the bot controls are.
+
+Decided for you: one Card colors choice serves Create a room and Show the room, because one press then shows the colors this TV used last. Instead of: the choice belonging to the code form only.
+
+Decided for you: a refused create brings `/tv` back with "Too many new games. Try again in a minute." by Create a room, which takes focus, and creating from a TV shares the landing's limit of 10 a minute, because it keeps that protection as it is. Instead of: a limit of its own, or the words under the code field.
+
+Decided for you: after "Room not found" the Room code field takes focus, and Enter in that field always shows the room, never creates one, because the person was typing a code. Instead of: focus on Create a room on every load.
+
+Decided for you: the line under "TV screen" reads "Create a room, or enter the code of one made on another device.", because the old one sent people elsewhere to create one. Instead of: "Enter the code of a room. Create one on a phone or computer first."
+
+Decided for you: neither a TV room nor an option changed while waiting becomes a logged-in player's last game options, because those are how they last started a room on the landing. Instead of: saving each change.
+
+Decided: an additive migration adds `games.first_joiner_hosts` (boolean, default false, not null), true from a TV create until the first person's join, because an empty `host_player_id` also describes a landing room whose creator has not joined, where a stranger must not become host. Instead of: reading it from `host_player_id`.
+
+Decided: `POST /tv` creates the room and `PATCH /games/:code/options` changes the options, with the `host_game` check, the waiting check inside the lock and a limit of 30 a minute of its own, because the bot controls work so. Instead of: opening `POST /games` to old browsers.
+
+Decided: a TV room's `game_created` is sent from its first person's player screen with their `player_joined`, with a new `created_from` property, and `game_option_changed` is a new event, because the TV loads no telemetry. Instead of: loading it there. A room nobody joins sends none.
+
+Decided: an option change is not read out by the live region, because the option lines are there to read and the host hears the tapped option's own state. Instead of: a new announcement.

@@ -15,7 +15,7 @@ An optional shared display of a game, such as a TV or laptop the whole table can
 _Avoid_: Board, TV, host screen
 
 **TV screen**:
-The big screen's simpler version, at `/tv`, for smart TV browsers too old for the big screen. It shows a room and has no controls; its card colors are chosen on its code form.
+The big screen's simpler version, at `/tv`, for smart TV browsers too old for the big screen. Its start page creates a room with one press, or opens one by its code, and holds the card colors choice; the room it then shows has no controls. The TV is never the host: the first person to join is.
 _Avoid_: TV mode, lite big screen, Chromecast
 
 **Content page**:
@@ -47,15 +47,15 @@ A logged-in player's games played, sets found, win rate and fastest claim over e
 _Avoid_: Profile, history, leaderboard
 
 **Hide scores**:
-A game option, chosen with the game's mode when a room is created, that keeps every points number off every screen until the game ends. Players still see each other and their colors, scoreboards run in join order meanwhile, and the final standings are the reveal.
+A game option, chosen with the game's mode when a room is created or on the options control while it waits, that keeps every points number off every screen until the game ends. Players still see each other and their colors, scoreboards run in join order meanwhile, and the final standings are the reveal.
 _Avoid_: Blind mode, secret scores (a room's mode is Standard or First to 5; Hide scores is a separate option)
 
 **Deck levels**:
-A game option, chosen with the game's mode when a room is created, that shows how far the game is through the deck as beginning, middle or end instead of the number of cards left. It is separate from Hide scores and from the mode, so any mix is allowed.
+A game option, chosen with the game's mode when a room is created or on the options control while it waits, that shows how far the game is through the deck as beginning, middle or end instead of the number of cards left. It is separate from Hide scores and from the mode, so any mix is allowed.
 _Avoid_: Hidden deck, deck mode (a room's mode is Standard or First to 5; Deck levels is a separate option)
 
 **Win by 2**:
-A game option for First to 5, chosen when a room is created, under which reaching 5 points wins only with a lead of at least 2 points over every other player, so a close game goes on past 5. It belongs to the First to 5 mode and is separate from Hide scores and Deck levels.
+A game option for First to 5, chosen when a room is created or on the options control while it waits, under which reaching 5 points wins only with a lead of at least 2 points over every other player, so a close game goes on past 5. It belongs to the First to 5 mode and is separate from Hide scores and Deck levels.
 _Avoid_: Deuce, tiebreak, overtime (a room's mode is Standard or First to 5; Win by 2 is an option of First to 5)
 
 **Settings menu**:
@@ -89,7 +89,7 @@ One game, identified by its six-character room code, from waiting through play t
 _Avoid_: Lobby, session, match
 
 **Host**:
-The browser that created a room, marked by its `host_game` cookie. Not a player: it gets the big screen's Start game and Play again and adds bots, changes their level and removes them, and every host action checks the cookie. The player who joins from that browser is recorded only so their player screen shows the add-bot control, the level controls and the remove controls; it grants them nothing else.
+The browser that created a room on the landing or, for a room created on the TV screen, the one its first person joined from, marked by its `host_game` cookie. Not a player: it gets the big screen's Start game and Play again, adds bots, changes their level and removes them, and changes the room's options while it waits, and every host action checks the cookie. The player who joins from that browser is recorded only so their player screen shows the add-bot control, the level controls, the remove controls and the options control; it grants them nothing else.
 _Avoid_: Owner, admin, host player
 
 **Bot**:
@@ -107,6 +107,10 @@ _Avoid_: Level picker, difficulty switch
 **Remove control**:
 The host's button on each bot, removing that bot from a waiting room in one tap with no confirmation, on its pill on the big screen and on its row in the host's own player screen's roster. Never on a person, and gone once play starts.
 _Avoid_: Kick, delete button, close button
+
+**Options control**:
+The host's control on their own player screen that changes a waiting room's game options: Standard or First to 5, Win by 2, Hide scores and Deck levels. Each pick applies at once, and it is gone once play starts. Never on the big screen or the TV screen.
+_Avoid_: Game settings, settings (the settings menu is how Onset looks on a browser)
 
 **Bot mark**:
 The small bot glyph after a bot's name wherever a player's name shows. A screen reader reads it as "bot", so a bot reads apart from a person who named themselves "Easy bot".

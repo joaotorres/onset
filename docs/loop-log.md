@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  triage 266: design gap settled, SPEC gains Create a room on the TV screen, the first person to join as host and Options while waiting for every room's host. Next: the design brief.
 - 2026-12-25  design-brief 266: spec gap, SPEC still has the TV screen control nothing, the creating browser as host and a room's options fixed for life; nine questions in its Comments (whose options change, how a pick applies, ready votes, what the others see, telling the host, the first joiner's page, card colors, a refused create, focus after an error). Next: triage settles the gap.
 - 2026-12-25  request 266: create a room from the TV screen with one press, hosted by the first person to join, who picks the game options on their phone. Next: triage or its design pass.
 - 2026-12-25  deploy deploy-20261225-1615: 256, 258, 260, 261, 262, 263, 264 deployed. Shipped on a y: CHECK failing. Next: new requests.
