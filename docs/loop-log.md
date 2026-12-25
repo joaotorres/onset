@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  request 266: create a room from the TV screen with one press, hosted by the first person to join, who picks the game options on their phone. Next: triage or its design pass.
 - 2026-12-25  deploy deploy-20261225-1615: 256, 258, 260, 261, 262, 263, 264 deployed. Shipped on a y: CHECK failing. Next: new requests.
 - 2026-12-25  request 265: held, TV screen spec cleanups from the review of 262, 263 and 264. Next: waits for spare allowance.
 - 2026-12-25  quick review 20261225-005255: 256, 258 and 260 to 264 do what they asked with no user-visible finding and nothing pending; duplicate helpers, one spec file over 8 s and three small test gaps deferred as one batch, tv-specs, on 262, 263 and 264. Next: file the batch.
