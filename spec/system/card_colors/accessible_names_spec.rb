@@ -18,7 +18,7 @@ RSpec.describe "Card names on the player screen", type: :system do
     expect(name_of(19)).to eq("one purple striped oval")
 
     open_settings
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Color-blind"
     expect(page).to have_css("html[data-card-colors='colorblind']")
     expect(name_of(0)).to eq("one blue solid oval")
     expect(name_of(9)).to eq("one orange solid oval")

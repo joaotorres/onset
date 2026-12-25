@@ -15,9 +15,9 @@ RSpec.describe "Display preference requests in flight and failing", type: :syste
 
   it "holds a pick made while one is out and sends it, with the later picks, when the first returns" do
     watch_prefs!("hold")
-    choose "Light", allow_label_click: true
-    choose "Dark", allow_label_click: true
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Light"
+    pick_radio "Dark"
+    pick_radio "Color-blind"
 
     expect(pref_bodies).to eq([{"theme" => "light", "card_colors" => "classic"}])
     release_prefs!
@@ -34,10 +34,10 @@ RSpec.describe "Display preference requests in flight and failing", type: :syste
   [["a 422", "422"], ["a 429", "429"], ["a network error", "network"]].each do |name, mode|
     it "still applies the pick at once and keeps both cookies equal to the page's picks after #{name}" do
       watch_prefs!(mode)
-      choose "Dark", allow_label_click: true
+      pick_radio "Dark"
       expect(page_background).to eq(color("gray-950"))
       wait_for_prefs_done(1)
-      choose "Color-blind", allow_label_click: true
+      pick_radio "Color-blind"
       wait_for_prefs_done(2)
 
       expect(theme_cookie[:value]).to eq("dark")
@@ -59,7 +59,7 @@ RSpec.describe "Display preference requests in flight and failing", type: :syste
 
   it "applies a pick with no connection and sends its event once" do
     watch_prefs!("network")
-    choose "Light", allow_label_click: true
+    pick_radio "Light"
     wait_for_prefs_done(1)
 
     expect(theme_cookie[:value]).to eq("light")

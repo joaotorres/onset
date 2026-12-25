@@ -6,7 +6,7 @@ RSpec.describe "A bot from the landing", type: :system do
     visit root_path
     within("fieldset", text: "A bot") do
       expect(page).to have_checked_field("No bot", visible: :all)
-      choose "Easy", allow_label_click: true
+      pick_radio "Easy"
     end
     click_button "Start a game"
 

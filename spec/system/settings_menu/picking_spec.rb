@@ -13,7 +13,7 @@ RSpec.describe "Picking a theme", type: :system do
     open_settings
     expect(page).to have_checked_field("Match device", visible: :all)
 
-    choose "Light", allow_label_click: true
+    pick_radio "Light"
     expect(page_background).to eq(color("gray-50"))
     expect(page).to have_css('[role="dialog"]', visible: true)
     expect_same_window
@@ -23,12 +23,12 @@ RSpec.describe "Picking a theme", type: :system do
     expect(cookie[:same_site]).to eq("Lax")
     expect_year_ahead(cookie)
 
-    choose "Dark", allow_label_click: true
+    pick_radio "Dark"
     expect(page_background).to eq(color("gray-950"))
     expect(theme_cookie[:value]).to eq("dark")
 
     emulate_color_scheme("light")
-    choose "Match device", allow_label_click: true
+    pick_radio "Match device"
     expect(page_background).to eq(color("gray-50"))
     expect(theme_cookie).to be_nil
 
@@ -39,7 +39,7 @@ RSpec.describe "Picking a theme", type: :system do
     emulate_color_scheme("dark")
     visit root_path
     open_settings
-    choose "Light", allow_label_click: true
+    pick_radio "Light"
     expect(theme_cookie[:value]).to eq("light")
     visit root_path
     expect(page_background).to eq(color("gray-50"))

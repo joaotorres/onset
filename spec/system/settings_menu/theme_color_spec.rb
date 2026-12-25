@@ -8,7 +8,7 @@ RSpec.describe "theme-color after a pick in the menu", type: :system do
   # Picks in the menu, then checks the metas against a fresh load with the cookie.
   def pick(label, expected)
     open_settings
-    choose label, allow_label_click: true
+    pick_radio label
     expect(theme_color_metas).to eq(expected)
     yield
     visit root_path

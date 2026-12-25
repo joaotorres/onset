@@ -13,8 +13,9 @@ RSpec.shared_context "name and colors page" do
 
   def hidden = all("input[type=hidden][name='preferred_colors[]']", visible: :all).map(&:value)
 
-  # Each swatch's visible badge number, nil for an unmarked one.
-  def badges = all("form fieldset label", visible: :all).map { |label| label.all("[data-badge]", visible: :visible).map(&:text).first }
+  # Each swatch's visible badge number, nil for an unmarked one. No waiting: a tap marks at once, and
+  # `all` would wait 2 s for each unmarked swatch's badge.
+  def badges = all("form fieldset label", visible: :all).map { |label| label.all("[data-badge]", visible: :visible, wait: 0).map(&:text).first }
 
   # Logs in by code from the login page, ending on the page after Log in.
   def log_in_by_code(email = "ada@example.com", return_to: nil)

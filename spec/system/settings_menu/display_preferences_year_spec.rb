@@ -16,7 +16,7 @@ RSpec.describe "A pick's request to the server", type: :system do
       visit game_controller_path(game.code)
       watch_prefs!("hold")
       open_settings
-      choose "Dark", allow_label_click: true
+      pick_radio "Dark"
 
       expect(page_background).to eq(color("gray-950"))
       expect(pref_bodies).to eq([{"theme" => "dark", "card_colors" => "classic"}])
@@ -37,7 +37,7 @@ RSpec.describe "A pick's request to the server", type: :system do
       visit_big_screen
       watch_prefs!
       open_settings
-      choose "Color-blind", allow_label_click: true
+      pick_radio "Color-blind"
 
       wait_for_prefs_done(1)
       expect(pref_bodies).to eq([{"theme" => "device", "card_colors" => "colorblind"}])

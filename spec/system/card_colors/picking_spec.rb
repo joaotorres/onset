@@ -13,7 +13,7 @@ RSpec.describe "Picking card colors", type: :system do
     open_settings
     expect(page).to have_checked_field("Classic", visible: :all)
 
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Color-blind"
     expect_cards("main", colorblind, marks: true)
     expect(page).to have_text("two blue, one orange")
     expect(page).to have_css('[role="dialog"]', visible: true)
@@ -24,7 +24,7 @@ RSpec.describe "Picking card colors", type: :system do
     expect(cookie[:same_site]).to eq("Lax")
     expect_year_ahead(cookie)
 
-    choose "Classic", allow_label_click: true
+    pick_radio "Classic"
     expect_cards("main", classic, marks: false)
     expect(page).to have_text("two red, one green")
     expect(card_colors_cookie).to be_nil
@@ -35,7 +35,7 @@ RSpec.describe "Picking card colors", type: :system do
   it "keeps the choice over a reload" do
     visit root_path
     open_settings
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Color-blind"
     expect(card_colors_cookie[:value]).to eq("colorblind")
     visit root_path
     expect_cards("main figure", colorblind, marks: true)

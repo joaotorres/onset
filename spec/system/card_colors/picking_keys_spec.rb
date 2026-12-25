@@ -24,9 +24,9 @@ RSpec.describe "Picking card colors with the keyboard and beside the theme", typ
     visit root_path
     record_tracks
     open_settings
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Color-blind"
     expect(theme_cookie).to be_nil
-    choose "Light", allow_label_click: true
+    pick_radio "Light"
     expect(card_colors_cookie[:value]).to eq("colorblind")
     expect_cards("main figure", colorblind, marks: true)
     expect(tracks).to eq([["card_colors_changed", {"card_colors" => "colorblind"}], ["theme_changed", {"theme" => "light"}]])

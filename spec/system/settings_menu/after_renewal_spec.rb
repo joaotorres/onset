@@ -14,13 +14,13 @@ RSpec.describe "Picking after the server renewed the cookies", type: :system do
     expect(page_background).to eq(color("gray-50"))
 
     open_settings
-    choose "Dark", allow_label_click: true
+    pick_radio "Dark"
     visit root_path
     expect(page_background).to eq(color("gray-950"))
     expect(theme_cookie[:value]).to eq("dark")
 
     open_settings
-    choose "Match device", allow_label_click: true
+    pick_radio "Match device"
     visit root_path
     expect(page_background).to eq(color("gray-50"))
     expect(theme_cookie).to be_nil
@@ -33,7 +33,7 @@ RSpec.describe "Picking after the server renewed the cookies", type: :system do
     expect_cards("main", colorblind, marks: true)
 
     open_settings
-    choose "Classic", allow_label_click: true
+    pick_radio "Classic"
     visit how_to_play_path
     expect_cards("main figure", classic, marks: false)
     expect(card_colors_cookie).to be_nil

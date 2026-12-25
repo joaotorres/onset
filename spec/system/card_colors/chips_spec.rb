@@ -29,7 +29,7 @@ RSpec.describe "Card colors chips", type: :system do
     open_settings
     expect_own_palettes
 
-    choose "Color-blind", allow_label_click: true
+    pick_radio "Color-blind"
     expect(card_colors_cookie[:value]).to eq("colorblind")
     expect_own_palettes
   end
