@@ -85,8 +85,8 @@ module TvBrowserFeatures
 end
 
 RSpec.describe "The TV screen's CSS and script" do
-  it "finds the TV's stylesheet" do
-    expect(TvBrowserFeatures::FILES.map { |file| File.basename(file) }).to include("tv.css")
+  it "finds the TV's stylesheet and script" do
+    expect(TvBrowserFeatures::FILES.map { |file| File.basename(file) }).to include("tv.css", "tv.js")
   end
 
   it "uses nothing Chromium 69 lacks" do

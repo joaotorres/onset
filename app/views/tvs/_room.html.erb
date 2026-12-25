@@ -4,6 +4,7 @@
   <h1 class="tv-sr-only">Room <%= game.code %></h1>
   <div class="tv-column">
     <div class="tv-status"></div>
+    <% if game.waiting? %><%= render "tvs/waiting", game: game %><% end %>
   </div>
   <div class="tv-rail">
     <% unless game.waiting? %>

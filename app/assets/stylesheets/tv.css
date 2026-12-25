@@ -9,8 +9,8 @@ body {
   font-family: ui-sans-serif, system-ui, sans-serif;
   line-height: 1.25;
 }
-h1, h2, p, ol { margin: 0; padding: 0; font: inherit; }
-ol { list-style: none; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; font: inherit; }
+ol, ul { list-style: none; }
 svg { display: block; flex: none; }
 
 .tv-sr-only {
@@ -113,8 +113,58 @@ svg { display: block; flex: none; }
   padding: 5vh 5vw;
 }
 .tv-column { width: 61.5vw; }
-.tv-status { height: 4.5vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 4.5vh; }
+.tv-status { height: 4.5vh; }
+/* "Reconnecting…" and the no-JavaScript line: over the status row's left end, outside the room a swap replaces. */
+.tv-line { position: absolute; top: 5vh; left: 5vw; height: 4.5vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 4.5vh; }
 .tv-rail { width: 26vw; }
+
+/* Waiting */
+
+.tv-wait { display: flex; flex-direction: column; justify-content: center; height: 83.5vh; margin-top: 2vh; }
+.tv-wait > * + * { margin-top: 3vh; }
+.tv-hero { display: flex; align-items: center; }
+.tv-qr { flex: none; padding: 2.6vh; border-radius: 2.4vh; background: #fff; }
+.tv-qr svg { width: 30vh; height: 30vh; }
+.tv-hero-text { flex: 1; min-width: 0; margin-left: 2.5vw; white-space: nowrap; }
+.tv-hero-text b { color: #fff; font-weight: 600; }
+.tv-scan { color: #D1D5DB; font-size: 3vh; line-height: 4.2vh; }
+.tv-scan-host { display: block; font-size: 3.4vh; line-height: 4.8vh; }
+.tv-code-big {
+  margin-top: 0.8vh;
+  font: 700 10vh/10vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+.tv-rules { margin-top: 1.4vh; color: #9CA3AF; font-size: 2.4vh; line-height: 3.2vh; }
+.tv-rules b { display: block; }
+.tv-option-line { display: flex; align-items: center; margin-top: 0.5vh; font-size: 2.7vh; font-weight: 600; line-height: 3.7vh; }
+.tv-rules + .tv-option-line { margin-top: 1vh; }
+.tv-option-mark { width: 3vh; height: 3vh; margin-right: 1vh; }
+
+.tv-pills { display: grid; grid-template-columns: 30.2vw 30.2vw; gap: 1vh 1.1vw; }
+.tv-pill {
+  display: flex;
+  align-items: center;
+  height: 6vh;
+  padding: 0 2.2vh;
+  border-radius: 1.8vh;
+  background: #111827;
+  color: #9CA3AF;
+  font-size: 2.9vh;
+  font-weight: 600;
+  line-height: 4vh;
+}
+.tv-pill-ready { color: #fff; }
+.tv-pill > * + * { margin-left: 1.3vh; }
+.tv-pill .tv-dot { width: 2vh; height: 2vh; }
+.tv-pill-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-check { flex: none; color: #4ADE80; font-size: 2.8vh; }
+
+.tv-vote { display: flex; align-items: center; height: 5vh; white-space: nowrap; }
+.tv-vote-count { font: 700 4vh/5vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
+.tv-vote-tap { margin-left: 2.2vh; color: #D1D5DB; font-size: 3vh; }
+.tv-vote-why { font-size: 3.4vh; font-weight: 600; }
+
+/* The rail */
 
 .tv-tile { height: 16vh; margin-bottom: 2.4vh; padding: 1.6vh 1.8vh; border-radius: 2.4vh; background: #111827; }
 .tv-tile-label { color: #9CA3AF; font-size: 2.2vh; line-height: 2.8vh; letter-spacing: 0.1em; text-transform: uppercase; }

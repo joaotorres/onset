@@ -1,0 +1,44 @@
+<%# What games/_board and games/_start_button show while waiting, in the TV's own markup and with no control: they
+    change together. One line stands where Start game does (DESIGN v30, TV vote line). %>
+<% players = game.players.to_a %>
+<div class="tv-wait">
+  <div class="tv-hero">
+    <div class="tv-qr" role="img" aria-label="QR code to join room <%= game.code %>"><%= join_qr_svg(game, "", "aria-hidden": "true") %></div>
+    <div class="tv-hero-text">
+      <p class="tv-scan">Scan to join, or open <span class="tv-scan-host"><b><%= join_host %></b> and enter</span></p>
+      <p class="tv-code-big"><%= game.code %></p>
+      <p class="tv-rules">New to Set? The rules are at <b><%= join_host %>/how-to-play</b></p>
+      <% if game.hide_scores %>
+        <p class="tv-option-line"><%= render "players/hidden_score", size: "tv-option-mark", decorative: true %>Scores are hidden until the game ends</p>
+      <% end %>
+      <% if game.deck_levels %>
+        <%# The deck level marker's scale, three hollow steps (games/_deck_marker is drawn in Tailwind, which the TV has none of). %>
+        <p class="tv-option-line"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" class="tv-option-mark"><rect x="1.75" y="11.75" width="3.5" height="5.5" rx="1"></rect><rect x="7.25" y="7.75" width="3.5" height="9.5" rx="1"></rect><rect x="12.75" y="2.75" width="3.5" height="14.5" rx="1"></rect></svg>The deck shows as beginning, middle or end</p>
+      <% end %>
+      <% if game.win_by_two %>
+        <p class="tv-option-line"><%= render "games/win_by_two_mark", size: "tv-option-mark", stroke: "2.5" %>First to 5, and a win needs a 2-point lead</p>
+      <% end %>
+    </div>
+  </div>
+  <% if players.any? %>
+    <ul class="tv-pills">
+      <% players.each do |player| %>
+        <% ready = game.ready?(player) %>
+        <li class="<%= class_names("tv-pill", "tv-pill-ready": ready) %>">
+          <span class="tv-dot" style="background-color: <%= player.color %>;"></span>
+          <span class="tv-pill-name"><%= player.name %></span>
+          <% if player.bot? %><%= render "players/bot_mark", size: "tv-bot", color: "" %><% end %>
+          <% if ready %><span class="tv-check" role="img" aria-label="ready">✓</span><% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div class="tv-vote">
+    <% if game.startable? %>
+      <p class="tv-vote-count"><%= game.ready_count %> of <%= players.size %> ready</p>
+      <p class="tv-vote-tap">Tap I'm ready on your screen to start</p>
+    <% else %>
+      <p class="tv-vote-why"><%= (players.size >= 2) ? "Need a person to play" : "Need at least 2 players" %></p>
+    <% end %>
+  </div>
+</div>

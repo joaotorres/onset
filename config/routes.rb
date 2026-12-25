@@ -29,6 +29,7 @@ Rails.application.routes.draw do
   mount ActionCable.server => "/cable"
   get "tv" => "tvs#new", :as => :tv
   get "tv/:code" => "tvs#show", :as => :tv_room
+  get "tv/:code/state" => "tvs#state", :as => :tv_state
   get "clock" => "clocks#show"
   post "display_preferences" => "display_preferences#create"
 

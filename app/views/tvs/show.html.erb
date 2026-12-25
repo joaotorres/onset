@@ -1,2 +1,6 @@
 <% content_for :title, "TV screen · Room #{@game.code} · Onset" %>
-<%= render "tvs/room", game: @game %>
+<% content_for :script, javascript_include_tag("tv", defer: true) %>
+<%# tv.js replaces what is inside #tv_room, so the two lines of the status row stand outside it (DESIGN v30, TV status row). %>
+<div id="tv_room" data-state="<%= tv_state_path(@game.code) %>"><%= render "tvs/room", game: @game %></div>
+<p id="tv_lost" class="tv-line" hidden>Reconnecting…</p>
+<noscript><p class="tv-line">This screen needs JavaScript to update.</p></noscript>

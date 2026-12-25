@@ -24,11 +24,12 @@ RSpec.describe "TV screen", type: :request do
     current = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 
     old_browsers.merge("a current Chrome" => current).each do |name, agent|
-      it "opens /tv, /tv/:code and /clock to #{name}" do
-        [tv_path, tv_room_path(game.code), "/clock"].each do |path|
+      it "opens /tv, /tv/:code, its state and /clock to #{name}" do
+        [tv_path, tv_room_path(game.code), "/clock", tv_state_path(game.code)].each do |path|
           get path, headers: {"User-Agent" => agent}
           expect(response).to have_http_status(:ok), path
         end
+        expect(response.body.strip).to start_with("<main").and end_with("</main>")
       end
     end
 
@@ -143,13 +144,15 @@ RSpec.describe "TV screen", type: :request do
 
   describe "the pages' head" do
     it "loads the TV's stylesheet and the display font, and no app script, style or telemetry" do
-      [tv_path, tv_room_path(game.code)].each do |path|
+      scripts = {tv_path => [], tv_room_path(game.code) => [a_string_matching(%r{\A/assets/tv-\h+\.js\z})]}
+      scripts.each do |path, expected|
         get path
         sheets = doc.css("link[rel=stylesheet]").map { |link| link["href"] }
         expect(sheets.size).to eq(2)
         expect(sheets.first).to include("fonts.googleapis.com", "Bricolage+Grotesque")
         expect(sheets.last).to match(%r{\A/assets/tv-\h+\.css\z})
-        expect(doc.css("script, style")).to be_empty
+        expect(doc.css("style")).to be_empty
+        expect(doc.css("script").map { |script| script["src"] }).to match(expected)
         expect(doc.css("meta[name=viewport]").size).to eq(1)
         expect(doc.css("link[rel=icon], link[rel='apple-touch-icon']").size).to eq(3)
         expect(response.body).not_to match(/importmap|turbo|stimulus|tailwind|data-controller|jtTrack|posthog/i)

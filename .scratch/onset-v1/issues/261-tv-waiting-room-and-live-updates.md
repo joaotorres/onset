@@ -1,13 +1,13 @@
 # 261: TV screen: the waiting room and live updates
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 260
 Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog:
+Changelog: The TV screen shows the QR code, the room code and who is ready while a room waits, and follows the room by itself.
 
 ## Request
 
@@ -68,3 +68,7 @@ Tests first: request specs for the state's answers to the three user agents, the
 - A way to start from the TV, and naming the person who left without tapping ready (257's Decided for you line)
 
 ## Comments
+
+Decided: the Deck levels line draws its scale in the TV's own markup, because `games/_deck_marker` sizes itself with Tailwind, which the TV does not load. Instead of: changing the big screen's partial.
+
+Decided: `bin/next-ticket --check` flags gem advisories only (bootsnap, kamal, rdoc, rubyzip), so they are left to fix-check. Instead of: updating gems here.

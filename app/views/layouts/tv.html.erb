@@ -1,5 +1,5 @@
 <%# The TV screen's own layout (SPEC, TV screen > How it is built and drawn): one plain stylesheet an old browser
-    reads, always dark, and none of the app's Tailwind, importmap, Turbo, Stimulus or telemetry. %>
+    reads, always dark, the room's own script on the room's page only, and none of the app's Tailwind, importmap, Turbo, Stimulus or telemetry. %>
 <% renew_display_cookies %>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
     <%= stylesheet_link_tag "tv" %>
+    <%= content_for(:script) %>
   </head>
 
   <body>
