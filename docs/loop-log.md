@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  design-brief 257: spec gap, SPEC says nothing about the TV pages and its §5 `406` line contradicts them; nine questions in its Comments (form error, card colors, missing room, lost connection, waiting, blocked start, ended, what carries over, sizes and overscan). Next: triage settles the gap.
 - 2026-12-24  request 258: Waiting room overflows by 3px with two option lines, behavioural, from 256. Next: triage.
 - 2026-12-24  build 256: CI's two failures were steady, not flaky: a phone-width spec that macOS ran at 500px, and the big screen's scan line wrapping at 1280×800 with three option lines, which real players got too; both fixed and shown red on macOS first. Next: review.
 - 2026-12-24  request 257: Big screen for old TVs, un-parked, visual; 255 held, its 406 message folded in. Next: triage.

@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -54,3 +55,61 @@ Update SPEC (big screen, browser support, the 406 text), the design system, futu
 Decided: `/clock` skips `allow_browser` too, because the request's countdowns read it and it returns only the server's time. Instead of: only the three TV routes skipping it, with the time carried another way.
 
 Decided: this replaces 255 whole, message included, and 255 stays `held` rather than `wontfix`, because the owner asked for it on hold. Instead of: merging into 255, a text-only behavioural ticket.
+
+Design gap: SPEC says nothing about the TV pages: a search for `/tv`, TV redirects, polling, overscan and a lost connection finds none of them, and the screen exists only in this ticket's Request. Two SPEC sentences contradict it: §5 `406` ("such a browser never shows a screen to tap") and §10 Themes, which quotes 255's message. The Request settles the routes, the redirects, the dark theme, display only, the three states and the polling; those need writing into SPEC, not asking. What neither the Request nor SPEC decides, for triage, so that a brief does not have the design tool invent it:
+
+**The code form's error.** `/tv` takes a room code. SPEC §8 Landing gives the landing's own code field "Room not found", the field emptied with a red border.
+
+**1.** `/tv` does the same for a blank or unknown code, keeping the card color choice made (recommended): one behavior for one kind of field.
+
+**2.** The code stays in the field to be corrected: less typing with a remote, but different from the landing.
+
+**The card colors.** The Request puts the color-blind choice on the form, but a TV redirected from `/games/:code` lands on `/tv/:code` and never sees the form.
+
+**3.** The form writes the existing `card_colors` cookie and `/tv/:code` reads it, classic without one (recommended): survives a reload and a redirect. A redirected TV opens `/tv` once to change it.
+
+**4.** The choice travels in the address: no cookie, but it is lost on a redirect.
+
+**A room that is not there.** `/tv/:code` with an unknown code, or a room the 24-hour cleanup deletes while the TV is open (the state request then answers `404`).
+
+**5.** Both lead to `/tv` with "Room not found" (recommended): the TV is never left on a dead screen, and the next code can be typed.
+
+**6.** A full-screen "Room not found" with a link to `/tv`: one more screen to draw and one more press.
+
+**A lost connection.** Polling carries on after errors, and nothing says what the room sees meanwhile.
+
+**7.** The last screen stays, and after several failed requests in a row a small "Reconnecting" line shows until one succeeds (recommended): a frozen board otherwise looks like a live one. Triage names the count and the words, and whether a `429` counts as a failure.
+
+**8.** Nothing shows: simpler, but players cannot tell a stale board.
+
+**Waiting, where Start game stands.** With no controls on the TV, SPEC §8's Start game, add-bot, level and remove controls, Join from this computer link and settings button have no place, and no text says how the game starts.
+
+**9.** All of them go, and in Start game's place one line gives the count of players ready and says to tap I'm ready on each phone, with the existing reasons a room cannot start (too few players, no person) shown there when they apply (recommended). Triage writes the exact words.
+
+**10.** They go with nothing in their place: the room has to work out how to start.
+
+**A start blocked by someone who left.** One who joined and left without tapping ready blocks the ready vote (Checked against the code). The way out is Show on a big screen on the host's own phone, then Start game.
+
+**11.** The TV does not mention it, and it is told to the owner as the limit item 4 asked to flag (recommended): rare, and a line for it would crowd every waiting screen.
+
+**12.** The waiting line names the way out as well.
+
+**Ended, where Play again and Back to the main screen stand.**
+
+**13.** Neither shows, and one line says to tap Play again on each phone, with the vote's count (recommended): the same pattern as waiting.
+
+**14.** That line, plus a link to `/tv` for another room: the one control on the screen, reachable by remote.
+
+**What carries over while playing.** SPEC §8 and §11 give the big screen claim and result borders, the arrival outline, the Forfeited panel and tag, the bot mark, the deck line and panel fades. The Request names only the board, the scoreboard and the band in all its states.
+
+**15.** All carry over in the dark theme's colors, except that motion is a change of opacity or nothing (recommended): the borders tell the room what happened, and old TVs are slow.
+
+**16.** The borders and panels carry over with no motion at all: simplest, but a panel disappears abruptly.
+
+**Sizes and overscan.** SPEC's Fit and Small windows rules start from pixel windows and name no TV margin. The owner tested 1920×980 and 1536×780.
+
+**17.** Landscape only, one layout in `vw` and `vh`, which must fit 1920×1080, 1920×980, 1536×780 and 1280×720 with 18 cards, 8 players and 20-character names, inside a margin of 5% on every side (recommended): 5% is the usual TV safe area.
+
+**18.** The same with a margin of 2.5%: larger cards, but a TV that crops more cuts the edges.
+
+Also for triage, no choice for the design: the state route's rate limit, high enough for a TV polling about 60 times a minute behind the same IP as the players; the page titles; what shows with scripts off; and a glossary term for this screen, since GLOSSARY's Big screen entry says to avoid "TV".
