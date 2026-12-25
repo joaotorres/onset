@@ -71,7 +71,16 @@
             <span class="shrink-0 font-display text-[22px] font-bold tabular-nums lg:text-[28px]"><%= player.score %></span>
           <% end %>
         </div>
-        <h2 class="font-display text-[30px] font-extrabold leading-none landscape:max-lg:text-2xl lg:text-4xl">You're in</h2>
+        <div class="flex shrink-0 items-center justify-between gap-3">
+          <h2 class="font-display text-[30px] font-extrabold leading-none landscape:max-lg:text-2xl lg:text-4xl">You're in</h2>
+          <%# DESIGN v31, Game options button: as tall as the title's line, so it takes no height. Only on the host's own screen;
+              its sheet is outside this area (players/controller/_options_sheet), and data-options tells it what the room has. %>
+          <% if player.shows_bot_controls? %>
+            <button type="button" id="game_options_button" data-game-options-target="button" data-options="<%= game.options.to_json %>" data-action="click->game-options#open"
+                    aria-haspopup="dialog" aria-expanded="false"
+                    class="h-[30px] shrink-0 cursor-pointer rounded-lg border border-gray-700 bg-gray-800 px-2.5 text-[13px] font-semibold text-gray-50 hover:bg-gray-700 aria-expanded:bg-gray-700 pressed:border-gray-500 pressed:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:border-gray-300 light:bg-gray-100 light:text-gray-900 light:hover:bg-gray-200 light:aria-expanded:bg-gray-200 light:pressed:border-gray-400 light:pressed:bg-gray-300 landscape:max-lg:-my-0.5 landscape:max-lg:h-7 lg:h-9 lg:rounded-[10px] lg:px-3 lg:text-[15px]">Game options</button>
+          <% end %>
+        </div>
         <% line = "flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-gray-300 light:text-gray-700 landscape:max-lg:text-xs landscape:max-lg:leading-4 lg:gap-2 lg:text-base lg:leading-[22px]" %>
         <% first_class = "#{first_option} landscape:max-lg:-mt-1.5 lg:-mt-3" %>
         <% next_class = "#{next_option} landscape:max-lg:-mt-2 lg:-mt-4" %>

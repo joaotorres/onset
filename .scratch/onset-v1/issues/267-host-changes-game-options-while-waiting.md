@@ -1,6 +1,7 @@
 # 267: The host changes the game options while the room waits
 
-Status: ready-for-agent
+Status: done
+Security review: pending
 Kind: visual
 Blocked by:
 Priority: normal
@@ -8,7 +9,7 @@ Feature: TV screen
 Model:
 Security: yes
 Effort:
-Changelog:
+Changelog: The host can change the game options while the room waits, with the new Game options button on their own screen.
 
 ## Request
 
@@ -75,3 +76,15 @@ Tests first: a model spec for `change_options!` (each option, Win by 2's rule, n
 - A line for a plain First to 5 room, and a live region announcement of a change
 
 ## Comments
+
+Decided: the sheet sits outside `#controller_status` and takes the room's options from the button each update brings, so no update closes it or moves the focus. Written into SPEC §7, Hooks.
+
+Decided: the choices are submit buttons with `aria-pressed` or `role="checkbox"`, not native radios and checkboxes, which would show the new choice before the server took it.
+
+Decided: each option's form has a `<turbo-frame>` of its own, since Turbo cancels a form still out when another is sent from the same page, and an earlier pick would lose its answer. Written into SPEC §7, Hooks.
+
+Decided: a pick the server took shows in the sheet at once, not only with the room update that follows it, so the old choice never flashes back between the two.
+
+Decided: a tap on the mode the room already has is still sent and counted as a pick; the server ignores it, as the spec says.
+
+Decided: committed with CHECK failing on gem advisories only (bootsnap, kamal, rdoc and rubyzip among them), none from this ticket's code.

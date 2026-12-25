@@ -1,0 +1,64 @@
+<%# The host's Game options sheet (SPEC, Options while waiting; DESIGN v31, Game options sheet): a bottom sheet in portrait,
+    a 600px card in two columns in landscape, a 352px modal on computer. Outside #controller_status, so no room update
+    replaces it; the game-options controller shows on it the options the room has.
+    Every choice is the submit button of a form that sends the one value it moves to, so it takes the pending look and keeps
+    its look until the server answers. Each form sits in a turbo-frame of its own: Turbo drops a page's or a frame's earlier
+    form when another is sent there, and a pick still out must apply. The events are read off the form itself, since the
+    frame stops the submit from going further up. %>
+<%
+  options = game.options
+  quick = game.quick?
+  url = game_options_path(game.code)
+  form = {url: url, method: :patch, data: {action: "submit->game-options#picked"}}
+  segment = "h-11 w-full cursor-pointer rounded-[10px] text-base font-semibold text-gray-400 not-aria-pressed:hover:text-gray-50 not-aria-pressed:data-pending:text-gray-50 aria-pressed:text-white pressed:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 light:text-gray-600 light:not-aria-pressed:hover:text-gray-900 light:not-aria-pressed:data-pending:text-gray-900 light:aria-pressed:text-white light:pressed:bg-gray-200"
+  row = "flex h-11 cursor-pointer items-center gap-3 px-1 text-base font-medium"
+  # The v13 checkbox as a button: the check is its child, so the pending look puts its spinner in the check's place.
+  # Pending is one look from checked and unchecked, over the pressed fill a checked box holds.
+  box = "group/box grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border-2 border-gray-500 bg-gray-950 [--pending-size:16px] hover:bg-gray-800 pressed:bg-gray-800 light:bg-white light:hover:bg-gray-200 light:pressed:bg-gray-200 aria-checked:border-blue-600 aria-checked:bg-blue-600 aria-checked:hover:border-blue-500 aria-checked:hover:bg-blue-500 aria-checked:pressed:border-blue-700 aria-checked:pressed:bg-blue-700 data-pending:border-gray-500! data-pending:bg-gray-800! light:data-pending:bg-gray-200! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+  switch = lambda do |option, label|
+    tag.turbo_frame(id: "game_options_#{option}_frame", class: "contents") do
+      form_with(**form) do
+        tag.label(for: "game_options_#{option}", class: row) do
+          button = tag.button(type: "submit", id: "game_options_#{option}", name: option, value: options[option] ? "0" : "1", role: "checkbox",
+            "aria-checked": options[option], class: box, data: {game_options_target: "switch"}) do
+            tag.svg(viewBox: "0 0 24 24", "aria-hidden": true, fill: "none", stroke: "white", "stroke-width": "3.5", "stroke-linecap": "round", "stroke-linejoin": "round",
+              class: "pointer-events-none hidden size-4 group-aria-checked/box:block") { tag.path(d: "m5 12.5 4.5 4.5L19 7.5") }
+          end
+          safe_join([button, label])
+        end
+      end
+    end
+  end
+%>
+<dialog id="game_options_sheet" data-game-options-target="sheet" aria-labelledby="game_options_title"
+        data-action="close->game-options#closed turbo:submit-end->game-options#answered turbo:before-fetch-response->game-options#keepFrame"
+        class="m-0 mt-auto w-full max-w-none rounded-t-3xl border-t border-gray-700 bg-gray-900 px-5 pt-6 pb-5 text-gray-50 backdrop:bg-gray-950/85 light:border-gray-300 light:bg-white light:text-gray-900 light:backdrop:bg-gray-950/45
+               landscape:max-lg:m-auto landscape:max-lg:w-[600px] landscape:max-lg:rounded-[22px] landscape:max-lg:border landscape:max-lg:p-4
+               lg:m-auto lg:w-[352px] lg:rounded-3xl lg:border lg:p-8">
+  <div class="flex flex-col gap-3.5 landscape:max-lg:grid landscape:max-lg:grid-cols-2 landscape:max-lg:items-center landscape:max-lg:gap-x-5 landscape:max-lg:gap-y-3">
+    <h2 id="game_options_title" class="font-display text-[26px] font-extrabold leading-8">Game options</h2>
+    <div role="group" aria-labelledby="game_options_title"
+         class="flex flex-col gap-2.5 landscape:max-lg:col-span-2 landscape:max-lg:row-start-2 landscape:max-lg:grid landscape:max-lg:grid-cols-2 landscape:max-lg:items-center landscape:max-lg:gap-x-5">
+      <div>
+        <turbo-frame id="game_options_mode_frame" class="contents">
+          <%= form_with(**form, class: "grid grid-cols-2 gap-1 rounded-[14px] border border-gray-700 bg-gray-950 p-1 light:border-gray-300 light:bg-gray-100") do %>
+            <button type="submit" id="game_options_standard" name="mode" value="standard" aria-pressed="<%= !quick %>" data-game-options-target="mode"
+                    class="<%= segment %> aria-pressed:bg-gray-500 aria-pressed:pressed:bg-gray-600 light:aria-pressed:bg-gray-800 light:aria-pressed:pressed:bg-gray-700">Standard</button>
+            <button type="submit" id="game_options_quick" name="mode" value="quick" aria-pressed="<%= quick %>" data-game-options-target="mode"
+                    class="<%= segment %> aria-pressed:bg-violet-600 aria-pressed:pressed:bg-violet-700 light:aria-pressed:bg-violet-600 light:aria-pressed:pressed:bg-violet-700">First to <%= Game::QUICK_WIN_SCORE %></button>
+          <% end %>
+        </turbo-frame>
+        <%# With Standard the row goes and its 44px stay, so the sheet never changes height. %>
+        <div class="h-11">
+          <div data-game-options-target="winByTwo" <%= "hidden" unless quick %>><%= switch.call(:win_by_two, "Win by 2 points") %></div>
+        </div>
+      </div>
+      <div>
+        <%= switch.call(:hide_scores, "Hide scores until the end") %>
+        <%= switch.call(:deck_levels, "Show the deck as levels") %>
+      </div>
+    </div>
+    <button type="button" id="game_options_done" data-action="click->game-options#close"
+            class="h-[52px] w-full cursor-pointer rounded-[14px] bg-blue-600 text-lg font-bold text-white hover:bg-blue-500 pressed:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 landscape:max-lg:col-start-2 landscape:max-lg:row-start-1 landscape:max-lg:h-11 landscape:max-lg:w-[120px] landscape:max-lg:justify-self-end">Done</button>
+  </div>
+</dialog>

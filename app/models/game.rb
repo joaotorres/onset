@@ -13,6 +13,10 @@ class Game < ApplicationRecord
   enum :status, {waiting: 0, playing: 1, ended: 2}, default: :waiting
   enum :mode, {standard: 0, quick: 1}, default: :standard
 
+  # SPEC, Options while waiting: what the host can change until play starts, the mode and three switches.
+  OPTION_SWITCHES = %w[win_by_two hide_scores deck_levels].freeze
+  OPTIONS = ["mode", *OPTION_SWITCHES].freeze
+
   QUICK_WIN_SCORE = 5
   # SPEC, Win by 2: the lead over every other player a Win by 2 room's winner needs.
   WIN_BY_MARGIN = 2
@@ -147,6 +151,24 @@ class Game < ApplicationRecord
   rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
     nil
   end
+
+  # SPEC, Options while waiting: takes the options as the request sends them, `mode` by name and each switch as
+  # "1" or "0". Any other value leaves its option as it is, Win by 2 is only ever on with First to 5, and nothing
+  # is written or broadcast unless an option changes. Acts only from waiting, under the lock (§6 Key invariants).
+  def change_options!(changes)
+    changes = changes.to_h.stringify_keys
+    with_lock do
+      return nil unless waiting?
+
+      self.mode = changes["mode"] if Game.modes.key?(changes["mode"])
+      OPTION_SWITCHES.each { |option| self[option] = changes[option] == "1" if %w[1 0].include?(changes[option]) }
+      self.win_by_two = false unless quick?
+      save! if changed?
+    end
+  end
+
+  # The options the room has, as change_options! names them.
+  def options = {mode: mode, win_by_two: win_by_two, hide_scores: hide_scores, deck_levels: deck_levels}
 
   # Every preset color taken: no join and no bot fits (SPEC §4, The 8-player cap).
   def full?

@@ -17,6 +17,7 @@ Rails.application.routes.draw do
       end
     end
     resources :bots, only: [:create, :update, :destroy]
+    resource :options, only: [:update]
     resource :controller, only: [:show], controller: "controllers"
     resources :claims, only: [:create, :update] do
       member { post :submit }
