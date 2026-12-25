@@ -78,3 +78,5 @@ Decided for you: the TV's room page opens with nothing focused and the first arr
 Decided: `tv.js` moves the focus to the link on the first arrow press, because a page with nothing focused may give a remote's arrows nowhere to go. Instead of: leaving it to each TV's browser.
 
 Decided: `main_screen_opened` gains `status` (`waiting`, `playing` or `ended`), because `screen` alone no longer says the game was over. Instead of: a new event. The TV screen still sends none.
+
+Decided: the built big screen and TV boards (`win-big-wait720-dark`, `cog-big-*`, `cog-small-*`, `tv-wait-720-dark`, `tv-play-*`, `tv-ended-1080-dark`) stay as they are and six new boards draw the link, because what changed since (258's hero text, 262's TV card corners, 268's TV start page) sits in parts the link does not touch, where the code is the truth. Instead of: redrawing them from the code first.
