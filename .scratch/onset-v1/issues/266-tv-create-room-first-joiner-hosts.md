@@ -2,6 +2,7 @@
 
 Status: needs-triage
 Kind: visual
+Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -23,3 +24,61 @@ Settled with the user on 2026-12-25:
 - SPEC's TV screen section says the screen "shows a room and controls nothing": this changes that for creating a room only.
 
 ## Comments
+
+Design gap: SPEC still describes the TV screen, the host and the game options as they were before this request, and nothing in it describes a Create a room button on `/tv` or a control that changes a room's options. What the Request settles needs writing into SPEC, not asking: the focused **Create a room** button with the code form below it, a room created from an old browser, the first person to join as host, the ready vote as the only start on the TV, and the options on the host's phone while waiting. The sentences it contradicts: TV screen ("It shows a room and controls nothing", **Room code** takes focus as the page opens, "Enter the code of a room. Create one on a phone or computer first.", the routes that skip `allow_browser`); §5 `406` ("nothing to tap but its code form"); §4 `host_player_id` ("The host is the browser that created the room") and `hide_scores`, `deck_levels` and `win_by_two` ("fixed for its life"); "The choice" in Hide scores, Deck levels and Win by 2 ("nothing changes it afterwards"); §8 Join page ("Hosting stays with the browser"); and the glossary's Host, TV screen, Hide scores, Deck levels and Win by 2. What neither the Request nor SPEC decides, for triage, so that a brief does not have the design tool invent it:
+
+**Whose options can change.** The Request says the host picks the options on their own phone while the room waits. It does not say whether that covers only rooms created on a TV or every room, a landing's included.
+
+**1.** Every waiting room's host, on their own player screen, the control opening on the options the room has (recommended): one rule and one screen to draw, and a host who picked wrong on the landing can fix it.
+
+**2.** Only a room created on a TV: every other room keeps its options for life, but two hosts' waiting screens then differ for a reason no player can see.
+
+**How a pick is applied.** Mode (Standard or First to 5), Win by 2, Hide scores and Deck levels. SPEC §8 Landing shows Win by 2 only while First to 5 is selected.
+
+**3.** Each pick applies at once, like a bot's level: the tapped option takes the pending look, and every screen shows the change by broadcast (recommended). Win by 2 shows only under First to 5 and goes off when the host picks Standard. The room starts as Standard with everything off. No Save to forget before the last ready vote starts the game.
+
+**4.** The host sets them and presses Save: one change for the room to see, but a game can start with the picks unsaved.
+
+**Ready votes when an option changes.** Players may already have tapped I'm ready.
+
+**5.** Votes stay (recommended): adding a bot keeps them too, and nobody has to tap twice.
+
+**6.** Votes clear: everyone agrees to the rules they will play, but each change makes the whole room tap again.
+
+**What the others see of the options.** SPEC has a line on the waiting screens for Hide scores, Deck levels and Win by 2, and none for a plain First to 5 room.
+
+**7.** The three lines come and go as the host picks, and a First to 5 room without Win by 2 still says nothing (recommended): as rooms read today, with nothing new to fit on the TV or the big screen.
+
+**8.** A line for First to 5 as well, on every waiting screen: clearer now that the mode can change, but one more line inside every Fit rule.
+
+**Who is told about the host.** Nothing tells the first person to join that they became the host, and nothing on the TV says the options are on their phone.
+
+**9.** The TV says it while the room is empty, in one line where the ready line stands ("The first to join picks the game options"), and the host's phone shows it by the options control being there (recommended): the room learns it at the one moment it matters. Triage writes the exact words and says whether they take the place of "Need at least 2 players" until someone joins.
+
+**10.** Neither says anything: nothing to add, but someone at the TV looks there for the options.
+
+**The first joiner's join page.** SPEC §8 gives the creator's browser a **Use this screen as the big screen instead** link under Join. In a room created on a TV, no browser is host until someone joins.
+
+**11.** The first joiner's page is the ordinary one with no such link, and they become host as their join is saved, so of two joins at the same moment one is host (recommended): opening the page and leaving never takes the host's place.
+
+**12.** The first browser to open the join page becomes host and sees the link: someone who opens it and never joins leaves the room with no host.
+
+**Card colors when creating.** The choice sits on the code form, and Create a room is pressed before reaching it.
+
+**13.** One Card colors choice serves both buttons: Create a room and Show the room each keep the one marked (recommended). With one press the room shows in the colors this TV used last, Classic on its first visit.
+
+**14.** The choice belongs to the code form only, and Create a room uses the saved colors: a choice marked but not sent is lost.
+
+**When creating is refused.** SPEC §5 limits room creation to 10 a minute per IP and brings the landing back with "Too many new games. Try again in a minute." `/tv` has no place for it.
+
+**15.** `/tv` comes back with the same words by the Create a room button, which takes focus again (recommended): the same limit and words as the landing, and OK tries again.
+
+**16.** The words show in the code field's error line: no new place, but under a field the user never touched.
+
+**Focus after "Room not found".** The Request leaves it open ("the field may still take it").
+
+**17.** The Room code field takes it (recommended): the person was typing a code, as today.
+
+**18.** Create a room takes it on every load: one rule, but a mistyped code costs extra presses on the remote.
+
+Also for triage, with no effect on the drawing: the new words for the line under the "TV screen" heading, which sends people to a phone or computer to create a room; whether Enter in the code field could press Create a room, if both buttons share a form; whether the options a host changes while waiting become their last game options (Accounts); and how `game_created` (§17) is sent for a room created on a TV, whose pages load no telemetry.
