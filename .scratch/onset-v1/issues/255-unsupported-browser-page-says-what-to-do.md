@@ -1,6 +1,6 @@
 # 255: Unsupported-browser page says what to do instead
 
-Status: held
+Status: wontfix
 Kind: behavioural
 Blocked by:
 Priority: normal
@@ -64,3 +64,5 @@ Decided: SPEC §10 Themes quotes the new message and the design system's Static 
 Decided: no other page carries the same dead end, because a search of the views, the static pages and the docs for browser-update advice finds only this one. Instead of: widening the scope.
 
 On hold at the owner's request: ticket 257, Big screen for old TVs, carries the 406 message with new words. Do not build this one. If it is released, close it as `wontfix` once 257 is built.
+
+Closed: ticket 264, the last part of 257, shipped the 406 message with its new words.

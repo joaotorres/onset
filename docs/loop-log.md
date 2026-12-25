@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  close 255: wontfix, 264 carries its 406 message. Next: build 258.
 - 2026-12-25  build 264: the TV screen shows the winner, the podium and the replay vote when a game ends, old TV browsers are redirected to it and the 406 page names it; every TV state held at the four sizes in a real Chromium 70, with polling, countdown, fade and redirect working. Next: review.
 - 2026-12-25  build 263: the TV screen shows the announcement band with every panel of the big screen's in the same words, one helper choosing for both, its ring and fades run by `tv.js` from the server's moments; every panel held its 16vh at the four sizes in real pages with 20-character names. Next: build 264.
 - 2026-12-24  build 262: the TV screen shows the board as one `<svg>` with the shared card's drawing, a claim's picks in yellow, then green or red, the outline on cards just dealt and the deck line; 18 cards with bordered corners held at the four sizes in real pages; DESIGN's v30 corner radii corrected to the built card's. Next: build 263.
