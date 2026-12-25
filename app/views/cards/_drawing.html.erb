@@ -1,0 +1,65 @@
+<%# What a card's drawing is made of, 200 by 280 units, with no <svg> of its own: the shared card (cards/_card) and the
+    TV screen's board (tvs/_board) both draw it. pattern_id: the stripes' id, one of its own for each drawing in a page. %>
+<%
+  # §10 Palette: the card's color comes from CSS (card-shape strokes and card-ink fills with --card, which
+  # card-c0..2 on the element around this sets), never from a hex here.
+  count = card.number + 1
+  step     = 72           # 56px shape + 16px gap
+  first_cy = 140 - (count - 1) * step / 2
+  cx = 100; hw = 55; hh = 28
+  paint = case card.shading
+          when 0 then 'class="card-shape card-ink"'
+          when 1 then %(class="card-shape" fill="url(##{pattern_id})")
+          else        'class="card-shape" fill="none"'
+          end.html_safe
+  sw = [0, 2, 5][card.shading]  # stroke-width per shading
+  mark = CardsHelper::COLOR_MARKS[card.color]
+%>
+  <defs>
+    <pattern id="<%= pattern_id %>" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(40)">
+      <rect width="3.5" height="7" class="card-ink"/>
+    </pattern>
+  </defs>
+
+  <rect width="200" height="280" rx="12" ry="12" style="fill: var(--card-face)" stroke="#E5E5E5" stroke-width="2"/>
+
+  <polygon class="color-mark card-ink" transform="translate(22 20)" points="<%= mark %>"/>
+  <polygon class="color-mark card-ink" transform="translate(178 260) rotate(180)" points="<%= mark %>"/>
+
+  <% count.times do |i| %>
+    <% cy = first_cy + i * step %>
+
+    <% if card.shape == 0 %>
+      <%# oval %>
+      <ellipse cx="<%= cx %>" cy="<%= cy %>" rx="<%= hw %>" ry="<%= hh %>"
+               <%= paint %> stroke-width="<%= sw %>"/>
+
+    <% elsif card.shape == 1 %>
+      <%# squiggle: closed S-shaped bezier, left half bulges up, right half bulges down %>
+      <path <%= paint %> stroke-width="<%= sw %>"
+            d="M <%= cx - hw %> <%= cy %>
+               C <%= cx - hw - 10 %> <%= cy - 25 %>
+                 <%= cx - hw + 10 %> <%= cy - hh %>
+                 <%= cx - hw + 35 %> <%= cy - hh %>
+               C <%= cx + 5 %> <%= cy - hh %>
+                 <%= cx + 20 %> <%= cy - 12 %>
+                 <%= cx + 35 %> <%= cy - 12 %>
+               C <%= cx + 50 %> <%= cy - 12 %>
+                 <%= cx + hw + 10 %> <%= cy - 25 %>
+                 <%= cx + hw %> <%= cy %>
+               C <%= cx + hw + 10 %> <%= cy + 25 %>
+                 <%= cx + 50 %> <%= cy + hh %>
+                 <%= cx + 35 %> <%= cy + hh %>
+               C <%= cx + 20 %> <%= cy + hh %>
+                 <%= cx + 5 %> <%= cy + 12 %>
+                 <%= cx - hw + 35 %> <%= cy + 12 %>
+               C <%= cx - hw + 10 %> <%= cy + 12 %>
+                 <%= cx - hw - 10 %> <%= cy + 25 %>
+                 <%= cx - hw %> <%= cy %> Z"/>
+
+    <% else %>
+      <%# diamond %>
+      <polygon <%= paint %> stroke-width="<%= sw %>"
+               points="<%= cx %>,<%= cy - hh %> <%= cx + hw %>,<%= cy %> <%= cx %>,<%= cy + hh %> <%= cx - hw %>,<%= cy %>"/>
+    <% end %>
+  <% end %>

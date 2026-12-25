@@ -20,8 +20,20 @@ module CardsHelper
   def card_name(card)
     color = tag.span(CLASSIC_WORDS[card.color], class: "cc-classic") +
       tag.span(COLORBLIND_WORDS[card.color], class: "cc-colorblind")
+    safe_join(card_words(card, color), " ")
+  end
+
+  # The same name as plain text in one palette's word, for an aria-label: card_colors as chosen_card_colors gives it.
+  def card_label(card, card_colors)
+    words = (card_colors == "colorblind") ? COLORBLIND_WORDS : CLASSIC_WORDS
+    card_words(card, words[card.color]).join(" ")
+  end
+
+  private
+
+  def card_words(card, color)
     shape = SHAPE_WORDS[card.shape]
     shape += "s" if card.number > 0
-    safe_join([COUNT_WORDS[card.number], " ", color, " ", SHADING_WORDS[card.shading], " ", shape])
+    [COUNT_WORDS[card.number], color, SHADING_WORDS[card.shading], shape]
   end
 end

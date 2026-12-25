@@ -1,0 +1,9 @@
+<%# The big screen's deck line in the TV's own markup: games/_board's count, or games/_deck_line's level and
+    games/_deck_marker's bars in a Deck levels room, with no number (SPEC, Deck levels). They change together. %>
+<% if game.deck_count_visible? %>
+  <p data-deck-count class="tv-deck"><span class="tv-deck-main tv-deck-number"><%= game.deck.size %></span> cards left in the deck</p>
+<% else %>
+  <% level = game.deck_level %>
+  <% lit = {beginning: 1, middle: 2, end: 3}[level] %>
+  <p data-deck-line class="tv-deck">Deck: <span class="tv-deck-main tv-deck-level"><%= level %></span><svg data-deck-marker viewBox="0 0 40 30" aria-hidden="true" class="tv-deck-marker"><% [14, 22, 30].each_with_index do |height, i| %><rect data-step="<%= (i < lit) ? "lit" : "unlit" %>" x="<%= 1.25 + 15 * i %>" y="<%= 31.25 - height %>" width="7.5" height="<%= height - 2.5 %>" rx="2"></rect><% end %></svg></p>
+<% end %>

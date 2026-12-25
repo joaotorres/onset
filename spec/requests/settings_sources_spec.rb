@@ -40,9 +40,9 @@ RSpec.describe "One source for the palette, the marks and the theme colors" do
     def files = Dir["app/**/*"].select { |f| File.file?(f) && !f.start_with?("app/assets/builds/") }
     def where(text) = files.flat_map { |f| [f] * File.read(f).upcase.scan(text.upcase).size }
 
-    it "writes each palette hex once, in application.css" do
+    it "writes each palette hex once, in application.css, and once more in the TV stylesheet, which cannot read it" do
       %w[#C1121F #198A1E #5E2CA5 #4F7BF7 #D96800 #DC267F].each do |hex|
-        expect(where(hex)).to eq(["app/assets/tailwind/application.css"]), hex
+        expect(where(hex)).to match_array(["app/assets/stylesheets/tv.css", "app/assets/tailwind/application.css"]), hex
       end
       %w[#648FFF #FE6100].each { |hex| expect(where(hex)).to be_empty, hex }
     end

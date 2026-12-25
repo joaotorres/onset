@@ -33,8 +33,23 @@
   }
 
   function show(body) {
-    if (changed(body)) room.innerHTML = body;
+    var swap = changed(body);
     received = body;
+    if (!swap) return;
+
+    room.innerHTML = body;
+    startFades();
+  }
+
+  // Runs each [data-fade-from]'s fade from that server moment, so a swap never starts one again and a late screen
+  // finds it over. Waits for the clock, as a TV's own can be hours off; a moment still to come counts as now.
+  function startFades() {
+    if (!clockReady) return;
+
+    [].forEach.call(room.querySelectorAll("[data-fade-from]"), function (element) {
+      var gone = Math.max(0, window.tvNow() - element.getAttribute("data-fade-from"));
+      element.style.animation = "tv-fade " + element.getAttribute("data-fade-for") + "ms ease-out " + -gone + "ms both";
+    });
   }
 
   var failures = 0;
@@ -54,18 +69,22 @@
   // The server's clock, as app/javascript/server_clock.js works it out: the offset of the sample with the shortest
   // round trip. 0 until every sample is in, and for good when one fails.
   var offset = 0;
+  var clockReady = false;
 
   window.tvNow = function () { return Date.now() + offset; };
 
+  function useClock(found) {
+    offset = found;
+    clockReady = true;
+    startFades();
+  }
+
   function syncClock(left, best) {
-    if (left === 0) {
-      offset = best.offset;
-      return;
-    }
+    if (left === 0) return useClock(best.offset);
 
     var sent = Date.now();
     get("/clock", function (status, body) {
-      if (status !== 200) return;
+      if (status !== 200) return useClock(0);
 
       var arrived = Date.now();
       var sample = { roundTrip: arrived - sent, offset: JSON.parse(body).now - (sent + arrived) / 2 };

@@ -105,9 +105,10 @@ RSpec.describe "Deck levels", type: :request do
     end
   end
 
-  it "uses one shared marker partial on both screens" do
+  it "uses one shared marker partial on both screens, the TV's own aside" do
     expect(File).to exist(Rails.root.join("app/views/games/_deck_marker.html.erb"))
-    views = Dir[Rails.root.join("app/views/**/*.erb")].reject { |f| f.end_with?("_deck_marker.html.erb") }
+    # The partial is drawn in Tailwind, which the TV screen does not load (SPEC, TV screen, How it is built and drawn).
+    views = Dir[Rails.root.join("app/views/**/*.erb")].reject { |f| f.end_with?("_deck_marker.html.erb", "tvs/_deck_line.html.erb") }
     expect(views.count { |f| File.read(f).include?("data-deck-marker") }).to eq(0)
   end
 

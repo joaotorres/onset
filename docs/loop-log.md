@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-24  build 262: the TV screen shows the board as one `<svg>` with the shared card's drawing, a claim's picks in yellow, then green or red, the outline on cards just dealt and the deck line; 18 cards with bordered corners held at the four sizes in real pages; DESIGN's v30 corner radii corrected to the built card's. Next: build 263.
 - 2026-12-24  build 261: the TV screen shows the waiting room and follows it by itself, `tv.js` asking `/tv/:code/state` every second and swapping the room only when it changed, with "Reconnecting…" after 3 failures; the fit held at the four sizes in real pages; Verification passed after reruns on a loaded machine (one join too slow twice, one Chrome that did not start, two flaky new specs, fixed). Next: build 262.
 - 2026-12-24  build 260: `/tv` asks for a room's code in any browser, old TVs included, and `/tv/:code` shows its scoreboard; the TV has its own layout and `tv.css`, and a spec keeps what Chromium 69 lacks out of them; the fit held at the four sizes in real pages. Next: build 261.
 - 2026-12-24  triage 257: split into 260 to 264, each blocked by the one before (code form and scoreboard, waiting and live updates, board, band, ended with the redirects), SPEC settles the focus on Room code, the row for "Reconnecting…", the room tile once ended and the card names. Next: build 260.

@@ -3,8 +3,9 @@
 <main class="tv-room">
   <h1 class="tv-sr-only">Room <%= game.code %></h1>
   <div class="tv-column">
-    <div class="tv-status"></div>
+    <div class="tv-status"><% if game.playing? %><%= render "tvs/deck_line", game: game %><% end %></div>
     <% if game.waiting? %><%= render "tvs/waiting", game: game %><% end %>
+    <% if game.playing? %><%= render "tvs/board", game: game %><% end %>
   </div>
   <div class="tv-rail">
     <% unless game.waiting? %>

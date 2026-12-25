@@ -1,0 +1,27 @@
+<%# The board while playing (DESIGN v30, Screens > TV screen, The board; Components > Claim border): one <svg> in card
+    units, a card 200 by 280, 36 apart and 18 from the edge, in the big screen's order, 3 rows flowing into columns.
+    Nothing here changes from one request to the next: the pattern ids are the cards', and the outline carries the
+    deal's moment and its length, which tv.js fades it from. %>
+<%
+  cards = game.board_cards
+  state, bordered = game.claim_border
+  dealt_at = game.last_dealt_at
+  # A rect `out` units outside the card, its corners the card's (12) grown by as much.
+  around = ->(out) { {x: -out, y: -out, width: 200 + 2 * out, height: 280 + 2 * out, rx: 12 + out, fill: "none"} }
+%>
+<svg viewBox="0 0 <%= (cards.size / 3.0).ceil * 236 %> 948" class="<%= class_names("tv-board", "tv-board-colorblind": chosen_card_colors) %>">
+  <% cards.each_with_index do |card, i| %>
+    <% arriving = dealt_at && game.just_dealt?(card.id) %>
+    <g transform="translate(<%= 18 + 236 * (i / 3) %> <%= 18 + 316 * (i % 3) %>)" class="card-c<%= card.color %>" data-card-id="<%= card.id %>" role="img" aria-label="<%= card_label(card, chosen_card_colors) %>">
+      <%= render "cards/drawing", card: card, pattern_id: "stripes-#{card.id}" %>
+      <% if arriving %>
+        <%# 6 wide, against the card. %>
+        <%= tag.rect(**around.(3), "stroke-width": 6, class: "tv-arrival", data: {fade_from: (dealt_at.to_r * 1000).to_i, fade_for: 3000}) %>
+      <% end %>
+      <% if bordered.include?(card.id) %>
+        <%# 7 wide past 4 of the page, outside the outline when the card has both. %>
+        <%= tag.rect(**around.(arriving ? 13.5 : 7.5), "stroke-width": 7, class: "tv-border", data: {claim_border: state}) %>
+      <% end %>
+    </g>
+  <% end %>
+</svg>

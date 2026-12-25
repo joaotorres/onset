@@ -1,13 +1,13 @@
 # 262: TV screen: the board
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by: 261
 Priority: high
 Feature: TV screen
 Model:
 Effort:
-Changelog:
+Changelog: The TV screen shows the cards while you play, with the picked, found and wrong ones marked, new cards outlined and how much of the deck is left.
 
 ## Request
 
@@ -59,3 +59,13 @@ Tests first: a view spec for the board (order, transforms, names, palettes, ids)
 - The ended state, the redirects and the 406 message (264)
 
 ## Comments
+
+Decided: the corners of the borders and the outline follow the built card's radius of 12 (19.5, 15 and 25.5 at the middle of the stroke), and DESIGN's v30 bullet now says so. Instead of: its 27, 23 and 33, drawn on a mock card with a radius of 18, which thin the outline and the gap at the corners.
+
+Decided: when the server's clock cannot be read, the outline fades by the TV's own clock, so on a TV whose clock is off it can show late or not at all. Instead of: never showing it there.
+
+Decided: the specs that keep one source for the palette and one deck level marker now allow the TV's own, and the palette one checks that `tv.css` has the same six colors. The ticket asks for fixed hex there, and the TV does not load Tailwind. Instead of: sharing the app's stylesheet or partial.
+
+Decided: fixed a race in 261's lost connection spec, which let an answer go before reading the count it waits on and failed on a busy machine. Instead of: rerunning until it passed.
+
+Decided: `bin/next-ticket --check` flags gem advisories only (bootsnap, kamal, rdoc, rubyzip), so they are left to fix-check; the importmap audit and Brakeman, run on their own, found nothing. Instead of: updating gems here.

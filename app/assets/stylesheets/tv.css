@@ -113,7 +113,7 @@ svg { display: block; flex: none; }
   padding: 5vh 5vw;
 }
 .tv-column { width: 61.5vw; }
-.tv-status { height: 4.5vh; }
+.tv-status { display: flex; justify-content: flex-end; height: 4.5vh; }
 /* "Reconnecting…" and the no-JavaScript line: over the status row's left end, outside the room a swap replaces. */
 .tv-line { position: absolute; top: 5vh; left: 5vw; height: 4.5vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 4.5vh; }
 .tv-rail { width: 26vw; }
@@ -163,6 +163,39 @@ svg { display: block; flex: none; }
 .tv-vote-count { font: 700 4vh/5vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
 .tv-vote-tap { margin-left: 2.2vh; color: #D1D5DB; font-size: 3vh; }
 .tv-vote-why { font-size: 3.4vh; font-weight: 600; }
+
+/* Playing */
+
+.tv-deck { display: flex; align-items: center; height: 4.5vh; color: #9CA3AF; font-size: 2.7vh; line-height: 4.5vh; white-space: nowrap; }
+.tv-deck-main { color: #fff; font: 700 4vh/4.5vh 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; }
+.tv-deck-number { margin-right: 0.95vh; font-variant-numeric: tabular-nums; }
+.tv-deck-level { margin-left: 0.95vh; }
+.tv-deck-marker { width: 4.4vh; height: 3.3vh; margin-left: 1.3vh; stroke-width: 2.5; }
+.tv-deck-marker [data-step="lit"] { fill: #fff; stroke: #fff; }
+.tv-deck-marker [data-step="unlit"] { fill: none; stroke: #6B7280; }
+
+/* The palettes and the drawing's classes are application.css's, Card palettes, as this page has none of it. */
+.tv-board { width: 61.5vw; height: 65.5vh; margin-top: 2vh; --card-face: #FAFAFA; }
+.tv-board .card-c0 { --card: #C1121F; }
+.tv-board .card-c1 { --card: #198A1E; }
+.tv-board .card-c2 { --card: #5E2CA5; }
+.tv-board-colorblind .card-c0 { --card: #4F7BF7; }
+.tv-board-colorblind .card-c1 { --card: #D96800; }
+.tv-board-colorblind .card-c2 { --card: #DC267F; }
+.tv-board .card-shape { stroke: var(--card); }
+.tv-board .card-ink { fill: var(--card); }
+.tv-board .color-mark { display: none; }
+.tv-board-colorblind .color-mark { display: inline; }
+
+.tv-border { stroke: #FACC15; }
+.tv-border[data-claim-border="found"] { stroke: #22C55E; }
+.tv-border[data-claim-border="miss"] { stroke: #EF4444; }
+/* Out of sight until tv.js starts its fade from the server's stamp. */
+.tv-arrival { opacity: 0; stroke: #67E8F9; }
+@keyframes tv-fade {
+  0%, 50% { opacity: 1; }
+  100% { opacity: 0; }
+}
 
 /* The rail */
 

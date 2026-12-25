@@ -24,8 +24,7 @@ RSpec.describe "TV screen lost connection", type: :system do
   after { 50.times { answers << 200 } }
 
   def answer(status)
-    answers << status
-    wait_for_polls(1)
+    wait_for_polls(1) { answers << status }
   end
 
   # Where everything on the screen stands, but the line itself.

@@ -41,9 +41,11 @@ RSpec.shared_context "tv polls" do
 
   def polls = page.evaluate_script("Number(document.documentElement.dataset.polls || 0)")
 
-  # `count` more state requests finished, from now.
+  # `count` more state requests finished, from now. What lets them finish goes in the block: after the count is read,
+  # or one that finished in between would never be counted.
   def wait_for_polls(count)
     target = polls + count
+    yield if block_given?
     expect(page).to have_css("html", wait: 2 + count) { |html| html["data-polls"].to_i >= target }
   end
 end
