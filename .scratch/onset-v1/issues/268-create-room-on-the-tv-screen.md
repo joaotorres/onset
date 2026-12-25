@@ -88,3 +88,7 @@ Decided: the first join and becoming the host are one model method, `Game#save_j
 Decided: what the landing, the TV screen and the first join share (the limit on room creation, its message, the host cookie, `game_created`) is one concern, `CreatesRooms`, not a copy in each controller.
 
 Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), which this build did not touch, so it is committed as it is. The importmap audit and Brakeman, run on their own, find nothing.
+
+> *Added by the quick review 20261225-193202.*
+
+Deferred (batch spec-helpers): move `focused` and `marked_colors`, written the same in `spec/requests/tv_create_spec.rb` and `spec/requests/tvs_spec.rb`, to `spec/support/`.

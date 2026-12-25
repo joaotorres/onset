@@ -88,3 +88,11 @@ Decided: a pick the server took shows in the sheet at once, not only with the ro
 Decided: a tap on the mode the room already has is still sent and counted as a pick; the server ignores it, as the spec says.
 
 Decided: committed with CHECK failing on gem advisories only (bootsnap, kamal, rdoc and rubyzip among them), none from this ticket's code.
+
+> *Added by the quick review 20261225-193202.*
+
+Deferred (low): in the Game options sheet, a pick the server has just taken can show its old choice again for a moment. Every room update puts all four options on the sheet (`buttonTargetConnected` in `game_options_controller.js`), so one sent before the pick, by a join or by another pick just before it, that lands after the pick's `204` shows the option as it was, until the pick's own update. Solid Cable polls every 0.1 s in production, so an update can come after a later answer. The room itself is right. First reproduce it with a system spec that holds an earlier update back until after the pick's answer.
+
+Deferred (batch spec-helpers): move `options`, written the same in `spec/models/change_options_spec.rb` and `spec/requests/game_options_spec.rb`, to `spec/support/`.
+
+Deferred (park): SPEC §5's route block has `patch :options` among the room's member routes, while `config/routes.rb` has `resource :options, only: [:update]`, answered by `OptionsController`; write the block as the routes file has it.
