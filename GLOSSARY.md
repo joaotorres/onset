@@ -14,6 +14,10 @@ _Avoid_: Controller, phone, remote
 An optional shared display of a game, such as a TV or laptop the whole table can see. It is not a player.
 _Avoid_: Board, TV, host screen
 
+**TV screen**:
+The big screen's simpler version, at `/tv`, for smart TV browsers too old for the big screen. It shows a room and has no controls; its card colors are chosen on its code form.
+_Avoid_: TV mode, lite big screen, Chromecast
+
 **Content page**:
 A page people read rather than play on, held in the 944px content box with its prose capped at 65ch. Today How to play and the stats page.
 _Avoid_: Static page, info page
@@ -55,7 +59,7 @@ A game option for First to 5, chosen when a room is created, under which reachin
 _Avoid_: Deuce, tiebreak, overtime (a room's mode is Standard or First to 5; Win by 2 is an option of First to 5)
 
 **Settings menu**:
-The menu on every page Onset renders, all but the static error pages, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player. For a logged-in browser it also links to the account's name and colors page, on the pages that carry the account links; that link stores nothing itself.
+The menu on every page Onset renders, all but the static error pages and the TV screen, where a player chooses how Onset looks on their browser, such as the theme or the card colors. Stored per browser, never on the player. For a logged-in browser it also links to the account's name and colors page, on the pages that carry the account links; that link stores nothing itself.
 _Avoid_: Preferences, options page
 
 **Theme**:

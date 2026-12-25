@@ -2,7 +2,6 @@
 
 Status: needs-triage
 Kind: visual
-Design gap: yes
 Blocked by:
 Priority:
 Feature:
@@ -113,3 +112,29 @@ Design gap: SPEC says nothing about the TV pages: a search for `/tv`, TV redirec
 **18.** The same with a margin of 2.5%: larger cards, but a TV that crops more cuts the edges.
 
 Also for triage, no choice for the design: the state route's rate limit, high enough for a TV polling about 60 times a minute behind the same IP as the players; the page titles; what shows with scripts off; and a glossary term for this screen, since GLOSSARY's Big screen entry says to avoid "TV".
+
+Triage, 2026-12-24: the gap is settled in SPEC, TV screen, with the §1, §5, §8, §10 and §17 lines it touches, the glossary and future-direction. Options 1, 3, 5, 7, 9, 11, 13, 15 and 17 taken. The design entry still has to update the design system's Static error pages, which names ticket 255 for the 406 message.
+
+Decided for you: a wrong or blank code brings `/tv`'s form back with "Room not found", the field empty and the card colors choice kept, because the landing's code field does the same. Instead of: leaving the code in the field to correct.
+
+Decided: the form writes the existing `card_colors` cookie and `/tv/:code` reads it, because it survives a reload and a redirect. Instead of: carrying the choice in the address.
+
+Decided: an unknown code, or a room deleted while its screen is open, leads to `/tv` with "Room not found", because the next code can be typed there. Instead of: a full-screen message.
+
+Decided for you: "Reconnecting…" shows over the last screen after 3 failed requests in a row (no connection, 5 s without an answer, or any answer but 200 and 404, so a 429 counts) and goes at the next success, because a frozen board looks like a live one. Instead of: showing nothing.
+
+Decided for you: while waiting, "n of m ready" and "Tap I'm ready on your screen to start" stand where Start game does, or the reason the room cannot start; once ended, "Tap Play again on your screen", then "waiting for n more" once someone has voted. It says "your screen", not "your phone", because SPEC §1 Terms does. Instead of: nothing in their place.
+
+Decided for you: the TV screen does not mention that a person who joined and left without tapping I'm ready blocks the start; the host starts from Show on a big screen on their own device. Because it is rare and a line for it would crowd every waiting screen. Instead of: naming the way out on the screen.
+
+Decided: no link or control on the room's screen, a link to `/tv` included, because the request says display only. Instead of: one link to open another room.
+
+Decided: borders, arrival outline, tags, bot mark, deck line and every band panel carry over, with a change of opacity as the only motion, because they tell the room what happened. Instead of: dropping them or the fades.
+
+Decided: landscape only, one `vw` and `vh` layout inside a 5% margin on every side, fitting 1920×1080, 1920×980, 1536×780 and 1280×720 with 18 cards and 8 players, because 5% is the usual TV safe area. Instead of: a 2.5% margin.
+
+Decided: the state route takes 300 requests a minute per IP, a count of its own, because one TV sends at most 60 and shares its IP with the table. Instead of: no limit, or one a second TV would meet.
+
+Decided: it is called the TV screen, titled "TV screen · Onset" and "TV screen · Room CODE · Onset", because the address is `/tv` and it must read apart from the big screen. Instead of: calling both the big screen.
+
+Decided: with scripts off the page shows the room as loaded with "This screen needs JavaScript to update.", it has no live region for screen readers, and it loads the display font as the other pages do, with the system sans as fallback. Instead of: an automatic page refresh, a live region of its own, or the system font alone.
