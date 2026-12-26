@@ -20,6 +20,9 @@ Rails.application.configure do
 
   # Show full error reports.
   config.consider_all_requests_local = true
+  # Warnings only: writing every query and request to log/test.log took a tenth of the system specs' time.
+  # RAILS_LOG_LEVEL=debug gives them back for one run.
+  config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "warn")
   config.cache_store = :null_store
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.
