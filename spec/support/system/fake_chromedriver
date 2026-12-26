@@ -1,0 +1,24 @@
+#!/usr/bin/env ruby
+# A chromedriver whose Chrome hangs: it says it is ready, starts a "Chrome" (a
+# sleep, its pid written to FAKE_CHROME_PIDS), never answers the new session
+# request and exits when asked to shut down, leaving the Chrome behind. Run by
+# spec/system/browser_start/. No .rb: rails_helper loads every one here.
+require "socket"
+
+READY = '{"value":{"ready":true,"message":""}}'.freeze
+
+server = TCPServer.new("127.0.0.1", ARGV.join(" ")[/--port=(\d+)/, 1].to_i)
+loop do
+  Thread.new(server.accept) do |client|
+    while (line = client.gets)
+      case line
+      when %r{\A\w+ /shutdown} then exit!
+      when %r{\A\w+ /status}
+        client.write "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: #{READY.bytesize}\r\n\r\n#{READY}"
+      when %r{\APOST /session}
+        pid = spawn("sleep", "60")
+        File.write(ENV.fetch("FAKE_CHROME_PIDS"), "#{pid}\n", mode: "a")
+      end
+    end
+  end
+end
