@@ -27,23 +27,46 @@ RSpec.describe "TV screen lost connection", type: :system do
     wait_for_polls(1) { answers << status }
   end
 
-  # Where everything on the screen stands, but the line itself.
+  # Where everything on the screen stands, the way out included, but the line itself.
   def places
     page.evaluate_script(<<~JS)
-      [...document.querySelectorAll(".tv-room, .tv-room *")].map(e => {
+      [...document.querySelectorAll(".tv-room, .tv-room *, #tv_start_page")].map(e => {
         const r = e.getBoundingClientRect()
         return [r.left, r.top, r.width, r.height].join()
       })
     JS
   end
 
+  # Where a text's own baseline falls, its box's line height apart.
+  def baseline(selector)
+    page.evaluate_script(<<~JS)
+      (() => {
+        const mark = document.createElement("span")
+        mark.style.cssText = "display: inline-block; width: 0; height: 0; padding: 0; background: none"
+        const text = document.querySelector(#{selector.to_json})
+        text.append(mark)
+        const y = mark.getBoundingClientRect().bottom
+        mark.remove()
+        return y
+      })()
+    JS
+  end
+
+  # After the way out, 3.2vh on and on its baseline, inside the status row (DESIGN v32, TV status row).
+  def expect_line_after_the_link(line, size)
+    link = rect("#tv_start_page")
+    expect(rect(line)["left"] - link["right"]).to be_within(0.5).of(vh(3.2))
+    expect(baseline(line)).to be_within(0.5).of(baseline("#tv_start_page > span"))
+    expect(css(line, "color")).to eq("rgb(209, 213, 219)")
+    expect(css(line, "font-size").to_f).to be_within(0.1).of(vh(size))
+    row = rect(".tv-status")
+    expect(rect(line)["top"]).to be >= row["top"]
+    expect(rect(line)["bottom"]).to be <= row["bottom"]
+  end
+
   def expect_reconnecting_line
     expect(page).to have_css(".tv-line", text: "Reconnecting…", count: 1)
-    line = rect(".tv-line")
-    row = rect(".tv-status")
-    expect(line.values_at("left", "top", "bottom")).to eq(row.values_at("left", "top", "bottom"))
-    expect(css(".tv-line", "color")).to eq("rgb(209, 213, 219)")
-    expect(css(".tv-line", "font-size").to_f).to be_within(0.1).of(vh(2.7))
+    expect_line_after_the_link("#tv_lost", 2.7)
   end
 
   [500, 429].each do |status|
@@ -86,6 +109,7 @@ RSpec.describe "TV screen lost connection", type: :system do
     bridge.execute_cdp("Emulation.setScriptExecutionDisabled", value: true)
     visit tv_room_path(game.code)
     expect(page).to have_css(".tv-line", text: "This screen needs JavaScript to update.", count: 1)
+    expect_line_after_the_link(".tv-line-long", 2.2)
     expect(page).to have_text("0 of 2 ready")
     expect(page).to have_no_text("Reconnecting…")
   ensure

@@ -106,7 +106,7 @@
           class: "h-20 h-under-900:h-14 rounded-2xl bg-green-700 text-white hover:bg-green-800 pressed:bg-green-800 px-14 font-display text-3xl font-bold" %>
     <%# DESIGN v15, Back to the main screen link: 24px on a 40px box from 1010px tall, 20px on a 24px box under it; the gap above steps 24, 16, 8px. %>
     <%= link_to "Back to the main screen", root_path, id: "main_screen_link",
-          data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "big_screen"},
+          data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "big_screen", main_screen_link_status_param: "ended"},
           class: "mt-6 h-under-1080:mt-4 h-under-1010:mt-2 inline-flex h-10 h-under-1010:h-6 items-center rounded-lg h-under-1010:rounded-md px-2 h-under-1010:px-1 text-2xl h-under-1010:text-xl font-semibold underline decoration-2 underline-offset-[6px] h-under-1010:underline-offset-4 text-blue-400 hover:text-blue-300 hover:decoration-3 light:text-blue-700 light:hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
   </div>
 

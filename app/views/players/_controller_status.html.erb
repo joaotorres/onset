@@ -170,7 +170,7 @@
         <% end %>
         <%# DESIGN v15, Back to the main screen link: a 44px block under Play again or the voted line, on the page ground. %>
         <%= link_to "Back to the main screen", root_path, id: "main_screen_link",
-              data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "player"},
+              data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "player", main_screen_link_status_param: "ended"},
               class: "flex h-11 w-full items-center justify-center rounded-lg text-base font-semibold underline decoration-1 underline-offset-4 text-blue-300 landscape:max-lg:text-[15px] lg:text-lg lg:hover:text-blue-200 lg:hover:decoration-2 light:text-blue-700 light:lg:hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
       </div>
     </div>

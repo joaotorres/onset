@@ -76,7 +76,7 @@ RSpec.describe "Big screen on small windows, layout", type: :system do
     expect(board["bottom"]).to be <= band["top"]
   end
 
-  # Landscape: the play area at the left, the right column headed by the button with the room tile beside it,
+  # Landscape: the play area at the left, the right column headed by the button with the room tile under it,
   # then the scoreboard.
   def expect_landscape
     board = rect("#board")
@@ -85,9 +85,8 @@ RSpec.describe "Big screen on small windows, layout", type: :system do
     players = rect("#scoreboard")
     button = rect('button[aria-label="Settings"]')
     [room, players, button].each { |part| expect(part["left"]).to be >= [board["right"], band["right"]].max }
-    expect(room["top"]).to be_within(0.5).of(button["top"])
-    expect(room["right"]).to be <= button["left"]
-    expect(players["top"]).to be >= [room["bottom"], button["bottom"]].max
+    expect(room["top"]).to be >= button["bottom"]
+    expect(players["top"]).to be >= room["bottom"]
     expect(band["top"]).to be >= board["bottom"]
   end
 

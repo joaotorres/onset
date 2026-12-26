@@ -101,7 +101,7 @@ svg { display: block; flex: none; }
 .tv-show { height: 9vh; margin-top: 1vh; border: 0.2vh solid #374151; background: #1F2937; color: #F9FAFB; font-size: 3.6vh; }
 
 /* Token tv-focus: a gap in the ground's color, then the ring, on any focus. */
-.tv-button:focus { outline: none; box-shadow: 0 0 0 0.5vh #030712, 0 0 0 1.1vh #93C5FD; }
+.tv-button:focus, .tv-exit:focus { outline: none; box-shadow: 0 0 0 0.5vh #030712, 0 0 0 1.1vh #93C5FD; }
 .tv-field:focus, .tv-show:focus { outline: none; box-shadow: 0 0 0 0.5vh #111827, 0 0 0 1.1vh #93C5FD; }
 .tv-choice input:focus + .tv-option { box-shadow: 0 0 0 0.5vh #111827, 0 0 0 1.1vh #93C5FD; }
 
@@ -116,8 +116,28 @@ svg { display: block; flex: none; }
 }
 .tv-column { width: 61.5vw; }
 .tv-status { display: flex; justify-content: flex-end; height: 4.5vh; }
-/* "Reconnecting…" and the no-JavaScript line: over the status row's left end, outside the room a swap replaces. */
-.tv-line { position: absolute; top: 5vh; left: 5vw; height: 4.5vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 4.5vh; }
+/* The way out, then "Reconnecting…" or the no-JavaScript line on its baseline: over the status row's left end, outside
+   the room a swap replaces. The link's margins keep its focus ring inside the row and the 5% margin. Its underline is a
+   background, as these browsers can set neither its thickness nor its offset. */
+.tv-way-out { position: absolute; top: 5vh; left: 5vw; display: flex; align-items: baseline; height: 4.5vh; white-space: nowrap; }
+.tv-exit {
+  flex: none;
+  height: 3.4vh;
+  margin: 1.1vh 0 0 1.1vh;
+  border-radius: 0.6vh;
+  color: #60A5FA;
+  font-size: 2.4vh;
+  font-weight: 600;
+  line-height: 3.4vh;
+  text-decoration: none;
+}
+.tv-exit span { padding-bottom: 0.1vh; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.25vh no-repeat; }
+@media (hover: hover) {
+  .tv-exit:hover { color: #93C5FD; }
+  .tv-exit:hover span { background-size: 100% 0.4vh; }
+}
+.tv-line { margin-left: 3.2vh; color: #D1D5DB; font-size: 2.7vh; font-weight: 600; line-height: 3.4vh; }
+.tv-line-long { font-size: 2.2vh; line-height: 3vh; }
 .tv-rail { width: 26vw; }
 
 /* Waiting */

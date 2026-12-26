@@ -1,5 +1,6 @@
 <%# The whole room in every state (DESIGN v30, Screens > TV screen), the same markup while nothing changes.
-    Nothing here is a link or a control: the TV only shows the game (SPEC, TV screen). %>
+    Nothing here is a link or a control, since a swap would take its focus: the TV shows the game (SPEC, TV screen),
+    and its one link, the way out, stands outside (show.html.erb). %>
 <main class="tv-room">
   <h1 class="tv-sr-only">Room <%= game.code %></h1>
   <div class="tv-column">

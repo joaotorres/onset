@@ -1,6 +1,10 @@
 <% content_for :title, "TV screen · Room #{@game.code} · Onset" %>
 <% content_for :script, javascript_include_tag("tv", defer: true) %>
-<%# tv.js replaces what is inside #tv_room, so the two lines of the status row stand outside it (DESIGN v30, TV status row). %>
+<%# tv.js replaces what is inside #tv_room, so the way out and the two lines after it stand outside it, over the status
+    row's left end: a swap never takes the link's focus (SPEC, Leaving a shared screen; DESIGN v32, TV status row). %>
 <div id="tv_room" data-state="<%= tv_state_path(@game.code) %>"><%= render "tvs/room", game: @game %></div>
-<p id="tv_lost" class="tv-line" hidden>Reconnecting…</p>
-<noscript><p class="tv-line">This screen needs JavaScript to update.</p></noscript>
+<div class="tv-way-out">
+  <a id="tv_start_page" class="tv-exit" href="<%= tv_path %>"><span>Back to the start page</span></a>
+  <p id="tv_lost" class="tv-line" hidden>Reconnecting…</p>
+  <noscript><p class="tv-line tv-line-long">This screen needs JavaScript to update.</p></noscript>
+</div>

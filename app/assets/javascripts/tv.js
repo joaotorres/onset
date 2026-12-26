@@ -90,6 +90,20 @@
     });
   }
 
+  // The page opens with nothing focused, so a stray OK does nothing; a remote's first arrow key reaches the way out,
+  // the page's one link (SPEC, Leaving a shared screen).
+  var LEFT = 37;
+  var DOWN = 40;
+
+  document.addEventListener("keydown", function (event) {
+    if (event.keyCode < LEFT || event.keyCode > DOWN) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (document.activeElement && document.activeElement !== document.body) return;
+
+    event.preventDefault();
+    document.getElementById("tv_start_page").focus();
+  });
+
   // The server's clock, as app/javascript/server_clock.js works it out: the offset of the sample with the shortest
   // round trip. 0 until every sample is in, and for good when one fails.
   var offset = 0;

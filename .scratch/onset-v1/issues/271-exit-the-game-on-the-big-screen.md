@@ -1,13 +1,13 @@
 # 271: Exit the current game from the big screen and go back to the initial screen
 
-Status: ready-for-agent
+Status: done
 Kind: visual
 Blocked by:
 Priority: normal
 Feature: Game lifecycle
 Model:
 Effort:
-Changelog:
+Changelog: The big screen and the TV screen have a link out of the room at any point, and the players' game carries on.
 
 ## Request
 
@@ -163,3 +163,5 @@ Decided: SPEC now puts "Reconnecting…" after the **Back to the start page** li
 Decided: one ticket for both screens, because it is one link on each and one build holds them. Instead of: a split into the big screen and the TV screen.
 
 Decided: the big screen's link is one element outside the parts room updates replace, because it then keeps the focus from waiting to playing. Instead of: a copy drawn inside the board in each state.
+
+Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), which this build did not touch, so it is committed as it is. The importmap audit and Brakeman, run on their own, find nothing. Instead of: updating gems here.

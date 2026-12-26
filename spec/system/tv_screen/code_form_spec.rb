@@ -10,22 +10,6 @@ RSpec.describe "TV start page", type: :system do
   # The option's own box, beside the radio that covers it.
   def option(value) = "input[value=#{value}] + .tv-option"
 
-  # The two spreads of a control's focus ring: [gap color, gap px, ring color, ring px], or nil without one.
-  def ring(selector)
-    shadow = css(selector, "box-shadow")
-    parts = shadow.scan(/(rgb\([^)]*\)) 0px 0px 0px ([\d.]+)px/)
-    parts.flat_map { |color, spread| [color, spread.to_f] } if parts.size == 2
-  end
-
-  def expect_ring(selector, ground)
-    gap_color, gap, ring_color, reach = ring(selector)
-    expect([gap_color, ring_color]).to eq([ground, "rgb(147, 197, 253)"])
-    expect(gap).to be_within(0.1).of(vh(0.5))
-    expect(reach).to be_within(0.1).of(vh(1.1))
-  end
-
-  def keys(*list) = page.driver.browser.action.send_keys(*list).perform
-
   def shift_tab = page.driver.browser.action.key_down(:shift).send_keys(:tab).key_up(:shift).perform
 
   # The address changes first: a key press never waits for the page it loads.

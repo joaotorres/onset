@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  build 271: a link out of the room in every state on the big screen and the TV screen, 2560 examples green, CHECK failing on gem advisories only. Next: review.
 - 2026-12-25  triage 271: ready, one ticket for both shared screens, SPEC's "Reconnecting…" line now sits after the TV's link, three Decided lines. Next: build.
 - 2026-12-25  design-entry 271: v32, the links out of a room on the big screen and the TV screen, the landscape room tile under the settings button while playing, smaller scoreboard rows on short L2 windows, one SPEC wording conflict for triage. Next: triage 271.
 - 2026-12-25  design-brief 271: brief 20261225-271 against v31, six new boards for the way out of a room, four of the big screen and two of the TV screen, the built boards left as they are. Next: the drawing.

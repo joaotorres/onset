@@ -4,12 +4,15 @@ RSpec.shared_context "main screen link look" do
   include_context "theme"
   include_context "resizable window"
 
+  # The game over screens' link; the big screen's own is #leave_room_link.
+  let(:link_selector) { "#main_screen_link" }
+
   # The link's color and underline thickness as computed.
   def link_look
-    page.evaluate_script("(() => { const s = getComputedStyle(document.querySelector('#main_screen_link')); return [s.color, s.textDecorationThickness]; })()")
+    page.evaluate_script("(() => { const s = getComputedStyle(document.querySelector('#{link_selector}')); return [s.color, s.textDecorationThickness]; })()")
   end
 
-  def point_at_link = page.driver.browser.action.move_to(find("#main_screen_link").native).perform
+  def point_at_link = page.driver.browser.action.move_to(find(link_selector).native).perform
 
   def point_away = page.driver.browser.action.move_to(find("body").native, 1, 1).perform
 
@@ -18,7 +21,7 @@ RSpec.shared_context "main screen link look" do
   # (lg:hover:...) never counts. Every hover rule of the link sits inside @media (hover: hover) rules, plus
   # min-width 64rem for the player screen.
   def hover_rule_media(css_class)
-    expect(page.evaluate_script("[...document.querySelector('#main_screen_link').classList]")).to include(css_class)
+    expect(page.evaluate_script("[...document.querySelector('#{link_selector}').classList]")).to include(css_class)
     own = "." + css_class.gsub(/[^A-Za-z0-9_-]/) { |c| "\\#{c}" }
     page.evaluate_script(<<~JS)
       (() => {

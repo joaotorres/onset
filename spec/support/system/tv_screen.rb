@@ -32,4 +32,21 @@ RSpec.shared_context "tv screen" do
   def vh(share) = page.evaluate_script("window.innerHeight") * share / 100.0
 
   def css(selector, property) = page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).getPropertyValue(#{property.to_json})")
+
+  # The two spreads of a control's focus ring: [gap color, gap px, ring color, ring px], or nil without one.
+  def ring(selector)
+    shadow = css(selector, "box-shadow")
+    parts = shadow.scan(/(rgb\([^)]*\)) 0px 0px 0px ([\d.]+)px/)
+    parts.flat_map { |color, spread| [color, spread.to_f] } if parts.size == 2
+  end
+
+  def expect_ring(selector, ground)
+    gap_color, gap, ring_color, reach = ring(selector)
+    expect([gap_color, ring_color]).to eq([ground, "rgb(147, 197, 253)"])
+    expect(gap).to be_within(0.1).of(vh(0.5))
+    expect(reach).to be_within(0.1).of(vh(1.1))
+  end
+
+  # The remote's or the keyboard's keys, wherever the focus is.
+  def keys(*list) = page.driver.browser.action.send_keys(*list).perform
 end

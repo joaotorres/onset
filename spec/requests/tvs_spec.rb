@@ -218,18 +218,30 @@ RSpec.describe "TV screen", type: :request do
       end
     end
 
-    it "has no link and no control on the room" do
+    # SPEC, Leaving a shared screen: outside what a poll replaces, so it keeps the focus.
+    it "has one control on the room, the link to the start page, and none in what a poll brings" do
+      controls = "a, button, input, form, select, [tabindex]"
       players = Array.new(2) { create_player(game, last_seen_at: Time.current) }
-      expect_nothing_to_press = lambda do
+      expect_one_link = lambda do
         get tv_room_path(game.code)
-        expect(doc.css("a, button, input, form, select, [tabindex]")).to be_empty
+        links = doc.css(controls)
+        expect(links.map { |link| [link.name, link.text.strip, link["href"], link["target"]] }).to eq([["a", "Back to the start page", "/tv", nil]])
+        expect(links.first.ancestors("#tv_room")).to be_empty
+        expect(focused).to eq([])
+
+        bodies = Array.new(2) do
+          get tv_state_path(game.code)
+          response.body
+        end
+        expect(doc.css(controls)).to be_empty
+        expect(bodies.uniq.size).to eq(1)
       end
-      expect_nothing_to_press.call
+      expect_one_link.call
       game.start!
-      expect_nothing_to_press.call
+      expect_one_link.call
       players.each { |player| player.update!(score: 1) }
       game.update!(status: :ended, board: [], deck: [], discard: [])
-      expect_nothing_to_press.call
+      expect_one_link.call
     end
   end
 

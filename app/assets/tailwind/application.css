@@ -330,6 +330,10 @@
   animation: forfeit-notice-fade-out 5s ease-in-out forwards;
 }
 
+/* The big screen's Back to the main screen link stands outside #board, so no broadcast takes it away: once the game
+   ends it gives way to the one under Play again (SPEC, Leaving a shared screen). At every window size. */
+[data-big-screen]:has([data-ended-board]) #leave_room_link { display: none; }
+
 /* Big screen, small windows (SPEC §8 Big screen, Small windows; DESIGN v22, Shared: Rules added in v22). Under
    1280px wide or 720px tall the viewport alone picks a portrait layout (the height at least the width) or a
    landscape one. CSS only, never markup per viewer: #board, #announcement, #room_tile and #scoreboard are shared
@@ -340,7 +344,9 @@
    The settings button sits at the top right at the page padding (DESIGN v25). Portrait, top to bottom: the top row
    (the room tile, or the add-bot control while waiting, and the settings button at its right), the Players
    scoreboard, #board, the band. Landscape: the play column at the left, the right column headed by the settings
-   button, the room tile beside it or the add-bot tile under it, then the scoreboard. */
+   button, the room tile or the add-bot tile under it, then the scoreboard; once ended the room tile is beside the
+   button. The Back to the main screen link (DESIGN v32) takes no height: in portrait it is in the Players line, after
+   the heading; in landscape it heads the right column, beside the settings button. */
 @media (width < 1280px) or (height < 720px) {
   [data-big-screen] {
     padding: var(--sw-pad);
@@ -645,6 +651,7 @@
     --sw-button: 44px;
     --sw-button-radius: 12px;
     --sw-icon: 20px;
+    --sw-leave: 12px;
     --sw-room-height: 44px;
     --sw-room-pad: 4px 12px;
     --sw-room-label: 11px;
@@ -676,6 +683,17 @@
     order: -2;
     width: calc(100% - var(--sw-button) - var(--sw-gap));
   }
+  /* The way out, in the Players line: a 24px box starting 6px above it, its words on the heading's line */
+  [data-big-screen] #leave_room_link {
+    top: calc(var(--sw-pad) + var(--sw-room-height) + var(--sw-gap) - 6px);
+    left: calc(var(--sw-pad) + 76px);
+    height: 24px;
+    padding: 8px 0 0;
+    border-radius: 4px;
+    font-size: var(--sw-leave);
+    line-height: 16px;
+    text-underline-offset: 2px;
+  }
   [data-big-screen] [data-room-panel] {
     width: fit-content;
     max-width: 100%;
@@ -703,6 +721,7 @@
     --sw-button: 56px;
     --sw-button-radius: 16px;
     --sw-icon: 26px;
+    --sw-leave: 14px;
     --sw-room-height: 56px;
     --sw-board-gap: 12px;
     --sw-claim-k: 2px;
@@ -730,6 +749,7 @@
     --sw-button: 56px;
     --sw-button-radius: 16px;
     --sw-icon: 26px;
+    --sw-leave: 15px;
     --sw-room-height: 64px;
     --sw-room-pad: 9px 12px;
     --sw-room-label: 10px;
@@ -756,17 +776,41 @@
   }
   [data-big-screen] > [data-play-column] { gap: var(--sw-band-gap); }
   [data-big-screen] > aside { gap: 8px; }
-  /* The settings button heads the column: the room tile beside it, the add-bot tile under it (DESIGN v25) */
-  [data-big-screen] #room_tile:has(> [data-room-panel]) { margin-right: calc(var(--sw-button) + 8px); }
-  [data-big-screen] #room_tile:has(> [data-add-bot]) { margin-top: calc(var(--sw-button) + 8px); }
+  /* The way out and the settings button head the column, the tile under them; once ended the way out is under Play
+     again, so the room tile is beside the button (DESIGN v32) */
+  [data-big-screen] #leave_room_link {
+    top: calc(var(--sw-pad) + (var(--sw-button) - 24px) / 2);
+    left: calc(100% - var(--sw-pad) - var(--sw-right) + 4px);
+    height: 24px;
+    font-size: var(--sw-leave);
+    line-height: 24px;
+    text-underline-offset: 3px;
+  }
+  [data-big-screen] #room_tile { margin-top: calc(var(--sw-button) + 8px); }
+  [data-big-screen]:has([data-ended-board]) #room_tile {
+    margin-top: 0;
+    margin-right: calc(var(--sw-button) + 8px);
+  }
   /* One column no wider than the right column, so a wide name is cut rather than pushing its row past it */
   [data-big-screen] #scoreboard {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: var(--sw-row);
   }
 }
+/* L2 under 520px tall: L1's scoreboard rows, so 8 players end inside the window (DESIGN v32) */
+@media (orientation: landscape) and (height < 520px) {
+  [data-big-screen] {
+    --sw-row: 24px;
+    --sw-row-gap: 2px;
+    --sw-name: 13px;
+    --sw-name-line: 16px;
+    --sw-score: 16px;
+    --sw-mark: 14px;
+  }
+}
 @media (orientation: landscape) and (height < 420px) {
   [data-big-screen] {
+    --sw-leave: 13px;
     --sw-pad: 12px;
     --sw-gap: 12px;
     --sw-right: 224px;
@@ -778,12 +822,6 @@
     --sw-heading-line: 16px;
     --sw-note: 11px;
     --sw-note-mark: 12px;
-    --sw-row: 24px;
-    --sw-row-gap: 2px;
-    --sw-name: 13px;
-    --sw-name-line: 16px;
-    --sw-score: 16px;
-    --sw-mark: 14px;
     --sw-deck: 20px;
     --sw-deck-text: 12px;
     --sw-deck-number: 16px;

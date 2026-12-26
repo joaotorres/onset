@@ -11,6 +11,12 @@
   <h1 class="sr-only">Room <%= @game.code %></h1>
   <%# The live region, reading the band's sentence (SPEC Shared: 8. Views & UX, Announcements). %>
   <%= live_region_tag("announcement") %>
+  <%# The way out while the room waits and plays (SPEC, Leaving a shared screen; DESIGN v32, Back to the main screen
+      link), outside every hook root so a room update keeps its focus. Once the game ends the stylesheet hides it, for
+      the one under Play again (application.css). Before the settings, whose menu opens over it. %>
+  <%= link_to "Back to the main screen", root_path, id: "leave_room_link",
+        data: {controller: "main-screen-link", action: "main-screen-link#track", main_screen_link_screen_param: "big_screen"},
+        class: "absolute left-9 top-1.5 h-under-1010:top-2 h-7 h-under-1010:h-6 rounded-md px-1 text-xl/7 h-under-1010:text-base/6 font-semibold whitespace-nowrap underline decoration-2 underline-offset-4 h-under-1010:underline-offset-[3px] text-blue-400 hover:text-blue-300 hover:decoration-3 light:text-blue-700 light:hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" %>
   <div data-play-column class="min-h-0 flex flex-col gap-6">
     <%= render "board", game: @game %>
     <%= render "announcement", game: @game, flash_claim: @game.flash_claim %>
