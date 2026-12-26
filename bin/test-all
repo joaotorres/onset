@@ -4,6 +4,7 @@
 # Databases: bin/setup creates them (parallel:create[8] parallel:load_schema[8]).
 # 8 processes, measured on 12 cores with 2507 examples (2026-12-25), one run each:
 #   -n 4: 207 s   -n 6: 186 s   -n 8: 159 s
+# After the browser changes of the same day, 2560 examples at -n 8: 103-108 s, four runs.
 # Two suites at once at -n 4 took 387 s each and failed browser specs from load, against 318 s
 # for two in turn at -n 8: one suite at a time.
 # Under 8 processes a file flaps 1-2 s around the 8 s limit from run to run: split a file the

@@ -15,6 +15,10 @@ module ChromeDriverDefaults
       # Linux headless Chrome matches no (hover: hover), so hover looks inside it
       # never showed on CI. Report a hover-capable pointer everywhere.
       chrome_options.add_argument("--blink-settings=primaryHoverType=2,availableHoverTypes=2")
+      # One renderer process for the app's pages, not a new one per visit: with eight browsers at once,
+      # starting renderers took about a fifth of the suite's time.
+      chrome_options.add_argument("--process-per-site")
+      chrome_options.add_argument("--disable-site-isolation-trials")
       capabilities&.call(chrome_options)
     end
     browser = page.driver.browser
