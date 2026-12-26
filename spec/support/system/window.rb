@@ -10,41 +10,17 @@ OVERFLOW_JS = <<~JS.freeze
   }
 JS
 
-# Headless Chrome with a window the spec can resize, put back to the default after.
+# Headless Chrome with a viewport the spec can resize. The next example's driven_by puts the default back
+# (ChromeDriverDefaults, restore_window).
 RSpec.shared_context "resizable window" do
   before { driven_by :selenium, using: :headless_chrome }
-  # Later specs expect the default window size.
-  after do
-    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
-    page.driver.browser.manage.window.resize_to(1400, 1400)
-  end
 
-  # The viewport at exactly width x height, under the 500px that headless Chrome on macOS will not open a window at.
-  def emulate_viewport(width, height)
+  # The viewport at exactly width x height. Emulated, not a real window resize: headless Chrome on macOS opens no
+  # window under 500px wide and sizes the window, not the viewport, so a real one had to be padded and waited for.
+  def resize(width, height)
     page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: width, height: height, deviceScaleFactor: 1, mobile: false)
   end
-
-  def resize(width, height)
-    # macOS Chrome opens no window under 500px wide, Linux Chrome (CI) does: emulate a phone's width, so both lay out at it.
-    return emulate_viewport(width, height) if width < 500
-
-    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
-    page.driver.browser.manage.window.resize_to(width, height)
-    # Headless Chrome sizes the window, not the viewport: pad until the viewport matches.
-    # Under load the first read can still be the old size, so read again until the viewport is the target.
-    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 10
-    # The window reports its new size before the viewport does, and padding from such a read asks for a negative or
-    # runaway size: pad only once the two agree. A headless window has no side borders, so their widths then match.
-    loop do
-      *inner, outer_width, outer_height = page.evaluate_script("[window.innerWidth, window.innerHeight, window.outerWidth, window.outerHeight]")
-      break if inner == [width, height]
-      raise "viewport stayed #{inner.join("x")}, not #{width}x#{height}" if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
-      if inner[0] == outer_width && inner[1] <= outer_height
-        page.driver.browser.manage.window.resize_to(width, height + outer_height - inner[1])
-      end
-      sleep 0.05
-    end
-  end
+  alias_method :emulate_viewport, :resize
 
   def rect(selector)
     page.evaluate_script("(() => { const r = document.querySelector(#{selector.to_json}).getBoundingClientRect(); return {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height}; })()")
