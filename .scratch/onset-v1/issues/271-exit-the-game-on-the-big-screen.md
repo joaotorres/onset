@@ -168,6 +168,6 @@ Decided: CHECK fails on gem advisories only (bootsnap, kamal, rdoc, rubyzip), wh
 
 > *Added by the quick review 20261225-210543.*
 
-Deferred (batch spec-helpers): move the loop that fills a TV room with `LONG_NAMES`, 3 of them bots, written twice in `fill_room` in `spec/system/tv_screen/leave_link_fit_spec.rb` and `spec/system/tv_screen/waiting_fit_spec.rb`, to the "tv screen" context in `spec/support/system/tv_screen.rb`, the three start votes staying in `waiting_fit_spec.rb`.
+Deferred (batch spec-helpers): move the loop that fills a TV room with `LONG_NAMES`, 3 of them bots, written twice in `fill_room` in `spec/system/tv_screen/leave_link_fit_spec.rb` and `spec/system/tv_screen/waiting_fit_spec.rb`, to the "tv screen" context in `spec/support/system/tv_screen.rb`, the three start votes staying in `waiting_fit_spec.rb`. Filed as 251.
 
 Deferred (park): in `spec/system/big_screen_small/short_rows_spec.rb`, also check `small_misfits` in every state and `leave_link_misfits` while waiting and playing, in both themes, at 932×430, 1280×420, 1280×480 and 1280×519, where the review measured no overlap; and add 844×390 to the ended example in `spec/system/big_screen_small/top_row_spec.rb`. Parked in docs/tidy-backlog.md.

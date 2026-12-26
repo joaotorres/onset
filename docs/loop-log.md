@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-25  request 251: the TV room filler written twice in 271's specs joins the held spec-helpers batch. Next: end of the run.
 - 2026-12-25  quick review 20261225-210543: 271 does what it asked with nothing pending; a duplicate TV spec helper batched as spec-helpers, one gap in the size checks parked. Next: file the follow-ups.
 - 2026-12-25  copy pass 20261225-210543: the two new links' words left as SPEC gives them, nothing fixed or flagged. Next: quick review.
 - 2026-12-25  build 271: a link out of the room in every state on the big screen and the TV screen, 2560 examples green, CHECK failing on gem advisories only. Next: review.
