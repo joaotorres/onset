@@ -18,7 +18,11 @@ RSpec.describe "Catching up on the big screen", type: :system do
     expect(page).to have_css("#board", text: "Bob")
     expect(page).to have_css("#scoreboard", text: "Bob")
 
-    while_dropped { room.reload.start! }
+    # A set board: about one random deal in thirty holds no Set to claim below.
+    while_dropped do
+      room.reload.start!
+      room.update!(board: (0...12).to_a, deck: (12..80).to_a)
+    end
     expect(page).to have_css("[data-playing-board]")
     expect(page).to have_css("#room_tile [data-room-panel]")
 
