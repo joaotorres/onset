@@ -43,7 +43,8 @@ PENDING_PROBE_JS = <<~JS
     setTimeout(() => { result.at150 = look() }, 150)
     const start = performance.now()
     const finish = () => {
-      const settled = performance.now() - start > delay + 200 && (!el.isConnected || !el.hasAttribute("data-pending"))
+      // Not before the 150 ms look is in: after a stall this timer runs first, being due first.
+      const settled = result.at150 && performance.now() - start > delay + 200 && (!el.isConnected || !el.hasAttribute("data-pending"))
       if (!settled && performance.now() - start < delay + 5000) return setTimeout(finish, 20)
       result.after = look()
       result.finished = true
