@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # DESIGN v12, Components > Pick ring, the arrival outline: a ringed card that wears the
-# outline clears it while it shows (SPEC §11). Its own file: it waits out the 3 seconds.
+# outline clears it while it shows (SPEC §11).
 RSpec.describe "Pick ring and the arrival outline on the big screen", type: :system do
   include_context "pick ring"
 
@@ -19,7 +19,7 @@ RSpec.describe "Pick ring and the arrival outline on the big screen", type: :sys
     expect(style("#board [data-board-card]:nth-child(10)", "outline-width")).to eq("4px")
 
     expect(page).to have_css("#{card}.animate-arrive")
-    sleep 3.3
+    end_arrival(card)
     expect(page).to have_css("#{card}.animate-arrive")
     expect(gap_and_ring(card)[1]).to eq(3)
   end
@@ -31,7 +31,7 @@ RSpec.describe "Pick ring and the arrival outline on the big screen", type: :sys
     visit_big_screen
     card = "#board [data-board-card]:nth-child(1)"
     expect(page).to have_css("#{card}.animate-arrive")
-    sleep 3.3
+    end_arrival(card)
 
     page.execute_script(<<~JS)
       const el = document.querySelector(#{card.to_json})

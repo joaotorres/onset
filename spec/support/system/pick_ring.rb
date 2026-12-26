@@ -73,6 +73,19 @@ RSpec.shared_context "pick ring" do
     [gap["rgb"], gap["spread"], ring["rgb"], ring["spread"]]
   end
 
+  # Jumps the arrival animation of the card at `selector` to its end, which it reaches 3 seconds in.
+  def end_arrival(selector)
+    ends_at = page.evaluate_script(<<~JS)
+      (() => {
+        const arrival = document.querySelector(#{selector.to_json}).getAnimations().find(a => a.animationName === "arrive")
+        const { duration, iterations } = arrival.effect.getTiming()
+        arrival.finish()
+        return duration * iterations
+      })()
+    JS
+    expect(ends_at).to eq(3000)
+  end
+
   def dark! = emulate_color_scheme("dark")
 
   def rects(selector)

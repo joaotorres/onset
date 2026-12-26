@@ -14,7 +14,7 @@ RSpec.describe "Pick ring and the arrival outline on a computer", type: :system 
     expect(page).to have_css("#{card}.animate-arrive[data-claim-border]")
     expect(gap_and_ring(card)[1]).to eq(3 + 2)
 
-    sleep 3.3
+    end_arrival(card)
     expect(page).to have_css("#{card}.animate-arrive")
     expect(gap_and_ring(card)[1]).to eq(2)
   end
