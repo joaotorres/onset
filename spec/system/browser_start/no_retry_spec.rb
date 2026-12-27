@@ -10,7 +10,7 @@ RSpec.describe "Browser start, two failures or a running browser", type: :system
     expect(@raised).to be_a(Net::ReadTimeout)
     expect(@raised.cause).not_to be_a(Net::ReadTimeout) # the second error has the first as its cause
     expect(fake_chromes.size).to eq(2)
-    expect(running_fakes).to be_empty
+    expect_no_running_fakes
 
     # What Rails does after a failed example: it must not start a browser.
     page.driver.save_screenshot("never-taken.png")

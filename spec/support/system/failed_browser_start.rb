@@ -18,6 +18,14 @@ RSpec.shared_context "failed browser start" do
     end
   end
 
+  # A killed process is still there until the system reaps it, a moment later on
+  # a busy machine. One that was not killed runs on and fails this.
+  def expect_no_running_fakes
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 5
+    sleep 0.05 while running_fakes.any? && Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline
+    expect(running_fakes).to be_empty
+  end
+
   # Quits the browser and makes the next starts, up to count, time out on the
   # fake. Those after it are real. Each start's HTTP client goes in starts.
   def fail_starts(count)

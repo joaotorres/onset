@@ -10,7 +10,7 @@ RSpec.describe "Browser start, one failure", type: :system do
     expect(page).to have_current_path(root_path)
     expect(starts.uniq.size).to eq(2)
     expect(fake_chromes.size).to eq(1)
-    expect(running_fakes).to be_empty
+    expect_no_running_fakes
   end
 
   # driven_by opens the browser here (ChromeDriverDefaults), so most starts are its own.
