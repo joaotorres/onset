@@ -30,6 +30,12 @@ RSpec.describe "Test browser", type: :system do
     expect(page.evaluate_script("document.documentElement.clientWidth")).to eq(page.evaluate_script("window.innerWidth"))
   end
 
+  it "is Chrome for Testing outside CI, never the Chrome someone browses with",
+    unless: ENV["CI"] || ENV["SE_FORCE_BROWSER_DOWNLOAD"] == "false" do
+    command = page.driver.browser.execute_cdp("Browser.getBrowserCommandLine")["arguments"]
+    expect(command.first).to end_with("/Google Chrome for Testing")
+  end
+
   it "takes chromedriver's unknown error for a node of a page just left as stale, and no other" do
     left = 'unhandled inspector error: {"code":-32000,"message":"Node with given id does not belong to the document"}'
     answer = ->(message) { Selenium::WebDriver::Remote::Response.new(500, "value" => {"error" => "unknown error", "message" => message}) }

@@ -1,3 +1,8 @@
+# On this Mac the specs run in Chrome for Testing, which Selenium downloads with its matching chromedriver. In the
+# everyday Chrome, a headless one left by an interrupted run passed for it and could keep it from opening.
+# CI keeps the Chrome Selenium finds there. Offline, "false" goes back to the everyday Chrome.
+ENV["SE_FORCE_BROWSER_DOWNLOAD"] ||= "true" unless ENV["CI"]
+
 # System specs render the same on this Mac and in CI (jt-playbook TOOLCHAIN.md,
 # "system specs render the same here and in CI"). Every
 # `driven_by :selenium, using: :headless_chrome` gets overlay-free scrollbars,

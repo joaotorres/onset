@@ -12,7 +12,7 @@
 # A smaller count passes through: bin/test-all -n 4 (CI's 4-core runner).
 # Extra arguments pass through; spec paths run those alone and leave the runtime log as it was.
 # Ends with the combined "N examples, M failures" line; exits non-zero on a failure.
-# That holds once the suite ran: when the database or tailwind step fails first, it prints that
+# That holds once the suite ran: when the database, tailwind or Chrome step fails first, it prints that
 # step's output and a line naming it, runs no spec and exits with the step's status.
 set -o pipefail
 cd "$(dirname "$0")/.."
@@ -34,6 +34,19 @@ prep=$(bin/rails tailwindcss:build 2>&1) || {
   echo "bin/test-all: the tailwind build failed (exit $prep_status): the suite did not run."
   exit "$prep_status"
 }
+
+# Fetch Chrome for Testing once here (spec/support/system/chrome_driver.rb), so a new version is not
+# downloaded by eight processes at once. ~0.4 s when there is none.
+if [ -z "$CI" ]; then
+  prep=$(SE_FORCE_BROWSER_DOWNLOAD=${SE_FORCE_BROWSER_DOWNLOAD:-true} bundle exec ruby -rselenium-webdriver \
+    -e 'Selenium::WebDriver::SeleniumManager.binary_paths("--browser", "chrome")' 2>&1) || {
+    prep_status=$?
+    printf '%s\n' "$prep"
+    echo "bin/test-all: Chrome for Testing could not be fetched (exit $prep_status): the suite did not run."
+    echo "Offline, the everyday Chrome still works: SE_FORCE_BROWSER_DOWNLOAD=false bin/test-all"
+    exit "$prep_status"
+  }
+fi
 
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
