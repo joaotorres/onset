@@ -1,6 +1,6 @@
 # 268: Create a room on the TV screen, hosted by the first person to join
 
-Status: done
+Status: deployed
 Security review: done 2026-12-25
 Kind: visual
 Blocked by: 267

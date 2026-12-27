@@ -1,6 +1,6 @@
 # 269: A game screen that missed a live update catches up by itself
 
-Status: done
+Status: deployed
 Kind: behavioural
 Blocked by:
 Priority: high

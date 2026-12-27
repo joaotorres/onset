@@ -2,6 +2,13 @@
 
 What each deploy shipped, newest first, from the tickets' Changelog: lines.
 
+## 2026-12-26, deploy-20261226-2119
+
+- The host can change the game options while the room waits, with the new Game options button on their own screen. (267)
+- You can create a room on the TV itself with one press of the remote, and the first person to join picks the game options on their phone. (268)
+- A phone or computer that loses its connection for a moment, or is still connecting when the game starts, now catches up by itself, so you no longer get stuck on the waiting screen once the game is on. (269)
+- The big screen and the TV screen have a link out of the room at any point, and the players' game carries on. (271)
+
 ## 2026-12-25, deploy-20261225-1615
 
 - With every game option on, the big screen's line telling players where to join is slightly smaller in laptop-sized windows, so the text no longer runs past the QR code. (256)

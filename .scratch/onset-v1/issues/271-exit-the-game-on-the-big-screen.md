@@ -1,6 +1,6 @@
 # 271: Exit the current game from the big screen and go back to the initial screen
 
-Status: done
+Status: deployed
 Kind: visual
 Blocked by:
 Priority: normal
