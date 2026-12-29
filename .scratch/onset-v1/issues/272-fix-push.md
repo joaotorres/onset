@@ -1,6 +1,6 @@
 # 272: Fix CI: the pre-push hook refuses main
 
-Status: ready-for-agent
+Status: ready-for-human
 Kind: behavioural
 Blocked by:
 Priority: high
@@ -103,3 +103,21 @@ error: failed to push some refs to 'github.com:joaotorres/onset.git'
 ```
 
 ## Comments
+
+Build, 2026-12-29: no code changed. The gem advisories in the CI log are fixed by d34e38e: `bin/next-ticket --check` passes (gem audit, importmap audit, Brakeman), and so does `bundle exec standardrb`. The hook itself was neither read nor run: it is outside the build worktree and both were refused for lack of permission. So it is not known whether the hook has other commands, nor whether they pass.
+
+The full suite fails: 2565 examples, 16 failures, the same 16 in three runs. All are in `spec/system/settings_menu/back_from_another_site_spec.rb` (4) and `spec/system/static_error_pages/back_from_another_site_spec.rb` (12). After Back from another site, Chrome loads the page again instead of restoring it from its back-forward cache. Both files pass when run without the rest of the suite (18 examples, 0 failures). Chrome for Testing is at 159; the only reason it gives the page is `masked`. Cause not found. Ruled out as the leak, run before the settings file in one process: `tv_screen/board_look`, `tap_card_claim/failed_tap`, `waiting_invite/web_share`, `bots/level_control`, `tv_screen/leave_link`. Not checked: whether the suite failed before the gem updates. Next clue: the DevTools event `Page.backForwardCacheNotUsed`, which names the masked reason.
+
+Two questions:
+
+**Checking the push hook.** The security problems that blocked the push are fixed, but the build was not allowed to open or run the hook, so nobody has confirmed the push would go through.
+
+**1.** Allow builds to read and run `/Users/joaotorres/Projects/onset/.git/hooks/pre-push` (recommended): the build can then check every command in it, now and the next time a push is refused.
+
+**2.** Run the hook yourself and write the result here: no permission to change, but the next refused push stops at the same place.
+
+**The 16 failing browser tests.** They check that a page shows the current theme and card colors when you come Back to it from another site. They fail only in a full run, so any ticket that must pass the full suite is stuck until they are fixed.
+
+**3.** Fix their cause in this ticket (recommended): the full suite is needed green anyway, and the hook may run it.
+
+**4.** Fix them in a ticket of their own: this one closes as soon as the hook passes, but only if the hook does not run the tests.

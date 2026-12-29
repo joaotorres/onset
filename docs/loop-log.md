@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2026-12-29  build 272: parked, the advisories are fixed by d34e38e and CHECK passes, but the hook could not be read or run and 16 back-forward cache examples fail in full runs only. Next: your answers on 272.
 - 2026-12-26  deploy deploy-20261226-2119: 267, 268, 269, 271 deployed. Shipped on a y: CHECK failing. Next: new requests.
 - 2026-12-25  request 251: the TV room filler written twice in 271's specs joins the held spec-helpers batch. Next: end of the run.
 - 2026-12-25  quick review 20261225-210543: 271 does what it asked with nothing pending; a duplicate TV spec helper batched as spec-helpers, one gap in the size checks parked. Next: file the follow-ups.
