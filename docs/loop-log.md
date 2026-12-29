@@ -4,6 +4,7 @@ What the skills-loop steps did, newest first.
 
 - 2026-12-29  quick review 20261229-155625: the 16 back-forward cache failures of 272 come from Chrome for Testing, one browser flag fixes them (full suite green with it), deferred as high; two outdated notes parked. Next: file the follow-ups.
 - 2026-12-29  build 272: parked, the advisories are fixed by d34e38e and CHECK passes, but the hook could not be read or run and 16 back-forward cache examples fail in full runs only. Next: your answers on 272.
+- 2026-12-29  review 20261228-224311: the range does what its tickets asked but for 247's game over row left ungreyed and its small Forfeited tag; bin/test-all fails 16 examples since Chrome for Testing (1dd66c4), deferred high on 183; 38 follow-ups, nothing pending. Next: file the follow-ups.
 - 2026-12-26  deploy deploy-20261226-2119: 267, 268, 269, 271 deployed. Shipped on a y: CHECK failing. Next: new requests.
 - 2026-12-25  request 251: the TV room filler written twice in 271's specs joins the held spec-helpers batch. Next: end of the run.
 - 2026-12-25  quick review 20261225-210543: 271 does what it asked with nothing pending; a duplicate TV spec helper batched as spec-helpers, one gap in the size checks parked. Next: file the follow-ups.

@@ -66,3 +66,5 @@ Decided: the scope is the four segmented controls' selected fill (landing mode t
 Decided: Priority normal, because the owner filed the audit's findings and the choice is still told by the label turning white, so it is weak but not lost. Instead of: high.
 
 Decided: Feature "Accessibility", shared with 229 to 233 and 236 to 238 from the same audit. Instead of: "Themes".
+
+Deferred (park): Give the segmented controls one home for their segment label look: the selected fill, label colors, focus and pressed classes shared by the landing's Standard and A bot segments (`app/views/lobbies/new.html.erb`) and the settings menu's Theme and Card colors segments (`app/views/layouts/_settings.html.erb`) written once (a component class in `app/assets/tailwind/application.css` or one local string per file), each control keeping its own height and text size, with no change to how any of them looks.

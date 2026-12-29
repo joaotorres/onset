@@ -72,3 +72,5 @@ Decided: no `Blocked by:` 231, though 231 also edits `players/new.html.erb`, bec
 Decided: Priority normal, because the owner filed the audit's findings and a ticket the owner asked for is never low. Instead of: high.
 
 Decided: Feature "Accessibility", shared with 229 to 236 from the same audit. Instead of: "Accounts".
+
+Deferred (park): In `spec/system/keyboard_focus/join_swatches_spec.rb`, also read the focused swatch label's computed `outline-color` and expect blue-500 (as `keyboard_focus/main_screen_link_spec.rb` reads its link's), since the criterion asks for a blue-500 outline and the spec checks only style and width.
