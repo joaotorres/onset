@@ -60,3 +60,5 @@ Decided: after the player's own vote the game-over sentence is replaced by "Read
 Decided: the big screen reads no Play again votes, because its Ended screen shows none and its Play again restarts the room at once. Instead of: a vote count sentence on the big screen.
 
 Decided: Priority low, as a follow-up from 238 that fixes no broken behaviour; Blocked by 238, whose game-over sentence it changes. Feature "Accessibility", as 232 and 238. Model left empty: one markup branch and spec cases. Instead of: normal.
+
+Deferred (park): In `spec/system/announcements_start_end_spec.rb`, after the player's own Play again vote reload the player screen and expect the live region empty (the last clause of 239's browser criterion, which no spec checks), and drop the stale line 96 comment "Play again votes leave the sentence; the restart reads the start again".

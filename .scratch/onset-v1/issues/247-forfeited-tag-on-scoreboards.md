@@ -62,3 +62,5 @@ Tests first:
 ## Comments
 
 Design: `docs/design-system.md` v27 (design-entry 241, a2144b5) covers this ticket, filed as 241's child after it.
+
+Deferred: Finish the Forfeited look ticket 247 asked for in two places. In app/views/players/controller/_standings.html.erb grey a forfeited player's game over row as a locked scoreboard entry is (dot at 45% opacity, name and score in muted text on a plain row, secondary text on the viewer's own row; docs/design-system.md, players/controller/_standings, v27). In app/assets/tailwind/application.css give `[data-big-screen] [data-forfeited-tag]` the small big screen rule `[data-locked-tag]` has (line 417: 10px uppercase, 700, padding 1px 6px), so the pill fits the compact rows below 1280×720. Add a request example for the greyed standings row to spec/requests/games/forfeited_tag_spec.rb and a forfeited player to one small big screen fit spec under spec/system/big_screen_small.

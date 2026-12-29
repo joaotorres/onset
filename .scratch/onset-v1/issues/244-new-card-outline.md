@@ -77,3 +77,5 @@ Decided: two `@theme` colors, `--color-arrive` and `--color-arrive-light`, used 
 Decided: no `Blocked by: 191`, because 191 changes when the outline starts and this ticket its color, on the same class lists; whichever builds second keeps the other's change. Instead of: waiting for 191.
 
 Decided: Priority normal, Feature Claiming a SET, no Model, because it is the owner's request to recolor a mark of the result on the board (ticket 185's feature), a class and token change with nothing logic-dense. Instead of: low as polish, or a feature of its own.
+
+Deferred (batch spec-helpers): Move `hold_at_start(selector)`, which pauses an element's animations at their start, from `spec/system/pick_ring/arrival_color_spec.rb` into `spec/support/system/` and call it from `spec/system/player_screen_theme/light_play_spec.rb`, which runs the same script inline on `[data-board] .animate-arrive`.
