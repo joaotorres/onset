@@ -63,6 +63,35 @@ finding. It belongs to the "other" group.
   An env prefix (`SE_FORCE_BROWSER_DOWNLOAD=false ...`) is refused by the
   allow list here, so the everyday Chrome cannot be tried from this session
 
+### Third session (2026-12-29), diagnosed to the commit
+
+All at f3763af, the code of 4083c69. Probes were temporary edits to
+`spec/support/system/chrome_driver.rb`, undone; the tree is clean of them.
+
+- The dry run of the split (`parallel_rspec ... --verbose-command
+  --test-options '--dry-run'`) put both files in one group of 52 files, 450
+  examples. That group's system specs in one `bundle exec rspec`, ending with
+  the settings file: 59 examples, 0 failures. The whole group alone through
+  `parallel_rspec spec -n 8 --only-group 4 --group-by runtime`: **450
+  examples, 0 failures**. So no earlier file does it: order is not the cause
+- `bin/test-all` as it is, the same grouping: **2565 examples, 16 failures**,
+  the same 16, all in that 450-example group. So it takes the eight browsers
+  running at once
+- `bin/test-all` without `--process-per-site` and
+  `--disable-site-isolation-trials` (a4061e1): the same 16 failures. Not
+  those flags
+- `bin/test-all` with `SE_FORCE_BROWSER_DOWNLOAD` forced to `"false"` on
+  line 4, the everyday Chrome, flags kept: **2564 examples, 0 failures** (one
+  fewer: `test_browser_spec.rb` leaves its Chrome for Testing example out)
+- So: 1dd66c4 (Chrome for Testing). With eight of them at once, Back from
+  another site reloads the page instead of restoring it from the back-forward
+  cache; one alone restores it. Why Chrome for Testing differs under load is
+  not known (its version against the everyday Chrome's was not read: the
+  command was refused)
+- `bundle exec standardrb`: clean
+- Follow-up for the report: `Deferred (high) on 183`, the closed ticket about
+  `bin/test-all`, since no ticket holds 1dd66c4
+
 ## Leads the Standards reviewer saw in passing, not confirmed, not in its notes
 
 - 263: the fade-probe helpers in `spec/system/tv_screen/arrival_spec.rb` and
@@ -76,6 +105,27 @@ finding. It belongs to the "other" group.
   written yet
 
 ## Where each reviewer is
+
+After the third session (2026-12-29): the Standards reviewer stopped at the
+budget check again (all models at 91%), so no report was written.
+
+- Standards: `Done: other`. Left: **range only**, the section its ticket
+  notes point at ("counted in the range section" under 191, 238/239/263,
+  242/261, 246, 258, 260/264, 262). The 268 and `other` leads below are
+  checked and in its notes. Two things it could not check from the repo:
+  whether jt-playbook's TOOLCHAIN.md was updated for 1dd66c4 and a4061e1, and
+  the code "from linkpass b0d9a7d" in `spec/support/system/browser_start.rb`
+- Spec: `Done: 271`, then stopped at the same check. Left: **other and
+  range**, neither started. `Security 267:` and `Security 268:` are written,
+  both safe; no pending decision candidate; the five `Changelog:` lines of
+  264 to 271 keep. Range leads still unchecked: SPEC §11, §4 `last_dealt`
+  and Deck levels never name the TV screen; the GLOSSARY diff is read against
+  SPEC for TV screen and Forfeit only (Host, Options control, Settings menu
+  and the three game options are not)
+- The suite is diagnosed (above): the resumed session need not run it again,
+  only write the `Deferred (high) on 183` into the report
+
+Earlier, kept for the record:
 
 After the second session (2026-12-29), both stopped again at the budget check
 (the week's pace, all models at 90%):
