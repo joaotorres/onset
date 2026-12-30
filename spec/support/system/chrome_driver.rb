@@ -24,6 +24,9 @@ module ChromeDriverDefaults
       # starting renderers took about a fifth of the suite's time.
       chrome_options.add_argument("--process-per-site")
       chrome_options.add_argument("--disable-site-isolation-trials")
+      # Chrome for Testing turns on Chrome's field trials. With eight browsers at once one of them empties the
+      # back-forward cache as memory runs short, so Back from another site reloaded the page. The everyday Chrome doesn't.
+      chrome_options.add_argument("--disable-field-trial-config")
       capabilities&.call(chrome_options)
     end
     browser = page.driver.browser
