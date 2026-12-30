@@ -130,4 +130,4 @@ Deferred (park): bring up to date the two notes left from when `resize` (`spec/s
 
 Build, 2026-12-29: option 3, as relayed by the jt-playbook session (handoff 87d363). The spec browser starts with `--disable-field-trial-config`. Three full `bin/test-all` runs, one after the other, 2565 examples each: 0, 1 and 0 failures, none of the 16 in any. The one failure is another spec, below. Only the push hook question (options 1 and 2) is open; the hook was neither read nor run.
 
-Deferred (low): `spec/system/tv_screen/band_clock_spec.rb:139` (the fades do not start again on a swap) failed once in three full runs on 2026-12-29: the fade's start had moved 109 ms, with 50 ms allowed. Find out whether the TV's clock estimate moves under load or the check is too tight, before changing either.
+Deferred (low): `spec/system/tv_screen/band_clock_spec.rb:139` (the fades do not start again on a swap) failed once in three full runs on 2026-12-29: the fade's start had moved 109 ms, with 50 ms allowed. Find out whether the TV's clock estimate moves under load or the check is too tight, before changing either. Parked in docs/tidy-backlog.md.
