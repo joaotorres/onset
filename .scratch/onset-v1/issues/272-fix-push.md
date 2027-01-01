@@ -7,7 +7,7 @@ Priority: high
 CI run: push-4083c69b1d5b
 Model:
 Effort:
-Changelog:
+Changelog: Behind the scenes: gems with known security advisories are updated, and the browser tests for coming Back from another site pass in full runs again.
 
 ## Request
 

@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2027-01-01  quick review 20270101-200148: 272 does what it asked, the full suite passes on the newest gems (2565 examples, 0 failures), its missing changelog line added; nothing pending, no follow-ups. Next: deploy when you like.
 - 2026-12-29  build 272: the spec browser runs without field trials, none of the 16 Back failures in three full runs; one TV fade timing example failed once, deferred low. Next: your answer on the push hook.
 - 2026-12-29  quick review 20261229-155625: the 16 back-forward cache failures of 272 come from Chrome for Testing, one browser flag fixes them (full suite green with it), deferred as high; two outdated notes parked. Next: file the follow-ups.
 - 2026-12-29  build 272: parked, the advisories are fixed by d34e38e and CHECK passes, but the hook could not be read or run and 16 back-forward cache examples fail in full runs only. Next: your answers on 272.
