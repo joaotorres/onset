@@ -78,6 +78,16 @@ RSpec.shared_context "tap feedback" do
     "#{none}, #{none}, #{offset_color} 0px 0px 0px #{offset}px, #{color} 0px 0px 0px #{offset + width}px, #{none}"
   end
 
+  # The page's own request for the room's state, sent once its streams are up, is answered (SPEC §7, A screen that
+  # missed a broadcast catches up). A card picked before that makes the answer newer than the page, which redraws the
+  # cards between being found and being clicked.
+  def wait_for_catch_up
+    answered = "performance.getEntriesByType('resource').some(entry => entry.name === location.href && entry.responseEnd > 0)"
+    deadline = Time.current + 5
+    sleep 0.02 until page.evaluate_script(answered) || Time.current > deadline
+    expect(page.evaluate_script(answered)).to be(true)
+  end
+
   def theme!(theme) = (theme == :light) ? light! : theme_cookie!("dark")
 
   # The gray buttons' pressed fill and border, and the swatch's pressed ring, in the theme's `look`.
@@ -209,6 +219,7 @@ RSpec.shared_examples "pressed look on the game screens" do |theme|
 
     game.try_claim!(me)
     visit game_controller_path(game.code)
+    wait_for_catch_up
     all("[data-card-id]", minimum: 3).first(3).each(&:click)
     expect_pressed(find("#submit_button[data-state=enabled]"), color("blue-700"), keeps: ["box-shadow"])
 

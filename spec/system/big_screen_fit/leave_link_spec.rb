@@ -11,8 +11,9 @@ RSpec.describe "Big screen way out, from 1280x720 up", type: :system do
   let(:game) { Game.create!(mode: :quick, win_by_two: true, deck_levels: true, hide_scores: true) }
 
   # From 1010px tall: 20px text on a 28px line, y 6. Under it: 16px on 24px, y 8.
-  let(:small) { {box: [36, 8, 190, 24], text: %w[16px 24px 3px]} }
-  let(:large) { {box: [36, 6, 227, 28], text: %w[20px 28px 4px]} }
+  # As wide as its words, whatever the system's font, and 4px on each side.
+  let(:small) { {box: [36, 8, 24], text: %w[16px 24px 3px]} }
+  let(:large) { {box: [36, 6, 28], text: %w[20px 28px 4px]} }
   let(:sizes) { {[1280, 720] => small, [1366, 768] => small, [1280, 800] => small, [1920, 1009] => small, [1920, 1010] => large, [1920, 1080] => large} }
 
   def expect_in_place
@@ -20,8 +21,8 @@ RSpec.describe "Big screen way out, from 1280x720 up", type: :system do
       emulate_viewport(width, height)
       window = "at #{width}x#{height}"
       left, top, wide, tall = leave_link_place
-      expect([left, top, tall]).to eq(want[:box].values_at(0, 1, 3)), window
-      expect(wide).to be_within(4).of(want[:box][2]), window
+      expect([left, top, tall]).to eq(want[:box]), window
+      expect(wide).to be_within(0.5).of(leave_link_words_width + 8), window
       expect(leave_link_text).to eq(want[:text]), window
       expect(top + tall + 4).to be <= 40, window
       expect_leave_link_fits(window)

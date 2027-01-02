@@ -46,6 +46,10 @@ RSpec.shared_context "leave link" do
 
   def leave_link_place = rect(leave_link).values_at("left", "top", "width", "height")
 
+  def leave_link_words_width
+    page.evaluate_script("(() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('#{leave_link}')); return range.getBoundingClientRect().width })()")
+  end
+
   def expect_leave_link_fits(window)
     expect(leave_link_misfits).to eq([]), window
     expect(moved_by_the_link).to eq([]), window

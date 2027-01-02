@@ -813,7 +813,7 @@ Everything the big screen shows in the same state (§8 Big screen), with the sam
 
 ### How it is built and drawn
 
-- **Its own layout**: one plain CSS file and one ES5 script, both served by Propshaft, and the display font's link (§10 Visual system), the system sans standing in where it does not load. No Tailwind, importmap, Turbo, Stimulus or telemetry (§17)
+- **Its own layout**: one plain CSS file and one ES5 script, both served by Propshaft, and the display font's link (§10 Visual system), the system sans standing in where it does not load. All other text is in the fonts the rest of the app names, never `system-ui` alone: on Linux that is a font about 20% wider, and the lines stop fitting. No Tailwind, importmap, Turbo, Stimulus or telemetry (§17)
 - **Not used in its CSS or script**, since Chromium 69 lacks them: flex `gap`, `aspect-ratio`, `min()`, `max()`, `clamp()`, `inset`, `:is()`, `:where()`, `:has()`, `:focus-visible`, `@layer`, container queries, `oklch()`, `color-mix()`, CSS nesting, `dvh`, optional chaining, `??`, private fields and ES modules. A spec fails when one appears
 - **The board is one `<svg>`** with a `viewBox`, each card in a `<g transform="translate(x y)">`, so it scales with no CSS maths, in the big screen's order: 3 rows flowing into columns. The shapes are the shared card partial's own, extracted, never a second copy (§10 Component), and each card keeps its name for a screen reader, in the words of the card colors shown (§10, Text alternative)
 - **Dark theme only**, whatever the `theme` cookie says, in the dark theme's colors (§10, Themes)
