@@ -2,6 +2,7 @@
 
 What the skills-loop steps did, newest first.
 
+- 2027-01-01  copy pass 20270101-204312: only the changelog line of 273 in scope, nothing to fix or flag. Next: review.
 - 2027-01-01  build 273: CI's six failures reproduced on Linux and fixed, the TV screen's font (3), a width only right on macOS (2) and a pick made before the page caught up (1); 2565 examples green on the Mac, four other timing failures in the Linux container's full run only, one slow spec file deferred low. Next: review.
 - 2027-01-01  quick review 20270101-200148: 272 does what it asked, the full suite passes on the newest gems (2565 examples, 0 failures), its missing changelog line added; nothing pending, no follow-ups. Next: deploy when you like.
 - 2026-12-29  build 272: the spec browser runs without field trials, none of the 16 Back failures in three full runs; one TV fade timing example failed once, deferred low. Next: your answer on the push hook.
