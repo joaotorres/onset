@@ -102,3 +102,5 @@ Decided: the pressed-look spec waits for the page's catch-up answer before picki
 Decided: the slow spec file below is deferred low, because it passes and is outside the Scope. Instead of: splitting it here.
 
 Deferred (low): `spec/system/tap_feedback/pending_game_spec.rb` took 31.6 s and 10.1 s in two full runs on 2027-01-01, over the 8 s limit per file. Find what makes it slow, then split it by its `describe` groups if it still is.
+
+Deferred (park): Flaw: a player who reloads the player screen during their own claim and picks a card before the page's catch-up request (`app/javascript/catch_up.js`) is answered gets the screen redrawn once, as the pick makes the answer newer than the page, so a tap in progress at that moment would be lost, which SPEC §7 (Nothing missed, nothing redrawn) says never happens after a page load. Read in the code, not reproduced with a real tap: reproduce it first, then skip that redraw when only this player's own picks differ, or correct the SPEC line.
